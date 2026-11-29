@@ -1,96 +1,152 @@
 "use client";
-import React, { useRef } from 'react';
+import React, { useRef, useEffect } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useGSAP } from '@gsap/react';
 
 gsap.registerPlugin(ScrollTrigger);
 
+function getTargetPillSize() {
+  if (typeof window === 'undefined') return { width: 130, height: 56 };
+  const w = window.innerWidth;
+  if (w >= 1024) return { width: 130, height: 56 };
+  if (w >= 640) return { width: 104, height: 42 };
+  return { width: 76, height: 32 };
+}
+
 export default function VideoSection() {
   const container = useRef<HTMLElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
+  const revealRef = useRef<HTMLDivElement>(null);
   const figureRef = useRef<HTMLElement>(null);
   const blueOverlayRef = useRef<HTMLDivElement>(null);
 
+  // Pause video automatically when scrolled out of viewport
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          video.play()?.catch(() => {});
+        } else {
+          video.pause();
+        }
+      },
+      { rootMargin: '120px', threshold: 0.01 }
+    );
+    observer.observe(video);
+    return () => observer.disconnect();
+  }, []);
+
   useGSAP(() => {
-    // 1. Entry animation (chote se bada)
-    gsap.fromTo(figureRef.current, 
-      { opacity: 0, scale: 0.85, y: 100 },
-      { 
-        opacity: 1, scale: 1, y: 0, duration: 1.5, ease: 'power3.out',
-        force3D: true, // Enable GPU acceleration
+    const mm = gsap.matchMedia();
+
+    // Smooth opacity fade on revealRef (avoid transform/scale on ancestor so figureRef measurement never shifts by 32px)
+    if (revealRef.current) {
+      gsap.fromTo(
+        revealRef.current,
+        { opacity: 0.35 },
+        {
+          opacity: 1,
+          duration: 0.85,
+          ease: 'power2.out',
+          scrollTrigger: {
+            trigger: container.current,
+            start: 'top 85%',
+            once: true,
+          },
+        }
+      );
+    }
+
+    const createMorphTimeline = (start: string, end: string) => {
+      const tl = gsap.timeline({
         scrollTrigger: {
           trigger: container.current,
-          start: 'top 85%',
-          end: 'top 30%',
-          scrub: true, // Removed 1s smoothing delay which causes extreme overlap jitter
-        }
-      }
-    );
+          start,
+          end,
+          scrub: 0.25,
+          invalidateOnRefresh: true,
+        },
+      });
 
-    // 2. Shrink animation (Fake Pin)
-    const tl = gsap.timeline({
-      scrollTrigger: {
-        trigger: container.current,
-        start: 'top top',
-        end: 'bottom top', 
-        scrub: true,
-        invalidateOnRefresh: true, // Recalculate dynamic values (x, y, width) on screen resize or orientation change
-      }
-    });
+      tl.to(
+        figureRef.current,
+        {
+          duration: 1,
+          scaleX: () => {
+            if (!figureRef.current) return 0.1;
+            const { width } = getTargetPillSize();
+            return width / Math.max(figureRef.current.offsetWidth, width);
+          },
+          scaleY: () => {
+            if (!figureRef.current) return 0.1;
+            const { height } = getTargetPillSize();
+            return height / Math.max(figureRef.current.offsetHeight, height);
+          },
+          borderRadius: '240px',
+          force3D: true,
+          x: () => {
+            const t = document.querySelector('#image-palced');
+            if (!t || !figureRef.current) return 0;
+            const targetRect = t.getBoundingClientRect();
+            const figRect = figureRef.current.getBoundingClientRect();
+            const { width: targetW } = getTargetPillSize();
+            const targetCenterX =
+              targetRect.left + (targetRect.width > 10 ? targetRect.width / 2 : targetW / 2);
+            const figCenterX = figRect.left + figRect.width / 2;
+            return targetCenterX - figCenterX;
+          },
+          y: () => {
+            const t = document.querySelector('#image-palced');
+            if (!t || !figureRef.current) return 0;
+            const targetRect = t.getBoundingClientRect();
+            const figRect = figureRef.current.getBoundingClientRect();
+            const targetCenterY = targetRect.top + targetRect.height / 2;
+            const figCenterY = figRect.top + figRect.height / 2;
+            return targetCenterY - figCenterY;
+          },
+          ease: 'power1.inOut',
+        },
+        0
+      )
+        .to(
+          '.mute-btn',
+          {
+            duration: 0.65,
+            opacity: 0,
+            ease: 'power1.inOut',
+          },
+          0
+        )
+        .to(
+          blueOverlayRef.current,
+          {
+            duration: 0.45,
+            opacity: 1,
+            ease: 'power1.inOut',
+          },
+          0.5
+        );
 
-    // Shrink the video and fade in the blue overlay
-    tl.to(figureRef.current, {
-      duration: 1,
-      width: () => window.innerWidth >= 1024 ? '130px' : '100px',
-      height: () => window.innerWidth >= 1024 ? '56px' : '40px',
-      borderRadius: '40px',
-      paddingBottom: '0',
-      force3D: true, // Enable GPU acceleration for layout changes
-      x: () => {
-        const t = document.querySelector('#image-palced');
-        if (!t || !container.current) return 0;
-        const targetRect = t.getBoundingClientRect();
-        const containerRect = container.current.getBoundingClientRect();
-        
-        const finalTargetWidth = window.innerWidth >= 1024 ? 130 : 100;
-        const targetCenterX = targetRect.left + finalTargetWidth / 2;
-        const containerCenterX = containerRect.left + containerRect.width / 2;
-        
-        return targetCenterX - containerCenterX;
-      },
-      y: () => {
-        const t = document.querySelector('#image-palced');
-        if (!t || !container.current) return 0;
-        const targetRect = t.getBoundingClientRect();
-        const containerRect = container.current.getBoundingClientRect();
-        
-        const finalTargetHeight = window.innerWidth >= 1024 ? 56 : 40;
-        const targetCenterY = targetRect.top + finalTargetHeight / 2;
-        const containerCenterY = containerRect.top + containerRect.height / 2;
-        
-        return targetCenterY - containerCenterY;
-      },
-      ease: 'power1.inOut'
-    }, 0)
-    .to(".mute-btn", {
-      duration: 1,
-      scale: () => window.innerWidth >= 1024 ? 0.33 : 0.8,
-      right: () => window.innerWidth >= 1024 ? '-32px' : '4px',
-      bottom: () => window.innerWidth >= 1024 ? '-32px' : '4px',
-      ease: 'power1.inOut'
-    }, 0)
-    .to(blueOverlayRef.current, {
-      duration: 0.5,
-      opacity: 1,
-      ease: 'power1.inOut'
-    }, 0.5); // fade in halfway through the shrink
+      return () => tl.kill();
+    };
 
-    // Ensure ScrollTrigger recalculates after fonts load, as font changes shift the gap position
-    document.fonts.ready.then(() => {
-      ScrollTrigger.refresh();
-    });
+    // Desktop (>= 1024px)
+    mm.add('(min-width: 1024px)', () => createMorphTimeline('top top', 'bottom top'));
 
+    // Mobile & Tablet (< 1024px): complete morph while "We help [pill] you" sits cleanly in mid-viewport
+    mm.add('(max-width: 1023px)', () => createMorphTimeline('top 52%', 'bottom 18%'));
+
+    // Refresh measurements once webfonts finish loading so #image-palced bounding box is exact
+    if (typeof document !== 'undefined' && document.fonts?.ready) {
+      document.fonts.ready.then(() => {
+        ScrollTrigger.refresh();
+      });
+    }
+
+    return () => mm.revert();
   }, { scope: container });
 
   const toggleMute = () => {
@@ -100,32 +156,34 @@ export default function VideoSection() {
   };
 
   return (
-    <section ref={container} className="video-images-section bg-transparent pointer-events-none text-white w-full relative z-50">
-      <div className="w-full relative mx-auto px-[16px] lg:px-0 top-0 h-screen flex flex-col justify-center">
-        <div className="relative w-full flex justify-center pointer-events-auto">
-          <figure ref={figureRef} style={{ willChange: 'transform, width, height' }} className="video-figure relative w-full lg:w-[90vw] rounded-[24px] overflow-hidden mx-auto m-0 pb-[40.55%] bg-[#1a1a1a] flex items-center justify-center">
-            
-            <video 
+    <section ref={container} className="video-images-section bg-transparent pointer-events-none text-white w-full relative z-30">
+      <div className="w-full relative mx-auto px-[16px] lg:px-0 top-0 py-8 sm:py-12 lg:py-0 lg:h-screen flex flex-col justify-center">
+        <div ref={revealRef} className="relative w-full flex justify-center pointer-events-auto will-change-transform">
+          <figure
+            ref={figureRef}
+            style={{ willChange: 'transform' }}
+            className="video-figure relative w-full lg:w-[90vw] aspect-[2.15/1] sm:aspect-[2.3/1] lg:aspect-[2.46/1] rounded-[20px] sm:rounded-[24px] overflow-hidden mx-auto m-0 bg-[#1a1a1a] flex items-center justify-center"
+          >
+            <video
               ref={videoRef}
-              autoPlay 
-              loop 
-              muted 
+              autoPlay
+              loop
+              muted
               playsInline
-              className="absolute top-0 left-0 w-full h-full object-cover rounded-[24px]"
+              preload="metadata"
+              className="absolute top-0 left-0 w-full h-full object-cover"
               src="https://cdn.dribbble.com/uploads/39417/original/49dbf46eae15d227fc95a69cee31251e.mp4"
             />
 
-            {/* The blue overlay that fades in as it shrinks */}
-            <div ref={blueOverlayRef} className="absolute inset-0 w-full h-full bg-[#0A197D] opacity-0 flex items-center justify-center rounded-[40px] z-20">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" className="w-[24px] h-[24px]">
-                <path d="M12 2L2 7L12 12L22 7L12 2Z" fill="#00A3FF"/>
-                <path d="M2 17L12 22L22 17M2 12L12 17L22 12" stroke="#00A3FF" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-              </svg>
-            </div>
+            {/* Subtle emerald/lime pill frame ring that appears as video shrinks into slot (keeps live video visible) */}
+            <div
+              ref={blueOverlayRef}
+              className="pointer-events-none absolute inset-0 w-full h-full opacity-0 rounded-[240px] ring-2 ring-[#9AFD0D]/80 bg-[#090A0D]/20 z-20"
+            />
 
-            <button 
+            <button
               onClick={toggleMute}
-              className="mute-btn absolute bottom-4 right-4 lg:bottom-[36px] lg:right-[36px] z-50 bg-[#9AFD0D] w-[40px] h-[40px] lg:w-[120px] lg:h-[120px] backdrop-blur-sm rounded-full flex items-center justify-center transition-transform hover:scale-110" 
+              className="mute-btn absolute bottom-3 right-3 sm:bottom-4 sm:right-4 lg:bottom-[36px] lg:right-[36px] z-50 bg-[#9AFD0D] w-[38px] h-[38px] sm:w-[48px] sm:h-[48px] lg:w-[120px] lg:h-[120px] rounded-full flex items-center justify-center transition-transform hover:scale-110"
               aria-label="Toggle mute"
             >
               <svg width="20" height="20" viewBox="0 0 24 24" className="lg:!w-[50px] lg:!h-[50px]" fill="none" xmlns="http://www.w3.org/2000/svg">

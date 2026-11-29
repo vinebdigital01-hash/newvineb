@@ -4,7 +4,16 @@ import React, { useRef } from 'react';
 import gsap from 'gsap';
 import { useGSAP } from '@gsap/react';
 
-const brands = ['Stripe', 'Notion', 'Linear', 'Vercel', 'Arc', 'Ramp'];
+const capabilitiesStrip = [
+  'Next.js Architecture',
+  'Local SEO · Delhi NCR',
+  'Google Business Profile',
+  'Headless Shopify',
+  'Meta & Google Ads',
+  'CRM & Funnel Systems',
+  'Ghaziabad · Noida · Gurugram',
+  'Conversion Engineering',
+];
 
 export default function TrustStrip() {
   const trackRef = useRef<HTMLDivElement>(null);
@@ -14,44 +23,37 @@ export default function TrustStrip() {
       gsap.to(trackRef.current, {
         xPercent: -50,
         repeat: -1,
-        duration: 20,
+        duration: 24,
         ease: 'none',
       });
     }
   }, []);
 
   return (
-    <section className="pt-24 pb-12 overflow-hidden bg-white">
-      <div className="container mx-auto px-[16px] 2xl:px-0 mb-10 text-center">
-        <p className="text-sm text-[#4D585F] uppercase tracking-widest">
-          Trusted by founders, investors, and finance-forward teams.
+    <section className="pt-20 pb-12 overflow-hidden bg-white border-b border-zinc-100">
+      <div className="container mx-auto px-6 sm:px-8 lg:px-12 mb-8 text-center">
+        <p className="text-xs sm:text-sm text-zinc-500 uppercase tracking-[0.2em] font-mono">
+          Engineering &amp; Acquisition Stack Built for High-Growth NCR &amp; D2C Brands
         </p>
       </div>
 
-      <div 
+      <div
         className="w-full"
-        style={{ WebkitMaskImage: 'linear-gradient(to right, transparent, black 15%, black 85%, transparent)' }}
+        style={{ WebkitMaskImage: 'linear-gradient(to right, transparent, black 12%, black 88%, transparent)' }}
       >
-        <div 
-          ref={trackRef} 
-          className="flex w-max will-change-transform"
-        >
-          {/* First set */}
-          <div className="flex items-center">
-            {brands.map((brand, i) => (
-              <div key={`brand-1-${i}`} className="mx-8 shrink-0">
-                <span className="font-bold text-gray-300 text-[32px] tracking-wider">{brand}</span>
-              </div>
-            ))}
-          </div>
-          {/* Second set for seamless looping */}
-          <div className="flex items-center">
-            {brands.map((brand, i) => (
-              <div key={`brand-2-${i}`} className="mx-8 shrink-0">
-                <span className="font-bold text-gray-300 text-[32px] tracking-wider">{brand}</span>
-              </div>
-            ))}
-          </div>
+        <div ref={trackRef} className="flex w-max will-change-transform">
+          {[0, 1].map((dup) => (
+            <div key={dup} className="flex items-center">
+              {capabilitiesStrip.map((item, i) => (
+                <div key={`${dup}-${i}`} className="mx-6 sm:mx-10 shrink-0 flex items-center gap-6 sm:gap-10">
+                  <span className="font-semibold text-zinc-800 text-lg sm:text-2xl tracking-tight whitespace-nowrap">
+                    {item}
+                  </span>
+                  <span className="w-1.5 h-1.5 rounded-full bg-zinc-300 shrink-0" />
+                </div>
+              ))}
+            </div>
+          ))}
         </div>
       </div>
     </section>

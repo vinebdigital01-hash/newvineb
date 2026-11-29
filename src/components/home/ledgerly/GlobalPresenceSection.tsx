@@ -1,10 +1,12 @@
 "use client";
 
-import React, { useRef } from "react";
+import React, { useRef, useState } from "react";
 import dynamic from "next/dynamic";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
+import { ArrowRight } from "lucide-react";
+import { useBookingModal } from "@/components/BookingModalContext";
 
 const Globe3D = dynamic(
   () => import("@/components/ui/3d-globe").then((mod) => mod.Globe3D),
@@ -15,50 +17,58 @@ if (typeof window !== "undefined") {
   gsap.registerPlugin(ScrollTrigger);
 }
 
-const sampleMarkers = [
+interface RegionHub {
+  lat: number;
+  lng: number;
+  label: string;
+  count: string;
+  services: string;
+}
+
+const sampleMarkers: RegionHub[] = [
   {
-    lat: 20.5937,
-    lng: 78.9629,
-    label: "India",
-    count: "50+ Projects",
-    services: "Website Development, SEO, Ads"
+    lat: 28.6692,
+    lng: 77.4538,
+    label: "Delhi NCR HQ",
+    count: "Ghaziabad · Noida · Delhi · Gurugram",
+    services: "Next.js Web Dev, Local SEO, GMB 3-Pack, Meta & Google Ads"
   },
   {
     lat: 37.0902,
     lng: -95.7129,
     label: "United States",
-    count: "15+ Projects",
-    services: "Sales Funnel, Custom Software"
+    count: "SaaS & D2C Partners",
+    services: "Sales Funnels, Headless Shopify, Custom CRM"
   },
   {
     lat: 55.3781,
     lng: -3.4360,
     label: "United Kingdom",
-    count: "10+ Projects",
-    services: "Google My Business, Local SEO"
+    count: "Service & Local Brands",
+    services: "Local SEO, Google Business Profile, Landing Pages"
   },
   {
     lat: 25.2048,
     lng: 55.2708,
     label: "UAE (Dubai)",
-    count: "8 Projects",
-    services: "Amazon Seller Management"
+    count: "E-Commerce & Real Estate",
+    services: "Performance Ads, High-Ticket Lead Funnels"
   },
   {
     lat: -25.2744,
     lng: 133.7751,
     label: "Australia",
-    count: "5 Projects",
-    services: "Lead Generation"
+    count: "Growth Retainers",
+    services: "Lead Generation, Technical SEO, CRO"
   }
 ];
 
 export default function GlobalPresenceSection() {
+  const { openBooking } = useBookingModal();
   const sectionRef = useRef<HTMLDivElement>(null);
   const textRef = useRef<HTMLDivElement>(null);
-  
-  // State for hovering
-  const [hoveredData, setHoveredData] = React.useState<any>(null);
+
+  const [hoveredData, setHoveredData] = useState<RegionHub>(sampleMarkers[0]);
 
   useGSAP(() => {
     gsap.fromTo(
@@ -84,7 +94,7 @@ export default function GlobalPresenceSection() {
     >
       <div className="absolute inset-0 bg-[linear-gradient(to_right,#80808012_1px,transparent_1px),linear-gradient(to_bottom,#80808012_1px,transparent_1px)] bg-[size:24px_24px] pointer-events-none" />
       
-      <div className="container mx-auto px-[16px] 2xl:px-0 max-w-7xl relative z-10 flex flex-col lg:flex-row items-center gap-12">
+      <div className="container mx-auto px-6 sm:px-8 lg:px-12 max-w-7xl relative z-10 flex flex-col lg:flex-row items-center gap-12">
         
         {/* Left Side: Header & Tooltip Area */}
         <div ref={textRef} className="w-full lg:w-1/3 flex flex-col items-start text-left relative z-20">
@@ -94,46 +104,65 @@ export default function GlobalPresenceSection() {
           </div>
           
           <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight text-white mb-6">
-            We operate <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-emerald-400">worldwide.</span>
+            Rooted in NCR.{' '}
+            <span className="text-[#9AFD0D]">Operating worldwide.</span>
           </h2>
-          <p className="text-lg text-[#94A3B8] leading-relaxed mb-8">
-            Hover over our global hubs to see the scale of projects and services we've delivered across different regions.
+          <p className="text-base sm:text-lg text-[#94A3B8] leading-relaxed mb-6">
+            Select a region or tap the globe to explore our active markets from Ghaziabad &amp; Delhi NCR to global teams.
           </p>
 
-          {/* Interactive Tooltip Card that updates on hover */}
-          <div className="w-full min-h-[140px] rounded-3xl bg-white/[0.02] border border-white/[0.05] shadow-[0_8px_32px_0_rgba(0,0,0,0.36)] backdrop-blur-xl p-6 transition-all duration-700 relative overflow-hidden group">
-            {/* Cinematic Liquid Glass edge highlight */}
-            <div className="absolute inset-0 bg-gradient-to-b from-white/[0.08] to-transparent opacity-50 pointer-events-none rounded-3xl" />
-            
-            {hoveredData ? (
-              <div className="flex flex-col h-full justify-center relative z-10 animate-in fade-in slide-in-from-bottom-2 duration-500">
-                <h3 className="text-2xl font-bold text-white mb-2 tracking-tight">{hoveredData.label}</h3>
-                <div className="inline-flex items-center gap-2 text-emerald-400 font-semibold mb-3">
-                  <div className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse shadow-[0_0_10px_rgba(16,185,129,0.5)]"></div>
+          {/* Clickable Hub Selector (works effortlessly on mobile touch + desktop) */}
+          <div className="flex flex-wrap gap-2 mb-5">
+            {sampleMarkers.map((region) => {
+              const isSelected = hoveredData.label === region.label;
+              return (
+                <button
+                  key={region.label}
+                  type="button"
+                  onClick={() => setHoveredData(region)}
+                  className={`px-3 py-1.5 rounded-full text-xs font-medium transition-colors cursor-pointer ${
+                    isSelected
+                      ? 'bg-[#9AFD0D] text-black font-semibold'
+                      : 'bg-white/[0.05] text-slate-300 border border-white/10 hover:border-white/30'
+                  }`}
+                >
+                  {region.label}
+                </button>
+              );
+            })}
+          </div>
+
+          {/* Active Hub Details Card */}
+          <div className="w-full min-h-[156px] rounded-2xl bg-white/[0.03] border border-white/10 shadow-[0_8px_32px_0_rgba(0,0,0,0.36)] backdrop-blur-xl p-6 transition-all duration-300 relative overflow-hidden">
+            <div className="flex flex-col h-full justify-between relative z-10">
+              <div>
+                <h3 className="text-2xl font-bold text-white mb-1.5 tracking-tight">{hoveredData.label}</h3>
+                <div className="inline-flex items-center gap-2 text-[#9AFD0D] text-sm font-semibold mb-3">
+                  <div className="w-2 h-2 rounded-full bg-[#9AFD0D] animate-pulse" />
                   {hoveredData.count}
                 </div>
-                <p className="text-sm text-slate-400 leading-relaxed">
-                  <span className="text-slate-300 font-medium">Key Services:</span> {hoveredData.services}
+                <p className="text-sm text-slate-300 leading-relaxed mb-4">
+                  <span className="text-white font-medium">Focus:</span> {hoveredData.services}
                 </p>
               </div>
-            ) : (
-              <div className="h-full w-full flex items-center justify-center relative z-10 animate-in fade-in duration-700">
-                {/* Slow breathing ambient glow inside the card */}
-                <div className="absolute inset-0 bg-gradient-to-r from-blue-500/5 via-transparent to-emerald-500/5 blur-2xl opacity-50 animate-[pulse_4s_cubic-bezier(0.4,0,0.6,1)_infinite]" />
-                
-                {/* Elegant cinematic text */}
-                <span className="text-xs font-medium tracking-[0.3em] uppercase text-white/20 relative z-20 select-none">
-                  Select a Region
-                </span>
-              </div>
-            )}
+              <button
+                type="button"
+                onClick={() => openBooking({ source: `globe_${hoveredData.label.toLowerCase().replace(/\s+/g, '_')}` })}
+                className="inline-flex items-center gap-1.5 text-xs font-mono uppercase tracking-wider text-white/80 hover:text-[#9AFD0D] transition-colors cursor-pointer self-start"
+              >
+                Schedule Region Strategy Call <ArrowRight className="w-3.5 h-3.5" />
+              </button>
+            </div>
           </div>
         </div>
 
         {/* Right Side: 3D Globe Container */}
-        <div className="relative w-full lg:w-2/3 h-[50vh] md:h-[60vh] lg:h-[700px] overflow-visible">
-          {/* Ambient Glows */}
-          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[60%] h-[60%] bg-[#3B82F6] opacity-[0.1] blur-[100px] rounded-full pointer-events-none" />
+        <div className="relative w-full lg:w-2/3 h-[340px] sm:h-[440px] md:h-[520px] lg:h-[680px] overflow-visible touch-pan-y">
+          {/* Zero-cost Radial Glow */}
+          <div
+            className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[80%] h-[80%] rounded-full pointer-events-none"
+            style={{ background: 'radial-gradient(circle, rgba(59,130,246,0.14) 0%, rgba(59,130,246,0) 68%)' }}
+          />
           
           <Globe3D
             markers={sampleMarkers.map(m => ({ lat: m.lat, lng: m.lng, label: m.label }))}
@@ -147,12 +176,14 @@ export default function GlobalPresenceSection() {
               markerSize: 0.08,
             }}
             className="w-full h-full"
+            onMarkerClick={(marker) => {
+              const fullData = sampleMarkers.find(m => m.label === marker.label);
+              if (fullData) setHoveredData(fullData);
+            }}
             onMarkerHover={(marker) => {
               if (marker) {
                 const fullData = sampleMarkers.find(m => m.label === marker.label);
-                setHoveredData(fullData);
-              } else {
-                setHoveredData(null);
+                if (fullData) setHoveredData(fullData);
               }
             }}
           />

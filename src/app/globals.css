@@ -58,10 +58,12 @@ body {
   width: 100%;
   height: 100%;
   overflow: hidden;
-  cursor: grab;
+  cursor: pointer;
   user-select: none;
-  touch-action: none;
+  touch-action: pan-y;
   outline: none;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 22%, black 78%, transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0%, black 22%, black 78%, transparent 100%);
 }
 
 .option-wheel--dragging {
@@ -72,9 +74,11 @@ body {
   position: absolute;
   top: 50%;
   left: var(--ow-inset);
-  white-space: normal;
-  max-width: 80%;
-  line-height: 1.1;
+  white-space: nowrap;
+  max-width: 94%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  line-height: 1.15;
   font-size: var(--ow-font-size);
   font-weight: 200;
   transform-origin: left center;
@@ -95,13 +99,48 @@ body {
 
 
 
-/* Mobile card deck — override original.css absolute positioning */
-@media (max-width: 1023px) {
-  .homeHeader__mediaCards {
-    position: relative !important;
-    top: auto !important;
-    right: auto !important;
-    left: auto !important;
-    margin: 0 auto;
+/* Override original.css hardcoded card deck positioning & fixed desktop hero font size */
+.hero-sections .homeHeader__mediaCards {
+  position: relative !important;
+  top: auto !important;
+  right: auto !important;
+  left: auto !important;
+  width: 128px !important;
+  height: 165px !important;
+  margin: 0 auto;
+  flex-shrink: 0;
+}
+
+@media (min-width: 640px) {
+  .hero-sections .homeHeader__mediaCards {
+    width: 160px !important;
+    height: 206px !important;
   }
+}
+
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .hero-sections .homeHeader__mediaCards {
+    width: 150px !important;
+    height: 194px !important;
+  }
+}
+
+@media (min-width: 1280px) {
+  .hero-sections .homeHeader__mediaCards {
+    width: 180px !important;
+    height: 232px !important;
+  }
+}
+
+.hero-sections .hero-title-main {
+  font-size: inherit !important;
+}
+
+.hide-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
 }

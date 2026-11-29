@@ -1,80 +1,114 @@
 "use client";
 
-import { useRef, useState, useEffect, useCallback } from "react";
+import { useRef, useState, useEffect } from "react";
 import Image from "next/image";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { MaskedAvatars } from "@/components/ui/MaskedAvatars";
+import { useBookingModal } from "@/components/BookingModalContext";
 
 const HERO_IMAGES = [
-  { src: "/images/hero/hero-10.webp", alt: "mobile phone" },
-  { src: "/images/hero/hero-5.webp", alt: "mobile phone with AI" },
-  { src: "/images/hero/hero-11.webp", alt: "mobile phone UI UX Design" },
-  { src: "/images/hero/hero-1.webp", alt: "Face Scan Aura AI" },
-  { src: "/images/hero/hero-2.webp", alt: "aura ai laptop with green background" },
-  { src: "/images/hero/brand-identity-hero.webp", alt: "Brand identity design" },
-  { src: "/images/hero/hero-4.webp", alt: "graph chart" },
-  { src: "/images/hero/hero-6.webp", alt: "computer screen" },
-  { src: "/images/hero/hero-8.webp", alt: "credit card" },
-  { src: "/images/hero/hero-9.webp", alt: "stay in control" }, // Ends up 2nd from top
-  { src: "/images/hero/hero-7.webp", alt: "aura AI" }, // Ends up on TOP
+  { src: "/images/hero/hero-10.webp", alt: "Mobile product UI/UX showcase" },
+  { src: "/images/hero/hero-5.webp", alt: "Interactive mobile web experience" },
+  { src: "/images/hero/hero-11.webp", alt: "Custom app interface design" },
+  { src: "/images/hero/hero-1.webp", alt: "Modern product onboarding flow" },
+  { src: "/images/hero/hero-2.webp", alt: "High-converting dark SaaS dashboard" },
+  { src: "/images/hero/brand-identity-hero.webp", alt: "Brand identity and packaging system" },
+  { src: "/images/hero/hero-4.webp", alt: "Marketing performance analytics UI" },
+  { src: "/images/hero/hero-6.webp", alt: "Responsive web platform design" },
+  { src: "/images/hero/hero-8.webp", alt: "Conversion checkout optimization" },
+  { src: "/images/hero/hero-9.webp", alt: "Growth retention interface" },
+  { src: "/images/hero/hero-7.webp", alt: "Vine B Digital flagship product showcase" },
 ];
 
 export default function HeroSection() {
+  const { openBooking } = useBookingModal();
   const container = useRef<HTMLElement>(null);
   const cardsRef = useRef<HTMLDivElement>(null);
   const headerRef = useRef<HTMLElement>(null);
-  const [cardOrder, setCardOrder] = useState<number[]>(
-    HERO_IMAGES.map((_, i) => i)
-  );
+  const gapRef = useRef<HTMLDivElement>(null);
+  const [avatarDims, setAvatarDims] = useState({ size: 52, column: 35 });
+  const [cardItems, setCardItems] = useState(HERO_IMAGES);
+  const cardItemsRef = useRef(HERO_IMAGES);
+  const [droppingSrc, setDroppingSrc] = useState<string | null>(null);
+  const [deckPhase, setDeckPhase] = useState<"idle" | "in" | "inited">("idle");
 
-  // Card cycling logic — mimics the original deck animation
+  // Responsive avatar strip sizing so it never overflows mobile viewports
   useEffect(() => {
-    const header = headerRef.current;
-    if (!header) return;
+    const updateAvatarDims = () => {
+      const w = window.innerWidth;
+      if (w < 400) {
+        setAvatarDims({ size: 36, column: 22 });
+      } else if (w < 640) {
+        setAvatarDims({ size: 42, column: 26 });
+      } else if (w < 768) {
+        setAvatarDims({ size: 46, column: 30 });
+      } else {
+        setAvatarDims({ size: 52, column: 35 });
+      }
+    };
+    updateAvatarDims();
+    window.addEventListener("resize", updateAvatarDims);
+    return () => window.removeEventListener("resize", updateAvatarDims);
+  }, []);
 
-    // Step 1: After mount, trigger the "in" state (cards fan out)
+  // Card cycling logic — pure React state so resize/re-renders never fight DOM mutations
+  useEffect(() => {
+    const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (prefersReduced) {
+      setDeckPhase("inited");
+      return;
+    }
+
+    // Step 1: Trigger the "in" state quickly so cards land in sync with the split gap (~2.3s)
     const inTimer = setTimeout(() => {
-      header.classList.add("in");
-    }, 800);
+      setDeckPhase("in");
+    }, 80);
 
-    // Step 2: After fan-out completes, switch to "inited" state
+    // Step 2: Switch to "inited" state once fan-out transitions finish
     const initedTimer = setTimeout(() => {
-      header.classList.remove("in");
-      header.classList.add("inited");
-    }, 3000);
+      setDeckPhase("inited");
+    }, 2400);
 
-    // Step 3: Start cycling cards every 3s
+    // Step 3: Cycle top card cleanly via state every 3s
     let cycleInterval: ReturnType<typeof setInterval>;
+    let swapTimer: ReturnType<typeof setTimeout>;
     const cycleTimer = setTimeout(() => {
       cycleInterval = setInterval(() => {
-        // Get the last card (top of stack) and add .drop class
-        const cards = header.querySelectorAll(".homeHeader__mediaCard");
-        const lastCard = cards[cards.length - 1] as HTMLElement;
-        if (lastCard) {
-          lastCard.classList.add("drop");
-          // After drop animation completes, move card to front of DOM
-          setTimeout(() => {
-            lastCard.classList.remove("drop");
-            const parent = lastCard.parentElement;
-            if (parent) {
-              parent.insertBefore(lastCard, parent.firstChild);
-            }
-          }, 800);
-        }
+        const current = cardItemsRef.current;
+        const topSrc = current[current.length - 1]?.src ?? null;
+        setDroppingSrc(topSrc);
+        swapTimer = setTimeout(() => {
+          setDroppingSrc(null);
+          const next = [current[current.length - 1], ...current.slice(0, -1)];
+          cardItemsRef.current = next;
+          setCardItems(next);
+        }, 800);
       }, 3000);
-    }, 3500);
+    }, 2800);
 
     return () => {
       clearTimeout(inTimer);
       clearTimeout(initedTimer);
       clearTimeout(cycleTimer);
+      clearTimeout(swapTimer);
       if (cycleInterval) clearInterval(cycleInterval);
     };
   }, []);
 
-  // GSAP animations for text and fade elements
+  // GSAP animations for text, center card gap, and fade elements
   useGSAP(() => {
+    const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    if (prefersReduced) {
+      gsap.set(".hero-title-main .w", { y: 0, opacity: 1 });
+      gsap.set(".fade", { y: 0, opacity: 1 });
+      if (window.innerWidth >= 1024 && gapRef.current) {
+        gsap.set(gapRef.current, { width: window.innerWidth >= 1280 ? 224 : 188 });
+      }
+      return;
+    }
+
     // Hero title word-by-word reveal
     gsap.fromTo(
       ".hero-title-main .w",
@@ -85,7 +119,7 @@ export default function HeroSection() {
         duration: 1,
         stagger: 0.08,
         ease: "power4.out",
-        delay: 1.0,
+        delay: 0.6,
       }
     );
 
@@ -99,75 +133,88 @@ export default function HeroSection() {
         duration: 0.8,
         stagger: 0.12,
         ease: "power3.out",
-        delay: 1.6,
+        delay: 1.2,
       }
     );
-    // Split the text apart when the images appear (desktop only)
+
+    // Desktop only: smoothly expand the center grid track so the card deck automatically sits in the exact gap without ever overlapping text
     const mm = gsap.matchMedia();
     mm.add("(min-width: 1024px)", () => {
-      // Line 1 gap
-      gsap.to(".split-left", {
-        x: -100,
-        duration: 1.2,
-        ease: "power3.inOut",
-        delay: 1.2, // starts right when the images fan out
-      });
-      gsap.to(".split-right", {
-        x: 100,
-        duration: 1.2,
-        ease: "power3.inOut",
-        delay: 1.2,
-      });
-
-      // Line 2 gap
-      gsap.to(".split-left-2", {
-        x: -100,
-        duration: 1.2,
-        ease: "power3.inOut",
-        delay: 1.2,
-      });
-      gsap.to(".split-right-2", {
-        x: 100,
-        duration: 1.2,
-        ease: "power3.inOut",
-        delay: 1.2,
-      });
+      if (!gapRef.current) return;
+      gsap.fromTo(
+        gapRef.current,
+        { width: 0 },
+        {
+          width: () => (window.innerWidth >= 1280 ? 224 : 188),
+          duration: 1.2,
+          ease: "power3.inOut",
+          delay: 0.9,
+        }
+      );
     });
   }, { scope: container });
 
   return (
     <section
       ref={container}
-      className="hero-sections bg-[var(--brand-dark)] text-white relative"
+      className="hero-sections bg-[var(--brand-dark)] text-white relative overflow-x-clip"
     >
-      <div className="container mx-auto px-[16px] md:px-0 relative w-full pt-[180px] lg:pt-[220px] pb-[60px]">
+      <div className="container mx-auto px-5 sm:px-8 lg:px-12 relative w-full pt-[96px] sm:pt-[148px] lg:pt-[200px] xl:pt-[220px] pb-[100px] md:pb-[48px] lg:pb-[60px]">
         <div className="hero-blocks w-full">
-          <section className="homeHeader relative w-full" ref={headerRef}>
+          <section
+            className={`homeHeader relative w-full ${deckPhase === "in" ? "in" : ""} ${deckPhase === "inited" ? "inited" : ""}`}
+            ref={headerRef}
+          >
             {/* Hero Content */}
             <div className="homeHeader__content relative z-20">
-              <h1 className="hero-title-main text-[36px] sm:text-[48px] md:text-[72px] xl:text-[96px] leading-[1.1] font-bold flex flex-col items-center justify-center w-full">
-                <div className="text relative flex flex-col w-full">
-                  {/* Mobile: simple centered text, Desktop: split for card gap */}
-                  <div className="relative flex flex-wrap justify-center lg:justify-normal items-center w-full">
-                    <span className="w split-left lg:w-1/2 text-center lg:text-right lg:pr-6 inline-block relative z-30" data-i="1">
+              <div className="grid grid-cols-1 lg:grid-cols-[1fr_auto_1fr] items-center justify-items-center lg:justify-items-stretch lg:gap-x-3 xl:gap-x-5 w-full">
+                <h1 className="hero-title-main contents">
+                  <div className="flex flex-wrap justify-center gap-x-2.5 sm:gap-x-4 lg:contents text-[34px] sm:text-[48px] md:text-[60px] lg:text-[clamp(38px,4.4vw,76px)] leading-[1.12] font-bold tracking-tight">
+                    <span className="w split-left lg:col-start-1 lg:row-start-1 lg:text-right lg:whitespace-nowrap inline-block relative z-30" data-i="1">
                       We Design
                     </span>
-                    <span className="w split-right lg:w-1/2 text-center lg:text-left lg:pl-6 inline-block ml-3 lg:ml-0 relative z-30" data-i="2">
+                    <span className="w split-right lg:col-start-3 lg:row-start-1 lg:text-left lg:whitespace-nowrap inline-block relative z-30" data-i="2">
                       &amp; Build
                     </span>
                   </div>
-                  <div className="relative flex flex-wrap justify-center lg:justify-normal items-center w-full mt-1 lg:mt-2">
-                    <span className="w split-left-2 lg:w-1/2 text-center lg:text-right lg:pr-6 inline-block relative z-30 drop-shadow-md" data-i="3">
+                  <div className="flex flex-wrap justify-center gap-x-2.5 sm:gap-x-4 mt-1 lg:mt-0 lg:contents text-[34px] sm:text-[48px] md:text-[60px] lg:text-[clamp(38px,4.4vw,76px)] leading-[1.12] font-bold tracking-tight">
+                    <span className="w split-left-2 lg:col-start-1 lg:row-start-2 lg:text-right lg:whitespace-nowrap inline-block relative z-30 drop-shadow-md" data-i="3">
                       Experiences
                     </span>
-                    <span className="w split-right-2 lg:w-1/2 text-center lg:text-left lg:pl-6 inline-block ml-3 lg:ml-0 relative z-30 drop-shadow-md" data-i="4">
+                    <span className="w split-right-2 lg:col-start-3 lg:row-start-2 lg:text-left lg:whitespace-nowrap inline-block relative z-30 drop-shadow-md" data-i="4">
                       That Convert
                     </span>
                   </div>
-                </div>
-              </h1>
+                </h1>
 
-              <div className="md:text-[18px] lg:text-[20px] lg:leading-[1.64] mx-auto pt-[16px] lg:pt-[44px] md:max-w-[740px] text-[#B5B5B5] font-normal fade text-center">
+                {/* Stacked Card Deck — mobile: centered below headline; desktop: centered inside the expanding middle column */}
+                <div
+                  ref={gapRef}
+                  aria-hidden="true"
+                  className="hero-card-gap lg:col-start-2 lg:row-start-1 lg:row-span-2 flex items-center justify-center my-4 sm:my-6 lg:my-0 lg:w-0 lg:overflow-visible z-10 pointer-events-none"
+                >
+                  <div className="homeHeader__mediaCards relative shrink-0 pointer-events-none" ref={cardsRef}>
+                    {cardItems.map((img) => (
+                      <div
+                        key={img.src}
+                        className={`homeHeader__mediaCard ${droppingSrc === img.src ? "drop" : ""}`}
+                      >
+                        <Image
+                          alt={img.alt}
+                          className="media"
+                          width={180}
+                          height={232}
+                          sizes="(max-width: 640px) 128px, (max-width: 1279px) 150px, 180px"
+                          src={img.src}
+                          priority
+                        />
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </div>
+
+              <div className="text-[14.5px] sm:text-[17px] md:text-[18px] lg:text-[20px] leading-[1.58] lg:leading-[1.64] mx-auto pt-[6px] sm:pt-[16px] lg:pt-[56px] max-w-[740px] text-[#B5B5B5] font-normal fade text-center px-2 sm:px-0">
                 <p className="description">
                   We design high-performing websites, mobile apps, and SaaS
                   platforms that delight users. And we build websites that turn
@@ -177,44 +224,42 @@ export default function HeroSection() {
               </div>
             </div>
 
-            {/* Stacked Card Deck — mobile: centered below text, desktop: in the gap */}
-            <div className="flex justify-center my-6 lg:my-0 lg:absolute lg:left-[50%] lg:-translate-x-1/2 lg:-top-[60px] xl:-top-[80px]">
-              <div className="homeHeader__mediaCards relative w-[140px] h-[180px] sm:w-[160px] sm:h-[200px] lg:w-auto lg:h-auto z-10 pointer-events-none" ref={cardsRef}>
-                {HERO_IMAGES.map((img, i) => (
-                  <div key={i} className="homeHeader__mediaCard">
-                    <Image
-                      alt={img.alt}
-                      className="media"
-                      width={180}
-                      height={232}
-                      sizes="(max-width: 768px) 140px, 180px"
-                      src={img.src}
-                      priority={i >= HERO_IMAGES.length - 3}
-                    />
-                  </div>
-                ))}
-              </div>
-            </div>
-
             {/* Hero Footer — CTAs */}
             <div className="homeHeader__footer">
-              <div className="hero-bottom-block pt-[24px] md:pt-[40px] fade">
+              <div className="hero-bottom-block pt-[16px] sm:pt-[24px] md:pt-[40px] fade">
                 <div className="hero-inner">
-                  <div className="flex justify-center items-center flex-row gap-[28px] flex-wrap md:flex-nowrap">
-                    <div className="buttons-wrapper flex flex-row gap-[24px] flex-wrap md:flex-nowrap justify-center items-center">
+                  <div className="flex justify-center items-center flex-row gap-[20px] flex-wrap md:flex-nowrap">
+                    <div className="buttons-wrapper flex flex-col sm:flex-row gap-[14px] sm:gap-[20px] justify-center items-center w-full sm:w-auto">
+                      <button
+                        type="button"
+                        onClick={() => openBooking({ source: "hero_strategy_call" })}
+                        aria-label="Book a 45-Minute Strategy Call"
+                        className="bg-[#9AFD0D] text-black font-semibold text-[14px] sm:text-[16px] px-[24px] sm:px-[30px] py-[12px] sm:py-[14px] rounded-full hover:scale-105 transition-transform duration-300 whitespace-nowrap cursor-pointer"
+                      >
+                        Book Strategy Call
+                      </button>
+
                       <a
                         aria-label="See Our Portfolio"
-                        className="bg-[#9AFD0D] text-black font-semibold text-[14px] sm:text-[16px] px-[24px] sm:px-[32px] py-[12px] sm:py-[14px] rounded-full hover:scale-105 transition-transform duration-300 whitespace-nowrap"
+                        className="border border-white/25 text-white hover:border-[#9AFD0D] hover:text-[#9AFD0D] font-medium text-[14px] sm:text-[16px] px-[22px] sm:px-[28px] py-[11px] sm:py-[13px] rounded-full transition-colors duration-300 whitespace-nowrap"
                         href="/projects"
                       >
-                        See Our Portfolio
+                        See Our Work
                       </a>
 
-                      <div className="scale-75 sm:scale-90 md:scale-100 origin-center">
-                        <MaskedAvatars size={52} border={2} column={35} movement={0.1} />
+                      <div className="max-w-full overflow-x-clip flex justify-center origin-center">
+                        <MaskedAvatars
+                          size={avatarDims.size}
+                          border={2}
+                          column={avatarDims.column}
+                          movement={0.1}
+                        />
                       </div>
                     </div>
                   </div>
+                  <p className="mt-5 text-center font-mono text-[11px] uppercase tracking-[0.18em] text-white/45">
+                    Ghaziabad · Noida · Delhi · Gurugram &amp; Worldwide
+                  </p>
                 </div>
               </div>
             </div>

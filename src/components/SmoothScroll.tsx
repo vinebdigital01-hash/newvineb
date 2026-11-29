@@ -8,6 +8,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 export default function SmoothScroll({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     gsap.registerPlugin(ScrollTrigger);
+    ScrollTrigger.config({ ignoreMobileResize: true });
 
     const prefersReducedMotion = window.matchMedia(
       "(prefers-reduced-motion: reduce)"
@@ -19,9 +20,9 @@ export default function SmoothScroll({ children }: { children: React.ReactNode }
     }
 
     const lenis = new Lenis({
-      lerp: 0.12,
+      lerp: 0.1,
       wheelMultiplier: 0.9,
-      touchMultiplier: 1.1,
+      touchMultiplier: 1.0,
       smoothWheel: true,
       syncTouch: false,
       infinite: false,
@@ -34,16 +35,23 @@ export default function SmoothScroll({ children }: { children: React.ReactNode }
     };
 
     gsap.ticker.add(tick);
-    gsap.ticker.lagSmoothing(500, 33);
+    gsap.ticker.lagSmoothing(0);
 
-    // Keep ScrollTrigger measurements correct after fonts/images settle
-    const refresh = () => ScrollTrigger.refresh();
-    window.addEventListener("load", refresh);
-    const refreshTimeout = window.setTimeout(refresh, 400);
+    // Debounced ScrollTrigger refresh after fonts/images settle
+    let refreshTimer: number | undefined;
+    const scheduleRefresh = () => {
+      window.clearTimeout(refreshTimer);
+      refreshTimer = window.setTimeout(() => ScrollTrigger.refresh(), 250);
+    };
+
+    window.addEventListener("load", scheduleRefresh);
+    document.fonts?.ready.then(scheduleRefresh);
+    const initialTimer = window.setTimeout(scheduleRefresh, 500);
 
     return () => {
-      window.clearTimeout(refreshTimeout);
-      window.removeEventListener("load", refresh);
+      window.clearTimeout(initialTimer);
+      window.clearTimeout(refreshTimer);
+      window.removeEventListener("load", scheduleRefresh);
       gsap.ticker.remove(tick);
       lenis.destroy();
     };

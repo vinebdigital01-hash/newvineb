@@ -23,7 +23,7 @@ export default function MobileBottomNav() {
   };
 
   return (
-    <div className="md:hidden fixed bottom-0 left-0 right-0 z-50 h-[80px]">
+    <div className="md:hidden fixed bottom-0 left-0 right-0 z-[99990] h-[80px]">
       {/* Notch SVG Background */}
       <svg 
         width="100%" 

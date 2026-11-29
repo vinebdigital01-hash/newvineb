@@ -1,8 +1,9 @@
 import React, { useState } from "react";
 import { AreaChart, Area, XAxis, YAxis, CartesianGrid, ResponsiveContainer, Tooltip as RechartsTooltip, PieChart, Pie, Cell } from "recharts";
-import { ChevronDown, ArrowUpRight, ArrowDownRight, TrendingUp, Users, Target, Activity } from "lucide-react";
+import { ChevronDown } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { formatINR, chartData, donutData, COLORS } from "./sharedData";
+import { KpiStatGrid, KpiStatItem } from "./KpiStatGrid";
 
 interface OverviewViewProps {
   onStatClick?: (statTitle: string) => void;
@@ -12,52 +13,16 @@ export function OverviewView({ onStatClick }: OverviewViewProps) {
   const [timeframe, setTimeframe] = useState<'Daily' | 'Weekly' | 'Monthly'>('Monthly');
   const [trafficFilter, setTrafficFilter] = useState("All");
 
-  const statCards = [
-    { title: "Total Ad Spend", value: "₹45,500", change: "+12.4%", isPositive: true, icon: Activity, color: "text-blue-600", bg: "bg-blue-100" },
-    { title: "Revenue Generated", value: "₹2,15,400", change: "+8.1%", isPositive: true, icon: TrendingUp, color: "text-emerald-600", bg: "bg-emerald-100", isHero: true },
-    { title: "Active Clients", value: "5", change: "+3", isPositive: true, icon: Users, color: "text-purple-600", bg: "bg-purple-100", suffix: "Retainers" },
-    { title: "Lead Conversions", value: "1,204", change: "-22%", isPositive: false, icon: Target, color: "text-orange-600", bg: "bg-orange-100" },
+  const statCards: KpiStatItem[] = [
+    { label: "Ad Spend", value: "₹2.45L", delta: "+18.4%", sub: "vs last 30d" },
+    { label: "Revenue", value: "₹14.8L", delta: "+38.2%", sub: "Attributed ROI", accent: true },
+    { label: "Blended ROAS", value: "4.8x", delta: "+0.9x", sub: "Across 6 channels" },
+    { label: "Qualified Leads", value: "1,840", delta: "+24.6%", sub: "4.9% conv. rate" },
   ];
 
   return (
-    <div className="space-y-6 animate-in fade-in duration-300">
-      {/* Stat Cards */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-        {statCards.map((stat, i) => (
-          <div 
-            key={i} 
-            onClick={() => onStatClick?.(stat.title)}
-            className={cn(
-              "group relative p-5 rounded-2xl border transition-all duration-300 cursor-pointer overflow-hidden",
-              stat.isHero 
-                ? "bg-emerald-50 border-emerald-100 shadow-[0_8px_24px_-4px_rgba(16,185,129,0.15)] hover:shadow-[0_12px_32px_-4px_rgba(16,185,129,0.25)] hover:-translate-y-1" 
-                : "bg-white border-black/5 shadow-[0_2px_8px_-2px_rgba(0,0,0,0.04)] hover:shadow-[0_8px_24px_-4px_rgba(0,0,0,0.08)] hover:-translate-y-1"
-            )}
-          >
-            <div className="flex justify-between items-start mb-4">
-              <div className={cn("p-2.5 rounded-xl", stat.bg)}>
-                <stat.icon className={cn("w-5 h-5", stat.color)} />
-              </div>
-              <div className={cn(
-                "flex items-center gap-1 px-2 py-1 rounded-md text-xs font-semibold",
-                stat.isPositive ? "bg-emerald-100 text-emerald-700" : "bg-rose-100 text-rose-700"
-              )}>
-                {stat.isPositive ? <ArrowUpRight className="w-3 h-3" /> : <ArrowDownRight className="w-3 h-3" />}
-                {stat.change}
-              </div>
-            </div>
-            <div>
-              <p className="text-sm font-medium text-slate-500">{stat.title}</p>
-              <div className="flex items-baseline gap-2 mt-1">
-                <h3 className={cn("text-2xl font-bold tracking-tight", stat.isHero ? "text-emerald-950" : "text-slate-900")}>
-                  {stat.value}
-                </h3>
-                {stat.suffix && <span className="text-sm font-semibold text-slate-500">{stat.suffix}</span>}
-              </div>
-            </div>
-          </div>
-        ))}
-      </div>
+    <div className="space-y-4 sm:space-y-5">
+      <KpiStatGrid items={statCards} onStatClick={onStatClick} />
 
       {/* Charts Row */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
@@ -87,7 +52,7 @@ export function OverviewView({ onStatClick }: OverviewViewProps) {
             </div>
           </div>
           
-          <div className="h-[280px] w-full">
+          <div className="h-[170px] sm:h-[240px] lg:h-[280px] w-full">
             <ResponsiveContainer width="100%" height="100%">
               <AreaChart data={chartData[timeframe]} margin={{ top: 10, right: 0, left: -20, bottom: 0 }}>
                 <defs>
@@ -110,7 +75,7 @@ export function OverviewView({ onStatClick }: OverviewViewProps) {
                   strokeWidth={3}
                   fillOpacity={1} 
                   fill="url(#colorRevenue)" 
-                  animationDuration={1500}
+                  isAnimationActive={false}
                 />
               </AreaChart>
             </ResponsiveContainer>
@@ -143,7 +108,7 @@ export function OverviewView({ onStatClick }: OverviewViewProps) {
                   outerRadius={85}
                   paddingAngle={2}
                   dataKey="value"
-                  animationDuration={1000}
+                  isAnimationActive={false}
                 >
                   {donutData[trafficFilter].map((entry, index) => (
                     <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />

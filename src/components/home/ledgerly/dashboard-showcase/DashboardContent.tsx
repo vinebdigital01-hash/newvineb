@@ -13,50 +13,49 @@ interface DashboardContentProps {
 }
 
 const SERVICES = ["Overview", "Paid Ads", "Web Development", "GMB Optimization", "Funnels"];
-const CLIENTS = ["All Clients", "Acme Corp", "TechFlow", "Lumina Inc.", "Stellar LLC"];
+const CLIENTS = ["All Clients", "Patel Nagar Dental", "Noida Realty Hub", "Kaya D2C Store", "Sahibabad Exports"];
 const DATES = ["Last 30 days", "Last 7 days", "This Quarter", "This Year"];
 
 /* ── Sidebar Tab Content Components ────────────────────── */
 
 function ActiveProjectsContent() {
   const projects = [
-    { name: "Acme Corp Website Redesign", client: "Acme Corp", status: "In Progress", progress: 72, deadline: "Aug 15, 2026", priority: "High" },
-    { name: "TechFlow Meta Ads Campaign", client: "TechFlow", status: "In Progress", progress: 45, deadline: "Aug 28, 2026", priority: "Medium" },
-    { name: "Lumina Inc. SEO Overhaul", client: "Lumina Inc.", status: "Review", progress: 90, deadline: "Aug 5, 2026", priority: "High" },
-    { name: "Stellar LLC Funnel Build", client: "Stellar LLC", status: "Planning", progress: 15, deadline: "Sep 10, 2026", priority: "Low" },
-    { name: "Acme Corp Google Ads", client: "Acme Corp", status: "In Progress", progress: 60, deadline: "Aug 20, 2026", priority: "Medium" },
+    { name: "Next.js Storefront Rebuild", client: "Kaya D2C Store", status: "In Progress", progress: 72, deadline: "Active Sprint", priority: "High" },
+    { name: "Local Meta & Google Search Ads", client: "Patel Nagar Dental", status: "In Progress", progress: 65, deadline: "Active Sprint", priority: "Medium" },
+    { name: "Noida Sec 62 Technical SEO + GMB", client: "Noida Realty Hub", status: "Review", progress: 90, deadline: "QA Sign-Off", priority: "High" },
+    { name: "B2B RFQ Funnel + WhatsApp CRM", client: "Sahibabad Exports", status: "Planning", progress: 25, deadline: "Kickoff", priority: "Medium" },
   ];
   const statusColor: Record<string, string> = { "In Progress": "text-blue-600 bg-blue-50", "Review": "text-amber-600 bg-amber-50", "Planning": "text-slate-500 bg-slate-100" };
   const priorityColor: Record<string, string> = { High: "text-rose-600", Medium: "text-amber-600", Low: "text-slate-500" };
 
   return (
-    <div className="p-6 md:p-8 max-w-[1200px] mx-auto animate-in fade-in duration-300">
-      <div className="flex items-center justify-between mb-6">
+    <div className="p-3.5 sm:p-6 md:p-8 max-w-[1200px] mx-auto animate-in fade-in duration-300">
+      <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-slate-900">Active Projects</h1>
-          <p className="text-sm text-slate-500 mt-1">{projects.length} projects across {new Set(projects.map(p => p.client)).size} clients</p>
+          <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-slate-900">Active Projects</h1>
+          <p className="text-xs sm:text-sm text-slate-500 mt-1">{projects.length} projects across {new Set(projects.map(p => p.client)).size} clients</p>
         </div>
-        <button className="px-4 py-2 bg-slate-900 text-white text-sm font-medium rounded-lg hover:bg-slate-800 transition-colors">+ New Project</button>
+        <button className="px-3.5 py-2 bg-slate-900 text-white text-xs sm:text-sm font-medium rounded-lg hover:bg-slate-800 transition-colors whitespace-nowrap">+ New Project</button>
       </div>
       <div className="space-y-3">
         {projects.map((p, i) => (
-          <div key={i} className="bg-white rounded-xl border border-black/5 p-4 shadow-sm hover:shadow-md transition-all cursor-pointer group">
-            <div className="flex items-center justify-between mb-3">
-              <div className="flex items-center gap-3">
-                <div className="w-8 h-8 rounded-lg bg-slate-100 flex items-center justify-center"><Briefcase className="w-4 h-4 text-slate-500" /></div>
-                <div>
+          <div key={i} className="bg-white rounded-xl border border-black/5 p-3.5 sm:p-4 shadow-sm hover:shadow-md transition-all cursor-pointer group">
+            <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <div className="flex items-center gap-3 min-w-0">
+                <div className="w-8 h-8 rounded-lg bg-slate-100 flex items-center justify-center shrink-0"><Briefcase className="w-4 h-4 text-slate-500" /></div>
+                <div className="min-w-0">
                   <h3 className="text-sm font-semibold text-slate-900 group-hover:text-blue-600 transition-colors">{p.name}</h3>
                   <p className="text-xs text-slate-500">{p.client}</p>
                 </div>
               </div>
-              <span className={cn("text-xs font-medium px-2.5 py-1 rounded-full", statusColor[p.status])}>{p.status}</span>
+              <span className={cn("text-xs font-medium px-2.5 py-1 rounded-full shrink-0", statusColor[p.status])}>{p.status}</span>
             </div>
-            <div className="flex items-center gap-4">
-              <div className="flex-1 h-1.5 bg-slate-100 rounded-full overflow-hidden">
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+              <div className="flex-1 min-w-[120px] h-1.5 bg-slate-100 rounded-full overflow-hidden">
                 <div className="h-full bg-blue-500 rounded-full transition-all" style={{ width: `${p.progress}%` }} />
               </div>
-              <span className="text-xs font-semibold text-slate-700">{p.progress}%</span>
-              <span className="text-xs text-slate-400 flex items-center gap-1"><Clock className="w-3 h-3" />{p.deadline}</span>
+              <span className="text-xs font-semibold text-slate-700 tabular-nums">{p.progress}%</span>
+              <span className="text-xs text-slate-400 flex items-center gap-1 whitespace-nowrap"><Clock className="w-3 h-3" />{p.deadline}</span>
               <span className={cn("text-xs font-medium", priorityColor[p.priority])}>{p.priority}</span>
             </div>
           </div>
@@ -68,53 +67,55 @@ function ActiveProjectsContent() {
 
 function CampaignROASContent() {
   const campaigns = [
-    { name: "Meta — Acme Corp Retargeting", spend: "₹12,400", revenue: "₹58,200", roas: "4.69x", clicks: "3,241", ctr: "2.8%", status: "Active" },
-    { name: "Google Search — TechFlow SaaS", spend: "₹8,600", revenue: "₹41,800", roas: "4.86x", clicks: "2,105", ctr: "3.1%", status: "Active" },
-    { name: "Instagram — Lumina Awareness", spend: "₹6,200", revenue: "₹18,600", roas: "3.00x", clicks: "5,890", ctr: "1.9%", status: "Active" },
-    { name: "Google Display — Stellar LLC", spend: "₹4,800", revenue: "₹9,120", roas: "1.90x", clicks: "8,420", ctr: "0.6%", status: "Paused" },
-    { name: "YouTube Pre-roll — Acme Corp", spend: "₹13,500", revenue: "₹87,800", roas: "6.50x", clicks: "1,240", ctr: "4.2%", status: "Active" },
+    { name: "Meta — Kaya D2C Retargeting", spend: "₹12,400", revenue: "₹58,200", roas: "4.69x", clicks: "3,241", ctr: "2.8%", status: "Active" },
+    { name: "Google Search — Noida Realty", spend: "₹8,600", revenue: "₹41,800", roas: "4.86x", clicks: "2,105", ctr: "3.1%", status: "Active" },
+    { name: "Instagram — Indirapuram Clinic", spend: "₹6,200", revenue: "₹18,600", roas: "3.00x", clicks: "5,890", ctr: "1.9%", status: "Active" },
+    { name: "Google Display — B2B Catalog", spend: "₹4,800", revenue: "₹9,120", roas: "1.90x", clicks: "8,420", ctr: "0.6%", status: "Paused" },
+    { name: "Google Shopping — Kaya D2C", spend: "₹13,500", revenue: "₹87,800", roas: "6.50x", clicks: "1,240", ctr: "4.2%", status: "Active" },
   ];
 
   return (
-    <div className="p-6 md:p-8 max-w-[1200px] mx-auto animate-in fade-in duration-300">
-      <div className="flex items-center justify-between mb-6">
+    <div className="p-3.5 sm:p-6 md:p-8 max-w-[1200px] mx-auto animate-in fade-in duration-300">
+      <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-slate-900">Campaign ROAS</h1>
-          <p className="text-sm text-slate-500 mt-1">Return on ad spend across all active campaigns</p>
+          <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-slate-900">Campaign ROAS</h1>
+          <p className="text-xs sm:text-sm text-slate-500 mt-1">Return on ad spend across all active campaigns</p>
         </div>
         <div className="flex items-center gap-3">
-          <div className="px-3 py-1.5 bg-emerald-50 text-emerald-700 text-xs font-semibold rounded-full">Avg ROAS: 4.19x</div>
+          <div className="px-3 py-1.5 bg-emerald-50 text-emerald-700 text-xs font-semibold rounded-full whitespace-nowrap">Avg ROAS: 4.19x</div>
         </div>
       </div>
       <div className="bg-white rounded-xl border border-black/5 shadow-sm overflow-hidden">
-        <table className="w-full text-sm">
-          <thead>
-            <tr className="border-b border-slate-100 bg-slate-50/50">
-              <th className="text-left px-4 py-3 text-xs font-semibold text-slate-500 uppercase tracking-wider">Campaign</th>
-              <th className="text-right px-4 py-3 text-xs font-semibold text-slate-500 uppercase tracking-wider">Spend</th>
-              <th className="text-right px-4 py-3 text-xs font-semibold text-slate-500 uppercase tracking-wider">Revenue</th>
-              <th className="text-right px-4 py-3 text-xs font-semibold text-slate-500 uppercase tracking-wider">ROAS</th>
-              <th className="text-right px-4 py-3 text-xs font-semibold text-slate-500 uppercase tracking-wider">Clicks</th>
-              <th className="text-right px-4 py-3 text-xs font-semibold text-slate-500 uppercase tracking-wider">CTR</th>
-              <th className="text-center px-4 py-3 text-xs font-semibold text-slate-500 uppercase tracking-wider">Status</th>
-            </tr>
-          </thead>
-          <tbody>
-            {campaigns.map((c, i) => (
-              <tr key={i} className="border-b border-slate-50 hover:bg-slate-50/50 transition-colors cursor-pointer">
-                <td className="px-4 py-3 font-medium text-slate-900">{c.name}</td>
-                <td className="px-4 py-3 text-right text-slate-600">{c.spend}</td>
-                <td className="px-4 py-3 text-right font-semibold text-emerald-700">{c.revenue}</td>
-                <td className="px-4 py-3 text-right font-bold text-slate-900">{c.roas}</td>
-                <td className="px-4 py-3 text-right text-slate-600">{c.clicks}</td>
-                <td className="px-4 py-3 text-right text-slate-600">{c.ctr}</td>
-                <td className="px-4 py-3 text-center">
-                  <span className={cn("text-xs font-medium px-2 py-1 rounded-full", c.status === "Active" ? "bg-emerald-50 text-emerald-600" : "bg-slate-100 text-slate-500")}>{c.status}</span>
-                </td>
+        <div className="overflow-x-auto">
+          <table className="w-full text-xs sm:text-sm whitespace-nowrap">
+            <thead>
+              <tr className="border-b border-slate-100 bg-slate-50/50">
+                <th className="text-left px-4 py-3 text-xs font-semibold text-slate-500 uppercase tracking-wider">Campaign</th>
+                <th className="text-right px-4 py-3 text-xs font-semibold text-slate-500 uppercase tracking-wider">Spend</th>
+                <th className="text-right px-4 py-3 text-xs font-semibold text-slate-500 uppercase tracking-wider">Revenue</th>
+                <th className="text-right px-4 py-3 text-xs font-semibold text-slate-500 uppercase tracking-wider">ROAS</th>
+                <th className="text-right px-4 py-3 text-xs font-semibold text-slate-500 uppercase tracking-wider">Clicks</th>
+                <th className="text-right px-4 py-3 text-xs font-semibold text-slate-500 uppercase tracking-wider">CTR</th>
+                <th className="text-center px-4 py-3 text-xs font-semibold text-slate-500 uppercase tracking-wider">Status</th>
               </tr>
-            ))}
-          </tbody>
-        </table>
+            </thead>
+            <tbody>
+              {campaigns.map((c, i) => (
+                <tr key={i} className="border-b border-slate-50 hover:bg-slate-50/50 transition-colors cursor-pointer">
+                  <td className="px-4 py-3 font-medium text-slate-900">{c.name}</td>
+                  <td className="px-4 py-3 text-right text-slate-600 tabular-nums">{c.spend}</td>
+                  <td className="px-4 py-3 text-right font-semibold text-emerald-700 tabular-nums">{c.revenue}</td>
+                  <td className="px-4 py-3 text-right font-bold text-slate-900 tabular-nums">{c.roas}</td>
+                  <td className="px-4 py-3 text-right text-slate-600 tabular-nums">{c.clicks}</td>
+                  <td className="px-4 py-3 text-right text-slate-600 tabular-nums">{c.ctr}</td>
+                  <td className="px-4 py-3 text-center">
+                    <span className={cn("text-xs font-medium px-2 py-1 rounded-full", c.status === "Active" ? "bg-emerald-50 text-emerald-600" : "bg-slate-100 text-slate-500")}>{c.status}</span>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       </div>
     </div>
   );
@@ -131,58 +132,60 @@ function TrafficAnalyticsContent() {
   ];
 
   return (
-    <div className="p-6 md:p-8 max-w-[1200px] mx-auto animate-in fade-in duration-300">
+    <div className="p-3.5 sm:p-6 md:p-8 max-w-[1200px] mx-auto animate-in fade-in duration-300">
       <div className="flex items-center justify-between mb-6">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-slate-900">Traffic Analytics</h1>
-          <p className="text-sm text-slate-500 mt-1">45,220 total sessions this month</p>
+          <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-slate-900">Traffic Analytics</h1>
+          <p className="text-xs sm:text-sm text-slate-500 mt-1">45,220 total sessions this month</p>
         </div>
       </div>
-      <div className="grid grid-cols-3 gap-4 mb-6">
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4 mb-6">
         {[
           { label: "Total Sessions", value: "45,220", change: "+14.2%" },
           { label: "Avg. Session Duration", value: "3m 22s", change: "+8%" },
           { label: "Conversion Rate", value: "4.5%", change: "+0.6%" },
         ].map((m, i) => (
-          <div key={i} className="bg-white rounded-xl border border-black/5 p-4 shadow-sm">
+          <div key={i} className="bg-white rounded-xl border border-black/5 p-3.5 sm:p-4 shadow-sm">
             <p className="text-xs font-medium text-slate-500 mb-1">{m.label}</p>
             <div className="flex items-baseline gap-2">
-              <span className="text-xl font-bold text-slate-900">{m.value}</span>
+              <span className="text-lg sm:text-xl font-bold text-slate-900 tabular-nums">{m.value}</span>
               <span className="text-xs font-semibold text-emerald-600">{m.change}</span>
             </div>
           </div>
         ))}
       </div>
       <div className="bg-white rounded-xl border border-black/5 shadow-sm overflow-hidden">
-        <table className="w-full text-sm">
-          <thead>
-            <tr className="border-b border-slate-100 bg-slate-50/50">
-              <th className="text-left px-4 py-3 text-xs font-semibold text-slate-500 uppercase tracking-wider">Source</th>
-              <th className="text-right px-4 py-3 text-xs font-semibold text-slate-500 uppercase tracking-wider">Sessions</th>
-              <th className="text-right px-4 py-3 text-xs font-semibold text-slate-500 uppercase tracking-wider">Bounce</th>
-              <th className="text-right px-4 py-3 text-xs font-semibold text-slate-500 uppercase tracking-wider">Avg Duration</th>
-              <th className="text-right px-4 py-3 text-xs font-semibold text-slate-500 uppercase tracking-wider">Conversions</th>
-              <th className="px-4 py-3 text-xs font-semibold text-slate-500 uppercase tracking-wider">Share</th>
-            </tr>
-          </thead>
-          <tbody>
-            {sources.map((s, i) => (
-              <tr key={i} className="border-b border-slate-50 hover:bg-slate-50/50 transition-colors">
-                <td className="px-4 py-3 font-medium text-slate-900">{s.source}</td>
-                <td className="px-4 py-3 text-right text-slate-600">{s.sessions}</td>
-                <td className="px-4 py-3 text-right text-slate-600">{s.bounce}</td>
-                <td className="px-4 py-3 text-right text-slate-600">{s.avgDuration}</td>
-                <td className="px-4 py-3 text-right font-semibold text-slate-900">{s.conversions}</td>
-                <td className="px-4 py-3">
-                  <div className="flex items-center gap-2">
-                    <div className="w-16 h-1.5 bg-slate-100 rounded-full overflow-hidden"><div className="h-full bg-blue-500 rounded-full" style={{ width: `${s.share}%` }} /></div>
-                    <span className="text-xs text-slate-500">{s.share}%</span>
-                  </div>
-                </td>
+        <div className="overflow-x-auto">
+          <table className="w-full text-xs sm:text-sm whitespace-nowrap">
+            <thead>
+              <tr className="border-b border-slate-100 bg-slate-50/50">
+                <th className="text-left px-4 py-3 text-xs font-semibold text-slate-500 uppercase tracking-wider">Source</th>
+                <th className="text-right px-4 py-3 text-xs font-semibold text-slate-500 uppercase tracking-wider">Sessions</th>
+                <th className="text-right px-4 py-3 text-xs font-semibold text-slate-500 uppercase tracking-wider">Bounce</th>
+                <th className="text-right px-4 py-3 text-xs font-semibold text-slate-500 uppercase tracking-wider">Avg Duration</th>
+                <th className="text-right px-4 py-3 text-xs font-semibold text-slate-500 uppercase tracking-wider">Conversions</th>
+                <th className="px-4 py-3 text-xs font-semibold text-slate-500 uppercase tracking-wider">Share</th>
               </tr>
-            ))}
-          </tbody>
-        </table>
+            </thead>
+            <tbody>
+              {sources.map((s, i) => (
+                <tr key={i} className="border-b border-slate-50 hover:bg-slate-50/50 transition-colors">
+                  <td className="px-4 py-3 font-medium text-slate-900">{s.source}</td>
+                  <td className="px-4 py-3 text-right text-slate-600 tabular-nums">{s.sessions}</td>
+                  <td className="px-4 py-3 text-right text-slate-600 tabular-nums">{s.bounce}</td>
+                  <td className="px-4 py-3 text-right text-slate-600 tabular-nums">{s.avgDuration}</td>
+                  <td className="px-4 py-3 text-right font-semibold text-slate-900 tabular-nums">{s.conversions}</td>
+                  <td className="px-4 py-3">
+                    <div className="flex items-center gap-2">
+                      <div className="w-16 h-1.5 bg-slate-100 rounded-full overflow-hidden"><div className="h-full bg-blue-500 rounded-full" style={{ width: `${s.share}%` }} /></div>
+                      <span className="text-xs text-slate-500 tabular-nums">{s.share}%</span>
+                    </div>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       </div>
     </div>
   );
@@ -198,22 +201,22 @@ function FunnelTestsContent() {
   const statusStyle: Record<string, string> = { Winner: "bg-emerald-50 text-emerald-700", Running: "bg-blue-50 text-blue-600" };
 
   return (
-    <div className="p-6 md:p-8 max-w-[1200px] mx-auto animate-in fade-in duration-300">
-      <div className="flex items-center justify-between mb-6">
+    <div className="p-3.5 sm:p-6 md:p-8 max-w-[1200px] mx-auto animate-in fade-in duration-300">
+      <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-slate-900">Funnel Tests</h1>
-          <p className="text-sm text-slate-500 mt-1">A/B tests and conversion experiments</p>
+          <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-slate-900">Funnel Tests</h1>
+          <p className="text-xs sm:text-sm text-slate-500 mt-1">A/B tests and conversion experiments</p>
         </div>
-        <button className="px-4 py-2 bg-slate-900 text-white text-sm font-medium rounded-lg hover:bg-slate-800 transition-colors">+ New Test</button>
+        <button className="px-3.5 py-2 bg-slate-900 text-white text-xs sm:text-sm font-medium rounded-lg hover:bg-slate-800 transition-colors whitespace-nowrap">+ New Test</button>
       </div>
       <div className="space-y-3">
         {tests.map((t, i) => (
-          <div key={i} className="bg-white rounded-xl border border-black/5 p-5 shadow-sm hover:shadow-md transition-all">
-            <div className="flex items-center justify-between mb-3">
+          <div key={i} className="bg-white rounded-xl border border-black/5 p-3.5 sm:p-5 shadow-sm hover:shadow-md transition-all">
+            <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
               <h3 className="text-sm font-semibold text-slate-900">{t.name}</h3>
-              <span className={cn("text-xs font-medium px-2.5 py-1 rounded-full", statusStyle[t.status])}>{t.status}</span>
+              <span className={cn("text-xs font-medium px-2.5 py-1 rounded-full shrink-0", statusStyle[t.status])}>{t.status}</span>
             </div>
-            <div className="grid grid-cols-4 gap-4 text-xs">
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 text-xs">
               <div><span className="text-slate-500">Winning Variant</span><p className="font-semibold text-slate-900 mt-0.5">{t.variant}</p></div>
               <div><span className="text-slate-500">Conversion Lift</span><p className="font-bold text-emerald-600 mt-0.5">{t.lift}</p></div>
               <div><span className="text-slate-500">Confidence</span><p className="font-semibold text-slate-900 mt-0.5">{t.confidence}</p></div>
@@ -228,33 +231,32 @@ function FunnelTestsContent() {
 
 function ReportsContent() {
   const reports = [
-    { name: "July 2026 — Monthly Performance", client: "All Clients", date: "Aug 1, 2026", type: "Monthly", status: "Ready" },
-    { name: "Q2 2026 Quarterly Review", client: "All Clients", date: "Jul 1, 2026", type: "Quarterly", status: "Ready" },
-    { name: "Acme Corp — Campaign Deep Dive", client: "Acme Corp", date: "Jul 28, 2026", type: "Custom", status: "Ready" },
-    { name: "TechFlow — Google Ads Audit", client: "TechFlow", date: "Jul 20, 2026", type: "Audit", status: "Draft" },
-    { name: "June 2026 — Monthly Performance", client: "All Clients", date: "Jul 1, 2026", type: "Monthly", status: "Ready" },
+    { name: "Monthly Performance Benchmark", client: "All Clients", date: "Latest Cycle", type: "Monthly", status: "Ready" },
+    { name: "Quarterly Growth Attribution", client: "All Clients", date: "Q3 Summary", type: "Quarterly", status: "Ready" },
+    { name: "GMB & Local SEO Audit — Noida", client: "Noida Realty Hub", date: "Verified", type: "Audit", status: "Ready" },
+    { name: "Core Web Vitals Speed Report", client: "Kaya D2C Store", date: "97 / 100", type: "Engineering", status: "Ready" },
   ];
 
   return (
-    <div className="p-6 md:p-8 max-w-[1200px] mx-auto animate-in fade-in duration-300">
-      <div className="flex items-center justify-between mb-6">
+    <div className="p-3.5 sm:p-6 md:p-8 max-w-[1200px] mx-auto animate-in fade-in duration-300">
+      <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-slate-900">Reports</h1>
-          <p className="text-sm text-slate-500 mt-1">Generated reports and performance summaries</p>
+          <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-slate-900">Reports</h1>
+          <p className="text-xs sm:text-sm text-slate-500 mt-1">Generated reports and performance summaries</p>
         </div>
-        <button className="px-4 py-2 bg-slate-900 text-white text-sm font-medium rounded-lg hover:bg-slate-800 transition-colors">+ Generate Report</button>
+        <button className="px-3.5 py-2 bg-slate-900 text-white text-xs sm:text-sm font-medium rounded-lg hover:bg-slate-800 transition-colors whitespace-nowrap">+ Generate Report</button>
       </div>
       <div className="space-y-3">
         {reports.map((r, i) => (
-          <div key={i} className="bg-white rounded-xl border border-black/5 p-4 shadow-sm hover:shadow-md transition-all cursor-pointer group flex items-center justify-between">
-            <div className="flex items-center gap-3">
-              <div className="w-8 h-8 rounded-lg bg-slate-100 flex items-center justify-center"><FileText className="w-4 h-4 text-slate-500" /></div>
-              <div>
+          <div key={i} className="bg-white rounded-xl border border-black/5 p-3.5 sm:p-4 shadow-sm hover:shadow-md transition-all cursor-pointer group flex flex-wrap items-center justify-between gap-3">
+            <div className="flex items-center gap-3 min-w-0">
+              <div className="w-8 h-8 rounded-lg bg-slate-100 flex items-center justify-center shrink-0"><FileText className="w-4 h-4 text-slate-500" /></div>
+              <div className="min-w-0">
                 <h3 className="text-sm font-semibold text-slate-900 group-hover:text-blue-600 transition-colors">{r.name}</h3>
                 <p className="text-xs text-slate-500">{r.client} · {r.date}</p>
               </div>
             </div>
-            <div className="flex items-center gap-3">
+            <div className="flex items-center gap-2 sm:gap-3 shrink-0">
               <span className="text-xs font-medium px-2 py-1 rounded-full bg-slate-100 text-slate-600">{r.type}</span>
               <span className={cn("text-xs font-medium px-2 py-1 rounded-full", r.status === "Ready" ? "bg-emerald-50 text-emerald-600" : "bg-amber-50 text-amber-600")}>{r.status}</span>
               <ExternalLink className="w-4 h-4 text-slate-400 opacity-0 group-hover:opacity-100 transition-opacity" />
@@ -277,15 +279,15 @@ function TeamContent() {
   const statusDot: Record<string, string> = { Online: "bg-emerald-500", Away: "bg-amber-400", Offline: "bg-slate-300" };
 
   return (
-    <div className="p-6 md:p-8 max-w-[1200px] mx-auto animate-in fade-in duration-300">
-      <div className="flex items-center justify-between mb-6">
+    <div className="p-3.5 sm:p-6 md:p-8 max-w-[1200px] mx-auto animate-in fade-in duration-300">
+      <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-slate-900">Team</h1>
-          <p className="text-sm text-slate-500 mt-1">{team.length} members · {team.filter(t => t.status === "Online").length} online</p>
+          <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-slate-900">Team</h1>
+          <p className="text-xs sm:text-sm text-slate-500 mt-1">{team.length} members · {team.filter(t => t.status === "Online").length} online</p>
         </div>
-        <button className="px-4 py-2 bg-slate-900 text-white text-sm font-medium rounded-lg hover:bg-slate-800 transition-colors">+ Invite Member</button>
+        <button className="px-3.5 py-2 bg-slate-900 text-white text-xs sm:text-sm font-medium rounded-lg hover:bg-slate-800 transition-colors whitespace-nowrap">+ Invite Member</button>
       </div>
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-3 sm:gap-4">
         {team.map((t, i) => (
           <div key={i} className="bg-white rounded-xl border border-black/5 p-4 shadow-sm hover:shadow-md transition-all cursor-pointer flex items-center gap-4">
             <div className="relative">
@@ -349,69 +351,71 @@ export function DashboardContent({ activeTab }: DashboardContentProps) {
 
   /* ── Agency Hub (main dashboard) ── */
   return (
-    <div className="p-6 md:p-8 max-w-[1200px] mx-auto min-h-full relative">
+    <div className="p-3.5 sm:p-5 md:p-6 max-w-[1200px] mx-auto min-h-full relative overflow-x-clip bg-[#FAFAFB]">
       {/* Header Block */}
-      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 mb-8">
-        <div>
-          <div className="flex items-center gap-3 mb-1">
-            <h1 className="text-2xl md:text-3xl font-bold tracking-tight text-slate-900">Client Command Center</h1>
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4 mb-4 sm:mb-5">
+        <div className="min-w-0">
+          <div className="flex flex-wrap items-center gap-2 mb-0.5">
+            <h3 className="text-base sm:text-xl font-semibold tracking-tight text-zinc-950 whitespace-nowrap">
+              Client Command Center
+            </h3>
             {/* Client Selector Dropdown */}
             <div className="relative group/client z-30">
-              <button className="flex items-center gap-1.5 px-3 py-1.5 bg-white border border-black/5 rounded-md shadow-sm text-sm font-medium text-slate-700 hover:bg-slate-50 transition-colors">
-                {selectedClient} <ChevronDown className="w-4 h-4 text-slate-400" />
+              <button className="flex items-center gap-1 px-2 py-1 bg-white border border-zinc-200/90 rounded-md shadow-[0_1px_2px_rgba(0,0,0,0.03)] text-[11px] sm:text-xs font-medium text-zinc-700 hover:bg-zinc-50 transition-colors">
+                {selectedClient} <ChevronDown className="w-3 h-3 text-zinc-400" />
               </button>
-              <div className="absolute left-0 top-full mt-1 w-48 bg-white border border-black/5 shadow-xl rounded-xl overflow-hidden opacity-0 invisible group-hover/client:opacity-100 group-hover/client:visible transition-all origin-top-left">
+              <div className="absolute left-0 top-full mt-1 w-44 bg-white border border-zinc-200/80 shadow-lg rounded-xl overflow-hidden opacity-0 invisible group-hover/client:opacity-100 group-hover/client:visible transition-all origin-top-left">
                 {CLIENTS.map(client => (
-                  <button key={client} onClick={() => setSelectedClient(client)} className="w-full text-left px-4 py-2.5 text-sm text-slate-700 hover:bg-slate-50 transition-colors">
+                  <button key={client} onClick={() => setSelectedClient(client)} className="w-full text-left px-3.5 py-2 text-xs text-zinc-700 hover:bg-zinc-50 transition-colors">
                     {client}
                   </button>
                 ))}
               </div>
             </div>
           </div>
-          <p className="text-slate-500 text-sm md:text-base">
-            Welcome back, VinebDigital. Client ROAS is up <strong className="text-emerald-600 font-semibold">142%</strong> this quarter.
+          <p className="text-zinc-500 text-[11px] sm:text-xs">
+            Vine B Digital · Client ROAS up <span className="text-emerald-600 font-semibold">+142%</span> this quarter
           </p>
         </div>
         
-        <div className="flex items-center gap-3 flex-wrap">
+        <div className="flex items-center gap-1.5 sm:gap-2 flex-nowrap shrink-0">
           <div className="relative group/date z-30">
-            <button className="flex items-center gap-1.5 px-4 py-2 bg-white border border-black/5 rounded-lg shadow-sm text-sm font-medium text-slate-700 hover:bg-slate-50 transition-colors">
-              <Calendar className="w-4 h-4 text-slate-400" />
-              {dateRange} <ChevronDown className="w-4 h-4 text-slate-400" />
+            <button className="flex items-center gap-1.5 px-2.5 py-1.5 bg-white border border-zinc-200/90 rounded-lg shadow-[0_1px_2px_rgba(0,0,0,0.03)] text-[11px] sm:text-xs font-medium text-zinc-700 hover:bg-zinc-50 transition-colors whitespace-nowrap">
+              <Calendar className="w-3.5 h-3.5 text-zinc-400" />
+              {dateRange} <ChevronDown className="w-3 h-3 text-zinc-400" />
             </button>
-            <div className="absolute right-0 top-full mt-1 w-48 bg-white border border-black/5 shadow-xl rounded-xl overflow-hidden opacity-0 invisible group-hover/date:opacity-100 group-hover/date:visible transition-all origin-top-right">
+            <div className="absolute left-0 sm:left-auto sm:right-0 top-full mt-1 w-40 bg-white border border-zinc-200/80 shadow-lg rounded-xl overflow-hidden opacity-0 invisible group-hover/date:opacity-100 group-hover/date:visible transition-all origin-top-left sm:origin-top-right">
               {DATES.map(date => (
-                <button key={date} onClick={() => setDateRange(date)} className="w-full text-left px-4 py-2.5 text-sm text-slate-700 hover:bg-slate-50 transition-colors">
+                <button key={date} onClick={() => setDateRange(date)} className="w-full text-left px-3.5 py-2 text-xs text-zinc-700 hover:bg-zinc-50 transition-colors">
                   {date}
                 </button>
               ))}
             </div>
           </div>
 
-          <button onClick={handleExportCSV} className="flex items-center gap-2 px-4 py-2 bg-white border border-black/5 rounded-lg shadow-[0_1px_3px_rgba(0,0,0,0.04)] text-sm font-medium text-slate-700 hover:bg-slate-50 hover:shadow-md transition-all">
-            <Download className="w-4 h-4" />
-            <span className="hidden sm:inline">Export CSV</span>
+          <button onClick={handleExportCSV} className="flex items-center gap-1.5 px-2.5 py-1.5 bg-white border border-zinc-200/90 rounded-lg shadow-[0_1px_2px_rgba(0,0,0,0.03)] text-[11px] sm:text-xs font-medium text-zinc-700 hover:bg-zinc-50 transition-colors whitespace-nowrap">
+            <Download className="w-3.5 h-3.5 text-zinc-500" />
+            <span className="hidden sm:inline">Export</span>
           </button>
           
-          <button onClick={() => setShowShareModal(true)} className="flex items-center gap-2 px-4 py-2 bg-slate-900 border border-slate-800 rounded-lg shadow-[0_2px_8px_-2px_rgba(0,0,0,0.12)] text-sm font-medium text-white hover:bg-slate-800 hover:shadow-lg transition-all active:scale-[0.98]">
-            <Share className="w-4 h-4" />
-            <span className="hidden sm:inline">Share Insights</span>
+          <button onClick={() => setShowShareModal(true)} className="flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 bg-zinc-900 rounded-lg text-[11px] sm:text-xs font-medium text-white hover:bg-zinc-800 transition-colors whitespace-nowrap">
+            <Share className="w-3.5 h-3.5" />
+            <span>Share</span>
           </button>
         </div>
       </div>
 
-      {/* Service Switcher */}
-      <div className="flex overflow-x-auto hide-scrollbar gap-2 mb-8 pb-1 relative z-20">
+      {/* Service Switcher — segmented control bar without ugly scrollbar */}
+      <div className="flex items-center gap-1 p-1 bg-zinc-200/60 rounded-lg w-fit max-w-full overflow-x-auto hide-scrollbar mb-4 sm:mb-5 relative z-20">
         {SERVICES.map(service => (
           <button
             key={service}
             onClick={() => setActiveService(service)}
             className={cn(
-              "whitespace-nowrap px-4 py-2 rounded-full text-sm font-medium transition-all duration-300",
+              "whitespace-nowrap px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-md text-[11px] sm:text-xs font-medium transition-all",
               activeService === service 
-                ? "bg-slate-900 text-white shadow-md"
-                : "bg-white text-slate-600 border border-black/5 hover:bg-slate-50 hover:text-slate-900 shadow-sm"
+                ? "bg-white text-zinc-950 shadow-sm"
+                : "text-zinc-600 hover:text-zinc-900"
             )}
           >
             {service}
@@ -420,7 +424,7 @@ export function DashboardContent({ activeTab }: DashboardContentProps) {
       </div>
 
       {/* Main Views */}
-      <div className="relative min-h-[500px]">
+      <div className="relative min-h-[260px] sm:min-h-[420px]">
         {activeService === "Overview" && <OverviewView onStatClick={setDrilldownStat} />}
         {activeService === "Paid Ads" && <PaidAdsView onStatClick={setDrilldownStat} />}
         {activeService === "Web Development" && <WebDevelopmentView onStatClick={setDrilldownStat} />}
@@ -431,7 +435,7 @@ export function DashboardContent({ activeTab }: DashboardContentProps) {
       {/* Slide-over Drilldown Panel */}
       <div className={cn(
         "absolute inset-y-0 right-0 z-[60] w-full max-w-sm bg-white shadow-2xl border-l border-black/5 transform transition-transform duration-300 ease-[cubic-bezier(0.4,0,0.2,1)]",
-        drilldownStat ? "translate-x-0" : "translate-x-full"
+        drilldownStat ? "translate-x-0 pointer-events-auto visible" : "translate-x-full pointer-events-none invisible"
       )}>
         {drilldownStat && (
           <div className="h-full flex flex-col">
@@ -462,15 +466,15 @@ export function DashboardContent({ activeTab }: DashboardContentProps) {
       {/* Slide-over Overlay */}
       {drilldownStat && (
         <div 
-          className="absolute inset-0 z-[55] bg-black/10 backdrop-blur-[2px] transition-opacity duration-300 rounded-lg" 
+          className="absolute inset-0 z-[55] bg-black/20 transition-opacity duration-300 rounded-lg" 
           onClick={() => setDrilldownStat(null)} 
         />
       )}
 
       {/* Share Modal */}
       {showShareModal && (
-        <div className="absolute inset-0 z-[70] flex items-center justify-center p-4 bg-black/40 backdrop-blur-sm rounded-lg">
-          <div className="bg-white rounded-2xl w-full max-w-sm p-6 relative shadow-2xl animate-in zoom-in-95 duration-200">
+        <div className="absolute inset-0 z-[70] flex items-center justify-center p-3 sm:p-4 bg-black/45 rounded-lg">
+          <div className="bg-white rounded-2xl w-full max-w-sm p-5 sm:p-6 relative shadow-2xl animate-in zoom-in-95 duration-200 max-h-[90%] overflow-y-auto">
             <h3 className="text-lg font-bold text-slate-900 mb-2">Share Insights</h3>
             <p className="text-sm text-slate-500 mb-5">Anyone with this link will be able to view a read-only version of this dashboard.</p>
             

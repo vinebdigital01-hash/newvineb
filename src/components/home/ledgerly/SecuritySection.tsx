@@ -4,8 +4,9 @@ import React, { useRef, useState, useEffect } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useGSAP } from '@gsap/react';
-import OptionWheel from '@/components/ui/OptionWheel';
+import OptionWheel, { OptionWheelHandle } from '@/components/ui/OptionWheel';
 import { ArrowRight, CheckCircle2 } from 'lucide-react';
+import { useBookingModal } from '@/components/BookingModalContext';
 
 if (typeof window !== 'undefined') {
   gsap.registerPlugin(ScrollTrigger);
@@ -14,28 +15,28 @@ if (typeof window !== 'undefined') {
 const SERVICES = [
   {
     title: 'Website Development',
-    description: 'We build blazing-fast, highly converting websites and web applications tailored to scale your brand and delight your users.',
+    description: 'We build blazing-fast, highly converting Next.js websites and web applications tailored to scale your brand and rank across Delhi NCR & India.',
     features: ['Next.js & React Architecture', 'Headless CMS Integration', 'Core Web Vitals Optimization', 'Bespoke UI/UX Design']
   },
   {
     title: 'Search Engine Optimization',
-    description: 'Dominate search rankings with data-driven SEO strategies that drive high-intent organic traffic directly to your offers.',
-    features: ['Technical SEO Audits', 'High-Authority Link Building', 'Keyword Gap Analysis', 'On-Page Content Optimization']
+    description: 'Dominate organic and AI search (GEO/AIO) with technical SEO and authority building that drive high-intent inquiries directly to your pipeline.',
+    features: ['Technical SEO & Schema Audits', 'GEO & AI Overview Optimization', 'Keyword Gap Analysis', 'High-Intent Local Pages']
   },
   {
     title: 'Performance Marketing',
-    description: 'Maximize your ROI with precision-targeted ad campaigns across Google, Meta, and TikTok, scaled profitably.',
-    features: ['Multi-Channel Media Buying', 'ROAS-Driven Bidding', 'A/B Creative Testing', 'Advanced Pixel Tracking']
+    description: 'Maximize your ROI with precision-targeted ad campaigns across Google Search, Meta, YouTube, and LinkedIn, scaled profitably.',
+    features: ['Google & Meta Media Buying', 'ROAS-Driven Bidding', 'A/B Creative Testing', 'Conversion Pixel & CAPI']
   },
   {
     title: 'Google My Business',
-    description: 'Turn local searches into foot traffic and calls. We fully optimize your GMB profile to rank in the coveted Local Pack.',
-    features: ['Local SEO Strategy', 'Review Generation Campaigns', 'Profile Optimization', 'Local Citation Building']
+    description: 'Turn local searches in Ghaziabad, Noida, Gurugram & Delhi into calls and visits. We fully optimize your GMB profile for Top 3 Local Pack rankings.',
+    features: ['Local 3-Pack Strategy', 'Review Velocity Systems', 'Profile & Q&A Optimization', 'NCR Citation Building']
   },
   {
     title: 'Amazon Seller Management',
-    description: 'Scale your e-commerce brand on the world\'s largest marketplace with end-to-end account management and optimization.',
-    features: ['Listing Optimization (SEO)', 'Amazon PPC Management', 'A+ Content Creation', 'Inventory Forecasting']
+    description: 'Scale your e-commerce brand on Amazon India and Flipkart with end-to-end listing SEO, A+ content, and profitable sponsored ads.',
+    features: ['Listing Optimization (SEO)', 'Amazon PPC Management', 'A+ Content Creation', 'Buy Box & Inventory Strategy']
   },
   {
     title: 'Sales Funnels',
@@ -65,158 +66,203 @@ const SERVICES = [
 ];
 
 export default function SecuritySection() {
+  const { openBooking } = useBookingModal();
   const containerRef = useRef<HTMLDivElement>(null);
   const pinnedRef = useRef<HTMLDivElement>(null);
   const contentRef = useRef<HTMLDivElement>(null);
-  
-  // Track scroll progress internally, map to array index
+  const wheelRef = useRef<OptionWheelHandle>(null);
+  const stRef = useRef<ScrollTrigger | null>(null);
+
   const [activeIndex, setActiveIndex] = useState(0);
   const activeIndexRef = useRef(0);
-  const [wheelValue, setWheelValue] = useState(0);
-  const [wheelFontSize, setWheelFontSize] = useState(1.5);
+  const [wheelCfg, setWheelCfg] = useState({ fontSize: 1.75, inset: 12, spacing: 2.3 });
 
   useEffect(() => {
     const handleResize = () => {
-      setWheelFontSize(window.innerWidth < 1024 ? 1.5 : 2.2);
+      const w = window.innerWidth;
+      if (w < 640) {
+        setWheelCfg({ fontSize: 1.05, inset: 2, spacing: 2.15 });
+      } else if (w < 1024) {
+        setWheelCfg({ fontSize: 1.35, inset: 8, spacing: 2.2 });
+      } else if (w < 1280) {
+        setWheelCfg({ fontSize: 1.55, inset: 8, spacing: 2.25 });
+      } else {
+        setWheelCfg({ fontSize: 1.85, inset: 12, spacing: 2.3 });
+      }
     };
     handleResize();
     window.addEventListener('resize', handleResize);
     return () => window.removeEventListener('resize', handleResize);
   }, []);
 
-  useGSAP(() => {
-    let rafId = 0;
-    let pendingProgress = 0;
-    let scheduled = false;
-
-    const applyProgress = () => {
-      scheduled = false;
-      const maxIndex = SERVICES.length - 1;
-      const exactValue = pendingProgress * maxIndex;
-      setWheelValue(exactValue);
-
-      const snappedIndex = Math.round(exactValue);
-      if (
-        snappedIndex !== activeIndexRef.current &&
-        snappedIndex >= 0 &&
-        snappedIndex <= maxIndex
-      ) {
-        activeIndexRef.current = snappedIndex;
+  const switchService = (nextIndex: number) => {
+    if (nextIndex === activeIndexRef.current || nextIndex < 0 || nextIndex >= SERVICES.length) return;
+    activeIndexRef.current = nextIndex;
+    gsap.to(contentRef.current, {
+      opacity: 0,
+      y: 12,
+      duration: 0.14,
+      overwrite: true,
+      onComplete: () => {
+        setActiveIndex(nextIndex);
         gsap.to(contentRef.current, {
-          opacity: 0,
-          y: 20,
-          duration: 0.18,
+          opacity: 1,
+          y: 0,
+          duration: 0.28,
+          ease: 'power3.out',
           overwrite: true,
-          onComplete: () => {
-            setActiveIndex(snappedIndex);
-            gsap.to(contentRef.current, {
-              opacity: 1,
-              y: 0,
-              duration: 0.35,
-              ease: "power3.out",
-              overwrite: true,
-            });
-          },
         });
-      }
-    };
+      },
+    });
+  };
 
-    gsap.timeline({
-      scrollTrigger: {
+  useGSAP(() => {
+    const mm = gsap.matchMedia();
+
+    const setupPinnedWheel = (endDistance: string) => {
+      let rafId = 0;
+      let pendingProgress = 0;
+      let scheduled = false;
+
+      const applyProgress = () => {
+        scheduled = false;
+        const maxIndex = SERVICES.length - 1;
+        const exactValue = pendingProgress * maxIndex;
+        wheelRef.current?.setValue(exactValue, false);
+        const snappedIndex = Math.round(exactValue);
+        if (snappedIndex !== activeIndexRef.current && snappedIndex >= 0 && snappedIndex <= maxIndex) {
+          switchService(snappedIndex);
+        }
+      };
+
+      const st = ScrollTrigger.create({
         trigger: containerRef.current,
-        start: "top top",
-        end: "+=300%",
+        start: 'top top',
+        end: endDistance,
         pin: true,
-        scrub: 0.35,
+        scrub: 0.25,
         anticipatePin: 1,
+        fastScrollEnd: true,
+        invalidateOnRefresh: true,
         onUpdate: (self) => {
+          stRef.current = self;
           pendingProgress = self.progress;
           if (!scheduled) {
             scheduled = true;
             rafId = requestAnimationFrame(applyProgress);
           }
         },
-      },
-    });
+      });
 
-    return () => {
-      if (rafId) cancelAnimationFrame(rafId);
+      return () => {
+        st.kill();
+        if (rafId) cancelAnimationFrame(rafId);
+      };
     };
+
+    mm.add('(min-width: 1024px)', () => setupPinnedWheel('+=2000'));
+    mm.add('(max-width: 1023px)', () => setupPinnedWheel('+=1200'));
+
+    return () => mm.revert();
   }, { scope: containerRef });
+
+  const handleWheelSelect = (idx: number) => {
+    switchService(idx);
+    const st = stRef.current;
+    if (!st) return;
+    const progress = idx / (SERVICES.length - 1);
+    window.scrollTo({
+      top: st.start + (st.end - st.start) * progress,
+      behavior: 'smooth',
+    });
+  };
 
   const activeService = SERVICES[activeIndex];
 
   return (
-    <section ref={containerRef} className="relative bg-[#020617] text-white">
-      {/* 
-        This is the inner container that gets pinned. 
-        It takes up 100vh so it fills the screen while pinned.
-      */}
-      <div ref={pinnedRef} className="h-screen w-full relative overflow-hidden flex flex-col justify-center">
-        
-        {/* Subtle grid background for tech vibe */}
-        <div className="absolute inset-0 bg-[linear-gradient(to_right,#80808012_1px,transparent_1px),linear-gradient(to_bottom,#80808012_1px,transparent_1px)] bg-[size:24px_24px]"></div>
-        
-        {/* Radial gradient to highlight the wheel area */}
-        <div className="absolute left-0 top-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-[#3B82F6] opacity-[0.05] blur-[100px] rounded-full pointer-events-none"></div>
+    <section ref={containerRef} className="relative bg-[#020617] text-white overflow-x-clip">
+      <div ref={pinnedRef} className="min-h-[100dvh] lg:h-[100dvh] w-full relative overflow-hidden flex flex-col justify-center">
+        {/* Subtle technical grid background */}
+        <div className="absolute inset-0 bg-[linear-gradient(to_right,#80808012_1px,transparent_1px),linear-gradient(to_bottom,#80808012_1px,transparent_1px)] bg-[size:24px_24px]" />
 
-        <div className="container mx-auto px-[16px] 2xl:px-0 max-w-7xl relative z-10 flex flex-col lg:grid lg:grid-cols-2 gap-4 lg:gap-12 items-center h-full lg:h-[80vh] py-10 lg:py-0">
-          
-          {/* LEFT: Option Wheel */}
-          <div className="h-[20vh] lg:h-full w-full relative flex items-center justify-start pointer-events-none lg:pointer-events-auto">
-            {/* 
-              We pass externalValue driven by scroll progress. 
-              disableScroll=true so GSAP handles the scrolling, not the wheel itself.
-            */}
+        {/* Zero-cost radial glow */}
+        <div
+          className="absolute left-0 top-1/2 -translate-y-1/2 w-[500px] lg:w-[800px] h-[500px] lg:h-[800px] pointer-events-none"
+          style={{ background: 'radial-gradient(circle, rgba(59,130,246,0.09) 0%, rgba(59,130,246,0) 70%)' }}
+        />
+
+        <div className="container mx-auto px-6 sm:px-8 lg:px-12 max-w-7xl relative z-10 flex flex-col lg:grid lg:grid-cols-2 gap-4 sm:gap-6 lg:gap-12 items-center h-full lg:h-[80dvh] pt-[74px] pb-[94px] md:pt-12 md:pb-12 lg:py-0">
+          {/* LEFT: Option Wheel (single clean selector on both mobile & PC — zero redundant pill strip) */}
+          <div className="h-[150px] sm:h-[190px] lg:h-full w-full relative flex items-center justify-start">
             <OptionWheel
+              ref={wheelRef}
               items={SERVICES.map(s => s.title)}
-              externalValue={wheelValue}
+              defaultSelected={activeIndex}
               disableScroll={true}
+              draggable={false}
+              onChange={handleWheelSelect}
               textColor="#64748b"
               activeColor="#ffffff"
-              fontSize={wheelFontSize}
-              spacing={3}
-              curve={1.5}
-              tilt={8}
-              inset={20}
-              className="lg:pl-10"
+              fontSize={wheelCfg.fontSize}
+              spacing={wheelCfg.spacing}
+              curve={1.3}
+              tilt={6}
+              blur={0}
+              fade={0.32}
+              minOpacity={0.08}
+              inset={wheelCfg.inset}
+              className="lg:pl-6 xl:pl-10"
             />
           </div>
 
           {/* RIGHT: Dynamic Service Details */}
-          <div className="flex-1 lg:h-full w-full flex flex-col justify-center pr-0 lg:pr-10 pb-16 lg:pb-0">
-            <div className="mb-4 lg:mb-6">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#1E293B] border border-[#334155] text-xs lg:text-sm font-medium text-[#94A3B8] mb-2 lg:mb-6">
-                <span className="w-2 h-2 rounded-full bg-[#3B82F6] animate-pulse"></span>
-                Growth Architecture
-              </div>
-            </div>
-
+          <div className="flex-1 lg:h-full w-full flex flex-col justify-center pr-0 lg:pr-6 xl:pr-10">
             <div ref={contentRef} className="will-change-[opacity,transform]">
-              <h2 className="text-3xl md:text-5xl lg:text-6xl font-bold tracking-tight text-white mb-4 lg:mb-6 leading-[1.1]">
+              <div className="flex items-center gap-3 mb-2 sm:mb-4">
+                <span className="font-mono text-xs tracking-widest text-[#60A5FA] tabular-nums">
+                  {String(activeIndex + 1).padStart(2, '0')} / {SERVICES.length}
+                </span>
+                <span className="h-px w-8 bg-white/20" />
+              </div>
+
+              <h2 className="text-[24px] sm:text-4xl md:text-5xl xl:text-[54px] font-bold tracking-tight text-white mb-2.5 sm:mb-4 lg:mb-6 leading-[1.1]">
                 {activeService.title}
               </h2>
-              <p className="text-base md:text-xl text-[#94A3B8] mb-6 lg:mb-10 leading-relaxed max-w-xl">
+
+              <p className="text-[13.5px] sm:text-base md:text-lg lg:text-xl text-[#94A3B8] mb-4 sm:mb-6 lg:mb-10 leading-relaxed max-w-xl">
                 {activeService.description}
               </p>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 lg:gap-4 mb-8 lg:mb-12">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 sm:gap-3 lg:gap-4 mb-5 sm:mb-8 lg:mb-10">
                 {activeService.features.map((feature, idx) => (
-                  <div key={idx} className="flex items-start gap-3">
-                    <CheckCircle2 className="w-5 h-5 lg:w-6 lg:h-6 text-[#3B82F6] shrink-0" />
-                    <span className="text-sm lg:text-base text-[#F1F5F9] font-medium">{feature}</span>
+                  <div key={idx} className="flex items-start gap-2.5 sm:gap-3">
+                    <CheckCircle2 className="w-4 h-4 sm:w-5 sm:h-5 lg:w-6 lg:h-6 text-[#3B82F6] shrink-0 mt-0.5" />
+                    <span className="text-[13px] sm:text-sm lg:text-base text-[#F1F5F9] font-medium leading-snug">
+                      {feature}
+                    </span>
                   </div>
                 ))}
               </div>
 
-              <div className="flex items-center gap-6">
-                <a 
-                  href="/contact-us"
-                  className="group relative inline-flex items-center justify-center gap-2 lg:gap-3 bg-white text-black px-6 py-3 lg:px-8 lg:py-4 rounded-full font-semibold text-base lg:text-lg overflow-hidden transition-transform hover:scale-105"
+              <div className="flex flex-wrap items-center gap-3 sm:gap-5">
+                <button
+                  type="button"
+                  onClick={() =>
+                    openBooking({
+                      service: activeService.title,
+                      source: `security_wheel_${activeService.title.toLowerCase().replace(/\s+/g, '_')}`,
+                    })
+                  }
+                  className="group relative inline-flex items-center justify-center gap-2 lg:gap-3 bg-[#9AFD0D] text-black px-5 py-2.5 sm:px-7 sm:py-3.5 lg:px-8 lg:py-4 rounded-full font-semibold text-sm sm:text-base lg:text-lg overflow-hidden transition-transform hover:scale-105 cursor-pointer"
                 >
                   <span className="relative z-10">Book a Strategy Call</span>
                   <ArrowRight className="relative z-10 w-4 h-4 lg:w-5 lg:h-5 group-hover:translate-x-1 transition-transform" />
-                  <div className="absolute inset-0 bg-gradient-to-r from-[#E2E8F0] to-white opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                </button>
+                <a
+                  href="/our-services"
+                  className="text-sm font-medium text-white/75 hover:text-[#9AFD0D] underline underline-offset-4 transition-colors"
+                >
+                  Explore all services
                 </a>
               </div>
             </div>

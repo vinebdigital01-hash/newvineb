@@ -29,27 +29,33 @@ export function DashboardTopbar({ activeTab, toggleSidebar }: TopbarProps) {
   }, []);
 
   return (
-    <div className="sticky top-0 z-30 flex h-16 items-center justify-between px-4 sm:px-6 bg-white/70 backdrop-blur-xl border-b border-black/5">
-      <div className="flex items-center gap-4">
+    <div className="sticky top-0 z-30 flex h-12 sm:h-14 items-center justify-between gap-2 px-3 sm:px-5 bg-white/95 border-b border-zinc-200/80">
+      <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
+        <div className="flex md:hidden items-center gap-1.5 shrink-0">
+          <span className="w-2 h-2 rounded-full bg-[#FF5F57]" />
+          <span className="w-2 h-2 rounded-full bg-[#FEBC2E]" />
+          <span className="w-2 h-2 rounded-full bg-[#28C840]" />
+        </div>
         <button 
           onClick={toggleSidebar}
-          className="md:hidden p-2 -ml-2 text-slate-500 hover:text-slate-800 rounded-lg hover:bg-slate-100/50 transition-colors"
+          className="md:hidden p-1.5 text-slate-500 hover:text-slate-800 rounded-lg hover:bg-slate-100/70 transition-colors shrink-0"
+          aria-label="Toggle dashboard menu"
         >
-          <Menu className="w-5 h-5" />
+          <Menu className="w-4 h-4" />
         </button>
-        <h1 className="text-[17px] font-semibold text-slate-900 tracking-tight">
+        <h3 className="text-xs sm:text-[15px] font-semibold text-zinc-900 tracking-tight truncate">
           {activeTab}
-        </h1>
+        </h3>
       </div>
 
-      <div className="flex items-center gap-3 sm:gap-5">
+      <div className="flex items-center gap-2 sm:gap-3 shrink-0">
         {/* Search */}
         <div className="relative hidden sm:block">
-          <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
+          <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-zinc-400" />
           <input 
             type="text" 
-            placeholder="Search anything..." 
-            className="w-64 h-9 pl-9 pr-4 bg-slate-100/50 hover:bg-slate-100 focus:bg-white border border-black/5 focus:border-blue-500/30 rounded-lg text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-4 focus:ring-blue-500/10 transition-all"
+            placeholder="Search..." 
+            className="w-36 md:w-44 lg:w-56 h-8 pl-8 pr-3 bg-zinc-100/80 hover:bg-zinc-100 focus:bg-white border border-zinc-200/70 focus:border-zinc-400 rounded-lg text-xs text-zinc-900 placeholder:text-zinc-400 focus:outline-none transition-all"
           />
         </div>
 
@@ -67,7 +73,7 @@ export function DashboardTopbar({ activeTab, toggleSidebar }: TopbarProps) {
           </button>
 
           {showNotifications && (
-            <div className="absolute right-0 mt-2 w-80 bg-white/80 backdrop-blur-xl border border-black/5 shadow-[0_8px_30px_rgb(0,0,0,0.12)] rounded-2xl overflow-hidden animate-in fade-in slide-in-from-top-2 duration-200">
+            <div className="absolute right-0 mt-2 w-[260px] sm:w-80 max-w-[calc(100vw-48px)] bg-white border border-black/10 shadow-[0_8px_30px_rgb(0,0,0,0.12)] rounded-2xl overflow-hidden animate-in fade-in slide-in-from-top-2 duration-200 z-50">
               <div className="px-4 py-3 border-b border-black/5 flex justify-between items-center">
                 <span className="font-semibold text-sm">Notifications</span>
                 <span className="text-xs text-blue-500 font-medium cursor-pointer hover:text-blue-600">Mark all as read</span>
@@ -102,10 +108,10 @@ export function DashboardTopbar({ activeTab, toggleSidebar }: TopbarProps) {
           </button>
 
           {showProfile && (
-            <div className="absolute right-0 mt-2 w-48 bg-white/80 backdrop-blur-xl border border-black/5 shadow-[0_8px_30px_rgb(0,0,0,0.12)] rounded-xl overflow-hidden animate-in fade-in slide-in-from-top-2 duration-200 py-1">
+            <div className="absolute right-0 mt-2 w-48 max-w-[calc(100vw-48px)] bg-white border border-black/10 shadow-[0_8px_30px_rgb(0,0,0,0.12)] rounded-xl overflow-hidden animate-in fade-in slide-in-from-top-2 duration-200 py-1 z-50">
               <div className="px-4 py-2 border-b border-black/5 mb-1">
-                <p className="text-sm font-semibold text-slate-900">VinebDigital</p>
-                <p className="text-xs text-slate-500">Agency Admin</p>
+                <p className="text-sm font-semibold text-slate-900">Vine B Digital</p>
+                <p className="text-xs text-slate-500">Growth Command</p>
               </div>
               <button className="w-full px-4 py-2 text-left text-sm text-slate-700 hover:bg-slate-100/50 hover:text-slate-900 flex items-center gap-2 transition-colors">
                 <User className="w-4 h-4 text-slate-400" /> Profile

@@ -3,26 +3,38 @@
 import React, { useRef } from 'react';
 import gsap from 'gsap';
 import { useGSAP } from '@gsap/react';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { ArrowUpRight } from 'lucide-react';
+import { SITE_CONFIG } from '@/lib/site-config';
 
-gsap.registerPlugin(ScrollTrigger);
-
-const testimonials = [
+const highlights = [
   {
-    quote: "They completely rebuilt our headless Shopify store and launched a Meta ads campaign that drove a 300% increase in ROAS within the first month. Incredible team.",
-    name: "Sarah Jenkins",
-    role: "Founder, Luxe Beauty"
+    sector: 'Local Clinic & Healthcare · Ghaziabad',
+    summary:
+      'Complete Google Business Profile rebuild, local landing architecture, and WhatsApp call tracking turning map searches into steady daily patient appointments.',
+    metric: 'Local 3-Pack Visibility',
+    deliverable: 'GMB + Next.js Site',
   },
   {
-    quote: "The custom CRM they developed saved our sales team 40 hours a week. It's blazing fast, perfectly tailored to our workflow, and looks stunning.",
-    name: "Marcus Cole",
-    role: "Operations Director, ScaleUp"
+    sector: 'D2C Consumer Brand · Delhi NCR',
+    summary:
+      'Custom fast-loading storefront paired with full-funnel Meta retargeting and high-intent search campaigns built to lift checkout completion and lower CPA.',
+    metric: 'Sub-Second Mobile Load',
+    deliverable: 'Storefront + Paid Ads',
   },
   {
-    quote: "Our Google Maps rankings skyrocketed and the new sales funnel they designed doubled our lead volume. Highly recommend their growth services.",
-    name: "Elena Rodriguez",
-    role: "Owner, Elevate Fitness"
-  }
+    sector: 'B2B Service & Industrial · Noida Sec 62',
+    summary:
+      'Structured SEO service pages paired with automated CRM lead routing and instant WhatsApp alerts so high-ticket inquiries never go cold overnight.',
+    metric: 'Zero Missed Inquiries',
+    deliverable: 'Web Dev + Lead CRM',
+  },
+  {
+    sector: 'Marketplace & Omnichannel · India',
+    summary:
+      'Listing keyword architecture, A+ visual assets, and controlled sponsored ads eliminating wasted clicks while scaling profitable SKU visibility.',
+    metric: 'Higher Organic Share',
+    deliverable: 'Amazon + Flipkart SEO',
+  },
 ];
 
 export default function LedgerlyTestimonials() {
@@ -31,51 +43,60 @@ export default function LedgerlyTestimonials() {
 
   useGSAP(() => {
     if (!trackRef.current) return;
-    
-    // Auto-scrolling infinite marquee
+
     gsap.to(trackRef.current, {
       xPercent: -50,
       ease: 'none',
-      duration: 35, // Adjust speed as needed
+      duration: 36,
       repeat: -1,
-      force3D: true
+      force3D: true,
     });
   }, { scope: sectionRef });
 
-  // Duplicate for seamless infinite scroll
-  const duplicatedTestimonials = [...testimonials, ...testimonials, ...testimonials];
+  const duplicatedHighlights = [...highlights, ...highlights];
 
   return (
-    <section ref={sectionRef} className="bg-white/70 backdrop-blur-md py-32 overflow-hidden">
-      <div className="container mx-auto px-[16px] 2xl:px-0">
-        <h2 className="text-[32px] md:text-[48px] lg:text-[56px] text-[#1D1D1D] font-medium tracking-tight mb-20 text-center">
-          Real results.<br />Happy partners.
-        </h2>
+    <section ref={sectionRef} className="bg-white py-20 lg:py-32 overflow-hidden border-t border-zinc-100">
+      <div className="container mx-auto px-6 sm:px-8 lg:px-12">
+        <div className="flex flex-col items-center text-center mb-12 lg:mb-16">
+          <h2 className="text-[32px] md:text-[48px] lg:text-[56px] text-[#1D1D1D] font-medium tracking-tight mb-4">
+            Built for real results.<br />Verified across NCR.
+          </h2>
+          <a
+            href={SITE_CONFIG.googleMapsUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1.5 text-sm font-medium text-zinc-600 hover:text-black underline underline-offset-4 transition-colors"
+          >
+            View our Google Maps Profile &amp; Client Reviews <ArrowUpRight className="w-4 h-4" />
+          </a>
+        </div>
 
-        {/* Marquee Track Container with fade edges */}
-        <div 
+        <div
           className="relative w-full overflow-hidden flex items-center py-4"
-          style={{ 
-            maskImage: 'linear-gradient(to right, transparent, black 10%, black 90%, transparent)', 
-            WebkitMaskImage: 'linear-gradient(to right, transparent, black 10%, black 90%, transparent)' 
+          style={{
+            maskImage: 'linear-gradient(to right, transparent, black 10%, black 90%, transparent)',
+            WebkitMaskImage: 'linear-gradient(to right, transparent, black 10%, black 90%, transparent)',
           }}
         >
-          <div ref={trackRef} className="flex gap-8 w-max pl-4">
-            {duplicatedTestimonials.map((t, i) => (
+          <div ref={trackRef} className="flex gap-5 sm:gap-8 w-max pl-4">
+            {duplicatedHighlights.map((item, i) => (
               <div
                 key={i}
-                className="bg-white p-8 md:p-10 rounded-2xl border border-zinc-200 shadow-sm w-[350px] md:w-[450px] flex-shrink-0 hover:shadow-md transition-shadow"
+                className="bg-zinc-50/70 p-6 sm:p-8 md:p-10 rounded-2xl border border-zinc-200 w-[290px] sm:w-[360px] md:w-[440px] flex-shrink-0 flex flex-col justify-between"
               >
-                <div className="font-serif text-[80px] text-[#3B82F6]/20 leading-none -ml-4 -mt-6 mb-2">
-                  "
-                </div>
-                <p className="text-lg text-[#1D1D1D] leading-relaxed mb-8">
-                  {t.quote}
-                </p>
-                <div className="w-12 h-[1px] bg-zinc-300 mb-6"></div>
                 <div>
-                  <div className="font-semibold text-[#1D1D1D]">{t.name}</div>
-                  <div className="text-sm text-zinc-500">{t.role}</div>
+                  <div className="font-mono text-[11px] uppercase tracking-[0.14em] text-zinc-500 mb-4">
+                    {item.deliverable}
+                  </div>
+                  <p className="text-base sm:text-lg text-[#1D1D1D] leading-relaxed mb-8">
+                    {item.summary}
+                  </p>
+                </div>
+                <div>
+                  <div className="w-12 h-[1px] bg-zinc-300 mb-4" />
+                  <div className="font-semibold text-[#1D1D1D] text-sm sm:text-base">{item.metric}</div>
+                  <div className="text-xs sm:text-sm text-zinc-500 mt-0.5">{item.sector}</div>
                 </div>
               </div>
             ))}

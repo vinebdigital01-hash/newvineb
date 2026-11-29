@@ -1,27 +1,91 @@
-export default function Projects() {
-  return (
-    <div className="pt-32 pb-24 px-6 md:px-12 max-w-7xl mx-auto min-h-screen">
-      <div className="mb-24">
-        <h1 className="text-5xl md:text-8xl font-bold tracking-tighter mb-8">Our Work.</h1>
-        <p className="text-xl md:text-3xl text-gray-500 max-w-3xl">
-          A selection of our finest digital experiences crafted for forward-thinking brands.
-        </p>
-      </div>
+'use client';
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-16">
-        {[1, 2, 3, 4].map((item, i) => (
-          <div key={i} className={`group cursor-pointer ${i % 2 !== 0 ? 'md:mt-24' : ''}`}>
-            <div className="overflow-hidden rounded-3xl mb-6 bg-gray-100 aspect-[4/5] relative">
-              <img 
-                src="/images/image-2747.webp" 
-                alt="Project thumbnail" 
-                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
-              />
+import React from 'react';
+import Image from 'next/image';
+import { ArrowRight } from 'lucide-react';
+import { useBookingModal } from '@/components/BookingModalContext';
+
+const SHOWCASE_WORK = [
+  {
+    tag: 'Next.js Web Experience · Delhi NCR',
+    title: 'High-Speed Corporate & Service Platform',
+    scope: 'UI/UX Architecture, Custom Next.js App Router, Technical SEO & WhatsApp Lead Pipeline',
+    outcome: 'Sub-second first paint paired with clean conversion paths built for local B2B & service founders.',
+    image: '/bento_web_experience_1784821364703.jpg',
+  },
+  {
+    tag: 'Headless Commerce · D2C',
+    title: 'Conversion-Focused E-Commerce Storefront',
+    scope: 'Custom Product Merchandising, Prepaid/COD Flow Tuning, Meta Retargeting & Google Shopping',
+    outcome: 'Streamlined mobile checkout reducing cart drop-offs while maximizing average order value.',
+    image: '/bento_commerce_1784821385431.jpg',
+  },
+  {
+    tag: 'Product & SaaS UI/UX',
+    title: 'Client Command Center & Growth Portals',
+    scope: 'Interactive Reporting UI, Design Systems, Funnel Visualization & Analytics Integration',
+    outcome: 'Unified acquisition and performance dashboards replacing messy spreadsheets.',
+    image: '/bento_product_design_1784821374070.jpg',
+  },
+  {
+    tag: 'Brand & Visual Identity',
+    title: 'Packaging, Digital Identity & Ad Creative Systems',
+    scope: 'Brand Architecture, 3D Visual Storytelling, Scroll-Stopping Performance Creatives',
+    outcome: 'Cohesive omnichannel creative systems engineered for instant trust across Instagram, Google & Web.',
+    image: '/images/hero/brand-identity-hero.webp',
+  },
+];
+
+export default function ProjectsPage() {
+  const { openBooking } = useBookingModal();
+
+  return (
+    <div className="bg-[#04060D] text-white min-h-screen pt-32 pb-28">
+      <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
+        <div className="max-w-4xl mb-20">
+          <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#9AFD0D] mb-4">
+            Selected Capabilities &amp; Builds
+          </p>
+          <h1 className="text-4xl sm:text-6xl lg:text-7xl font-bold tracking-tight leading-[1.05] mb-6">
+            Digital craft built to convert attention into revenue.
+          </h1>
+          <p className="text-base sm:text-xl text-white/70 leading-relaxed max-w-2xl">
+            From sub-second Next.js platforms to D2C storefronts and local NCR growth systems—explore the architectures we build for partners.
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-14">
+          {SHOWCASE_WORK.map((item, i) => (
+            <div key={i} className={`group ${i % 2 !== 0 ? 'md:mt-16' : ''}`}>
+              <div className="overflow-hidden rounded-2xl mb-6 bg-[#0E1118] border border-white/10 aspect-[16/11] relative">
+                <Image
+                  src={item.image}
+                  alt={item.title}
+                  width={900}
+                  height={620}
+                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                />
+              </div>
+              <p className="font-mono text-[11px] uppercase tracking-wider text-[#9AFD0D] mb-2">
+                {item.tag}
+              </p>
+              <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-white mb-2">
+                {item.title}
+              </h2>
+              <p className="text-sm text-white/60 mb-2">{item.scope}</p>
+              <p className="text-sm sm:text-base text-white/80 leading-relaxed mb-4">
+                {item.outcome}
+              </p>
+              <button
+                type="button"
+                onClick={() => openBooking({ service: item.title, source: `projects_card_${i}` })}
+                className="inline-flex items-center gap-2 text-sm font-semibold text-white hover:text-[#9AFD0D] transition-colors cursor-pointer"
+              >
+                Request Walkthrough on Call <ArrowRight className="w-4 h-4" />
+              </button>
             </div>
-            <h3 className="text-2xl font-bold mb-2">Project Name {item}</h3>
-            <p className="text-gray-500">Web Design, Development</p>
-          </div>
-        ))}
+          ))}
+        </div>
       </div>
     </div>
   );

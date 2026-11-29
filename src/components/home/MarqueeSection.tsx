@@ -11,37 +11,66 @@ export default function MarqueeSection() {
   const textRef = useRef<HTMLDivElement>(null);
 
   useGSAP(() => {
-    // The text starts shifted far left (exactly at the end of the text) and moves to the right
-    gsap.fromTo(textRef.current, 
-      { 
-        x: () => {
-          if (!textRef.current) return 0;
-          // Calculate the exact distance needed to hide the left side and show the right edge
-          return -(textRef.current.scrollWidth - window.innerWidth + 40); // 40px for safety padding
-        } 
-      },
-      { 
-        x: '0%',     // Move exactly to the left edge
-        ease: 'none',
-        scrollTrigger: {
-          trigger: container.current,
-          pin: true,           // Pins the section in place
-          anticipatePin: 1,    // Smooth pinning for mobile
-          start: 'center center', // Pin when the section reaches the center of the screen
-          end: '+=3000',       // Extended pinned scroll duration since the text is very big now
-          scrub: 1, // Smooth scrub
-          refreshPriority: 0,
-          invalidateOnRefresh: true, // Recalculate the x distance if the window is resized
+    const mm = gsap.matchMedia();
+
+    const getStartX = () => {
+      if (!textRef.current) return 0;
+      return -(textRef.current.scrollWidth - window.innerWidth + 40);
+    };
+
+    // Mobile/Tablet (<1024px): pin cleanly at center with shorter scrub so marquee stops & sweeps across cleanly
+    mm.add('(max-width: 1023px)', () => {
+      gsap.fromTo(
+        textRef.current,
+        { x: getStartX },
+        {
+          x: 0,
+          ease: 'none',
+          force3D: true,
+          scrollTrigger: {
+            trigger: container.current,
+            pin: true,
+            anticipatePin: 1,
+            fastScrollEnd: true,
+            start: 'center center',
+            end: '+=850',
+            scrub: 0.25,
+            refreshPriority: 0,
+            invalidateOnRefresh: true,
+          },
         }
-      }
-    );
+      );
+    });
+
+    // Desktop: smooth pin with shorter scroll distance
+    mm.add('(min-width: 1024px)', () => {
+      gsap.fromTo(
+        textRef.current,
+        { x: getStartX },
+        {
+          x: 0,
+          ease: 'none',
+          force3D: true,
+          scrollTrigger: {
+            trigger: container.current,
+            pin: true,
+            anticipatePin: 1,
+            start: 'center center',
+            end: '+=1500',
+            scrub: 0.3,
+            refreshPriority: 0,
+            invalidateOnRefresh: true,
+          },
+        }
+      );
+    });
   }, { scope: container });
 
   return (
-    <section ref={container} className="marquee-section relative w-full bg-transparent py-[60px] lg:py-[100px] overflow-hidden flex items-center mt-[40px] lg:mt-[80px]">
+    <section ref={container} className="marquee-section relative w-full bg-transparent py-[24px] md:py-[56px] lg:py-[100px] overflow-hidden flex items-center mt-0 lg:mt-[64px]">
       <div 
         ref={textRef} 
-        className="marquee-text whitespace-nowrap flex items-center gap-[32px] md:gap-[56px] lg:gap-[80px] text-white font-bold text-[64px] md:text-[100px] lg:text-[160px] tracking-tighter w-fit will-change-transform"
+        className="marquee-text whitespace-nowrap flex items-center gap-[24px] sm:gap-[32px] md:gap-[56px] lg:gap-[80px] text-white font-bold text-[44px] sm:text-[64px] md:text-[100px] lg:text-[160px] tracking-tighter w-fit will-change-transform"
       >
         {/* Left Side */}
         <span className="text-transparent" style={{ WebkitTextStroke: '2px #9AFD0D' }}>

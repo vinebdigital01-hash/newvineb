@@ -3,12 +3,22 @@
 import React, { useEffect, useRef, useState } from "react";
 import dynamic from "next/dynamic";
 import {
-  FaDribbble,
-  FaInstagram,
-  FaBehance,
-  FaLinkedinIn,
-  FaFacebookF,
+  FaWhatsapp,
+  FaMapMarkerAlt,
+  FaPhoneAlt,
+  FaEnvelope,
+  FaCalendarAlt,
 } from "react-icons/fa";
+import { Check, ArrowUpRight } from "lucide-react";
+import {
+  SITE_CONFIG,
+  SERVICE_OPTIONS,
+  getWhatsAppUrl,
+  getTelUrl,
+  getMailtoUrl,
+} from "@/lib/site-config";
+import { submitLead, trackEvent } from "@/lib/firebase";
+import { useBookingModal } from "@/components/BookingModalContext";
 
 const InteractiveParticles = dynamic(
   () => import("./ui/interactive-particles"),
@@ -17,34 +27,42 @@ const InteractiveParticles = dynamic(
 
 const SOCIAL_BG =
   "https://b4550151.smushcdn.com/4550151/wp-content/uploads/2025/03/psd-colorful-modern-shape-3d-rendering-1-1.webp";
-const APPOINTMENT_IMG =
-  "https://b4550151.smushcdn.com/4550151/wp-content/uploads/2025/03/image-419.webp";
 
-const socialLinks = [
+const directChannels = [
   {
-    name: "dribbble",
-    href: "https://dribbble.com/vinebdigital",
-    Icon: FaDribbble,
+    name: "whatsapp chat",
+    href: getWhatsAppUrl("Hi Vine B Digital, I am connecting from your website footer."),
+    Icon: FaWhatsapp,
+    external: true,
+    event: "whatsapp_click",
   },
   {
-    name: "instagram",
-    href: "https://www.instagram.com/vinebdigital",
-    Icon: FaInstagram,
+    name: "google maps",
+    href: SITE_CONFIG.googleMapsUrl,
+    Icon: FaMapMarkerAlt,
+    external: true,
+    event: "gmb_map_click",
   },
   {
-    name: "behance",
-    href: "https://www.behance.net/vinebdigital",
-    Icon: FaBehance,
+    name: "book 45m call",
+    href: SITE_CONFIG.calBookingUrl,
+    Icon: FaCalendarAlt,
+    external: true,
+    event: "cal_footer_click",
   },
   {
-    name: "linkedin",
-    href: "https://www.linkedin.com/company/vinebdigital",
-    Icon: FaLinkedinIn,
+    name: "call +91 97174 66626",
+    href: getTelUrl(),
+    Icon: FaPhoneAlt,
+    external: false,
+    event: "phone_click",
   },
   {
-    name: "facebook",
-    href: "https://www.facebook.com/vinebdigital",
-    Icon: FaFacebookF,
+    name: "email studio",
+    href: getMailtoUrl("Project Inquiry — Vine B Digital"),
+    Icon: FaEnvelope,
+    external: false,
+    event: "email_click",
   },
 ] as const;
 
@@ -73,7 +91,7 @@ function ParticlesWhenVisible() {
   return (
     <div
       ref={ref}
-      className="relative w-full h-[50vh] mt-[40px] lg:mt-[80px] overflow-hidden bg-[#000000] border-t border-white/10"
+      className="relative w-full h-[42vh] sm:h-[50vh] mt-[40px] lg:mt-[80px] overflow-hidden bg-[#000000] border-t border-white/10"
     >
       <div className="absolute inset-0 z-0">
         {visible && (
@@ -92,64 +110,100 @@ function ParticlesWhenVisible() {
 }
 
 export default function Footer() {
+  const { openBooking } = useBookingModal();
+  const [name, setName] = useState("");
+  const [phone, setPhone] = useState("");
+  const [email, setEmail] = useState("");
+  const [service, setService] = useState<string>(SERVICE_OPTIONS[0]);
+  const [submitting, setSubmitting] = useState(false);
+  const [submitted, setSubmitted] = useState(false);
+  const [errorMsg, setErrorMsg] = useState("");
+
+  const handleQuickSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!name.trim() || !phone.trim()) {
+      setErrorMsg("Please enter your name and WhatsApp/phone number.");
+      return;
+    }
+
+    setSubmitting(true);
+    setErrorMsg("");
+    try {
+      await submitLead({
+        name,
+        phone,
+        email,
+        service,
+        city: "Delhi NCR",
+        source: "footer_quick_form",
+      });
+      setSubmitted(true);
+    } catch {
+      setErrorMsg("Could not send right now — please tap WhatsApp or Call below.");
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
   return (
-    <footer className="footer-wrapper overflow-hidden relative z-[99999]">
-      <section className="social-media-sections pt-[70px] md:pt-[80px] lg:pt-[160px] bg-[#111111] relative px-0 overflow-hidden">
+    <footer className="footer-wrapper overflow-hidden relative z-10 pb-[88px] md:pb-0 bg-[#000000]">
+      <section className="social-media-sections pt-[70px] md:pt-[80px] lg:pt-[140px] bg-[#111111] relative px-0 overflow-hidden">
         <div className="video-wrapper absolute left-0 right-0 mx-auto">
           <div
             className="relative w-full flex items-center justify-center"
             style={{ minHeight: "200px" }}
           >
             <img
-              alt="Social Media BG"
+              alt="Abstract brand backdrop"
               loading="lazy"
               width={700}
               height={700}
               decoding="async"
-              className="w-full md:w-[50%] animate-circular-motion"
+              className="w-full md:w-[50%] animate-circular-motion opacity-70"
               style={{ color: "transparent", width: "auto", height: "auto" }}
               src={SOCIAL_BG}
             />
           </div>
         </div>
 
-        <div className="container mx-auto relative">
+        <div className="container mx-auto px-6 sm:px-8 lg:px-12 relative">
           <div className="relative">
             <div className="vineb-heading text-center">
               <div className="block-top">
                 <div className="block-title">
-                  <span className="bg-[#6060603D] text-white text-[16px] font-medium leading-[24px] rounded-[40px] px-[16px] py-[8px]">
-                    <span className="w-[12px] h-[12px] bg-[#9AFD0D] rounded-full mr-[12px] inline-flex" />
-                    Social Media
+                  <span className="bg-[#6060603D] text-white text-[14px] sm:text-[16px] font-medium leading-[24px] rounded-[40px] px-[16px] py-[8px]">
+                    <span className="w-[10px] h-[10px] sm:w-[12px] sm:h-[12px] bg-[#9AFD0D] rounded-full mr-[10px] inline-flex" />
+                    Direct Channels
                   </span>
                 </div>
               </div>
               <div className="main-heading mt-[12px]">
-                <div className="main-title text-white text-[32px] md:text-[48px] lg:text-[72px] leading-[1.2] md:leading-[1.13] lg:leading-[82px] font-semibold tracking-tight max-sm:w-[74%] max-sm:mx-auto">
-                  Join Us on Social Media
+                <div className="main-title text-white text-[32px] md:text-[48px] lg:text-[72px] leading-[1.2] md:leading-[1.13] lg:leading-[82px] font-semibold tracking-tight max-sm:w-[82%] max-sm:mx-auto">
+                  Connect Directly With Us
                 </div>
               </div>
             </div>
           </div>
         </div>
 
-        <div className="social-media-wrapper mt-[32px] md:mt-[80px] lg:mt-[80px] relative">
+        <div className="social-media-wrapper mt-[32px] md:mt-[64px] relative">
           <div className="social-media-content">
             <div className="grid grid-cols-1">
-              {socialLinks.map(({ name, href, Icon }) => (
+              {directChannels.map(({ name, href, Icon, external, event }) => (
                 <div key={name} className="social-media-items">
                   <a
                     href={href}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="group flex items-center justify-between gap-[16px] max-w-[64%] active:max-w-[94%] lg:max-w-[872px] mx-auto lg:hover:max-w-[1192px] h-[32px] md:h-[64px] lg:h-[90px] transition-all duration-300 ease-in-out transform lg:hover:scale-105 sm:active:h-[48px] md:active:h-[90px] lg:hover:h-[168px]"
+                    target={external ? "_blank" : undefined}
+                    rel={external ? "noopener noreferrer" : undefined}
+                    onClick={() => void trackEvent(event, { location: "footer_channels" })}
+                    className="group flex items-center justify-between gap-[16px] max-w-[88%] sm:max-w-[75%] lg:max-w-[872px] mx-auto lg:hover:max-w-[1192px] h-[52px] md:h-[68px] lg:h-[90px] transition-all duration-300 ease-in-out transform lg:hover:scale-105 lg:hover:h-[140px]"
                     aria-label={name}
                   >
-                    <div className="social-media-name text-[#606060] text-[14px] md:text-[24px] lg:text-[32px] leading-[1.2] md:leading-[1.13] lg:leading-[42px] capitalize font-normal">
+                    <div className="social-media-name text-[#7A7A7A] group-hover:text-white text-[15px] md:text-[24px] lg:text-[32px] leading-[1.2] md:leading-[1.13] lg:leading-[42px] capitalize font-normal transition-colors">
                       {name}
                     </div>
-                    <div className="social-media-icon relative flex items-center justify-center transition-all duration-300 ease-in-out w-[32px] h-[32px] lg:group-hover:w-[120px] lg:group-hover:h-[120px]">
-                      <Icon className="text-[#606060] group-hover:text-white transition-colors duration-300 w-6 h-6 md:w-8 md:h-8 lg:group-hover:w-[72px] lg:group-hover:h-[72px]" />
+                    <div className="social-media-icon relative flex items-center justify-center transition-all duration-300 ease-in-out w-[32px] h-[32px] lg:group-hover:w-[96px] lg:group-hover:h-[96px]">
+                      <Icon className="text-[#7A7A7A] group-hover:text-[#9AFD0D] transition-colors duration-300 w-5 h-5 md:w-7 md:h-7 lg:group-hover:w-[52px] lg:group-hover:h-[52px]" />
                     </div>
                   </a>
                 </div>
@@ -161,75 +215,145 @@ export default function Footer() {
 
       <section
         id="contact-us-form"
-        className="contact-forms px-[16px] min-2xl:px-0 bg-gradients-custom py-[64px] sm:py-[80px] lg:py-[160px]"
+        className="contact-forms px-6 sm:px-8 lg:px-12 bg-gradients-custom py-[64px] sm:py-[80px] lg:py-[140px]"
       >
         <div className="container mx-auto">
           <div className="vineb-heading text-center md:!text-left">
             <div className="block-top">
               <div className="block-title inline-flex">
-                <span className="bg-[#6060603D] text-white text-[16px] font-medium leading-[24px] rounded-[40px] px-[16px] py-[8px]">
-                  <span className="w-[12px] h-[12px] bg-[#9AFD0D] rounded-full mr-[12px] inline-flex" />
-                  Let’s Talk
+                <span className="bg-[#6060603D] text-white text-[14px] sm:text-[16px] font-medium leading-[24px] rounded-[40px] px-[16px] py-[8px]">
+                  <span className="w-[10px] h-[10px] sm:w-[12px] sm:h-[12px] bg-[#9AFD0D] rounded-full mr-[10px] inline-flex" />
+                  Let&apos;s Talk
                 </span>
               </div>
             </div>
             <div className="main-heading mt-[12px]">
-              <div className="main-title text-white text-[36px] md:text-[48px] xl:text-[72px] leading-[1.2] md:leading-[1.3] font-semibold mt-[16px]">
-                Let’s Talk About Your Project
+              <div className="main-title text-white text-[34px] md:text-[48px] xl:text-[68px] leading-[1.15] font-semibold mt-[16px]">
+                Let&apos;s Talk About Your Growth
               </div>
             </div>
-            <p className="text-[#B5B5B5] text-[16px] md:text-[20px] max-md:leading-[1.4] mt-0 md:mt-[16px] md:text-[24px] xl:text-[32px] leading-[42px] font-normal">
-              Tell us what you’re building. We design and build high-quality
-              digital products globally.
+            <p className="text-[#B5B5B5] text-[15px] sm:text-[18px] md:text-[22px] mt-3 max-w-2xl leading-relaxed font-normal">
+              Serving Ghaziabad, Noida, Gurugram, New Delhi &amp; global brands. Drop your brief or book a 45-minute strategy slot directly.
             </p>
           </div>
         </div>
 
-        <div className="container mx-auto bg-white rounded-[20px] md:rounded-[32px] p-[16px] md:p-[40px] relative z-1 mt-[32px] lg:mt-[80px]">
-          <form className="flex flex-wrap gap-[20px] sm:gap-[36px] lg:gap-[64px]">
-            <div className="flex w-[100%]">
-              <a
-                href="/contact-us"
-                className="bg-[#9AFD0D] button-slide text-black text-[20px] md:text-[24px] xl:text-[36px] font-semibold xl:leading-[44px] px-[40px] py-[12px] sm:px-[40px] sm:py-[12px] xl:py-[26px] rounded-[100px] flex items-center gap-[16px] hover:bg-[#111111] hover:text-white transition-all !duration-300 !ease-in-out max-sm:w-[100%] max-sm:justify-center cursor-pointer"
-              >
-                <div className="button-text-wrapper">
-                  <span className="button-text">Get in Touch</span>
-                  <span className="button-text button-text-hover" aria-hidden="true">
-                    Get in Touch
-                  </span>
-                </div>
-                <svg width="35" height="35" viewBox="0 0 35 35" fill="none" aria-hidden="true">
-                  <path
-                    fillRule="evenodd"
-                    clipRule="evenodd"
-                    d="M9.30893 27.9821L26.7652 10.5264C27.408 9.88367 27.408 8.84163 26.7653 8.19891C26.1226 7.55619 25.0805 7.55617 24.4378 8.19887L6.9815 25.6546C6.33878 26.2973 6.33876 27.3394 6.98147 27.9821C7.62417 28.6248 8.66621 28.6248 9.30893 27.9821Z"
-                    fill="currentColor"
-                  />
-                  <path
-                    d="M13.4812 8.23562C13.5005 9.14435 14.2527 9.86544 15.1614 9.84623L25.3337 9.63109L25.1186 19.8034C25.0994 20.7121 25.8205 21.4643 26.7292 21.4836C27.6379 21.5028 28.3902 20.7817 28.4094 19.873L28.6267 9.59944C28.634 9.26326 28.6427 8.86496 28.6038 8.52314C28.5574 8.11437 28.4204 7.52978 27.9277 7.03709C27.435 6.5444 26.8504 6.40742 26.4417 6.36097C26.0998 6.32213 25.7015 6.33081 25.3654 6.33812L15.0918 6.55543C14.1831 6.57464 13.462 7.32689 13.4812 8.23562Z"
-                    fill="currentColor"
-                  />
-                </svg>
-              </a>
+        <div className="container mx-auto bg-white rounded-[20px] md:rounded-[32px] p-5 sm:p-8 lg:p-10 relative z-10 mt-[32px] lg:mt-[64px] text-[#111111]">
+          {submitted ? (
+            <div className="py-6 space-y-4">
+              <div className="inline-flex items-center gap-2 text-emerald-700 font-semibold text-sm">
+                <Check className="w-4 h-4" /> Inquiry Saved Successfully
+              </div>
+              <h3 className="text-2xl sm:text-3xl font-bold text-[#111111]">
+                Thanks {name}! Our team will call or message you shortly.
+              </h3>
+              <p className="text-zinc-600 max-w-xl">
+                Want to lock a dedicated 45-minute meeting time right away? Pick a slot on our calendar or chat on WhatsApp.
+              </p>
+              <div className="flex flex-wrap gap-3 pt-2">
+                <button
+                  type="button"
+                  onClick={() => openBooking({ service, mode: "calendar", source: "footer_post_submit" })}
+                  className="bg-[#9AFD0D] text-black font-semibold px-6 py-3 rounded-full hover:bg-[#111111] hover:text-white transition-colors cursor-pointer"
+                >
+                  Pick 45-Min Cal.id Slot
+                </button>
+                <a
+                  href={getWhatsAppUrl(`Hi Vine B Digital, I just submitted an inquiry as ${name} for ${service}.`)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="border border-zinc-300 text-black font-medium px-6 py-3 rounded-full hover:border-black transition-colors"
+                >
+                  Message on WhatsApp
+                </a>
+              </div>
             </div>
-          </form>
-          <div className="media-wrapper absolute bottom-[20px] right-[20px] hidden md:flex md:min-w-[180px] lg:min-w-[320px]">
-            <img
-              alt="Appointment Image"
-              width={324}
-              height={356}
-              decoding="async"
-              loading="lazy"
-              className="w-[100%] mx-auto mix-blend-color-difference animate-chat-swing"
-              style={{ color: "transparent" }}
-              src={APPOINTMENT_IMG}
-            />
-          </div>
+          ) : (
+            <form onSubmit={handleQuickSubmit} className="space-y-6">
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                <div>
+                  <label className="block text-xs font-semibold uppercase tracking-wider text-zinc-500 mb-1.5">
+                    Your Name *
+                  </label>
+                  <input
+                    type="text"
+                    required
+                    value={name}
+                    onChange={(e) => setName(e.target.value)}
+                    placeholder="e.g., Ankit Verma"
+                    className="w-full border border-zinc-300 focus:border-black rounded-xl px-4 py-3 text-sm text-black bg-zinc-50/70 focus:bg-white focus:outline-none transition-colors"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-semibold uppercase tracking-wider text-zinc-500 mb-1.5">
+                    WhatsApp / Phone *
+                  </label>
+                  <input
+                    type="tel"
+                    required
+                    value={phone}
+                    onChange={(e) => setPhone(e.target.value)}
+                    placeholder="+91 98XXXXXXXX"
+                    className="w-full border border-zinc-300 focus:border-black rounded-xl px-4 py-3 text-sm text-black bg-zinc-50/70 focus:bg-white focus:outline-none transition-colors"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-semibold uppercase tracking-wider text-zinc-500 mb-1.5">
+                    Email
+                  </label>
+                  <input
+                    type="email"
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    placeholder="you@company.com"
+                    className="w-full border border-zinc-300 focus:border-black rounded-xl px-4 py-3 text-sm text-black bg-zinc-50/70 focus:bg-white focus:outline-none transition-colors"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-semibold uppercase tracking-wider text-zinc-500 mb-1.5">
+                    Service Needed
+                  </label>
+                  <select
+                    value={service}
+                    onChange={(e) => setService(e.target.value)}
+                    className="w-full border border-zinc-300 focus:border-black rounded-xl px-4 py-3 text-sm text-black bg-zinc-50/70 focus:bg-white focus:outline-none transition-colors"
+                  >
+                    {SERVICE_OPTIONS.map((opt) => (
+                      <option key={opt} value={opt}>
+                        {opt}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+              </div>
+
+              {errorMsg && <p className="text-sm text-rose-600 font-medium">{errorMsg}</p>}
+
+              <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4 pt-2">
+                <button
+                  type="submit"
+                  disabled={submitting}
+                  className="bg-[#9AFD0D] button-slide text-black text-lg sm:text-xl font-semibold px-8 py-4 rounded-full inline-flex items-center justify-center gap-3 hover:bg-[#111111] hover:text-white transition-all duration-300 cursor-pointer disabled:opacity-60"
+                >
+                  <span>{submitting ? "Sending..." : "Get Free Growth Plan"}</span>
+                  <ArrowUpRight className="w-5 h-5 shrink-0" />
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => openBooking({ mode: "calendar", service, source: "footer_cal_button" })}
+                  className="border border-zinc-300 hover:border-black text-zinc-900 font-semibold px-6 py-4 rounded-full inline-flex items-center justify-center gap-2 transition-colors cursor-pointer"
+                >
+                  Book 45-Min Strategy Call on Cal.id <ArrowUpRight className="w-4 h-4" />
+                </button>
+              </div>
+            </form>
+          )}
         </div>
       </section>
 
       <div className="footer-inner relative">
-        <div className="absolute top-auto bottom-0 left-0 -z-0 w-full mx-auto text-center opacity-12">
+        <div className="absolute top-auto bottom-0 left-0 -z-0 w-full mx-auto text-center opacity-12 pointer-events-none">
           <img
             alt=""
             loading="lazy"
@@ -243,25 +367,46 @@ export default function Footer() {
           />
         </div>
 
-        <div className="container px-[16px] md:px-0 mx-auto footer-main-wrap rounded-[20px] md:rounded-[36px] relative z-10 max-w-[93.333%] md:max-w-[96%] lg:max-w-[100%] max-sm:!pt-[24px]">
+        <div className="container px-6 sm:px-8 lg:px-12 mx-auto footer-main-wrap rounded-[20px] md:rounded-[36px] relative z-10 max-w-[93.333%] md:max-w-[96%] lg:max-w-[100%] max-sm:!pt-[24px]">
           <div className="footer-top-wrapper md:pb-[30px] lg:pb-0 overflow-hidden">
-            <div className="grid grid-cols-12 lg:pb-[60px] gap-x-[20px] gap-y-[48px]">
-              <div className="col-span-12 lg:col-span-4">
-                <p className="text-white text-[18px] leading-[28px] description">
-                  We are a global UI/UX design and web development agency. Our
-                  vision is clear: we design apps, websites, and SaaS products
-                  for maximum usability, driving growth and revenue for your
-                  business.
+            <div className="grid grid-cols-12 lg:pb-[60px] gap-x-[20px] gap-y-[40px]">
+              <div className="col-span-12 lg:col-span-5">
+                <p className="text-white text-[17px] leading-[28px] description max-w-md">
+                  Vine B Digital is a Delhi NCR UI/UX, Next.js web development, Local SEO &amp; performance marketing studio helping ambitious brands convert attention into measurable revenue.
                 </p>
-                <div className="social-media-wrapper mt-[40px] flex gap-[16px]">
-                  {socialLinks.map(({ name, href, Icon }) => (
+
+                <div className="mt-6 space-y-2 text-sm text-[#A1A1AA]">
+                  <p>
+                    <strong className="text-white">HQ:</strong> {SITE_CONFIG.address.full}
+                  </p>
+                  <p>
+                    <strong className="text-white">Phone / WhatsApp:</strong>{" "}
+                    <a href={getTelUrl()} className="hover:text-[#9AFD0D] transition-colors">
+                      {SITE_CONFIG.phoneDisplay}
+                    </a>
+                  </p>
+                  <p>
+                    <strong className="text-white">Email:</strong>{" "}
+                    <a href={getMailtoUrl()} className="hover:text-[#9AFD0D] transition-colors">
+                      {SITE_CONFIG.backupEmail}
+                    </a>{" "}
+                    · {SITE_CONFIG.email}
+                  </p>
+                  <p className="font-mono text-xs text-white/50 pt-1">
+                    MSME Registered: {SITE_CONFIG.udyamNumber}
+                  </p>
+                </div>
+
+                <div className="social-media-wrapper mt-[28px] flex flex-wrap gap-[12px]">
+                  {directChannels.map(({ name, href, Icon, external }) => (
                     <a
                       key={`footer-${name}`}
                       href={href}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="social-item inline-flex bg-[#252528] w-[42px] h-[42px] rounded-full items-center justify-center transition-all duration-300 ease-in-out hover:bg-[#9AFD0D] hover:text-black text-[#929292]"
+                      target={external ? "_blank" : undefined}
+                      rel={external ? "noopener noreferrer" : undefined}
+                      className="social-item inline-flex bg-[#252528] w-[42px] h-[42px] rounded-full items-center justify-center transition-all duration-300 ease-in-out hover:bg-[#9AFD0D] hover:text-black text-[#A1A1AA]"
                       aria-label={name}
+                      title={name}
                     >
                       <Icon className="w-4 h-4" />
                     </a>
@@ -269,24 +414,24 @@ export default function Footer() {
                 </div>
               </div>
 
-              <div className="col-span-12 lg:col-span-7 lg:col-start-6">
-                <div className="grid grid-cols-3 gap-[24px] md:gap-[40px]">
-                  <div className="widgets max-sm:min-w-[100px]">
-                    <div className="text-[14px] font-semibold leading-[20px] mb-[24px] underline underline-offset-2 text-[#E7E7E7]">
-                      Design Services
+              <div className="col-span-12 lg:col-span-7">
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-8 sm:gap-[24px] md:gap-[40px]">
+                  <div className="widgets">
+                    <div className="text-[14px] font-semibold leading-[20px] mb-[16px] sm:mb-[24px] underline underline-offset-2 text-[#E7E7E7]">
+                      Core Services
                     </div>
-                    <nav aria-label="Design Services menu">
-                      <ul className="main-navigation flex flex-col gap-[8px]">
+                    <nav aria-label="Core Services menu">
+                      <ul className="main-navigation flex flex-col gap-[4px] sm:gap-[8px]">
                         {[
-                          ["Web Design", "/services/web-design"],
-                          ["Mobile App Design", "/services/mobile-app-design"],
-                          ["SaaS Web & App Design", "/services/saas-web-application-design"],
-                          ["Brand Identity Design", "/services/brand-identity-design"],
-                          ["Motion Graphics Design", "/services/motion-graphics-design"],
-                        ].map(([label, href]) => (
-                          <li key={href} className="nav-item">
+                          ["All Services", "/our-services"],
+                          ["Next.js & Web Dev", "/our-services"],
+                          ["Local SEO & GMB", "/our-services"],
+                          ["Headless Shopify", "/our-services"],
+                          ["Meta & Google Ads", "/our-services"],
+                        ].map(([label, href], i) => (
+                          <li key={`${href}-${i}`} className="nav-item">
                             <a
-                              className="inline-block px-[16px] text-[#929292] py-[12px] text-[16px] hover:text-[var(--brand-accent)]"
+                              className="inline-block px-0 sm:px-[12px] lg:px-[16px] text-[#929292] py-[8px] sm:py-[10px] text-[15px] sm:text-[16px] hover:text-[var(--brand-accent)]"
                               href={href}
                             >
                               {label}
@@ -297,24 +442,19 @@ export default function Footer() {
                     </nav>
                   </div>
 
-                  <div className="widgets max-sm:min-w-[100px]">
-                    <div className="text-[14px] font-semibold leading-[20px] mb-[24px] underline underline-offset-2 text-[#E7E7E7]">
-                      Development Services
+                  <div className="widgets">
+                    <div className="text-[14px] font-semibold leading-[20px] mb-[16px] sm:mb-[24px] underline underline-offset-2 text-[#E7E7E7]">
+                      NCR Coverage
                     </div>
-                    <nav aria-label="Development Services menu">
-                      <ul className="main-navigation flex flex-col gap-[8px]">
-                        {[
-                          ["Web Development", "/services/web-development"],
-                          ["WordPress Development", "/services/wordpress-development"],
-                          ["Shopify Development", "/services/shopify-development"],
-                          ["Webflow Development", "/services/webflow-development"],
-                        ].map(([label, href]) => (
-                          <li key={href} className="nav-item">
+                    <nav aria-label="Delhi NCR Service Areas">
+                      <ul className="main-navigation flex flex-col gap-[4px] sm:gap-[8px]">
+                        {["Ghaziabad", "Noida", "New Delhi", "Gurugram", "Faridabad"].map((city) => (
+                          <li key={city} className="nav-item">
                             <a
-                              className="inline-block px-[16px] text-[#929292] py-[12px] text-[16px] hover:text-[var(--brand-accent)]"
-                              href={href}
+                              className="inline-block px-0 sm:px-[12px] lg:px-[16px] text-[#929292] py-[8px] sm:py-[10px] text-[15px] sm:text-[16px] hover:text-[var(--brand-accent)]"
+                              href="/contact-us"
                             >
-                              {label}
+                              {city}
                             </a>
                           </li>
                         ))}
@@ -322,21 +462,22 @@ export default function Footer() {
                     </nav>
                   </div>
 
-                  <div className="widgets max-sm:min-w-[100px]">
-                    <div className="text-[14px] font-semibold leading-[20px] mb-[24px] underline underline-offset-2 text-[#E7E7E7]">
+                  <div className="widgets">
+                    <div className="text-[14px] font-semibold leading-[20px] mb-[16px] sm:mb-[24px] underline underline-offset-2 text-[#E7E7E7]">
                       Company
                     </div>
                     <nav aria-label="Company menu">
-                      <ul className="main-navigation flex flex-col gap-[8px]">
+                      <ul className="main-navigation flex flex-col gap-[4px] sm:gap-[8px]">
                         {[
+                          ["Our Work", "/projects"],
                           ["About Us", "/about-us"],
                           ["Contact Us", "/contact-us"],
-                          ["FAQs", "/faq"],
-                          ["Blogs", "/blog"],
+                          ["FAQs", "/#faq"],
+                          ["Insights & Blog", "/blog"],
                         ].map(([label, href]) => (
                           <li key={href} className="nav-item">
                             <a
-                              className="inline-block px-[16px] text-[#929292] py-[12px] text-[16px] hover:text-[var(--brand-accent)]"
+                              className="inline-block px-0 sm:px-[12px] lg:px-[16px] text-[#929292] py-[8px] sm:py-[10px] text-[15px] sm:text-[16px] hover:text-[var(--brand-accent)]"
                               href={href}
                             >
                               {label}
@@ -356,15 +497,15 @@ export default function Footer() {
             <div className="grid lg:grid-cols-2 items-center text-[#929292]">
               <div>
                 <p className="text-[14px]">
-                  © 2026. VinebDigital. All rights reserved.
+                  © {new Date().getFullYear()} {SITE_CONFIG.brandName}. All rights reserved. · Ghaziabad, India
                 </p>
               </div>
               <div className="lg:text-right">
                 <nav aria-label="Footer Bottom menu">
-                  <ul className="main-navigation flex gap-[8px] lg:justify-end">
+                  <ul className="main-navigation flex flex-wrap gap-[8px] lg:justify-end">
                     <li className="nav-item">
                       <a
-                        className="inline-block px-[16px] text-[#929292] py-[12px] text-[16px] hover:text-[var(--brand-accent)]"
+                        className="inline-block px-0 sm:px-[12px] lg:px-[16px] text-[#929292] py-[12px] text-[15px] sm:text-[16px] hover:text-[var(--brand-accent)]"
                         href="/privacy-policy"
                       >
                         Privacy Policy
@@ -372,10 +513,10 @@ export default function Footer() {
                     </li>
                     <li className="nav-item">
                       <a
-                        className="inline-block px-[16px] text-[#929292] py-[12px] text-[16px] hover:text-[var(--brand-accent)]"
+                        className="inline-block px-0 sm:px-[12px] lg:px-[16px] text-[#929292] py-[12px] text-[15px] sm:text-[16px] hover:text-[var(--brand-accent)]"
                         href="/terms-and-conditions"
                       >
-                        Terms of use
+                        Terms of Use
                       </a>
                     </li>
                   </ul>

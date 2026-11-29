@@ -1,38 +1,48 @@
 "use client";
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
+import { useBookingModal } from '@/components/BookingModalContext';
 
 export default function Header() {
+  const { openBooking } = useBookingModal();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isVisible, setIsVisible] = useState(true);
-  const [lastScrollY, setLastScrollY] = useState(0);
+  const lastScrollYRef = useRef(0);
+  const isMenuOpenRef = useRef(false);
 
   useEffect(() => {
+    isMenuOpenRef.current = isMobileMenuOpen;
+  }, [isMobileMenuOpen]);
+
+  useEffect(() => {
+    let ticking = false;
+
     const handleScroll = () => {
-      if (typeof window !== 'undefined') {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(() => {
         const currentScrollY = window.scrollY;
-        
-        // Hide if scrolling down past 50px and mobile menu is not open
-        if (currentScrollY > lastScrollY && currentScrollY > 50 && !isMobileMenuOpen) {
+        const delta = currentScrollY - lastScrollYRef.current;
+
+        if (delta > 6 && currentScrollY > 60 && !isMenuOpenRef.current) {
           setIsVisible(false);
-        } 
-        // Show if scrolling up
-        else if (currentScrollY < lastScrollY) {
+        } else if (delta < -6 || currentScrollY <= 50) {
           setIsVisible(true);
         }
-        
-        setLastScrollY(currentScrollY);
-      }
+
+        lastScrollYRef.current = currentScrollY;
+        ticking = false;
+      });
     };
 
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
-  }, [lastScrollY, isMobileMenuOpen]);
+  }, []);
 
   return (
     <>
 <header className={`site-header fixed top-0 w-full z-[99999] left-0 right-0 transition-transform duration-500 ease-in-out ${isVisible ? 'translate-y-0' : '-translate-y-[150%]'}`}>
   <div className="container mx-auto px-[16px] md:px-0 transition-all duration-300 text-center pt-[16px] md:pt-[32px]">
-    <div className="header-inner-wrappers bg-[#111111]/90 border border-[#2A2A2A] text-[#929292] inline-flex items-center lg:justify-between w-auto rounded-full p-[10px] pl-[24px] pr-[10px] relative z-[3] backdrop-blur-md shadow-2xl">
+    <div className="header-inner-wrappers bg-[#111111]/90 border border-[#2A2A2A] text-[#929292] inline-flex items-center lg:justify-between w-full max-w-[380px] sm:max-w-[460px] lg:w-auto lg:max-w-none rounded-full p-[10px] px-4 lg:pl-[24px] lg:pr-[10px] relative z-[3] backdrop-blur-md shadow-2xl">
       <div className="hidden lg:flex items-center justify-between gap-[40px] xl:gap-[80px]">
         
         {/* Logo */}
@@ -56,9 +66,14 @@ export default function Header() {
         
         {/* Button */}
         <div className="header-button flex-shrink-0">
-          <a className="bg-white text-black font-bold text-[16px] px-[28px] py-[14px] rounded-full hover:scale-105 transition-transform duration-300 shadow-[0_0_20px_rgba(255,255,255,0.15)] hover:shadow-[0_0_30px_rgba(255,255,255,0.25)]" aria-label="Get Started" href="/contact-us">
+          <button
+            type="button"
+            onClick={() => openBooking({ source: 'header_get_started' })}
+            className="bg-white text-black font-bold text-[16px] px-[28px] py-[14px] rounded-full hover:scale-105 transition-transform duration-300 shadow-[0_0_20px_rgba(255,255,255,0.15)] hover:shadow-[0_0_30px_rgba(255,255,255,0.25)] cursor-pointer"
+            aria-label="Book Strategy Call"
+          >
             Get Started
-          </a>
+          </button>
         </div>
 
       </div>
@@ -100,15 +115,22 @@ export default function Header() {
     {isMobileMenuOpen && (
       <div className="lg:hidden bg-[#111111]/95 border border-[#2A2A2A] rounded-3xl mt-4 p-6 text-left shadow-2xl backdrop-blur-md animate-in slide-in-from-top-4 fade-in duration-300">
         <ul className="flex flex-col gap-6">
-          <li><a href="/our-services" className="text-white text-lg font-medium block hover:text-[var(--brand-accent)] transition-colors">Services</a></li>
-          <li><a href="/projects" className="text-white text-lg font-medium block hover:text-[var(--brand-accent)] transition-colors">Work</a></li>
-          <li><a href="/about-us" className="text-white text-lg font-medium block hover:text-[var(--brand-accent)] transition-colors">About Us</a></li>
-          <li><a href="/blog" className="text-white text-lg font-medium block hover:text-[var(--brand-accent)] transition-colors">Blog</a></li>
+          <li><a href="/our-services" onClick={() => setIsMobileMenuOpen(false)} className="text-white text-lg font-medium block hover:text-[var(--brand-accent)] transition-colors">Services</a></li>
+          <li><a href="/projects" onClick={() => setIsMobileMenuOpen(false)} className="text-white text-lg font-medium block hover:text-[var(--brand-accent)] transition-colors">Work</a></li>
+          <li><a href="/about-us" onClick={() => setIsMobileMenuOpen(false)} className="text-white text-lg font-medium block hover:text-[var(--brand-accent)] transition-colors">About Us</a></li>
+          <li><a href="/blog" onClick={() => setIsMobileMenuOpen(false)} className="text-white text-lg font-medium block hover:text-[var(--brand-accent)] transition-colors">Blog</a></li>
         </ul>
         <div className="mt-8">
-          <a className="block text-center bg-[#9AFD0D] text-black font-bold text-[16px] px-[28px] py-[14px] rounded-full hover:bg-white transition-colors duration-300" href="/contact-us">
-            Get Started
-          </a>
+          <button
+            type="button"
+            onClick={() => {
+              setIsMobileMenuOpen(false);
+              openBooking({ source: 'mobile_menu_get_started' });
+            }}
+            className="w-full block text-center bg-[#9AFD0D] text-black font-bold text-[16px] px-[28px] py-[14px] rounded-full hover:bg-white transition-colors duration-300 cursor-pointer"
+          >
+            Book Strategy Call
+          </button>
         </div>
       </div>
     )}

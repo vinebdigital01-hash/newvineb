@@ -1,8 +1,10 @@
 'use client';
 
 import React, { useState, useRef, useEffect } from 'react';
+import Link from 'next/link';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Target, ArrowRight, Battery, Wifi, Signal } from 'lucide-react';
+import { useBookingModal } from '@/components/BookingModalContext';
 
 type Tab = 'Strategize' | 'Build' | 'Scale';
 
@@ -11,22 +13,23 @@ const tabs: Tab[] = ['Strategize', 'Build', 'Scale'];
 const tabContent = {
   Strategize: {
     headline: 'Audit, architect, and align.',
-    copy: 'We tear down your current funnels, analyze your market positioning, and map out a high-converting web architecture and ad strategy before a single line of code is written.',
-    cta: 'Learn more',
+    copy: 'We tear down your current funnels, analyze your NCR market positioning, and map out a high-converting web architecture and ad strategy before a single line of code is written.',
+    cta: 'Book Strategy Audit',
   },
   Build: {
     headline: 'Engineered for speed and sales.',
-    copy: 'Our developers and designers build blazing-fast landing pages, complex bespoke CRMs, and highly-optimized Shopify storefronts. We write clean code that converts.',
-    cta: 'Learn more',
+    copy: 'Our developers and designers build blazing-fast Next.js websites, bespoke CRMs, and conversion-focused Shopify storefronts. Clean custom code built to rank and convert.',
+    cta: 'Explore Engineering Services',
   },
   Scale: {
     headline: 'Turn on the traffic engine.',
-    copy: 'With the foundation built, we unleash targeted Meta Ads, Google Ads, and local SEO campaigns. We optimize Amazon listings and scale dropshipping funnels to the moon.',
-    cta: 'Learn more',
-  }
+    copy: 'With the foundation built, we launch targeted Meta Ads, Google Search, and Google Maps Local SEO across Ghaziabad, Noida, Gurugram, and pan-India.',
+    cta: 'See Scaling Systems',
+  },
 };
 
 export default function ProvenFrameworkSection() {
+  const { openBooking } = useBookingModal();
   const [activeTab, setActiveTab] = useState<Tab>('Strategize');
   const [inView, setInView] = useState(false);
   const [bounceKey, setBounceKey] = useState(0);
@@ -146,7 +149,7 @@ export default function ProvenFrameworkSection() {
         @keyframes flash { 0% { opacity: .95; } 100% { opacity: 0; } }
       `}} />
 
-      <div className="container mx-auto px-[16px] 2xl:px-0 max-w-7xl">
+      <div className="container mx-auto px-6 sm:px-8 lg:px-12 max-w-7xl">
         
         {/* Header & Tabs */}
         <div className="flex flex-col items-center mb-3 lg:mb-5 text-center">
@@ -271,7 +274,10 @@ export default function ProvenFrameworkSection() {
                         >
                           {activeTab === 'Strategize' && <AuditScreen inView={inView} isReduced={isReduced} />}
                           {activeTab === 'Build' && <PerformanceScreen />}
-                          {activeTab === 'Scale' && <LiveScreen />}
+                          {activeTab === 'Scale' && <LiveScreen onOpenDashboard={() => {
+                            const el = document.getElementById('command-center');
+                            if (el) el.scrollIntoView({ behavior: 'smooth' });
+                          }} />}
                         </motion.div>
                       </AnimatePresence>
                     </div>
@@ -284,28 +290,39 @@ export default function ProvenFrameworkSection() {
           </div>
 
           {/* Right Column: Copy */}
-          <div className="flex-1 flex flex-col justify-center pl-4 lg:pl-8">
+          <div className="flex-1 flex flex-col justify-center min-h-[210px] px-2 sm:px-4 lg:px-0 lg:pl-8 text-center lg:text-left pb-6 lg:pb-0">
             <AnimatePresence mode="wait">
               <motion.div
                 key={activeTab}
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, position: 'absolute' }}
-                transition={{ duration: 0.45, ease: 'easeOut' }}
+                exit={{ opacity: 0, y: -8 }}
+                transition={{ duration: 0.3, ease: 'easeOut' }}
               >
-                <h3 className="text-[36px] font-bold text-[#0b0b0d] mb-[16px] tracking-[-0.02em] font-tight">
+                <h3 className="text-[28px] sm:text-[32px] lg:text-[36px] font-bold text-[#0b0b0d] mb-[12px] lg:mb-[16px] tracking-[-0.02em] font-tight">
                   {tabContent[activeTab].headline}
                 </h3>
-                <p className="text-[17px] text-[#6b6d74] leading-[1.7] mb-[28px] max-w-[460px]">
+                <p className="text-[15px] sm:text-[17px] text-[#6b6d74] leading-[1.7] mb-[24px] lg:mb-[28px] max-w-[460px] mx-auto lg:mx-0">
                   {tabContent[activeTab].copy}
                 </p>
-                <a 
-                  href="#" 
-                  className="inline-flex items-center text-[#0b0b0d] font-semibold text-[15px] group outline-none focus-visible:ring-2 focus-visible:ring-[#0b0b0d] rounded-sm"
-                >
-                  {tabContent[activeTab].cta}
-                  <ArrowRight className="w-4 h-4 ml-[7px] transform transition-transform group-hover:translate-x-[3px]" />
-                </a>
+                {activeTab === 'Strategize' ? (
+                  <button
+                    type="button"
+                    onClick={() => openBooking({ service: 'Full-Stack Strategy & Audit', source: 'framework_strategize' })}
+                    className="inline-flex items-center justify-center lg:justify-start text-[#0b0b0d] font-semibold text-[15px] group outline-none focus-visible:ring-2 focus-visible:ring-[#0b0b0d] rounded-sm cursor-pointer"
+                  >
+                    {tabContent[activeTab].cta}
+                    <ArrowRight className="w-4 h-4 ml-[7px] transform transition-transform group-hover:translate-x-[3px]" />
+                  </button>
+                ) : (
+                  <Link
+                    href="/our-services"
+                    className="inline-flex items-center justify-center lg:justify-start text-[#0b0b0d] font-semibold text-[15px] group outline-none focus-visible:ring-2 focus-visible:ring-[#0b0b0d] rounded-sm"
+                  >
+                    {tabContent[activeTab].cta}
+                    <ArrowRight className="w-4 h-4 ml-[7px] transform transition-transform group-hover:translate-x-[3px]" />
+                  </Link>
+                )}
               </motion.div>
             </AnimatePresence>
           </div>
@@ -328,7 +345,7 @@ function AuditScreen({ inView, isReduced }: { inView: boolean, isReduced: boolea
   return (
     <>
       <div className="flex flex-col gap-[2px] mb-4">
-        <span className="text-[10.5px] text-[#8b8c92] font-semibold tracking-[0.02em]">VINE / AUDIT · SOLSTICE SKINCARE</span>
+        <span className="text-[10.5px] text-[#8b8c92] font-semibold tracking-[0.02em]">VINE B / AUDIT · DELHI NCR</span>
         <span className="text-[16px] text-[#f2f2f3] font-bold tracking-[-0.01em]">Discovery workspace</span>
       </div>
 
@@ -403,11 +420,11 @@ function PerformanceScreen() {
   );
 }
 
-function LiveScreen() {
+function LiveScreen({ onOpenDashboard }: { onOpenDashboard: () => void }) {
   return (
     <>
       <div className="flex flex-col gap-[2px] mb-4">
-        <span className="text-[10.5px] text-[#8b8c92] font-semibold tracking-[0.02em]">VINE / CAMPAIGNS</span>
+        <span className="text-[10.5px] text-[#8b8c92] font-semibold tracking-[0.02em]">VINE B / CAMPAIGNS</span>
         <span className="text-[16px] text-[#f2f2f3] font-bold tracking-[-0.01em]">Live performance</span>
       </div>
 
@@ -422,8 +439,12 @@ function LiveScreen() {
         </div>
         <h5 className="text-[15.5px] font-bold text-white tracking-[-0.01em] mb-[6px]">ROAS is up 3.4x this week</h5>
         <p className="text-[11.5px] text-[#a7b3ad] leading-[1.4] mb-[12px]">Ad spend efficiency has improved since the new landing page deployment.</p>
-        <button className="inline-flex items-center gap-[6px] bg-[#1fae63] text-[#04150b] text-[12px] font-bold px-[14px] py-[9px] rounded-[10px]">
-          View analytics
+        <button
+          type="button"
+          onClick={onOpenDashboard}
+          className="inline-flex items-center gap-[6px] bg-[#1fae63] text-[#04150b] text-[12px] font-bold px-[14px] py-[9px] rounded-[10px] cursor-pointer hover:brightness-110 transition"
+        >
+          View command center
           <ArrowRight className="w-3 h-3" />
         </button>
       </div>
@@ -432,7 +453,7 @@ function LiveScreen() {
         <div className="flex-1 bg-[#141417] border border-[#1f1f23] rounded-[14px] p-[11px_12px]">
           <div className="text-[9.5px] text-[#8b8c92] font-semibold mb-[5px]">Ad spend</div>
           <div className="flex items-center justify-between">
-            <span className="text-[14px] font-bold text-white">$12,480</span>
+            <span className="text-[14px] font-bold text-white">₹1,24,800</span>
             <span className="text-[10px] text-[#1fae63] font-bold">↑18%</span>
           </div>
           <svg className="mt-[6px] w-full" height="20" viewBox="0 0 100 20" preserveAspectRatio="none">

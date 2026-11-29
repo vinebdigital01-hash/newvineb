@@ -289,8 +289,8 @@ export function InteractiveParticles({
     const camera = new THREE.PerspectiveCamera(50, view.width / view.height, 1, 10000);
     camera.position.z = 300;
 
-    const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
+    const renderer = new THREE.WebGLRenderer({ canvas, antialias: false, alpha: true, powerPreference: "high-performance" });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, window.innerWidth < 768 ? 1.1 : 1.35));
     renderer.setSize(view.width, view.height);
     renderer.setClearColor(0x000000, 0);
 
@@ -334,8 +334,9 @@ export function InteractiveParticles({
 
       const image = texture.image as HTMLImageElement;
 
+      const effectiveMaxDim = window.innerWidth < 768 ? Math.min(maxDimension, 180) : Math.min(maxDimension, 240);
       const longest = Math.max(image.width, image.height);
-      const scaleDown = longest > maxDimension ? maxDimension / longest : 1;
+      const scaleDown = longest > effectiveMaxDim ? effectiveMaxDim / longest : 1;
       imgWidth = Math.max(1, Math.round(image.width * scaleDown));
       imgHeight = Math.max(1, Math.round(image.height * scaleDown));
       const numPoints = imgWidth * imgHeight;

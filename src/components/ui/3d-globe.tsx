@@ -171,14 +171,14 @@ function RotatingGlobe({ config, markers, onMarkerClick, onMarkerHover }: Rotati
   useMemo(() => {
     if (earthTexture) {
       earthTexture.colorSpace = THREE.SRGBColorSpace;
-      earthTexture.anisotropy = 16;
+      earthTexture.anisotropy = 2;
     }
     if (bumpTexture) {
-      bumpTexture.anisotropy = 8;
+      bumpTexture.anisotropy = 2;
     }
   }, [earthTexture, bumpTexture]);
 
-  const geometry = useMemo(() => new THREE.SphereGeometry(config.radius, 48, 48), [config.radius]);
+  const geometry = useMemo(() => new THREE.SphereGeometry(config.radius, 32, 32), [config.radius]);
 
   return (
     <group ref={groupRef}>
@@ -275,10 +275,13 @@ interface SceneProps {
 
 function Scene({ markers, config, onMarkerClick, onMarkerHover }: SceneProps) {
   const { camera } = useThree();
+  const [canRotate, setCanRotate] = useState(true);
 
   React.useEffect(() => {
     camera.position.set(0, 0, config.radius * 3.5);
     camera.lookAt(0, 0, 0);
+    // Avoid capturing single-finger vertical page scroll on touch-only mobile/tablet screens
+    setCanRotate(window.matchMedia("(hover: hover) and (pointer: fine)").matches);
   }, [camera, config.radius]);
 
   return (
@@ -315,6 +318,7 @@ function Scene({ markers, config, onMarkerClick, onMarkerHover }: SceneProps) {
         makeDefault
         enablePan={config.enablePan}
         enableZoom={config.enableZoom}
+        enableRotate={canRotate}
         minDistance={config.minDistance}
         maxDistance={config.maxDistance}
         rotateSpeed={0.4}
@@ -410,7 +414,7 @@ export function Globe3D({
             stencil: false,
             depth: true,
           }}
-          dpr={[1, 1.5]}
+          dpr={[1, 1.25]}
           frameloop={isVisible ? "always" : "never"}
           camera={{ fov: 45, near: 0.1, far: 1000, position: [0, 0, mergedConfig.radius * 3.5] }}
         >

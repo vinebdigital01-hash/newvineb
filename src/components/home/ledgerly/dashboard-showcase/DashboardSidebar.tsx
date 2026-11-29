@@ -1,5 +1,5 @@
 "use client";
-import React, { useRef, useState, useEffect } from "react";
+import React, { useState } from "react";
 import { cn } from "@/lib/utils";
 import { 
   LayoutDashboard, 
@@ -9,9 +9,9 @@ import {
   Filter, 
   FileText, 
   Users,
-  Star,
-  X
+  Calendar
 } from "lucide-react";
+import { useBookingModal } from "@/components/BookingModalContext";
 
 interface SidebarProps {
   activeTab: string;
@@ -32,17 +32,22 @@ const clientPortalItems = [
 ];
 
 export function DashboardSidebar({ activeTab, setActiveTab }: SidebarProps) {
-  const [showPromoModal, setShowPromoModal] = useState(false);
+  const { openBooking } = useBookingModal();
 
   return (
     <>
-      <div className="w-[260px] h-full bg-[#111114] text-[#86868B] flex flex-col border-r border-white/[0.04]">
-        {/* Logo Area */}
-        <div className="px-6 py-8 flex items-center gap-3">
+      <div className="w-[240px] lg:w-[260px] h-full bg-[#111114] text-[#86868B] flex flex-col border-r border-white/[0.04]">
+        {/* macOS Traffic Lights + Brand Area */}
+        <div className="px-5 pt-4 pb-2 flex items-center gap-2">
+          <span className="w-2.5 h-2.5 rounded-full bg-[#FF5F57]" />
+          <span className="w-2.5 h-2.5 rounded-full bg-[#FEBC2E]" />
+          <span className="w-2.5 h-2.5 rounded-full bg-[#28C840]" />
+        </div>
+        <div className="px-5 py-4 flex items-center gap-3">
           <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-blue-500 to-indigo-600 flex items-center justify-center shadow-lg shadow-blue-500/20">
             <div className="w-3 h-3 bg-white rounded-[2px]" />
           </div>
-          <span className="text-white font-semibold tracking-tight text-lg">VinebDigital</span>
+          <span className="text-white font-semibold tracking-tight text-base lg:text-lg">Vine B Digital</span>
         </div>
 
         {/* Navigation */}
@@ -94,44 +99,19 @@ export function DashboardSidebar({ activeTab, setActiveTab }: SidebarProps) {
 
         {/* Promo Card */}
         <div className="p-4 mt-auto">
-          <div 
-            onClick={() => setShowPromoModal(true)}
-            className="w-full bg-white/[0.02] border border-white/[0.05] rounded-xl p-4 cursor-pointer hover:bg-white/[0.04] transition-all duration-200 group relative overflow-hidden"
+          <button
+            type="button"
+            onClick={() => openBooking({ source: 'dashboard_sidebar_audit' })}
+            className="w-full text-left bg-white/[0.02] border border-white/[0.08] rounded-xl p-4 cursor-pointer hover:bg-white/[0.06] hover:border-[#9AFD0D]/40 transition-all duration-200 group relative overflow-hidden"
           >
-            <div className="absolute top-0 right-0 w-24 h-24 bg-blue-500/10 rounded-full blur-xl -translate-y-1/2 translate-x-1/2 group-hover:bg-blue-500/20 transition-all" />
-            <div className="w-8 h-8 rounded-full bg-blue-500/20 text-blue-400 flex items-center justify-center mb-3">
-              <Star className="w-4 h-4" />
+            <div className="w-8 h-8 rounded-lg bg-[#9AFD0D]/15 text-[#9AFD0D] flex items-center justify-center mb-3">
+              <Calendar className="w-4 h-4" />
             </div>
-            <h4 className="text-white text-sm font-semibold mb-1">Upgrade to PRO</h4>
-            <p className="text-xs text-[#86868B]">Get access to all features</p>
-          </div>
+            <h4 className="text-white text-sm font-semibold mb-1">Book 45-Min Audit</h4>
+            <p className="text-xs text-[#86868B]">Get your live growth roadmap</p>
+          </button>
         </div>
       </div>
-
-      {/* Promo Modal */}
-      {showPromoModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/40 backdrop-blur-md">
-          <div className="bg-[#1D1D1F] border border-white/10 rounded-2xl w-full max-w-md p-6 relative shadow-2xl animate-in zoom-in-95 duration-200">
-            <button 
-              onClick={() => setShowPromoModal(false)}
-              className="absolute top-4 right-4 p-1.5 text-slate-400 hover:text-white rounded-full hover:bg-white/10 transition-colors"
-            >
-              <X className="w-5 h-5" />
-            </button>
-            <div className="w-12 h-12 rounded-full bg-blue-500/20 text-blue-400 flex items-center justify-center mb-4">
-              <Star className="w-6 h-6" />
-            </div>
-            <h2 className="text-2xl font-bold text-white mb-2">Upgrade to Pro</h2>
-            <p className="text-slate-400 text-sm mb-6">Unlock advanced analytics, white-label reporting, and unlimited team members.</p>
-            <button 
-              onClick={() => setShowPromoModal(false)}
-              className="w-full bg-blue-500 hover:bg-blue-400 text-white font-medium py-2.5 rounded-xl transition-colors"
-            >
-              Close
-            </button>
-          </div>
-        </div>
-      )}
     </>
   );
 }

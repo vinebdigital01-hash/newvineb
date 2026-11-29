@@ -1,4 +1,8 @@
-import React, { useRef, useState, useCallback, useEffect } from 'react';
+import React, { useRef, useState, useCallback, useEffect, forwardRef, useImperativeHandle } from 'react';
+
+export interface OptionWheelHandle {
+  setValue: (val: number, snap?: boolean) => void;
+}
 
 interface OptionWheelProps {
   items: string[];
@@ -25,7 +29,7 @@ interface OptionWheelProps {
   className?: string;
 }
 
-const OptionWheel: React.FC<OptionWheelProps> = ({
+const OptionWheel = forwardRef<OptionWheelHandle, OptionWheelProps>(({
   items,
   defaultSelected = 0,
   externalValue,
@@ -38,7 +42,7 @@ const OptionWheel: React.FC<OptionWheelProps> = ({
   spacing = 1.4,
   curve = 1,
   tilt = 6,
-  blur = 2,
+  blur = 0,
   fade = 0.25,
   minOpacity = 0.05,
   smoothing = 200,
@@ -48,14 +52,32 @@ const OptionWheel: React.FC<OptionWheelProps> = ({
   soundUrl = '',
   soundVolume = 0.5,
   className = ''
-}) => {
+}, ref) => {
   const rootRef = useRef<HTMLDivElement>(null);
   const itemRefs = useRef<(HTMLDivElement | null)[]>([]);
   const posRef = useRef(defaultSelected);
   const targetRef = useRef(defaultSelected);
   const rafRef = useRef<number | null>(null);
   const lastRef = useRef(0);
-  const cfgRef = useRef<any>({});
+  const remPx = typeof window !== 'undefined' ? parseFloat(getComputedStyle(document.documentElement).fontSize) || 16 : 16;
+
+  const cfgRef = useRef<any>({
+    count: items.length,
+    items,
+    rowH: Math.max(fontSize * spacing * remPx, 1),
+    curve,
+    tilt,
+    blur,
+    fade,
+    minOpacity,
+    side,
+    loop,
+    smoothing,
+    draggable,
+    soundUrl,
+    soundVolume,
+    disableScroll
+  });
   const onChangeRef = useRef(onChange);
   const selectedRef = useRef(defaultSelected);
   const wheelTimerRef = useRef<NodeJS.Timeout | null>(null);
@@ -67,9 +89,7 @@ const OptionWheel: React.FC<OptionWheelProps> = ({
   const [selectedIndex, setSelectedIndex] = useState(defaultSelected);
   const [isDragging, setIsDragging] = useState(false);
 
-  const remPx = typeof window !== 'undefined' ? parseFloat(getComputedStyle(document.documentElement).fontSize) || 16 : 16;
-
-  // Fix: Update refs inside an effect or safely.
+  // Keep refs synced with latest props
   useEffect(() => {
     onChangeRef.current = onChange;
     cfgRef.current = {
@@ -177,6 +197,7 @@ const OptionWheel: React.FC<OptionWheelProps> = ({
   const applyTarget = useCallback(
     (value: number, snap: boolean) => {
       const cfg = cfgRef.current;
+      if (!cfg || !cfg.items || !cfg.count || !Number.isFinite(value)) return;
       let v = value;
       if (!cfg.loop) v = Math.min(Math.max(v, 0), Math.max(cfg.count - 1, 0));
       if (snap) v = Math.round(v);
@@ -200,9 +221,16 @@ const OptionWheel: React.FC<OptionWheelProps> = ({
     }
   }, [externalValue, applyTarget]);
 
+  // Zero-rerender imperative API for ScrollTrigger scrub updates
+  useImperativeHandle(ref, () => ({
+    setValue: (val: number, snap = false) => {
+      applyTarget(val, snap);
+    }
+  }), [applyTarget]);
+
   useEffect(() => {
     const el = rootRef.current;
-    if (!el || cfgRef.current.disableScroll) return;
+    if (!el || disableScroll) return;
     
     const onWheel = (e: WheelEvent) => {
       e.preventDefault();
@@ -325,6 +353,8 @@ const OptionWheel: React.FC<OptionWheelProps> = ({
       ))}
     </div>
   );
-};
+});
+
+OptionWheel.displayName = 'OptionWheel';
 
 export default OptionWheel;

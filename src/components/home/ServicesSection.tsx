@@ -11,107 +11,127 @@ const CircularGallery = dynamic(() => import("@/components/ui/circular-gallery")
   ssr: false, // OGL WebGL requires browser APIs
 });
 
+const SERVICE_GALLERY_ITEMS = [
+  { image: "/bento_web_experience_1784821364703.jpg", text: "Web Development", link: "/our-services" },
+  { image: "/bento_product_design_1784821374070.jpg", text: "UI / UX & SaaS", link: "/our-services" },
+  { image: "/bento_commerce_1784821385431.jpg", text: "E-Commerce", link: "/our-services" },
+  { image: "/images/hero/hero-11.webp", text: "Mobile Apps", link: "/projects" },
+  { image: "/images/hero/brand-identity-hero.webp", text: "Brand Identity", link: "/projects" },
+  { image: "/images/hero/hero-4.webp", text: "Growth & Ads", link: "/our-services" },
+];
+
 export default function ServicesSection() {
   useGSAP(() => {
-    gsap.fromTo("#image-palced", 
-      { width: 0 },
-      {
-        width: () => window.innerWidth >= 1024 ? 130 : 100,
-        ease: 'power1.inOut',
-        scrollTrigger: {
-          trigger: ".video-images-section",
-          start: 'top top',
-          end: 'bottom top',
-          scrub: true,
-          invalidateOnRefresh: true,
+    const mm = gsap.matchMedia();
+
+    const expandSlot = (start: string, end: string, targetWidth: number) => {
+      const tween = gsap.fromTo(
+        "#image-palced",
+        { width: 0 },
+        {
+          width: targetWidth,
+          ease: "power1.inOut",
+          scrollTrigger: {
+            trigger: ".video-images-section",
+            start,
+            end,
+            scrub: 0.25,
+            invalidateOnRefresh: true,
+          },
         }
-      }
-    );
+      );
+      return () => tween.kill();
+    };
+
+    mm.add("(min-width: 1024px)", () => expandSlot("top top", "bottom top", 130));
+    mm.add("(min-width: 640px) and (max-width: 1023px)", () => expandSlot("top 52%", "bottom 18%", 104));
+    mm.add("(max-width: 639px)", () => expandSlot("top 52%", "bottom 18%", 76));
+
+    return () => mm.revert();
   });
 
   return (
     <>
-      <section className="services-section relative w-full pt-[80px] lg:pt-0">
-        <div className="container mx-auto px-[16px] 2xl:px-0">
-          <div className="grid grid-cols-1 lg:grid-cols-12">
-            <div className="lg:col-span-7">
-              <div className="vineb-heading">
-                <div className="block-top">
-                  <div className="block-title">
-                    <span className="bg-[#6060603D] text-white text-[16px] font-medium leading-[24px] rounded-[40px] px-[16px] py-[8px]">
-                      <span className="w-[12px] h-[12px] bg-[#9AFD0D] rounded-full mr-[12px] inline-flex"></span>
-                      Services
-                    </span>
-                  </div>
-                </div>
-                <div className="main-heading mt-[12px]">
-                  <h2 className="main-title text-white text-[32px] md:text-[48px] lg:text-[56px] leading-[1.13] lg:leading-[64px]  font-semibold tracking-tight">
-                    <span>We help </span>
-                    <span
-                      id="image-palced"
-                      className="w-0 inline-block align-middle relative h-[40px] lg:h-[56px] transition-none"
-                    ></span>
-                    <span> you design</span>
-                    <br />
-                    <span>
-                      and build better digital products. All in ONE place!
-                    </span>
-                  </h2>
-                </div>
-              </div>
-            </div>
-            <div className="lg:col-span-5">
-              <div className="services-descriptions lg:pl-[32px]">
-                <div className="text-[16px] leading-[24px] mt-[12px] lg:mt-[24px]">
-                  <p className="text-[#B5B5B5] text-[18px] lg:text-[20px] lg:leading-[32px] font-normal">
-                    You need a partner who gets your business and covers
-                    everything. From branding to UI/UX design and web
-                    development, you can rely on us for everything.
-                  </p>
-                </div>
-                <div className="btn-wrapper mt-[48px] text-white">
-                  <a
-                    className="solid-buttons button-slide transition-all duration-300 ease-in-out max-sm:!py-[10px]"
-                    href="/our-services"
-                  >
-                    <div className="button-text-wrapper">
-                      <span className="button-text">See All Services</span>
-                      <span
-                        className="button-text button-text-hover"
-                        aria-hidden="true"
-                      >
-                        See All Services
+      <section className="services-section relative w-full pt-[40px] lg:pt-0 overflow-x-clip">
+        <div className="services-pin-stage">
+          <div className="container mx-auto px-6 sm:px-8 lg:px-12">
+            <div className="grid grid-cols-1 lg:grid-cols-12">
+              <div className="lg:col-span-7">
+                <div className="vineb-heading">
+                  <div className="block-top">
+                    <div className="block-title">
+                      <span className="bg-[#6060603D] text-white text-[13px] sm:text-[16px] font-medium leading-[24px] rounded-[40px] px-[14px] sm:px-[16px] py-[6px] sm:py-[8px]">
+                        <span className="w-[10px] h-[10px] sm:w-[12px] sm:h-[12px] bg-[#9AFD0D] rounded-full mr-[8px] sm:mr-[12px] inline-flex"></span>
+                        Services
                       </span>
                     </div>
-                  </a>
+                  </div>
+                  <div className="main-heading mt-[10px] lg:mt-[12px]">
+                    <h2 className="main-title text-white text-[26px] sm:text-[36px] md:text-[48px] lg:text-[56px] leading-[1.13] lg:leading-[64px] font-semibold tracking-tight">
+                      <span className="whitespace-nowrap">
+                        <span>We help </span>
+                        <span
+                          id="image-palced"
+                          className="w-0 inline-block align-middle relative h-[32px] sm:h-[42px] lg:h-[56px] transition-none"
+                        ></span>
+                        <span> you</span>
+                      </span>
+                      <span> design</span>
+                      <br />
+                      <span>
+                        and build better digital products. All in ONE place!
+                      </span>
+                    </h2>
+                  </div>
+                </div>
+              </div>
+              <div className="lg:col-span-5">
+                <div className="services-descriptions lg:pl-[32px]">
+                  <div className="text-[14px] sm:text-[16px] leading-[22px] sm:leading-[24px] mt-[8px] lg:mt-[24px]">
+                    <p className="text-[#B5B5B5] text-[14px] sm:text-[18px] lg:text-[20px] lg:leading-[32px] font-normal">
+                      You need a partner who gets your business and covers
+                      everything. From branding to UI/UX design and web
+                      development, you can rely on us for everything.
+                    </p>
+                  </div>
+                  <div className="btn-wrapper mt-[16px] lg:mt-[48px] text-white">
+                    <a
+                      className="solid-buttons button-slide transition-all duration-300 ease-in-out max-sm:!py-[10px]"
+                      href="/our-services"
+                    >
+                      <div className="button-text-wrapper">
+                        <span className="button-text">See All Services</span>
+                        <span
+                          className="button-text button-text-hover"
+                          aria-hidden="true"
+                        >
+                          See All Services
+                        </span>
+                      </div>
+                    </a>
+                  </div>
                 </div>
               </div>
             </div>
           </div>
-        </div>
-        <div className="text-white relative">
-          <div className="w-full mx-auto pl-[16px] lg:pl-0">
-            <div className="grid grid-cols-12 mt-[32px] md:mt-[40px] lg:mt-[80px]">
-              <div className="col-span-12">
-                <div className="pb-[80px]">
-                  <div className="container mx-auto px-[16px] 2xl:px-0">
-                    <div
-                      className="service-splide-container w-full h-[600px] md:h-[700px] rounded-[40px] overflow-hidden"
-                      style={{
-                        position: "relative",
-                        zIndex: "1",
-                      }}
-                    >
-                      <CircularGallery 
-                        bend={3}
-                        textColor="#ffffff"
-                        borderRadius={0.05}
-                        scrollEase={0.08}
-                      />
-                    </div>
-                  </div>
-                </div>
-              </div>
+
+          {/* Full-bleed Circular Gallery — clean borderless edge-to-edge circular arc */}
+          <div className="text-white relative w-full mt-[12px] sm:mt-[24px] md:mt-[36px] lg:mt-[48px] pb-[12px] md:pb-[48px]">
+            <div
+              className="service-splide-container w-full h-[350px] sm:h-[420px] md:h-[500px] lg:h-[68vh] lg:min-h-[540px] lg:max-h-[680px]"
+              style={{
+                position: "relative",
+                zIndex: "1",
+              }}
+            >
+              <CircularGallery
+                items={SERVICE_GALLERY_ITEMS}
+                bend={3}
+                textColor="#ffffff"
+                borderRadius={0.06}
+                font="600 28px Inter, sans-serif"
+                scrollEase={0.08}
+              />
             </div>
           </div>
         </div>

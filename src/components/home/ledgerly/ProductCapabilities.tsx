@@ -1,110 +1,242 @@
 'use client';
 
-import React, { useRef } from 'react';
+import React, { useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useGSAP } from '@gsap/react';
-import { Code, ShoppingCart, TrendingUp } from 'lucide-react';
+import { ViewportVideo } from '@/components/ui/ViewportVideo';
+import { cn } from '@/lib/utils';
 
 if (typeof window !== 'undefined') {
   gsap.registerPlugin(ScrollTrigger);
 }
 
-const capabilities = [
+interface Discipline {
+  num: string;
+  navLabel: string;
+  title: string;
+  description: string;
+  specs: { label: string; value: string }[];
+}
+
+const disciplines: Discipline[] = [
   {
-    title: 'High-Performance Web Dev',
-    description: 'Custom landing pages, bespoke CRMs, high-converting sales funnels, and scalable web apps built on modern tech stacks like Next.js.',
-    icon: Code,
+    num: '01',
+    navLabel: 'Web Architecture',
+    title: 'Engineered for sub-second speed.',
+    description:
+      'Bespoke Next.js storefronts, custom internal CRMs, and conversion-focused web platforms built cleanly from first principles — never stitched together from bloated templates.',
+    specs: [
+      { label: 'Core Stack', value: 'Next.js & Edge SSR' },
+      { label: 'First Paint', value: '< 0.8s' },
+      { label: 'Codebase', value: '100% Custom' },
+    ],
   },
   {
-    title: 'Elite E-Commerce',
-    description: 'Headless Shopify setups, dropshipping infrastructure, and custom storefronts designed with one singular goal: maximizing your AOV.',
-    icon: ShoppingCart,
+    num: '02',
+    navLabel: 'Headless Commerce',
+    title: 'Storefronts built to lift AOV.',
+    description:
+      'Custom Shopify Plus checkouts, bundles, and merchandising flows engineered around buyer intent so every paid click converts at higher margin.',
+    specs: [
+      { label: 'Platform', value: 'Headless Shopify' },
+      { label: 'Checkout Flow', value: 'One-Tap Native' },
+      { label: 'Focus', value: 'AOV & Retention' },
+    ],
   },
   {
-    title: 'Omnichannel Growth',
-    description: 'Scalable Meta Ads, Google Ads, Amazon Seller optimization, and Google Maps local SEO to turn your new platform into a revenue engine.',
-    icon: TrendingUp,
+    num: '03',
+    navLabel: 'Paid Acquisition',
+    title: 'Predictable customer acquisition.',
+    description:
+      'Full-funnel Meta and Google Search systems paired with tight attribution and local search dominance — turning your platform into a measurable growth engine.',
+    specs: [
+      { label: 'Channels', value: 'Meta, Search & Maps' },
+      { label: 'Attribution', value: 'Revenue-Backed' },
+      { label: 'Cadence', value: 'Weekly Creative Testing' },
+    ],
   },
 ];
 
 export default function ProductCapabilities() {
-  const containerRef = useRef<HTMLDivElement>(null);
-  const cardsRef = useRef<(HTMLDivElement | null)[]>([]);
+  const sectionRef = useRef<HTMLElement>(null);
+  const itemsRef = useRef<(HTMLDivElement | null)[]>([]);
+  const stRef = useRef<ScrollTrigger | null>(null);
+  const [activeIndex, setActiveIndex] = useState(0);
+  const activeIndexRef = useRef(0);
 
-  useGSAP(() => {
-    cardsRef.current.forEach((card, index) => {
-      if (card) {
-        gsap.fromTo(card, 
-          { y: 100, opacity: 0 },
-          {
-            y: 0,
-            opacity: 1,
-            duration: 0.8,
-            ease: 'power3.out',
-            force3D: true, // Hardware acceleration
-            scrollTrigger: {
-              trigger: card,
-              start: 'top 85%',
-              toggleActions: 'play none none reverse',
-            }
-          }
-        );
-      }
-    });
-  }, { scope: containerRef });
+  useGSAP(
+    () => {
+      if (!sectionRef.current) return;
+
+      const mm = gsap.matchMedia();
+
+      const setupPinnedShowcase = (endDistance: string) => {
+        const items = itemsRef.current.filter((el): el is HTMLDivElement => el !== null);
+        if (items.length < 3) return;
+
+        gsap.set(items[0], { autoAlpha: 1, y: 0 });
+        gsap.set([items[1], items[2]], { autoAlpha: 0, y: 36 });
+
+        const tl = gsap.timeline({
+          scrollTrigger: {
+            trigger: sectionRef.current,
+            pin: true,
+            scrub: 0.35,
+            start: 'top top',
+            end: endDistance,
+            anticipatePin: 1,
+            fastScrollEnd: true,
+            invalidateOnRefresh: true,
+            onUpdate: (self) => {
+              stRef.current = self;
+              const p = self.progress;
+              const nextIdx = p < 0.34 ? 0 : p < 0.68 ? 1 : 2;
+              if (nextIdx !== activeIndexRef.current) {
+                activeIndexRef.current = nextIdx;
+                setActiveIndex(nextIdx);
+              }
+            },
+          },
+        });
+
+        tl.to({}, { duration: 0.45 })
+          .to(items[0], { autoAlpha: 0, y: -28, duration: 0.45, ease: 'power2.inOut', force3D: true })
+          .to(items[1], { autoAlpha: 1, y: 0, duration: 0.45, ease: 'power2.out', force3D: true }, '<0.12')
+          .to({}, { duration: 0.55 })
+          .to(items[1], { autoAlpha: 0, y: -28, duration: 0.45, ease: 'power2.inOut', force3D: true })
+          .to(items[2], { autoAlpha: 1, y: 0, duration: 0.45, ease: 'power2.out', force3D: true }, '<0.12')
+          .to({}, { duration: 0.5 });
+
+        return () => tl.kill();
+      };
+
+      mm.add('(min-width: 1024px)', () => setupPinnedShowcase('+=1800'));
+      mm.add('(max-width: 1023px)', () => setupPinnedShowcase('+=1050'));
+
+      return () => mm.revert();
+    },
+    { scope: sectionRef }
+  );
+
+  const jumpToDiscipline = (idx: number) => {
+    setActiveIndex(idx);
+    activeIndexRef.current = idx;
+    const st = stRef.current;
+    if (!st) return;
+    const targets = [0.05, 0.5, 0.95];
+    window.scrollTo({ top: st.start + (st.end - st.start) * targets[idx], behavior: 'smooth' });
+  };
 
   return (
-    <section className="relative py-32 bg-black" ref={containerRef}>
-      <div className="absolute inset-0 pointer-events-none z-0">
-        <div className="sticky top-0 w-full h-screen overflow-hidden">
-          <video 
-            autoPlay 
-            loop 
-            muted 
-            playsInline
-            className="absolute inset-0 w-full h-full object-cover object-[80%_center] -scale-x-100"
-          >
-            <source src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260622_204221_5339e40b-e73d-4ab0-9c65-79c18c66fd50.mp4" type="video/mp4" />
-          </video>
-          {/* Lighter gradient overlay to ensure text readability but keep video visible */}
-          <div className="absolute inset-0 bg-gradient-to-b from-black/40 via-transparent to-black/60 pointer-events-none" />
-        </div>
+    <section
+      ref={sectionRef}
+      className="relative bg-[#090A0D] overflow-x-clip min-h-[100dvh] flex flex-col justify-end lg:justify-center pt-28 pb-[92px] md:pb-12 lg:py-0"
+    >
+      {/* Background Video — source skylight & fish live at ~76% X before -scale-x-100 mirror */}
+      <div className="absolute inset-0 pointer-events-none z-0 overflow-hidden">
+        <ViewportVideo
+          autoPlay
+          loop
+          muted
+          playsInline
+          className="w-full h-full object-cover object-[76%_8%] lg:object-[78%_center] -scale-x-100"
+        >
+          <source
+            src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260622_204221_5339e40b-e73d-4ab0-9c65-79c18c66fd50.mp4"
+            type="video/mp4"
+          />
+        </ViewportVideo>
+        {/* Bottom-heavy gradient on mobile keeps upper skylight & fish vibrant while bottom copy stays crisp */}
+        <div className="absolute inset-0 bg-gradient-to-t from-[#090A0D]/95 via-[#090A0D]/55 via-45% to-transparent lg:via-[#090A0D]/30 pointer-events-none" />
+        {/* Right-side soft dark veil solely for the specification typography legibility on desktop */}
+        <div className="hidden lg:block absolute inset-y-0 right-0 w-[62%] bg-gradient-to-l from-[#090A0D]/88 via-[#090A0D]/60 to-transparent pointer-events-none" />
       </div>
 
-      <div className="container mx-auto px-[16px] 2xl:px-0 relative z-10">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-8 relative">
-          
-          {/* Left Column (Sticky) */}
-          <div className="lg:h-screen lg:sticky lg:top-0 flex flex-col justify-center py-16">
-            <h2 className="text-[48px] lg:text-[64px] font-bold text-white tracking-tight leading-[1.1] mb-6 drop-shadow-md">
-              One agency.<br />
-              <span className="text-white/90">Complete digital dominance.</span>
+      {/* Padded Container */}
+      <div className="w-full max-w-[1360px] mx-auto px-5 sm:px-10 lg:px-14 xl:px-16 relative z-10 lg:h-[82dvh] lg:min-h-[540px] lg:max-h-[760px] flex items-end lg:items-center">
+        <div className="w-full lg:h-full grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-8 lg:gap-12 xl:gap-20 items-center">
+          {/* Left Column — Pinned Still While Scrolling; Skylight Visible Above */}
+          <div className="lg:col-span-5 lg:h-full flex flex-col justify-end lg:pb-6">
+            <h2 className="text-[26px] sm:text-[36px] lg:text-[38px] xl:text-[46px] font-semibold text-white tracking-[-0.03em] leading-[1.08] mb-2 sm:mb-3 drop-shadow-sm">
+              One team.{' '}
+              <span className="text-white/65 font-normal">Complete control.</span>
             </h2>
-            <p className="text-xl text-white/70 max-w-lg leading-relaxed">
-              We replace fragmented freelancers and slow agencies with a unified strike team. We build the architecture, create the funnels, and drive the traffic.
+            <p className="text-[13px] sm:text-[15px] text-white/75 max-w-[40ch] leading-[1.5]">
+              Instead of managing scattered freelancers, partner with one senior team owning architecture, storefront conversion, and paid scale.
             </p>
+
+            {/* Compact Single-Row Hairline Chapter Index (All Devices) */}
+            <nav aria-label="Disciplines" className="flex items-center gap-5 xl:gap-6 mt-3.5 sm:mt-6 pt-3 sm:pt-4 border-t border-white/15">
+              {disciplines.map((item, i) => {
+                const isActive = activeIndex === i;
+                return (
+                  <button
+                    key={item.num}
+                    type="button"
+                    onClick={() => jumpToDiscipline(i)}
+                    className={cn(
+                      'relative pb-1.5 text-left transition-colors duration-300 cursor-pointer text-[12px] sm:text-[13px] font-medium tracking-tight flex items-center gap-1.5 sm:gap-2 whitespace-nowrap',
+                      isActive ? 'text-white' : 'text-white/40 hover:text-white/75'
+                    )}
+                  >
+                    <span className="font-mono text-[10px] tabular-nums opacity-70">{item.num}</span>
+                    <span>{item.navLabel.split(' ')[0]}</span>
+                    <span
+                      className={cn(
+                        'absolute bottom-0 left-0 h-px bg-white transition-all duration-300',
+                        isActive ? 'w-full opacity-100' : 'w-0 opacity-0'
+                      )}
+                    />
+                  </button>
+                );
+              })}
+            </nav>
           </div>
 
-          {/* Right Column (Scrolling Stack) */}
-          <div className="flex flex-col gap-32 py-16 lg:py-32">
-            {capabilities.map((cap, index) => (
-              <div 
-                key={index}
-                ref={el => { cardsRef.current[index] = el; }}
-                className="bg-black/40 backdrop-blur-xl rounded-3xl p-10 border border-white/10 shadow-[0_8px_30px_rgba(0,0,0,0.2)] flex flex-col will-change-[transform,opacity]"
+          {/* Right Column — Pinned Single-Discipline Specification Stage */}
+          <div className="lg:col-span-7 relative h-[245px] sm:h-[295px] lg:h-[380px] xl:h-[400px] lg:pl-10 lg:border-l lg:border-white/12">
+            {disciplines.map((item, index) => (
+              <div
+                key={item.num}
+                ref={(el) => {
+                  itemsRef.current[index] = el;
+                }}
+                className="w-full flex flex-col justify-start lg:justify-center will-change-[transform,opacity] absolute inset-x-0 top-0 lg:inset-y-0 lg:left-10 lg:right-0 pt-1 lg:pt-0"
               >
-                <div className="w-16 h-16 rounded-2xl bg-white/10 flex items-center justify-center mb-8 border border-white/20">
-                  <cap.icon className="w-8 h-8 text-white" />
+                <div className="flex items-baseline gap-3 sm:gap-4 mb-2 sm:mb-4">
+                  <span className="font-mono text-[11px] sm:text-xs tracking-widest text-white/45 tabular-nums">
+                    {item.num} / 03
+                  </span>
+                  <span className="text-[11px] sm:text-xs uppercase tracking-[0.14em] text-white/50 font-medium">
+                    {item.navLabel}
+                  </span>
                 </div>
-                <h3 className="text-3xl font-bold text-white mb-4">{cap.title}</h3>
-                <p className="text-lg text-white/70 leading-relaxed">
-                  {cap.description}
+
+                <h3 className="text-[21px] sm:text-[32px] xl:text-[44px] font-semibold text-white tracking-[-0.025em] leading-[1.12] mb-2 sm:mb-4">
+                  {item.title}
+                </h3>
+
+                <p className="text-[13px] sm:text-[16px] xl:text-[18px] text-white/75 leading-[1.52] sm:leading-[1.65] max-w-[54ch]">
+                  {item.description}
                 </p>
+
+                {/* Crisp Key-Value Ledger — zero badges/icons */}
+                <div className="grid grid-cols-3 gap-3 sm:gap-8 pt-3.5 sm:pt-6 mt-3.5 sm:mt-8 border-t border-white/15">
+                  {item.specs.map((spec) => (
+                    <div key={spec.label} className="min-w-0">
+                      <div className="text-[10px] sm:text-[11px] uppercase tracking-[0.1em] text-white/45 mb-0.5 sm:mb-1 truncate">
+                        {spec.label}
+                      </div>
+                      <div className="text-[12px] sm:text-[14px] xl:text-[15px] font-medium text-white tracking-tight leading-snug">
+                        {spec.value}
+                      </div>
+                    </div>
+                  ))}
+                </div>
               </div>
             ))}
           </div>
-
         </div>
       </div>
     </section>

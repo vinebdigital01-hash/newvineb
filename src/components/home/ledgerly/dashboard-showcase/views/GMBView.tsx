@@ -1,7 +1,6 @@
 import React from "react";
 import { LineChart, Line, BarChart, Bar, XAxis, YAxis, CartesianGrid, ResponsiveContainer, Tooltip as RechartsTooltip, Cell } from "recharts";
-import { Star, MessageSquare, MapPin, Eye, ArrowUpRight, ArrowDownRight } from "lucide-react";
-import { cn } from "@/lib/utils";
+import { KpiStatGrid, KpiStatItem } from "./KpiStatGrid";
 
 interface GMBViewProps {
   onStatClick?: (statTitle: string) => void;
@@ -25,87 +24,51 @@ const starDistribution = [
 ];
 
 export function GMBView({ onStatClick }: GMBViewProps) {
-  const statCards = [
-    { title: "Google Rating", value: "4.9", change: "+0.1", isPositive: true, icon: Star, color: "text-amber-500", bg: "bg-amber-100", isHero: true, suffix: "/ 5.0" },
-    { title: "Total Reviews", value: "230", change: "+28", isPositive: true, icon: MessageSquare, color: "text-blue-600", bg: "bg-blue-100" },
-    { title: "Map Pack Ranking", value: "#1", change: "+2", isPositive: true, icon: MapPin, color: "text-emerald-600", bg: "bg-emerald-100", suffix: "Local 3-Pack" },
-    { title: "Profile Views", value: "14.2k", change: "+12%", isPositive: true, icon: Eye, color: "text-purple-600", bg: "bg-purple-100" },
+  const statCards: KpiStatItem[] = [
+    { label: "Google Rating", value: "4.9 / 5", delta: "+0.1", sub: "Verified reviews", isPositive: true, accent: true },
+    { label: "Total Reviews", value: "230", delta: "+28", sub: "This month", isPositive: true },
+    { label: "Map Ranking", value: "#1", delta: "+2", sub: "Local 3-Pack", isPositive: true },
+    { label: "Profile Views", value: "14.2k", delta: "+12%", sub: "Search & Maps", isPositive: true },
   ];
 
   return (
-    <div className="space-y-6 animate-in fade-in duration-300">
-      {/* Stat Cards */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-        {statCards.map((stat, i) => (
-          <div 
-            key={i} 
-            onClick={() => onStatClick?.(stat.title)}
-            className={cn(
-              "group relative p-5 rounded-2xl border transition-all duration-300 cursor-pointer overflow-hidden",
-              stat.isHero 
-                ? "bg-emerald-50 border-emerald-100 shadow-[0_8px_24px_-4px_rgba(16,185,129,0.15)] hover:shadow-[0_12px_32px_-4px_rgba(16,185,129,0.25)] hover:-translate-y-1" 
-                : "bg-white border-black/5 shadow-[0_2px_8px_-2px_rgba(0,0,0,0.04)] hover:shadow-[0_8px_24px_-4px_rgba(0,0,0,0.08)] hover:-translate-y-1"
-            )}
-          >
-            <div className="flex justify-between items-start mb-4">
-              <div className={cn("p-2.5 rounded-xl flex items-center justify-center", stat.bg)}>
-                <stat.icon className={cn("w-5 h-5", stat.color, stat.icon === Star ? "fill-amber-500" : "")} />
-              </div>
-              <div className={cn(
-                "flex items-center gap-1 px-2 py-1 rounded-md text-xs font-semibold",
-                stat.isPositive ? "bg-emerald-100 text-emerald-700" : "bg-rose-100 text-rose-700"
-              )}>
-                {stat.isPositive ? <ArrowUpRight className="w-3 h-3" /> : <ArrowDownRight className="w-3 h-3" />}
-                {stat.change}
-              </div>
-            </div>
-            <div>
-              <p className="text-sm font-medium text-slate-500">{stat.title}</p>
-              <div className="flex items-baseline gap-2 mt-1">
-                <h3 className={cn("text-2xl font-bold tracking-tight", stat.isHero ? "text-emerald-950" : "text-slate-900")}>
-                  {stat.value}
-                </h3>
-                {stat.suffix && <span className="text-sm font-semibold text-slate-500">{stat.suffix}</span>}
-              </div>
-            </div>
-          </div>
-        ))}
-      </div>
+    <div className="space-y-4 sm:space-y-6">
+      <KpiStatGrid items={statCards} onStatClick={onStatClick} />
 
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 sm:gap-6">
         
         {/* Line Chart */}
-        <div className="lg:col-span-2 bg-white rounded-2xl border border-black/5 shadow-[0_2px_8px_-2px_rgba(0,0,0,0.04)] p-5 md:p-6">
-          <div className="mb-6">
-            <h3 className="text-lg font-semibold text-slate-900">Review Velocity</h3>
-            <p className="text-sm text-slate-500">New Google reviews acquired per month</p>
+        <div className="lg:col-span-2 bg-white rounded-2xl border border-black/5 shadow-[0_2px_8px_-2px_rgba(0,0,0,0.04)] p-4 sm:p-5 md:p-6">
+          <div className="mb-4 sm:mb-6">
+            <h3 className="text-base sm:text-lg font-semibold text-slate-900">Review Velocity</h3>
+            <p className="text-xs sm:text-sm text-slate-500">New Google reviews acquired per month</p>
           </div>
-          <div className="h-[280px] w-full">
+          <div className="h-[180px] sm:h-[240px] lg:h-[280px] w-full">
             <ResponsiveContainer width="100%" height="100%">
-              <LineChart data={reviewsOverTime} margin={{ top: 10, right: 0, left: -20, bottom: 0 }}>
+              <LineChart data={reviewsOverTime} margin={{ top: 10, right: 4, left: -20, bottom: 0 }}>
                 <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#E2E8F0" />
-                <XAxis dataKey="month" axisLine={false} tickLine={false} tick={{ fontSize: 12, fill: '#64748B' }} dy={10} />
-                <YAxis axisLine={false} tickLine={false} tick={{ fontSize: 12, fill: '#64748B' }} />
+                <XAxis dataKey="month" axisLine={false} tickLine={false} tick={{ fontSize: 11, fill: '#64748B' }} dy={10} />
+                <YAxis axisLine={false} tickLine={false} tick={{ fontSize: 11, fill: '#64748B' }} />
                 <RechartsTooltip contentStyle={{ borderRadius: '12px', border: 'none', boxShadow: '0 4px 20px rgba(0,0,0,0.08)' }} />
-                <Line type="monotone" dataKey="reviews" stroke="#0A84FF" strokeWidth={3} dot={{ r: 4, fill: "#0A84FF", strokeWidth: 0 }} activeDot={{ r: 6 }} animationDuration={1500} />
+                <Line type="monotone" dataKey="reviews" stroke="#0A84FF" strokeWidth={2.5} dot={{ r: 4, fill: "#0A84FF", strokeWidth: 0 }} activeDot={{ r: 6 }} isAnimationActive={false} />
               </LineChart>
             </ResponsiveContainer>
           </div>
         </div>
 
         {/* Bar Chart */}
-        <div className="bg-white rounded-2xl border border-black/5 shadow-[0_2px_8px_-2px_rgba(0,0,0,0.04)] p-5 md:p-6">
-          <div className="mb-6">
-            <h3 className="text-lg font-semibold text-slate-900">Rating Distribution</h3>
+        <div className="bg-white rounded-2xl border border-black/5 shadow-[0_2px_8px_-2px_rgba(0,0,0,0.04)] p-4 sm:p-5 md:p-6">
+          <div className="mb-4 sm:mb-6">
+            <h3 className="text-base sm:text-lg font-semibold text-slate-900">Rating Distribution</h3>
           </div>
-          <div className="h-[280px] w-full relative">
+          <div className="h-[180px] sm:h-[240px] lg:h-[280px] w-full relative">
             <ResponsiveContainer width="100%" height="100%">
-              <BarChart data={starDistribution} layout="vertical" margin={{ top: 0, right: 0, left: 0, bottom: 0 }}>
+              <BarChart data={starDistribution} layout="vertical" margin={{ top: 0, right: 8, left: 0, bottom: 0 }}>
                 <CartesianGrid horizontal={false} vertical={false} />
                 <XAxis type="number" hide />
-                <YAxis dataKey="rating" type="category" axisLine={false} tickLine={false} tick={{ fontSize: 12, fill: '#64748B' }} width={55} />
+                <YAxis dataKey="rating" type="category" axisLine={false} tickLine={false} tick={{ fontSize: 11, fill: '#64748B' }} width={52} />
                 <RechartsTooltip cursor={{ fill: 'transparent' }} contentStyle={{ borderRadius: '12px', border: 'none', boxShadow: '0 4px 20px rgba(0,0,0,0.08)' }} />
-                <Bar dataKey="count" radius={[0, 4, 4, 0]} barSize={20} animationDuration={1000}>
+                <Bar dataKey="count" radius={[0, 4, 4, 0]} barSize={18} isAnimationActive={false}>
                   {starDistribution.map((entry, index) => (
                     <Cell key={`cell-${index}`} fill={index === 0 ? '#30D158' : index === 1 ? '#34C759' : index === 2 ? '#FF9F0A' : '#FF453A'} />
                   ))}
