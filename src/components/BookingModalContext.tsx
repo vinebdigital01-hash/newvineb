@@ -9,6 +9,7 @@ import {
   getTelUrl,
 } from '@/lib/site-config';
 import { submitLead, trackEvent } from '@/lib/firebase';
+import TurnstileWidget from '@/components/TurnstileWidget';
 
 type BookingMode = 'calendar' | 'brief';
 
@@ -50,6 +51,7 @@ export function BookingModalProvider({ children }: { children: React.ReactNode }
   const [city, setCity] = useState('Ghaziabad / Delhi NCR');
   const [service, setService] = useState<string>(SERVICE_OPTIONS[0]);
   const [website, setWebsite] = useState('');
+  const [turnstileToken, setTurnstileToken] = useState('');
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [errorMsg, setErrorMsg] = useState('');
@@ -95,10 +97,15 @@ export function BookingModalProvider({ children }: { children: React.ReactNode }
         service,
         website,
         source,
+        turnstileToken,
       });
       setSubmitted(true);
-    } catch {
-      setErrorMsg('Could not submit right now. Tap WhatsApp below for an instant reply.');
+    } catch (err) {
+      setErrorMsg(
+        err instanceof Error && err.message
+          ? err.message
+          : 'Could not submit right now. Tap WhatsApp below for an instant reply.'
+      );
     } finally {
       setSubmitting(false);
     }
@@ -293,6 +300,8 @@ export function BookingModalProvider({ children }: { children: React.ReactNode }
                         />
                       </div>
                     </div>
+
+                    <TurnstileWidget theme="dark" onToken={setTurnstileToken} className="pt-1" />
 
                     {errorMsg && (
                       <p className="text-xs text-rose-400 font-medium">{errorMsg}</p>

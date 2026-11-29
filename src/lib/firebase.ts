@@ -88,47 +88,53 @@ export interface LeadSubmissionInput {
   message?: string;
   website?: string;
   source: string;
+  turnstileToken?: string;
 }
 
 /**
- * Persists a lead in Firestore (best-effort client write) and dispatches to /api/lead
- * for server-side logging, webhook notifications, and future Resend emails.
+ * Verifies Turnstile server-side via /api/lead first, persists in Firestore,
+ * and dispatches Resend/Telegram notifications.
  */
 export async function submitLead(input: LeadSubmissionInput): Promise<{ ok: boolean; leadId?: string }> {
-  let leadId: string | undefined;
-
-  try {
-    const db = getFirestoreDb();
-    if (db) {
-      const docRef = await addDoc(collection(db, 'leads'), {
-        ...input,
-        status: 'new',
-        createdAt: serverTimestamp(),
-        clientTimestamp: new Date().toISOString(),
-        pageUrl: typeof window !== 'undefined' ? window.location.href : '',
-      });
-      leadId = docRef.id;
-    }
-  } catch {
-    // Fall back cleanly to /api/lead REST persistence if Firestore client rules reject unauthenticated writes
-  }
-
   const res = await fetch('/api/lead', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ ...input, firestoreDocId: leadId }),
+    body: JSON.stringify(input),
   });
 
   if (!res.ok) {
-    throw new Error('Failed to submit lead');
+    const errData = (await res.json().catch(() => ({}))) as { error?: string };
+    throw new Error(errData.error || 'Failed to submit lead');
   }
 
   const data = (await res.json()) as { ok: boolean; leadId?: string };
+
+  // Also write via browser Firestore SDK when server REST write was skipped
+  let leadId = data.leadId || undefined;
+  if (!leadId) {
+    try {
+      const db = getFirestoreDb();
+      if (db) {
+        const { turnstileToken: _token, ...safeFields } = input;
+        const docRef = await addDoc(collection(db, 'leads'), {
+          ...safeFields,
+          status: 'new',
+          createdAt: serverTimestamp(),
+          clientTimestamp: new Date().toISOString(),
+          pageUrl: typeof window !== 'undefined' ? window.location.href : '',
+        });
+        leadId = docRef.id;
+      }
+    } catch {
+      // Non-blocking fallback
+    }
+  }
+
   await trackEvent('generate_lead', {
     source: input.source,
     service: input.service || 'General',
     city: input.city || 'Delhi NCR',
   });
 
-  return { ok: true, leadId: leadId || data.leadId };
+  return { ok: true, leadId };
 }

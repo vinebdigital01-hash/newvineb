@@ -11,6 +11,34 @@ interface LeadPayload {
   website?: string;
   source?: string;
   firestoreDocId?: string;
+  turnstileToken?: string;
+}
+
+/**
+ * Verifies Cloudflare Turnstile response token server-side when TURNSTILE_SECRET_KEY is configured.
+ */
+async function verifyTurnstileToken(token?: string): Promise<boolean> {
+  const secret = process.env.TURNSTILE_SECRET_KEY;
+  if (!secret) return true;
+  if (!token) return false;
+
+  try {
+    const formData = new URLSearchParams();
+    formData.append('secret', secret);
+    formData.append('response', token);
+
+    const res = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      body: formData.toString(),
+    });
+
+    if (!res.ok) return false;
+    const data = (await res.json()) as { success?: boolean };
+    return Boolean(data.success);
+  } catch {
+    return false;
+  }
 }
 
 function escapeHtml(str: string): string {
@@ -220,6 +248,14 @@ export async function POST(request: Request) {
       return NextResponse.json(
         { ok: false, error: 'Please provide at least your name and phone or email.' },
         { status: 400 }
+      );
+    }
+
+    const humanVerified = await verifyTurnstileToken(body.turnstileToken);
+    if (!humanVerified) {
+      return NextResponse.json(
+        { ok: false, error: 'Please complete the security check before submitting.' },
+        { status: 403 }
       );
     }
 

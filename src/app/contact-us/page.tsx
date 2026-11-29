@@ -10,6 +10,7 @@ import {
   getMailtoUrl,
 } from '@/lib/site-config';
 import { submitLead, trackEvent } from '@/lib/firebase';
+import TurnstileWidget from '@/components/TurnstileWidget';
 
 export default function Contact() {
   const [name, setName] = useState('');
@@ -19,6 +20,7 @@ export default function Contact() {
   const [service, setService] = useState<string>(SERVICE_OPTIONS[0]);
   const [website, setWebsite] = useState('');
   const [message, setMessage] = useState('');
+  const [turnstileToken, setTurnstileToken] = useState('');
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [errorMsg, setErrorMsg] = useState('');
@@ -42,10 +44,15 @@ export default function Contact() {
         website,
         message,
         source: 'contact_page',
+        turnstileToken,
       });
       setSubmitted(true);
-    } catch {
-      setErrorMsg('Submission failed. Please message us directly on WhatsApp or call.');
+    } catch (err) {
+      setErrorMsg(
+        err instanceof Error && err.message
+          ? err.message
+          : 'Submission failed. Please message us directly on WhatsApp or call.'
+      );
     } finally {
       setSubmitting(false);
     }
@@ -316,6 +323,8 @@ export default function Contact() {
                     className="w-full bg-white/[0.04] border border-white/15 focus:border-[#9AFD0D] rounded-lg px-4 py-3 text-sm text-white placeholder:text-white/30 focus:outline-none transition-colors resize-none"
                   />
                 </div>
+
+                <TurnstileWidget theme="dark" onToken={setTurnstileToken} />
 
                 {errorMsg && <p className="text-sm text-rose-400">{errorMsg}</p>}
 

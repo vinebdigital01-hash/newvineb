@@ -19,6 +19,7 @@ import {
 } from "@/lib/site-config";
 import { submitLead, trackEvent } from "@/lib/firebase";
 import { useBookingModal } from "@/components/BookingModalContext";
+import TurnstileWidget from "@/components/TurnstileWidget";
 
 const InteractiveParticles = dynamic(
   () => import("./ui/interactive-particles"),
@@ -115,6 +116,7 @@ export default function Footer() {
   const [phone, setPhone] = useState("");
   const [email, setEmail] = useState("");
   const [service, setService] = useState<string>(SERVICE_OPTIONS[0]);
+  const [turnstileToken, setTurnstileToken] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [errorMsg, setErrorMsg] = useState("");
@@ -136,10 +138,15 @@ export default function Footer() {
         service,
         city: "Delhi NCR",
         source: "footer_quick_form",
+        turnstileToken,
       });
       setSubmitted(true);
-    } catch {
-      setErrorMsg("Could not send right now — please tap WhatsApp or Call below.");
+    } catch (err) {
+      setErrorMsg(
+        err instanceof Error && err.message
+          ? err.message
+          : "Could not send right now — please tap WhatsApp or Call below."
+      );
     } finally {
       setSubmitting(false);
     }
@@ -326,6 +333,8 @@ export default function Footer() {
                   </select>
                 </div>
               </div>
+
+              <TurnstileWidget theme="light" onToken={setTurnstileToken} />
 
               {errorMsg && <p className="text-sm text-rose-600 font-medium">{errorMsg}</p>}
 
