@@ -108,7 +108,7 @@ async function notifyResend(payload: LeadPayload): Promise<void> {
   const apiKey = process.env.RESEND_API_KEY;
   if (!apiKey) return;
 
-  const isDomainVerified = process.env.RESEND_DOMAIN_VERIFIED === 'true';
+  const isDomainVerified = process.env.RESEND_DOMAIN_VERIFIED !== 'false';
   const fromAddress = isDomainVerified
     ? process.env.RESEND_FROM_EMAIL || `${SITE_CONFIG.brandName} <hello@vinebdigital.com>`
     : `${SITE_CONFIG.brandName} <onboarding@resend.dev>`;
