@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server';
-import { SITE_CONFIG } from '@/lib/site-config';
+import { SITE_CONFIG, getWhatsAppUrl } from '@/lib/site-config';
 
 interface LeadPayload {
   name?: string;
@@ -13,6 +13,14 @@ interface LeadPayload {
   firestoreDocId?: string;
 }
 
+function escapeHtml(str: string): string {
+  return str
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
 /**
  * Writes a lead document to Firestore via REST API when the client SDK did not already write it.
  */
@@ -22,7 +30,6 @@ async function persistViaFirestoreRest(payload: LeadPayload): Promise<string | u
   if (!projectId || !apiKey) return undefined;
 
   const endpoint = `https://firestore.googleapis.com/v1/projects/${projectId}/databases/(default)/documents/leads?key=${apiKey}`;
-
   const toStringField = (value?: string) => ({ stringValue: (value || '').trim() });
 
   const body = {
@@ -63,7 +70,9 @@ async function notifyTelegram(payload: LeadPayload): Promise<void> {
   if (!token || !chatId) return;
 
   const cleanDigits = (payload.phone || '').replace(/\D/g, '');
-  const waLink = cleanDigits ? `https://wa.me/${cleanDigits.length === 10 ? `91${cleanDigits}` : cleanDigits}` : '';
+  const waLink = cleanDigits
+    ? `https://wa.me/${cleanDigits.length === 10 ? `91${cleanDigits}` : cleanDigits}`
+    : '';
 
   const text = [
     `New Lead - ${SITE_CONFIG.brandName}`,
@@ -92,39 +101,111 @@ async function notifyTelegram(payload: LeadPayload): Promise<void> {
 }
 
 /**
- * Sends lead alert email via Resend when RESEND_API_KEY is configured.
- * Uses onboarding@resend.dev -> RESEND_ALERT_TO until vinebdigital.com DNS is verified.
+ * Dispatches internal HTML lead alert (always active via onboarding@resend.dev or verified domain)
+ * and branded client auto-reply email once RESEND_DOMAIN_VERIFIED=true.
  */
 async function notifyResend(payload: LeadPayload): Promise<void> {
   const apiKey = process.env.RESEND_API_KEY;
+  if (!apiKey) return;
+
+  const isDomainVerified = process.env.RESEND_DOMAIN_VERIFIED === 'true';
+  const fromAddress = isDomainVerified
+    ? process.env.RESEND_FROM_EMAIL || `${SITE_CONFIG.brandName} <hello@vinebdigital.com>`
+    : `${SITE_CONFIG.brandName} <onboarding@resend.dev>`;
+
   const alertTo = process.env.RESEND_ALERT_TO || SITE_CONFIG.backupEmail;
-  if (!apiKey || !alertTo) return;
+  const cleanDigits = (payload.phone || '').replace(/\D/g, '');
+  const clientWaHref = cleanDigits
+    ? `https://wa.me/${cleanDigits.length === 10 ? `91${cleanDigits}` : cleanDigits}`
+    : '';
+
+  const safeName = escapeHtml(payload.name || 'Visitor');
+  const safePhone = escapeHtml(payload.phone || '-');
+  const safeEmail = escapeHtml(payload.email || '-');
+  const safeCity = escapeHtml(payload.city || 'Delhi NCR');
+  const safeService = escapeHtml(payload.service || 'Strategy Call');
+  const safeWebsite = escapeHtml(payload.website || '-');
+  const safeMessage = escapeHtml(payload.message || '-');
+  const safeSource = escapeHtml(payload.source || 'website');
+
+  const requests: Promise<Response>[] = [];
+
+  if (alertTo) {
+    requests.push(
+      fetch('https://api.resend.com/emails', {
+        method: 'POST',
+        headers: {
+          Authorization: `Bearer ${apiKey}`,
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          from: fromAddress,
+          to: [alertTo],
+          reply_to: payload.email?.trim() || undefined,
+          subject: `New Lead: ${payload.name || 'Visitor'} — ${payload.service || 'Inquiry'}`,
+          html: `
+            <div style="font-family:Arial,sans-serif;max-width:560px;margin:0 auto;padding:24px;background:#090A0D;color:#ffffff;border-radius:12px;">
+              <p style="color:#9AFD0D;font-size:11px;letter-spacing:2px;text-transform:uppercase;margin:0 0 8px;">Vine B Digital · New Lead</p>
+              <h2 style="margin:0 0 18px;font-size:22px;">${safeName} (${safeCity})</h2>
+              <table style="width:100%;border-collapse:collapse;font-size:14px;color:#d4d4d8;">
+                <tr><td style="padding:6px 0;color:#71717a;">Phone</td><td style="padding:6px 0;">${safePhone}</td></tr>
+                <tr><td style="padding:6px 0;color:#71717a;">Email</td><td style="padding:6px 0;">${safeEmail}</td></tr>
+                <tr><td style="padding:6px 0;color:#71717a;">Service</td><td style="padding:6px 0;">${safeService}</td></tr>
+                <tr><td style="padding:6px 0;color:#71717a;">Website</td><td style="padding:6px 0;">${safeWebsite}</td></tr>
+                <tr><td style="padding:6px 0;color:#71717a;">Source</td><td style="padding:6px 0;">${safeSource}</td></tr>
+                <tr><td style="padding:6px 0;color:#71717a;">Brief</td><td style="padding:6px 0;">${safeMessage}</td></tr>
+              </table>
+              ${
+                clientWaHref
+                  ? `<div style="margin-top:20px;"><a href="${clientWaHref}" style="display:inline-block;background:#9AFD0D;color:#000000;font-weight:700;text-decoration:none;padding:10px 18px;border-radius:999px;font-size:13px;">Reply on WhatsApp →</a></div>`
+                  : ''
+              }
+            </div>
+          `,
+        }),
+      })
+    );
+  }
+
+  // Branded client auto-reply (activates automatically once vinebdigital.com is verified in Resend)
+  if (isDomainVerified && payload.email?.trim()) {
+    requests.push(
+      fetch('https://api.resend.com/emails', {
+        method: 'POST',
+        headers: {
+          Authorization: `Bearer ${apiKey}`,
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          from: fromAddress,
+          to: [payload.email.trim()],
+          reply_to: SITE_CONFIG.email,
+          subject: `We received your brief, ${payload.name?.trim() || 'there'} — Vine B Digital`,
+          html: `
+            <div style="font-family:Arial,sans-serif;max-width:580px;margin:0 auto;padding:28px;background:#090A0D;color:#ffffff;border-radius:12px;">
+              <p style="color:#9AFD0D;font-size:11px;letter-spacing:2px;text-transform:uppercase;margin:0 0 10px;">Vine B Digital · Delhi NCR</p>
+              <h2 style="margin:0 0 14px;font-size:22px;">Thanks for reaching out, ${safeName}.</h2>
+              <p style="color:#d4d4d8;font-size:14px;line-height:1.6;margin:0 0 18px;">
+                We&apos;ve received your inquiry for <strong>${safeService}</strong>. Our team reviews every brief personally and usually responds within a few working hours.
+              </p>
+              <div style="margin:22px 0;">
+                <a href="${SITE_CONFIG.calBookingUrl}" style="display:inline-block;background:#9AFD0D;color:#000000;font-weight:700;text-decoration:none;padding:12px 22px;border-radius:999px;font-size:14px;margin-right:10px;">Book 45-Min Strategy Call →</a>
+                <a href="${getWhatsAppUrl(`Hi Vine B Digital, I am ${payload.name || ''} following up on my inquiry.`)}" style="display:inline-block;border:1px solid #3f3f46;color:#ffffff;text-decoration:none;padding:11px 18px;border-radius:999px;font-size:13px;">Chat on WhatsApp</a>
+              </div>
+              <p style="color:#71717a;font-size:12px;border-top:1px solid #27272a;padding-top:14px;margin-top:22px;">
+                ${SITE_CONFIG.brandName} · ${SITE_CONFIG.address.full} · ${SITE_CONFIG.phoneDisplay}
+              </p>
+            </div>
+          `,
+        }),
+      })
+    );
+  }
 
   try {
-    await fetch('https://api.resend.com/emails', {
-      method: 'POST',
-      headers: {
-        Authorization: `Bearer ${apiKey}`,
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify({
-        from: `${SITE_CONFIG.brandName} Leads <onboarding@resend.dev>`,
-        to: [alertTo],
-        subject: `New Inquiry: ${payload.name || 'Visitor'} (${payload.service || 'Strategy Call'})`,
-        text: [
-          `Name: ${payload.name || '-'}`,
-          `Phone: ${payload.phone || '-'}`,
-          `Email: ${payload.email || '-'}`,
-          `City: ${payload.city || 'Delhi NCR'}`,
-          `Service: ${payload.service || '-'}`,
-          `Website: ${payload.website || '-'}`,
-          `Message: ${payload.message || '-'}`,
-          `Source: ${payload.source || 'website'}`,
-        ].join('\n'),
-      }),
-    });
+    await Promise.allSettled(requests);
   } catch {
-    // Non-blocking email alert
+    // Non-blocking email dispatch
   }
 }
 
