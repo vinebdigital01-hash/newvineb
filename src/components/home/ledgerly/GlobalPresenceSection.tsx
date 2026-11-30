@@ -90,7 +90,7 @@ export default function GlobalPresenceSection() {
   return (
     <section 
       ref={sectionRef} 
-      className="relative bg-[#020617] text-white py-24 lg:py-32 overflow-hidden"
+      className="relative bg-[#06080F] text-white py-24 lg:py-32 overflow-hidden border-t border-white/[0.06]"
     >
       <div className="absolute inset-0 bg-[linear-gradient(to_right,#80808012_1px,transparent_1px),linear-gradient(to_bottom,#80808012_1px,transparent_1px)] bg-[size:24px_24px] pointer-events-none" />
       
@@ -98,16 +98,16 @@ export default function GlobalPresenceSection() {
         
         {/* Left Side: Header & Tooltip Area */}
         <div ref={textRef} className="w-full lg:w-1/3 flex flex-col items-start text-left relative z-20">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#1E293B] border border-[#334155] text-xs lg:text-sm font-medium text-[#94A3B8] mb-6">
-            <span className="w-2 h-2 rounded-full bg-[#10B981] animate-pulse"></span>
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#0D111C] border border-white/10 text-xs lg:text-sm font-medium text-slate-300 mb-6">
+            <span className="w-2 h-2 rounded-full bg-[#22D3EE] animate-pulse"></span>
             Global Impact
           </div>
           
           <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight text-white mb-6">
             Rooted in NCR.{' '}
-            <span className="text-[#9AFD0D]">Operating worldwide.</span>
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#38BDF8] to-[#22D3EE]">Operating worldwide.</span>
           </h2>
-          <p className="text-base sm:text-lg text-[#94A3B8] leading-relaxed mb-6">
+          <p className="text-base sm:text-lg text-slate-400 leading-relaxed mb-6">
             Select a region or tap the globe to explore our active markets from Ghaziabad &amp; Delhi NCR to global teams.
           </p>
 
@@ -120,10 +120,10 @@ export default function GlobalPresenceSection() {
                   key={region.label}
                   type="button"
                   onClick={() => setHoveredData(region)}
-                  className={`px-3 py-1.5 rounded-full text-xs font-medium transition-colors cursor-pointer ${
+                  className={`px-3 py-1.5 rounded-full text-xs font-medium transition-all cursor-pointer ${
                     isSelected
-                      ? 'bg-[#9AFD0D] text-black font-semibold'
-                      : 'bg-white/[0.05] text-slate-300 border border-white/10 hover:border-white/30'
+                      ? 'bg-gradient-to-r from-[#2563EB] to-[#0891B2] text-white font-semibold shadow-[0_4px_14px_rgba(37,99,235,0.35)] border border-white/15'
+                      : 'bg-white/[0.04] text-slate-300 border border-white/10 hover:border-[#22D3EE]/50'
                   }`}
                 >
                   {region.label}
@@ -133,12 +133,12 @@ export default function GlobalPresenceSection() {
           </div>
 
           {/* Active Hub Details Card */}
-          <div className="w-full min-h-[156px] rounded-2xl bg-white/[0.03] border border-white/10 shadow-[0_8px_32px_0_rgba(0,0,0,0.36)] backdrop-blur-xl p-6 transition-all duration-300 relative overflow-hidden">
+          <div className="w-full min-h-[156px] rounded-2xl bg-[#0D111C]/90 border border-white/10 shadow-[0_8px_32px_0_rgba(0,0,0,0.45)] backdrop-blur-xl p-6 transition-all duration-300 relative overflow-hidden">
             <div className="flex flex-col h-full justify-between relative z-10">
               <div>
                 <h3 className="text-2xl font-bold text-white mb-1.5 tracking-tight">{hoveredData.label}</h3>
-                <div className="inline-flex items-center gap-2 text-[#9AFD0D] text-sm font-semibold mb-3">
-                  <div className="w-2 h-2 rounded-full bg-[#9AFD0D] animate-pulse" />
+                <div className="inline-flex items-center gap-2 text-[#22D3EE] text-sm font-semibold mb-3">
+                  <div className="w-2 h-2 rounded-full bg-[#22D3EE] animate-pulse" />
                   {hoveredData.count}
                 </div>
                 <p className="text-sm text-slate-300 leading-relaxed mb-4">
@@ -148,7 +148,7 @@ export default function GlobalPresenceSection() {
               <button
                 type="button"
                 onClick={() => openBooking({ source: `globe_${hoveredData.label.toLowerCase().replace(/\s+/g, '_')}` })}
-                className="inline-flex items-center gap-1.5 text-xs font-mono uppercase tracking-wider text-white/80 hover:text-[#9AFD0D] transition-colors cursor-pointer self-start"
+                className="inline-flex items-center gap-1.5 text-xs font-mono uppercase tracking-wider text-white/80 hover:text-[#22D3EE] transition-colors cursor-pointer self-start"
               >
                 Schedule Region Strategy Call <ArrowRight className="w-3.5 h-3.5" />
               </button>
@@ -161,7 +161,7 @@ export default function GlobalPresenceSection() {
           {/* Zero-cost Radial Glow */}
           <div
             className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[80%] h-[80%] rounded-full pointer-events-none"
-            style={{ background: 'radial-gradient(circle, rgba(59,130,246,0.14) 0%, rgba(59,130,246,0) 68%)' }}
+            style={{ background: 'radial-gradient(circle, rgba(37,99,235,0.16) 0%, rgba(34,211,238,0.06) 40%, rgba(6,8,15,0) 70%)' }}
           />
           
           <Globe3D
@@ -189,7 +189,7 @@ export default function GlobalPresenceSection() {
           />
 
           {/* Vignette Overlay for Depth */}
-          <div className="absolute inset-0 pointer-events-none shadow-[inset_0_0_100px_rgba(2,6,23,0.8)] rounded-[2rem]" />
+          <div className="absolute inset-0 pointer-events-none shadow-[inset_0_0_100px_rgba(6,8,15,0.85)] rounded-[2rem]" />
         </div>
         
       </div>

@@ -56,17 +56,17 @@ export default function LedgerlyTestimonials() {
   const duplicatedHighlights = [...highlights, ...highlights];
 
   return (
-    <section ref={sectionRef} className="bg-white py-20 lg:py-32 overflow-hidden border-t border-zinc-100">
+    <section ref={sectionRef} className="bg-[#F8FAFC] py-20 lg:py-32 overflow-hidden border-t border-slate-200/70">
       <div className="container mx-auto px-6 sm:px-8 lg:px-12">
         <div className="flex flex-col items-center text-center mb-12 lg:mb-16">
-          <h2 className="text-[32px] md:text-[48px] lg:text-[56px] text-[#1D1D1D] font-medium tracking-tight mb-4">
+          <h2 className="text-[32px] md:text-[48px] lg:text-[56px] text-[#0F172A] font-medium tracking-tight mb-4">
             Built for real results.<br />Verified across NCR.
           </h2>
           <a
             href={SITE_CONFIG.googleMapsUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 text-sm font-medium text-zinc-600 hover:text-black underline underline-offset-4 transition-colors"
+            className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#1D4ED8] hover:text-[#2563EB] underline underline-offset-4 transition-colors"
           >
             View our Google Maps Profile &amp; Client Reviews <ArrowUpRight className="w-4 h-4" />
           </a>
@@ -83,20 +83,20 @@ export default function LedgerlyTestimonials() {
             {duplicatedHighlights.map((item, i) => (
               <div
                 key={i}
-                className="bg-zinc-50/70 p-6 sm:p-8 md:p-10 rounded-2xl border border-zinc-200 w-[290px] sm:w-[360px] md:w-[440px] flex-shrink-0 flex flex-col justify-between"
+                className="bg-white p-6 sm:p-8 md:p-10 rounded-2xl border border-slate-200/80 shadow-[0_8px_30px_rgba(15,23,42,0.04)] w-[290px] sm:w-[360px] md:w-[440px] flex-shrink-0 flex flex-col justify-between"
               >
                 <div>
-                  <div className="font-mono text-[11px] uppercase tracking-[0.14em] text-zinc-500 mb-4">
+                  <div className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#0284C7] font-semibold mb-4">
                     {item.deliverable}
                   </div>
-                  <p className="text-base sm:text-lg text-[#1D1D1D] leading-relaxed mb-8">
+                  <p className="text-base sm:text-lg text-[#0F172A] leading-relaxed mb-8">
                     {item.summary}
                   </p>
                 </div>
                 <div>
-                  <div className="w-12 h-[1px] bg-zinc-300 mb-4" />
-                  <div className="font-semibold text-[#1D1D1D] text-sm sm:text-base">{item.metric}</div>
-                  <div className="text-xs sm:text-sm text-zinc-500 mt-0.5">{item.sector}</div>
+                  <div className="w-12 h-[1px] bg-slate-200 mb-4" />
+                  <div className="font-semibold text-[#0F172A] text-sm sm:text-base">{item.metric}</div>
+                  <div className="text-xs sm:text-sm text-slate-500 mt-0.5">{item.sector}</div>
                 </div>
               </div>
             ))}

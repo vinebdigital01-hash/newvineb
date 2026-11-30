@@ -60,8 +60,8 @@ export default function ServicesSection() {
                 <div className="vineb-heading">
                   <div className="block-top">
                     <div className="block-title">
-                      <span className="bg-[#6060603D] text-white text-[13px] sm:text-[16px] font-medium leading-[24px] rounded-[40px] px-[14px] sm:px-[16px] py-[6px] sm:py-[8px]">
-                        <span className="w-[10px] h-[10px] sm:w-[12px] sm:h-[12px] bg-[#9AFD0D] rounded-full mr-[8px] sm:mr-[12px] inline-flex"></span>
+                      <span className="bg-white/[0.06] border border-white/10 text-white text-[13px] sm:text-[16px] font-medium leading-[24px] rounded-[40px] px-[14px] sm:px-[16px] py-[6px] sm:py-[8px] inline-flex items-center">
+                        <span className="w-[10px] h-[10px] sm:w-[11px] sm:h-[11px] bg-[#22D3EE] rounded-full mr-[8px] sm:mr-[10px] inline-flex shadow-[0_0_10px_rgba(34,211,238,0.65)]"></span>
                         Services
                       </span>
                     </div>

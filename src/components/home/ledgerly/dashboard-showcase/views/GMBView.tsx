@@ -50,7 +50,7 @@ export function GMBView({ onStatClick }: GMBViewProps) {
                 <XAxis dataKey="month" axisLine={false} tickLine={false} tick={{ fontSize: 11, fill: '#64748B' }} dy={10} />
                 <YAxis axisLine={false} tickLine={false} tick={{ fontSize: 11, fill: '#64748B' }} />
                 <RechartsTooltip contentStyle={{ borderRadius: '12px', border: 'none', boxShadow: '0 4px 20px rgba(0,0,0,0.08)' }} />
-                <Line type="monotone" dataKey="reviews" stroke="#0A84FF" strokeWidth={2.5} dot={{ r: 4, fill: "#0A84FF", strokeWidth: 0 }} activeDot={{ r: 6 }} isAnimationActive={false} />
+                <Line type="monotone" dataKey="reviews" stroke="#2563EB" strokeWidth={2.5} dot={{ r: 4, fill: "#06B6D4", strokeWidth: 0 }} activeDot={{ r: 6 }} isAnimationActive={false} />
               </LineChart>
             </ResponsiveContainer>
           </div>
@@ -70,7 +70,7 @@ export function GMBView({ onStatClick }: GMBViewProps) {
                 <RechartsTooltip cursor={{ fill: 'transparent' }} contentStyle={{ borderRadius: '12px', border: 'none', boxShadow: '0 4px 20px rgba(0,0,0,0.08)' }} />
                 <Bar dataKey="count" radius={[0, 4, 4, 0]} barSize={18} isAnimationActive={false}>
                   {starDistribution.map((entry, index) => (
-                    <Cell key={`cell-${index}`} fill={index === 0 ? '#30D158' : index === 1 ? '#34C759' : index === 2 ? '#FF9F0A' : '#FF453A'} />
+                    <Cell key={`cell-${index}`} fill={index === 0 ? '#2563EB' : index === 1 ? '#06B6D4' : index === 2 ? '#38BDF8' : '#94A3B8'} />
                   ))}
                 </Bar>
               </BarChart>

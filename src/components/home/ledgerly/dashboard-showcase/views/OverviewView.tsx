@@ -57,8 +57,8 @@ export function OverviewView({ onStatClick }: OverviewViewProps) {
               <AreaChart data={chartData[timeframe]} margin={{ top: 10, right: 0, left: -20, bottom: 0 }}>
                 <defs>
                   <linearGradient id="colorRevenue" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="5%" stopColor="#30D158" stopOpacity={0.2}/>
-                    <stop offset="95%" stopColor="#30D158" stopOpacity={0}/>
+                    <stop offset="5%" stopColor="#2563EB" stopOpacity={0.22}/>
+                    <stop offset="95%" stopColor="#06B6D4" stopOpacity={0}/>
                   </linearGradient>
                 </defs>
                 <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#E2E8F0" />
@@ -71,7 +71,7 @@ export function OverviewView({ onStatClick }: OverviewViewProps) {
                 <Area 
                   type="monotone" 
                   dataKey="revenue" 
-                  stroke="#30D158" 
+                  stroke="#2563EB" 
                   strokeWidth={3}
                   fillOpacity={1} 
                   fill="url(#colorRevenue)" 

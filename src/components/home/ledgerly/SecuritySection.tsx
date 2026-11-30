@@ -180,7 +180,7 @@ export default function SecuritySection() {
   const activeService = SERVICES[activeIndex];
 
   return (
-    <section ref={containerRef} className="relative bg-[#020617] text-white overflow-x-clip">
+    <section ref={containerRef} className="relative bg-[#06080F] text-white overflow-x-clip">
       <div ref={pinnedRef} className="min-h-[100dvh] lg:h-[100dvh] w-full relative overflow-hidden flex flex-col justify-center">
         {/* Subtle technical grid background */}
         <div className="absolute inset-0 bg-[linear-gradient(to_right,#80808012_1px,transparent_1px),linear-gradient(to_bottom,#80808012_1px,transparent_1px)] bg-[size:24px_24px]" />
@@ -188,7 +188,7 @@ export default function SecuritySection() {
         {/* Zero-cost radial glow */}
         <div
           className="absolute left-0 top-1/2 -translate-y-1/2 w-[500px] lg:w-[800px] h-[500px] lg:h-[800px] pointer-events-none"
-          style={{ background: 'radial-gradient(circle, rgba(59,130,246,0.09) 0%, rgba(59,130,246,0) 70%)' }}
+          style={{ background: 'radial-gradient(circle, rgba(37,99,235,0.12) 0%, rgba(34,211,238,0.04) 40%, rgba(6,8,15,0) 70%)' }}
         />
 
         <div className="container mx-auto px-6 sm:px-8 lg:px-12 max-w-7xl relative z-10 flex flex-col lg:grid lg:grid-cols-2 gap-4 sm:gap-6 lg:gap-12 items-center h-full lg:h-[80dvh] pt-[74px] pb-[94px] md:pt-12 md:pb-12 lg:py-0">
@@ -202,7 +202,7 @@ export default function SecuritySection() {
               draggable={false}
               onChange={handleWheelSelect}
               textColor="#64748b"
-              activeColor="#ffffff"
+              activeColor="#22D3EE"
               fontSize={wheelCfg.fontSize}
               spacing={wheelCfg.spacing}
               curve={1.3}
@@ -219,7 +219,7 @@ export default function SecuritySection() {
           <div className="flex-1 lg:h-full w-full flex flex-col justify-center pr-0 lg:pr-6 xl:pr-10">
             <div ref={contentRef} className="will-change-[opacity,transform]">
               <div className="flex items-center gap-3 mb-2 sm:mb-4">
-                <span className="font-mono text-xs tracking-widest text-[#60A5FA] tabular-nums">
+                <span className="font-mono text-xs tracking-widest text-[#22D3EE] tabular-nums">
                   {String(activeIndex + 1).padStart(2, '0')} / {SERVICES.length}
                 </span>
                 <span className="h-px w-8 bg-white/20" />
@@ -229,15 +229,15 @@ export default function SecuritySection() {
                 {activeService.title}
               </h2>
 
-              <p className="text-[13.5px] sm:text-base md:text-lg lg:text-xl text-[#94A3B8] mb-4 sm:mb-6 lg:mb-10 leading-relaxed max-w-xl">
+              <p className="text-[13.5px] sm:text-base md:text-lg lg:text-xl text-slate-400 mb-4 sm:mb-6 lg:mb-10 leading-relaxed max-w-xl">
                 {activeService.description}
               </p>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 sm:gap-3 lg:gap-4 mb-5 sm:mb-8 lg:mb-10">
                 {activeService.features.map((feature, idx) => (
                   <div key={idx} className="flex items-start gap-2.5 sm:gap-3">
-                    <CheckCircle2 className="w-4 h-4 sm:w-5 sm:h-5 lg:w-6 lg:h-6 text-[#3B82F6] shrink-0 mt-0.5" />
-                    <span className="text-[13px] sm:text-sm lg:text-base text-[#F1F5F9] font-medium leading-snug">
+                    <CheckCircle2 className="w-4 h-4 sm:w-5 sm:h-5 lg:w-6 lg:h-6 text-[#22D3EE] shrink-0 mt-0.5" />
+                    <span className="text-[13px] sm:text-sm lg:text-base text-slate-100 font-medium leading-snug">
                       {feature}
                     </span>
                   </div>
@@ -253,14 +253,14 @@ export default function SecuritySection() {
                       source: `security_wheel_${activeService.title.toLowerCase().replace(/\s+/g, '_')}`,
                     })
                   }
-                  className="group relative inline-flex items-center justify-center gap-2 lg:gap-3 bg-[#9AFD0D] text-black px-5 py-2.5 sm:px-7 sm:py-3.5 lg:px-8 lg:py-4 rounded-full font-semibold text-sm sm:text-base lg:text-lg overflow-hidden transition-transform hover:scale-105 cursor-pointer"
+                  className="group relative inline-flex items-center justify-center gap-2 lg:gap-3 bg-gradient-to-r from-[#2563EB] to-[#0891B2] hover:from-[#1D4ED8] hover:to-[#06B6D4] text-white px-5 py-2.5 sm:px-7 sm:py-3.5 lg:px-8 lg:py-4 rounded-full font-semibold text-sm sm:text-base lg:text-lg overflow-hidden transition-all hover:scale-[1.03] shadow-[0_8px_24px_rgba(37,99,235,0.35)] border border-white/15 cursor-pointer"
                 >
                   <span className="relative z-10">Book a Strategy Call</span>
                   <ArrowRight className="relative z-10 w-4 h-4 lg:w-5 lg:h-5 group-hover:translate-x-1 transition-transform" />
                 </button>
                 <a
                   href="/our-services"
-                  className="text-sm font-medium text-white/75 hover:text-[#9AFD0D] underline underline-offset-4 transition-colors"
+                  className="text-sm font-medium text-white/75 hover:text-[#22D3EE] underline underline-offset-4 transition-colors"
                 >
                   Explore all services
                 </a>

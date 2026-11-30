@@ -23,18 +23,16 @@ export interface MaskedAvatarsProps {
 }
 
 const defaultAvatars: Avatar[] = [
-    { avatar: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/figma/figma-original.svg", name: "Figma" },
-    { avatar: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/wordpress/wordpress-plain.svg", name: "WordPress" },
-    { avatar: "https://cdn.simpleicons.org/shopify/95BF47", name: "Shopify" },
-    { avatar: "https://img.icons8.com/color/96/amazon.png", name: "Amazon" },
-    { avatar: "https://uxwing.com/wp-content/themes/uxwing/download/brands-and-social-media/flipkart-icon.svg", name: "Flipkart" },
-    { avatar: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/google/google-original.svg", name: "Google" },
+    { avatar: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nextjs/nextjs-original.svg", name: "Next.js" },
     { avatar: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/react/react-original.svg", name: "React" },
-    { avatar: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/mongodb/mongodb-original.svg", name: "MERN" },
+    { avatar: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/typescript/typescript-original.svg", name: "TypeScript" },
+    { avatar: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/figma/figma-original.svg", name: "Figma" },
+    { avatar: "https://cdn.simpleicons.org/shopify/95BF47", name: "Shopify" },
+    { avatar: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/google/google-original.svg", name: "Google" },
     { avatar: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/firebase/firebase-plain.svg", name: "Firebase" },
-    { avatar: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/html5/html5-original.svg", name: "HTML" },
-    { avatar: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/css3/css3-original.svg", name: "CSS" },
-    { avatar: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/javascript/javascript-original.svg", name: "JavaScript" },
+    { avatar: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/mongodb/mongodb-original.svg", name: "MongoDB" },
+    { avatar: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/tailwindcss/tailwindcss-original.svg", name: "Tailwind" },
+    { avatar: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/wordpress/wordpress-plain.svg", name: "WordPress" },
 ]
 
 export function MaskedAvatars({
@@ -164,8 +162,8 @@ export function MaskedAvatars({
                                 <div className="avatar-holder absolute inset-0 grid content-end">
                                     <motion.span
                                         className={cn(
-                                            "avatar inline-block w-full aspect-square rounded-full relative overflow-hidden pointer-events-auto border-[2px] border-black will-change-transform bg-[#1a1a1a]",
-                                            "focus:ring-2 focus:ring-offset-2 focus:ring-foreground"
+                                            "avatar inline-block w-full aspect-square rounded-full relative overflow-hidden pointer-events-auto border-[2px] border-[#06080F] will-change-transform bg-[#F8FAFC] shadow-[0_4px_14px_rgba(0,0,0,0.4)]",
+                                            "focus:ring-2 focus:ring-offset-2 focus:ring-[#22D3EE]"
                                         )}
                                         role="img"
                                         aria-label={person.name}
@@ -196,7 +194,7 @@ export function MaskedAvatars({
                                         <img
                                             src={person.avatar}
                                             alt={person.name}
-                                            className="absolute inset-0 w-full h-full object-contain p-[10px] brightness-125"
+                                            className="absolute inset-0 w-full h-full object-contain p-[10px]"
                                         />
                                     </motion.span>
                                 </div>

@@ -7,6 +7,7 @@ import { PaidAdsView } from "./views/PaidAdsView";
 import { WebDevelopmentView } from "./views/WebDevelopmentView";
 import { GMBView } from "./views/GMBView";
 import { FunnelsView } from "./views/FunnelsView";
+import { useBookingModal } from "@/components/BookingModalContext";
 
 interface DashboardContentProps {
   activeTab: string;
@@ -18,14 +19,14 @@ const DATES = ["Last 30 days", "Last 7 days", "This Quarter", "This Year"];
 
 /* ── Sidebar Tab Content Components ────────────────────── */
 
-function ActiveProjectsContent() {
+function ActiveProjectsContent({ onAction }: { onAction: (source: string) => void }) {
   const projects = [
     { name: "Next.js Storefront Rebuild", client: "Kaya D2C Store", status: "In Progress", progress: 72, deadline: "Active Sprint", priority: "High" },
     { name: "Local Meta & Google Search Ads", client: "Patel Nagar Dental", status: "In Progress", progress: 65, deadline: "Active Sprint", priority: "Medium" },
     { name: "Noida Sec 62 Technical SEO + GMB", client: "Noida Realty Hub", status: "Review", progress: 90, deadline: "QA Sign-Off", priority: "High" },
     { name: "B2B RFQ Funnel + WhatsApp CRM", client: "Sahibabad Exports", status: "Planning", progress: 25, deadline: "Kickoff", priority: "Medium" },
   ];
-  const statusColor: Record<string, string> = { "In Progress": "text-blue-600 bg-blue-50", "Review": "text-amber-600 bg-amber-50", "Planning": "text-slate-500 bg-slate-100" };
+  const statusColor: Record<string, string> = { "In Progress": "text-[#1D4ED8] bg-blue-50", "Review": "text-amber-600 bg-amber-50", "Planning": "text-slate-500 bg-slate-100" };
   const priorityColor: Record<string, string> = { High: "text-rose-600", Medium: "text-amber-600", Low: "text-slate-500" };
 
   return (
@@ -35,7 +36,7 @@ function ActiveProjectsContent() {
           <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-slate-900">Active Projects</h1>
           <p className="text-xs sm:text-sm text-slate-500 mt-1">{projects.length} projects across {new Set(projects.map(p => p.client)).size} clients</p>
         </div>
-        <button className="px-3.5 py-2 bg-slate-900 text-white text-xs sm:text-sm font-medium rounded-lg hover:bg-slate-800 transition-colors whitespace-nowrap">+ New Project</button>
+        <button type="button" onClick={() => onAction('dashboard_new_project')} className="px-3.5 py-2 bg-gradient-to-r from-[#2563EB] to-[#0891B2] text-white text-xs sm:text-sm font-medium rounded-lg hover:brightness-110 transition-all whitespace-nowrap cursor-pointer">+ New Project</button>
       </div>
       <div className="space-y-3">
         {projects.map((p, i) => (
@@ -191,14 +192,14 @@ function TrafficAnalyticsContent() {
   );
 }
 
-function FunnelTestsContent() {
+function FunnelTestsContent({ onAction }: { onAction: (source: string) => void }) {
   const tests = [
-    { name: "Homepage → Pricing CTA", variant: "B (Green Button)", lift: "+18.4%", confidence: "97%", status: "Winner", visitors: "12,450" },
+    { name: "Homepage → Pricing CTA", variant: "B (Cyan CTA)", lift: "+18.4%", confidence: "97%", status: "Winner", visitors: "12,450" },
     { name: "Landing Page Headline", variant: "A (Original)", lift: "+2.1%", confidence: "62%", status: "Running", visitors: "8,200" },
     { name: "Checkout Flow — 1-step vs 3-step", variant: "1-Step", lift: "+24.6%", confidence: "99%", status: "Winner", visitors: "5,800" },
-    { name: "Lead Magnet — eBook vs Webinar", variant: "Webinar", lift: "+11.2%", confidence: "88%", status: "Running", visitors: "3,400" },
+    { name: "Lead Magnet — Audit vs Webinar", variant: "45m Audit", lift: "+11.2%", confidence: "88%", status: "Running", visitors: "3,400" },
   ];
-  const statusStyle: Record<string, string> = { Winner: "bg-emerald-50 text-emerald-700", Running: "bg-blue-50 text-blue-600" };
+  const statusStyle: Record<string, string> = { Winner: "bg-[#ECFEFF] text-[#0E7490]", Running: "bg-blue-50 text-[#1D4ED8]" };
 
   return (
     <div className="p-3.5 sm:p-6 md:p-8 max-w-[1200px] mx-auto animate-in fade-in duration-300">
@@ -207,7 +208,7 @@ function FunnelTestsContent() {
           <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-slate-900">Funnel Tests</h1>
           <p className="text-xs sm:text-sm text-slate-500 mt-1">A/B tests and conversion experiments</p>
         </div>
-        <button className="px-3.5 py-2 bg-slate-900 text-white text-xs sm:text-sm font-medium rounded-lg hover:bg-slate-800 transition-colors whitespace-nowrap">+ New Test</button>
+        <button type="button" onClick={() => onAction('dashboard_new_test')} className="px-3.5 py-2 bg-gradient-to-r from-[#2563EB] to-[#0891B2] text-white text-xs sm:text-sm font-medium rounded-lg hover:brightness-110 transition-all whitespace-nowrap cursor-pointer">+ New Test</button>
       </div>
       <div className="space-y-3">
         {tests.map((t, i) => (
@@ -229,7 +230,7 @@ function FunnelTestsContent() {
   );
 }
 
-function ReportsContent() {
+function ReportsContent({ onAction }: { onAction: (source: string) => void }) {
   const reports = [
     { name: "Monthly Performance Benchmark", client: "All Clients", date: "Latest Cycle", type: "Monthly", status: "Ready" },
     { name: "Quarterly Growth Attribution", client: "All Clients", date: "Q3 Summary", type: "Quarterly", status: "Ready" },
@@ -244,7 +245,7 @@ function ReportsContent() {
           <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-slate-900">Reports</h1>
           <p className="text-xs sm:text-sm text-slate-500 mt-1">Generated reports and performance summaries</p>
         </div>
-        <button className="px-3.5 py-2 bg-slate-900 text-white text-xs sm:text-sm font-medium rounded-lg hover:bg-slate-800 transition-colors whitespace-nowrap">+ Generate Report</button>
+        <button type="button" onClick={() => onAction('dashboard_generate_report')} className="px-3.5 py-2 bg-gradient-to-r from-[#2563EB] to-[#0891B2] text-white text-xs sm:text-sm font-medium rounded-lg hover:brightness-110 transition-all whitespace-nowrap cursor-pointer">+ Request Custom Audit</button>
       </div>
       <div className="space-y-3">
         {reports.map((r, i) => (
@@ -268,7 +269,7 @@ function ReportsContent() {
   );
 }
 
-function TeamContent() {
+function TeamContent({ onAction }: { onAction: (source: string) => void }) {
   const team = [
     { name: "Neeraj Kumar", role: "Founder & Strategist", avatar: "NK", status: "Online", projects: 5 },
     { name: "Priya Sharma", role: "Performance Marketer", avatar: "PS", status: "Online", projects: 3 },
@@ -285,13 +286,13 @@ function TeamContent() {
           <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-slate-900">Team</h1>
           <p className="text-xs sm:text-sm text-slate-500 mt-1">{team.length} members · {team.filter(t => t.status === "Online").length} online</p>
         </div>
-        <button className="px-3.5 py-2 bg-slate-900 text-white text-xs sm:text-sm font-medium rounded-lg hover:bg-slate-800 transition-colors whitespace-nowrap">+ Invite Member</button>
+        <button type="button" onClick={() => onAction('dashboard_book_team_call')} className="px-3.5 py-2 bg-gradient-to-r from-[#2563EB] to-[#0891B2] text-white text-xs sm:text-sm font-medium rounded-lg hover:brightness-110 transition-all whitespace-nowrap cursor-pointer">Schedule Call with Pod</button>
       </div>
       <div className="grid grid-cols-1 md:grid-cols-2 gap-3 sm:gap-4">
         {team.map((t, i) => (
           <div key={i} className="bg-white rounded-xl border border-black/5 p-4 shadow-sm hover:shadow-md transition-all cursor-pointer flex items-center gap-4">
             <div className="relative">
-              <div className="w-10 h-10 rounded-full bg-gradient-to-br from-blue-500 to-indigo-600 flex items-center justify-center text-white text-sm font-bold">{t.avatar}</div>
+              <div className="w-10 h-10 rounded-full bg-gradient-to-br from-[#2563EB] to-[#0891B2] flex items-center justify-center text-white text-sm font-bold shadow-sm">{t.avatar}</div>
               <div className={cn("absolute -bottom-0.5 -right-0.5 w-3 h-3 rounded-full border-2 border-white", statusDot[t.status])} />
             </div>
             <div className="flex-1">
@@ -312,6 +313,7 @@ function TeamContent() {
 /* ── Main Dashboard Content ────────────────────────────── */
 
 export function DashboardContent({ activeTab }: DashboardContentProps) {
+  const { openBooking } = useBookingModal();
   const [activeService, setActiveService] = useState("Overview");
   const [selectedClient, setSelectedClient] = useState("All Clients");
   const [dateRange, setDateRange] = useState("Last 30 days");
@@ -319,8 +321,10 @@ export function DashboardContent({ activeTab }: DashboardContentProps) {
   const [copied, setCopied] = useState(false);
   const [drilldownStat, setDrilldownStat] = useState<string | null>(null);
 
+  const triggerAction = (source: string) => openBooking({ source });
+
   const handleCopyLink = () => {
-    navigator.clipboard.writeText("https://vinebdigital.com/report/view/xyz");
+    navigator.clipboard.writeText("https://vinebdigital.com/projects");
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
   };
@@ -342,12 +346,12 @@ export function DashboardContent({ activeTab }: DashboardContentProps) {
   };
 
   /* ── Render sidebar tab content ── */
-  if (activeTab === "Active Projects") return <ActiveProjectsContent />;
+  if (activeTab === "Active Projects") return <ActiveProjectsContent onAction={triggerAction} />;
   if (activeTab === "Campaign ROAS") return <CampaignROASContent />;
   if (activeTab === "Traffic Analytics") return <TrafficAnalyticsContent />;
-  if (activeTab === "Funnel Tests") return <FunnelTestsContent />;
-  if (activeTab === "Reports") return <ReportsContent />;
-  if (activeTab === "Team") return <TeamContent />;
+  if (activeTab === "Funnel Tests") return <FunnelTestsContent onAction={triggerAction} />;
+  if (activeTab === "Reports") return <ReportsContent onAction={triggerAction} />;
+  if (activeTab === "Team") return <TeamContent onAction={triggerAction} />;
 
   /* ── Agency Hub (main dashboard) ── */
   return (
@@ -446,16 +450,45 @@ export function DashboardContent({ activeTab }: DashboardContentProps) {
               </button>
             </div>
             <div className="p-6 flex-1 overflow-y-auto">
-              <div className="w-full aspect-[4/3] bg-slate-50 rounded-xl border border-black/5 flex flex-col items-center justify-center text-slate-400 mb-6">
-                <span className="text-sm font-medium">Detailed Analysis</span>
-                <span className="text-xs mt-1">(Loading chart data...)</span>
+              <div className="w-full rounded-xl bg-gradient-to-br from-[#06080F] to-[#0D111C] border border-white/10 p-5 text-white mb-6">
+                <div className="flex items-center justify-between mb-3">
+                  <span className="text-[11px] font-mono uppercase tracking-wider text-[#22D3EE]">
+                    30-Day Trend
+                  </span>
+                  <span className="text-xs font-semibold text-emerald-400">+18.4% WoW</span>
+                </div>
+                <svg className="w-full h-24" viewBox="0 0 240 80" preserveAspectRatio="none">
+                  <defs>
+                    <linearGradient id="drillSpark" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stopColor="#22D3EE" stopOpacity="0.35" />
+                      <stop offset="100%" stopColor="#2563EB" stopOpacity="0" />
+                    </linearGradient>
+                  </defs>
+                  <polygon
+                    points="0,72 35,58 75,62 115,44 155,48 195,24 240,12 240,80 0,80"
+                    fill="url(#drillSpark)"
+                  />
+                  <polyline
+                    points="0,72 35,58 75,62 115,44 155,48 195,24 240,12"
+                    fill="none"
+                    stroke="#22D3EE"
+                    strokeWidth="2.5"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                </svg>
+                <div className="grid grid-cols-3 gap-2 pt-3 border-t border-white/10 text-[11px]">
+                  <div><span className="text-slate-400 block">Attribution</span><span className="font-semibold">Multi-Touch</span></div>
+                  <div><span className="text-slate-400 block">Latency</span><span className="font-semibold text-[#22D3EE]">Real-Time</span></div>
+                  <div><span className="text-slate-400 block">Status</span><span className="font-semibold text-emerald-400">Healthy</span></div>
+                </div>
               </div>
-              <div className="bg-blue-50/50 rounded-xl p-5 border border-blue-100/50">
-                <div className="flex items-center gap-2 text-blue-700 font-semibold mb-2">
-                  <Bot className="w-5 h-5" /> AI Insight
+              <div className="bg-blue-50/60 rounded-xl p-5 border border-blue-100">
+                <div className="flex items-center gap-2 text-[#1D4ED8] font-semibold mb-2">
+                  <Bot className="w-5 h-5" /> Attribution Note
                 </div>
                 <p className="text-sm text-slate-600 leading-relaxed">
-                  {drilldownStat} has improved by 12% week-over-week, driven primarily by optimized Meta campaigns in the top-of-funnel segment. Recommend scaling budget on these performing variants by 20%.
+                  {drilldownStat} has improved week-over-week through tighter landing page speed and segmented NCR acquisition campaigns.
                 </p>
               </div>
             </div>
@@ -482,7 +515,7 @@ export function DashboardContent({ activeTab }: DashboardContentProps) {
               <input 
                 type="text" 
                 readOnly 
-                value="https://vinebdigital.com/report/view/xyz"
+                value="https://vinebdigital.com/projects"
                 className="bg-transparent flex-1 outline-none text-sm text-slate-600 px-3"
               />
               <button 

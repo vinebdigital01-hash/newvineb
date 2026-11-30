@@ -128,14 +128,14 @@ export function BookingModalProvider({ children }: { children: React.ReactNode }
           onClick={closeBooking}
         >
           <div
-            className="relative w-full sm:max-w-2xl max-h-[92dvh] overflow-y-auto bg-[#090A0D] text-white border border-white/15 rounded-t-2xl sm:rounded-2xl shadow-2xl"
+            className="relative w-full sm:max-w-2xl max-h-[92dvh] overflow-y-auto bg-[#0D111C] text-white border border-white/15 rounded-t-2xl sm:rounded-2xl shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Header Bar */}
             <div className="flex items-start justify-between gap-4 px-5 sm:px-7 pt-5 pb-4 border-b border-white/10">
               <div>
-                <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#9AFD0D]">
-                  Vine B Digital · Delhi NCR & Global
+                <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#22D3EE]">
+                  Vine B Digital · Delhi NCR &amp; Global
                 </p>
                 <h3 className="text-xl sm:text-2xl font-semibold tracking-tight text-white mt-1">
                   Start Your 45-Min Growth Audit
@@ -158,7 +158,7 @@ export function BookingModalProvider({ children }: { children: React.ReactNode }
                 onClick={() => setMode('brief')}
                 className={`py-3.5 px-4 text-center transition-colors border-b-2 ${
                   mode === 'brief'
-                    ? 'border-[#9AFD0D] text-white bg-white/[0.03]'
+                    ? 'border-[#22D3EE] text-white bg-white/[0.03]'
                     : 'border-transparent text-white/50 hover:text-white/80'
                 }`}
               >
@@ -169,7 +169,7 @@ export function BookingModalProvider({ children }: { children: React.ReactNode }
                 onClick={() => setMode('calendar')}
                 className={`py-3.5 px-4 text-center transition-colors border-b-2 ${
                   mode === 'calendar'
-                    ? 'border-[#9AFD0D] text-white bg-white/[0.03]'
+                    ? 'border-[#22D3EE] text-white bg-white/[0.03]'
                     : 'border-transparent text-white/50 hover:text-white/80'
                 }`}
               >
@@ -182,7 +182,7 @@ export function BookingModalProvider({ children }: { children: React.ReactNode }
               {mode === 'brief' ? (
                 submitted ? (
                   <div className="py-6 space-y-5">
-                    <div className="inline-flex items-center gap-2 text-[#9AFD0D] font-mono text-xs uppercase tracking-widest">
+                    <div className="inline-flex items-center gap-2 text-[#22D3EE] font-mono text-xs uppercase tracking-widest">
                       <Check className="w-4 h-4" /> Request Saved
                     </div>
                     <h4 className="text-2xl font-semibold text-white tracking-tight">
@@ -196,7 +196,7 @@ export function BookingModalProvider({ children }: { children: React.ReactNode }
                       <button
                         type="button"
                         onClick={() => setMode('calendar')}
-                        className="inline-flex items-center justify-center gap-2 bg-[#9AFD0D] text-black font-semibold text-sm px-5 py-3 rounded-full hover:bg-[#8fed00] transition-colors"
+                        className="inline-flex items-center justify-center gap-2 bg-gradient-to-r from-[#2563EB] to-[#0891B2] text-white font-semibold text-sm px-5 py-3 rounded-full hover:brightness-110 transition-all"
                       >
                         <Calendar className="w-4 h-4" />
                         Book 45-Min Slot Now
@@ -205,7 +205,7 @@ export function BookingModalProvider({ children }: { children: React.ReactNode }
                         href={whatsappSummaryUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center justify-center gap-2 border border-white/20 text-white font-medium text-sm px-5 py-3 rounded-full hover:border-white/50 transition-colors"
+                        className="inline-flex items-center justify-center gap-2 border border-white/20 text-white font-medium text-sm px-5 py-3 rounded-full hover:border-[#22D3EE] transition-colors"
                       >
                         <MessageCircle className="w-4 h-4 text-[#25D366]" />
                         Send Brief on WhatsApp
@@ -225,7 +225,7 @@ export function BookingModalProvider({ children }: { children: React.ReactNode }
                           value={name}
                           onChange={(e) => setName(e.target.value)}
                           placeholder="e.g., Rohit Sharma"
-                          className="w-full bg-white/[0.04] border border-white/15 focus:border-[#9AFD0D] rounded-lg px-3.5 py-2.5 text-sm text-white placeholder:text-white/30 focus:outline-none transition-colors"
+                          className="w-full bg-white/[0.04] border border-white/15 focus:border-[#22D3EE] rounded-lg px-3.5 py-2.5 text-sm text-white placeholder:text-white/30 focus:outline-none transition-colors"
                         />
                       </div>
                       <div>
@@ -238,7 +238,7 @@ export function BookingModalProvider({ children }: { children: React.ReactNode }
                           value={phone}
                           onChange={(e) => setPhone(e.target.value)}
                           placeholder="+91 98XXXXXXXX"
-                          className="w-full bg-white/[0.04] border border-white/15 focus:border-[#9AFD0D] rounded-lg px-3.5 py-2.5 text-sm text-white placeholder:text-white/30 focus:outline-none transition-colors"
+                          className="w-full bg-white/[0.04] border border-white/15 focus:border-[#22D3EE] rounded-lg px-3.5 py-2.5 text-sm text-white placeholder:text-white/30 focus:outline-none transition-colors"
                         />
                       </div>
                     </div>
@@ -253,7 +253,7 @@ export function BookingModalProvider({ children }: { children: React.ReactNode }
                           value={email}
                           onChange={(e) => setEmail(e.target.value)}
                           placeholder="you@company.com"
-                          className="w-full bg-white/[0.04] border border-white/15 focus:border-[#9AFD0D] rounded-lg px-3.5 py-2.5 text-sm text-white placeholder:text-white/30 focus:outline-none transition-colors"
+                          className="w-full bg-white/[0.04] border border-white/15 focus:border-[#22D3EE] rounded-lg px-3.5 py-2.5 text-sm text-white placeholder:text-white/30 focus:outline-none transition-colors"
                         />
                       </div>
                       <div>
@@ -265,7 +265,7 @@ export function BookingModalProvider({ children }: { children: React.ReactNode }
                           value={city}
                           onChange={(e) => setCity(e.target.value)}
                           placeholder="Ghaziabad / Noida / Gurugram / Delhi"
-                          className="w-full bg-white/[0.04] border border-white/15 focus:border-[#9AFD0D] rounded-lg px-3.5 py-2.5 text-sm text-white placeholder:text-white/30 focus:outline-none transition-colors"
+                          className="w-full bg-white/[0.04] border border-white/15 focus:border-[#22D3EE] rounded-lg px-3.5 py-2.5 text-sm text-white placeholder:text-white/30 focus:outline-none transition-colors"
                         />
                       </div>
                     </div>
@@ -278,7 +278,7 @@ export function BookingModalProvider({ children }: { children: React.ReactNode }
                         <select
                           value={service}
                           onChange={(e) => setService(e.target.value)}
-                          className="w-full bg-[#111318] border border-white/15 focus:border-[#9AFD0D] rounded-lg px-3.5 py-2.5 text-sm text-white focus:outline-none transition-colors"
+                          className="w-full bg-[#06080F] border border-white/15 focus:border-[#22D3EE] rounded-lg px-3.5 py-2.5 text-sm text-white focus:outline-none transition-colors"
                         >
                           {SERVICE_OPTIONS.map((opt) => (
                             <option key={opt} value={opt}>
@@ -296,7 +296,7 @@ export function BookingModalProvider({ children }: { children: React.ReactNode }
                           value={website}
                           onChange={(e) => setWebsite(e.target.value)}
                           placeholder="https://yourbusiness.com"
-                          className="w-full bg-white/[0.04] border border-white/15 focus:border-[#9AFD0D] rounded-lg px-3.5 py-2.5 text-sm text-white placeholder:text-white/30 focus:outline-none transition-colors"
+                          className="w-full bg-white/[0.04] border border-white/15 focus:border-[#22D3EE] rounded-lg px-3.5 py-2.5 text-sm text-white placeholder:text-white/30 focus:outline-none transition-colors"
                         />
                       </div>
                     </div>
@@ -304,14 +304,24 @@ export function BookingModalProvider({ children }: { children: React.ReactNode }
                     <TurnstileWidget theme="dark" onToken={setTurnstileToken} className="pt-1" />
 
                     {errorMsg && (
-                      <p className="text-xs text-rose-400 font-medium">{errorMsg}</p>
+                      <div className="rounded-xl border border-rose-500/30 bg-rose-500/10 p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+                        <p className="text-xs text-rose-300 font-medium">{errorMsg}</p>
+                        <a
+                          href={whatsappSummaryUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center justify-center gap-1.5 text-xs font-semibold bg-[#25D366] text-black px-3.5 py-1.5 rounded-full hover:brightness-105 transition-all shrink-0"
+                        >
+                          <MessageCircle className="w-3.5 h-3.5" /> Send Brief on WhatsApp
+                        </a>
+                      </div>
                     )}
 
                     <div className="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
                       <button
                         type="submit"
                         disabled={submitting}
-                        className="bg-[#9AFD0D] text-black font-semibold text-sm px-6 py-3 rounded-full hover:bg-[#8fed00] disabled:opacity-60 transition-colors cursor-pointer"
+                        className="bg-gradient-to-r from-[#2563EB] to-[#0891B2] text-white font-semibold text-sm px-6 py-3 rounded-full hover:brightness-110 disabled:opacity-60 transition-all cursor-pointer shadow-[0_8px_24px_rgba(37,99,235,0.3)]"
                       >
                         {submitting ? 'Saving Brief...' : 'Request Free Audit & Callback'}
                       </button>
@@ -322,7 +332,7 @@ export function BookingModalProvider({ children }: { children: React.ReactNode }
                           onClick={() => void trackEvent('phone_click', { location: 'booking_modal' })}
                           className="inline-flex items-center gap-1.5 hover:text-white transition-colors"
                         >
-                          <Phone className="w-3.5 h-3.5 text-[#9AFD0D]" />
+                          <Phone className="w-3.5 h-3.5 text-[#22D3EE]" />
                           {SITE_CONFIG.phoneDisplay}
                         </a>
                         <span className="text-white/25">|</span>
@@ -356,13 +366,13 @@ export function BookingModalProvider({ children }: { children: React.ReactNode }
                       target="_blank"
                       rel="noopener noreferrer"
                       onClick={() => void trackEvent('cal_external_open', { location: 'booking_modal' })}
-                      className="inline-flex items-center gap-1.5 bg-[#9AFD0D] text-black text-xs font-semibold px-4 py-2 rounded-full hover:bg-[#8fed00] transition-colors shrink-0"
+                      className="inline-flex items-center gap-1.5 bg-gradient-to-r from-[#2563EB] to-[#0891B2] text-white text-xs font-semibold px-4 py-2 rounded-full hover:brightness-110 transition-all shrink-0"
                     >
                       Open in New Tab <ArrowUpRight className="w-3.5 h-3.5" />
                     </a>
                   </div>
 
-                  <div className="w-full h-[460px] rounded-xl overflow-hidden border border-white/10 bg-[#111318]">
+                  <div className="w-full h-[460px] rounded-xl overflow-hidden border border-white/10 bg-[#06080F]">
                     <iframe
                       src={SITE_CONFIG.calBookingUrl}
                       title="Schedule a 45-Minute Strategy Call with Vine B Digital"

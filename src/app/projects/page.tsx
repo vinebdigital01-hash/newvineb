@@ -40,10 +40,10 @@ export default function ProjectsPage() {
   const { openBooking } = useBookingModal();
 
   return (
-    <div className="bg-[#04060D] text-white min-h-screen pt-32 pb-28">
+    <div className="bg-[#06080F] text-white min-h-screen pt-32 pb-28">
       <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
         <div className="max-w-4xl mb-20">
-          <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#9AFD0D] mb-4">
+          <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#22D3EE] mb-4">
             Selected Capabilities &amp; Builds
           </p>
           <h1 className="text-4xl sm:text-6xl lg:text-7xl font-bold tracking-tight leading-[1.05] mb-6">
@@ -57,7 +57,7 @@ export default function ProjectsPage() {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-14">
           {SHOWCASE_WORK.map((item, i) => (
             <div key={i} className={`group ${i % 2 !== 0 ? 'md:mt-16' : ''}`}>
-              <div className="overflow-hidden rounded-2xl mb-6 bg-[#0E1118] border border-white/10 aspect-[16/11] relative">
+              <div className="overflow-hidden rounded-2xl mb-6 bg-[#0D111C] border border-white/10 aspect-[16/11] relative">
                 <Image
                   src={item.image}
                   alt={item.title}
@@ -66,7 +66,7 @@ export default function ProjectsPage() {
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
                 />
               </div>
-              <p className="font-mono text-[11px] uppercase tracking-wider text-[#9AFD0D] mb-2">
+              <p className="font-mono text-[11px] uppercase tracking-wider text-[#22D3EE] mb-2">
                 {item.tag}
               </p>
               <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-white mb-2">
@@ -79,7 +79,7 @@ export default function ProjectsPage() {
               <button
                 type="button"
                 onClick={() => openBooking({ service: item.title, source: `projects_card_${i}` })}
-                className="inline-flex items-center gap-2 text-sm font-semibold text-white hover:text-[#9AFD0D] transition-colors cursor-pointer"
+                className="inline-flex items-center gap-2 text-sm font-semibold text-white hover:text-[#22D3EE] transition-colors cursor-pointer"
               >
                 Request Walkthrough on Call <ArrowRight className="w-4 h-4" />
               </button>

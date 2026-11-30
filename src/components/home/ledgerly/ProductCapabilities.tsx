@@ -131,7 +131,7 @@ export default function ProductCapabilities() {
   return (
     <section
       ref={sectionRef}
-      className="relative bg-[#090A0D] overflow-x-clip min-h-[100dvh] flex flex-col justify-end lg:justify-center pt-28 pb-[92px] md:pb-12 lg:py-0"
+      className="relative bg-[#06080F] overflow-x-clip min-h-[100dvh] flex flex-col justify-end lg:justify-center pt-28 pb-[92px] md:pb-12 lg:py-0"
     >
       {/* Background Video — source skylight & fish live at ~76% X before -scale-x-100 mirror */}
       <div className="absolute inset-0 pointer-events-none z-0 overflow-hidden">
@@ -148,9 +148,9 @@ export default function ProductCapabilities() {
           />
         </ViewportVideo>
         {/* Bottom-heavy gradient on mobile keeps upper skylight & fish vibrant while bottom copy stays crisp */}
-        <div className="absolute inset-0 bg-gradient-to-t from-[#090A0D]/95 via-[#090A0D]/55 via-45% to-transparent lg:via-[#090A0D]/30 pointer-events-none" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#06080F]/95 via-[#06080F]/55 via-45% to-transparent lg:via-[#06080F]/30 pointer-events-none" />
         {/* Right-side soft dark veil solely for the specification typography legibility on desktop */}
-        <div className="hidden lg:block absolute inset-y-0 right-0 w-[62%] bg-gradient-to-l from-[#090A0D]/88 via-[#090A0D]/60 to-transparent pointer-events-none" />
+        <div className="hidden lg:block absolute inset-y-0 right-0 w-[62%] bg-gradient-to-l from-[#06080F]/90 via-[#06080F]/60 to-transparent pointer-events-none" />
       </div>
 
       {/* Padded Container */}
@@ -180,11 +180,11 @@ export default function ProductCapabilities() {
                       isActive ? 'text-white' : 'text-white/40 hover:text-white/75'
                     )}
                   >
-                    <span className="font-mono text-[10px] tabular-nums opacity-70">{item.num}</span>
+                    <span className={cn("font-mono text-[10px] tabular-nums", isActive ? "text-[#22D3EE]" : "opacity-70")}>{item.num}</span>
                     <span>{item.navLabel.split(' ')[0]}</span>
                     <span
                       className={cn(
-                        'absolute bottom-0 left-0 h-px bg-white transition-all duration-300',
+                        'absolute bottom-0 left-0 h-px bg-[#22D3EE] transition-all duration-300',
                         isActive ? 'w-full opacity-100' : 'w-0 opacity-0'
                       )}
                     />

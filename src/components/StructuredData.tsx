@@ -1,8 +1,14 @@
 import { SITE_CONFIG } from '@/lib/site-config';
+import { PUBLIC_SERVICES } from '@/lib/agency-knowledge';
+import type { BlogPostEntry } from '@/lib/blog-posts';
+
+function safeJsonLd(data: unknown): string {
+  return JSON.stringify(data).replace(/</g, '\\u003c');
+}
 
 /**
- * Renders verified Organization + ProfessionalService JSON-LD graph
- * connecting Vine B Digital's physical NCR headquarters, booking endpoint, and offerings.
+ * Renders verified Organization + ProfessionalService + OfferCatalog JSON-LD graph
+ * connecting Vine B Digital's physical NCR headquarters, services, and AI citation entities.
  */
 export function AgencyStructuredData() {
   const schema = {
@@ -18,10 +24,25 @@ export function AgencyStructuredData() {
         description:
           'Custom Next.js web development, UI/UX design, Local SEO, Google Business Profile dominance, Headless Shopify, and Performance Marketing agency serving Ghaziabad, Noida, Gurugram, and Delhi NCR.',
         telephone: SITE_CONFIG.phoneE164,
-        email: SITE_CONFIG.backupEmail,
+        email: SITE_CONFIG.email,
         hasMap: SITE_CONFIG.googleMapsUrl,
         identifier: SITE_CONFIG.udyamNumber,
         priceRange: '₹₹-₹₹₹',
+        founder: {
+          '@type': 'Person',
+          name: 'Neeraj Kumar',
+          jobTitle: 'Founder & Growth Strategist',
+        },
+        knowsAbout: [
+          'Next.js Web Development',
+          'UI/UX Design',
+          'Search Engine Optimization',
+          'Generative Engine Optimization (GEO)',
+          'Google Business Profile Local SEO',
+          'Headless Shopify E-Commerce',
+          'Performance Marketing',
+          'Conversion Rate Optimization',
+        ],
         address: {
           '@type': 'PostalAddress',
           streetAddress: SITE_CONFIG.address.street,
@@ -47,9 +68,24 @@ export function AgencyStructuredData() {
           '@type': 'City',
           name: city,
         })),
+        hasOfferCatalog: {
+          '@type': 'OfferCatalog',
+          name: 'Digital Engineering & Growth Services',
+          itemListElement: PUBLIC_SERVICES.map((srv) => ({
+            '@type': 'Offer',
+            itemOffered: {
+              '@type': 'Service',
+              name: srv.name,
+              description: srv.summary,
+              areaServed: 'Delhi NCR & Worldwide',
+              provider: { '@id': `${SITE_CONFIG.domain}/#localbusiness` },
+            },
+          })),
+        },
         contactPoint: {
           '@type': 'ContactPoint',
           telephone: SITE_CONFIG.phoneE164,
+          email: SITE_CONFIG.email,
           contactType: 'sales',
           areaServed: 'IN',
           availableLanguage: ['English', 'Hindi'],
@@ -61,6 +97,7 @@ export function AgencyStructuredData() {
         url: SITE_CONFIG.domain,
         name: SITE_CONFIG.brandName,
         publisher: { '@id': `${SITE_CONFIG.domain}/#localbusiness` },
+        inLanguage: 'en-IN',
       },
     ],
   };
@@ -68,7 +105,7 @@ export function AgencyStructuredData() {
   return (
     <script
       type="application/ld+json"
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
+      dangerouslySetInnerHTML={{ __html: safeJsonLd(schema) }}
     />
   );
 }
@@ -97,7 +134,61 @@ export function FAQStructuredData({
   return (
     <script
       type="application/ld+json"
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
+      dangerouslySetInnerHTML={{ __html: safeJsonLd(schema) }}
+    />
+  );
+}
+
+/**
+ * Renders Article + BreadcrumbList + Speakable schema for blog posts to power
+ * ChatGPT Search, Perplexity, Claude, and Google AI Overviews citations.
+ */
+export function ArticleStructuredData({ article }: { article: BlogPostEntry }) {
+  const articleUrl = `${SITE_CONFIG.domain}/blog/${article.slug}`;
+  const imageUrl = article.image.startsWith('http')
+    ? article.image
+    : `${SITE_CONFIG.domain}${article.image}`;
+
+  const schema = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'Article',
+        '@id': `${articleUrl}#article`,
+        headline: article.title,
+        description: article.description,
+        image: [imageUrl],
+        datePublished: article.publishedDate,
+        dateModified: article.publishedDate,
+        articleSection: article.category,
+        inLanguage: 'en-IN',
+        mainEntityOfPage: articleUrl,
+        author: {
+          '@type': 'Person',
+          name: 'Neeraj Kumar',
+          url: `${SITE_CONFIG.domain}/about-us`,
+        },
+        publisher: { '@id': `${SITE_CONFIG.domain}/#localbusiness` },
+        speakable: {
+          '@type': 'SpeakableSpecification',
+          cssSelector: ['h1', '.geo-summary', '.geo-takeaway'],
+        },
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Home', item: SITE_CONFIG.domain },
+          { '@type': 'ListItem', position: 2, name: 'Insights & Playbooks', item: `${SITE_CONFIG.domain}/blog` },
+          { '@type': 'ListItem', position: 3, name: article.title, item: articleUrl },
+        ],
+      },
+    ],
+  };
+
+  return (
+    <script
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{ __html: safeJsonLd(schema) }}
     />
   );
 }

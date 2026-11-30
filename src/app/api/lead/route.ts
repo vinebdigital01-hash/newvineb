@@ -172,20 +172,20 @@ async function notifyResend(payload: LeadPayload): Promise<void> {
           reply_to: payload.email?.trim() || undefined,
           subject: `New Lead: ${payload.name || 'Visitor'} — ${payload.service || 'Inquiry'}`,
           html: `
-            <div style="font-family:Arial,sans-serif;max-width:560px;margin:0 auto;padding:24px;background:#090A0D;color:#ffffff;border-radius:12px;">
-              <p style="color:#9AFD0D;font-size:11px;letter-spacing:2px;text-transform:uppercase;margin:0 0 8px;">Vine B Digital · New Lead</p>
+            <div style="font-family:Arial,sans-serif;max-width:560px;margin:0 auto;padding:24px;background:#06080F;color:#ffffff;border-radius:12px;border:1px solid #1E293B;">
+              <p style="color:#22D3EE;font-size:11px;letter-spacing:2px;text-transform:uppercase;margin:0 0 8px;">Vine B Digital · New Lead</p>
               <h2 style="margin:0 0 18px;font-size:22px;">${safeName} (${safeCity})</h2>
-              <table style="width:100%;border-collapse:collapse;font-size:14px;color:#d4d4d8;">
-                <tr><td style="padding:6px 0;color:#71717a;">Phone</td><td style="padding:6px 0;">${safePhone}</td></tr>
-                <tr><td style="padding:6px 0;color:#71717a;">Email</td><td style="padding:6px 0;">${safeEmail}</td></tr>
-                <tr><td style="padding:6px 0;color:#71717a;">Service</td><td style="padding:6px 0;">${safeService}</td></tr>
-                <tr><td style="padding:6px 0;color:#71717a;">Website</td><td style="padding:6px 0;">${safeWebsite}</td></tr>
-                <tr><td style="padding:6px 0;color:#71717a;">Source</td><td style="padding:6px 0;">${safeSource}</td></tr>
-                <tr><td style="padding:6px 0;color:#71717a;">Brief</td><td style="padding:6px 0;">${safeMessage}</td></tr>
+              <table style="width:100%;border-collapse:collapse;font-size:14px;color:#cbd5e1;">
+                <tr><td style="padding:6px 0;color:#64748b;">Phone</td><td style="padding:6px 0;">${safePhone}</td></tr>
+                <tr><td style="padding:6px 0;color:#64748b;">Email</td><td style="padding:6px 0;">${safeEmail}</td></tr>
+                <tr><td style="padding:6px 0;color:#64748b;">Service</td><td style="padding:6px 0;">${safeService}</td></tr>
+                <tr><td style="padding:6px 0;color:#64748b;">Website</td><td style="padding:6px 0;">${safeWebsite}</td></tr>
+                <tr><td style="padding:6px 0;color:#64748b;">Source</td><td style="padding:6px 0;">${safeSource}</td></tr>
+                <tr><td style="padding:6px 0;color:#64748b;">Brief</td><td style="padding:6px 0;">${safeMessage}</td></tr>
               </table>
               ${
                 clientWaHref
-                  ? `<div style="margin-top:20px;"><a href="${clientWaHref}" style="display:inline-block;background:#9AFD0D;color:#000000;font-weight:700;text-decoration:none;padding:10px 18px;border-radius:999px;font-size:13px;">Reply on WhatsApp →</a></div>`
+                  ? `<div style="margin-top:20px;"><a href="${clientWaHref}" style="display:inline-block;background:linear-gradient(135deg,#2563EB,#0891B2);color:#ffffff;font-weight:700;text-decoration:none;padding:10px 18px;border-radius:999px;font-size:13px;">Reply on WhatsApp →</a></div>`
                   : ''
               }
             </div>
@@ -210,17 +210,17 @@ async function notifyResend(payload: LeadPayload): Promise<void> {
           reply_to: SITE_CONFIG.email,
           subject: `We received your brief, ${payload.name?.trim() || 'there'} — Vine B Digital`,
           html: `
-            <div style="font-family:Arial,sans-serif;max-width:580px;margin:0 auto;padding:28px;background:#090A0D;color:#ffffff;border-radius:12px;">
-              <p style="color:#9AFD0D;font-size:11px;letter-spacing:2px;text-transform:uppercase;margin:0 0 10px;">Vine B Digital · Delhi NCR</p>
+            <div style="font-family:Arial,sans-serif;max-width:580px;margin:0 auto;padding:28px;background:#06080F;color:#ffffff;border-radius:12px;border:1px solid #1E293B;">
+              <p style="color:#22D3EE;font-size:11px;letter-spacing:2px;text-transform:uppercase;margin:0 0 10px;">Vine B Digital · Delhi NCR</p>
               <h2 style="margin:0 0 14px;font-size:22px;">Thanks for reaching out, ${safeName}.</h2>
-              <p style="color:#d4d4d8;font-size:14px;line-height:1.6;margin:0 0 18px;">
+              <p style="color:#cbd5e1;font-size:14px;line-height:1.6;margin:0 0 18px;">
                 We&apos;ve received your inquiry for <strong>${safeService}</strong>. Our team reviews every brief personally and usually responds within a few working hours.
               </p>
               <div style="margin:22px 0;">
-                <a href="${SITE_CONFIG.calBookingUrl}" style="display:inline-block;background:#9AFD0D;color:#000000;font-weight:700;text-decoration:none;padding:12px 22px;border-radius:999px;font-size:14px;margin-right:10px;">Book 45-Min Strategy Call →</a>
-                <a href="${getWhatsAppUrl(`Hi Vine B Digital, I am ${payload.name || ''} following up on my inquiry.`)}" style="display:inline-block;border:1px solid #3f3f46;color:#ffffff;text-decoration:none;padding:11px 18px;border-radius:999px;font-size:13px;">Chat on WhatsApp</a>
+                <a href="${SITE_CONFIG.calBookingUrl}" style="display:inline-block;background:linear-gradient(135deg,#2563EB,#0891B2);color:#ffffff;font-weight:700;text-decoration:none;padding:12px 22px;border-radius:999px;font-size:14px;margin-right:10px;">Book 45-Min Strategy Call →</a>
+                <a href="${getWhatsAppUrl(`Hi Vine B Digital, I am ${payload.name || ''} following up on my inquiry.`)}" style="display:inline-block;border:1px solid #334155;color:#ffffff;text-decoration:none;padding:11px 18px;border-radius:999px;font-size:13px;">Chat on WhatsApp</a>
               </div>
-              <p style="color:#71717a;font-size:12px;border-top:1px solid #27272a;padding-top:14px;margin-top:22px;">
+              <p style="color:#64748b;font-size:12px;border-top:1px solid #1E293B;padding-top:14px;margin-top:22px;">
                 ${SITE_CONFIG.brandName} · ${SITE_CONFIG.address.full} · ${SITE_CONFIG.phoneDisplay}
               </p>
             </div>

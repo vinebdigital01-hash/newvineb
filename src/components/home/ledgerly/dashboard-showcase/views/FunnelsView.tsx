@@ -7,10 +7,10 @@ interface FunnelsViewProps {
 }
 
 const funnelData = [
-  { value: 12500, name: 'Visitors', fill: '#0A84FF' },
-  { value: 1204, name: 'Leads', fill: '#BF5AF2' },
-  { value: 350, name: 'Qualified', fill: '#FF9F0A' },
-  { value: 85, name: 'Closed Won', fill: '#30D158' }
+  { value: 12500, name: 'Visitors', fill: '#2563EB' },
+  { value: 1204, name: 'Leads', fill: '#0284C7' },
+  { value: 350, name: 'Qualified', fill: '#0891B2' },
+  { value: 85, name: 'Closed Won', fill: '#22D3EE' }
 ];
 
 export function FunnelsView({ onStatClick }: FunnelsViewProps) {

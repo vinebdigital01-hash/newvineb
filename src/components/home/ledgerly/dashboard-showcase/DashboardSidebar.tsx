@@ -36,7 +36,7 @@ export function DashboardSidebar({ activeTab, setActiveTab }: SidebarProps) {
 
   return (
     <>
-      <div className="w-[240px] lg:w-[260px] h-full bg-[#111114] text-[#86868B] flex flex-col border-r border-white/[0.04]">
+      <div className="w-[240px] lg:w-[260px] h-full bg-[#06080F] text-slate-400 flex flex-col border-r border-white/[0.08]">
         {/* macOS Traffic Lights + Brand Area */}
         <div className="px-5 pt-4 pb-2 flex items-center gap-2">
           <span className="w-2.5 h-2.5 rounded-full bg-[#FF5F57]" />
@@ -44,10 +44,8 @@ export function DashboardSidebar({ activeTab, setActiveTab }: SidebarProps) {
           <span className="w-2.5 h-2.5 rounded-full bg-[#28C840]" />
         </div>
         <div className="px-5 py-4 flex items-center gap-3">
-          <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-blue-500 to-indigo-600 flex items-center justify-center shadow-lg shadow-blue-500/20">
-            <div className="w-3 h-3 bg-white rounded-[2px]" />
-          </div>
-          <span className="text-white font-semibold tracking-tight text-base lg:text-lg">Vine B Digital</span>
+          <img src="/vineb-logo.webp" alt="Vine B Digital" width={36} height={20} className="h-5 w-auto shrink-0 drop-shadow-[0_0_8px_rgba(34,211,238,0.3)]" />
+          <span className="text-white font-semibold tracking-tight text-sm lg:text-base">Vine B Digital</span>
         </div>
 
         {/* Navigation */}
@@ -62,10 +60,10 @@ export function DashboardSidebar({ activeTab, setActiveTab }: SidebarProps) {
                   onClick={() => setActiveTab(item.id)}
                   className={cn(
                     "w-full flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-medium transition-all duration-200 relative group",
-                    isActive ? "text-white bg-white/[0.08]" : "hover:text-white hover:bg-white/[0.04]"
+                    isActive ? "text-white bg-[#2563EB]/15 border border-[#22D3EE]/20" : "hover:text-white hover:bg-white/[0.04]"
                   )}
                 >
-                  <item.icon className={cn("w-4 h-4 transition-colors", isActive ? "text-blue-400" : "text-[#86868B] group-hover:text-white")} />
+                  <item.icon className={cn("w-4 h-4 transition-colors", isActive ? "text-[#22D3EE]" : "text-slate-400 group-hover:text-white")} />
                   {item.label}
                 </button>
               );
@@ -73,7 +71,7 @@ export function DashboardSidebar({ activeTab, setActiveTab }: SidebarProps) {
           </div>
 
           <div className="space-y-3">
-            <span className="px-3 text-[10px] font-bold tracking-widest text-[#515154] uppercase">
+            <span className="px-3 text-[10px] font-bold tracking-widest text-slate-500 uppercase">
               Client Portal
             </span>
             <div className="space-y-1">
@@ -85,10 +83,10 @@ export function DashboardSidebar({ activeTab, setActiveTab }: SidebarProps) {
                     onClick={() => setActiveTab(item.id)}
                     className={cn(
                       "w-full flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-medium transition-all duration-200 relative group",
-                      isActive ? "text-white bg-white/[0.08]" : "hover:text-white hover:bg-white/[0.04]"
+                      isActive ? "text-white bg-[#2563EB]/15 border border-[#22D3EE]/20" : "hover:text-white hover:bg-white/[0.04]"
                     )}
                   >
-                    <item.icon className={cn("w-4 h-4 transition-colors", isActive ? "text-blue-400" : "text-[#86868B] group-hover:text-white")} />
+                    <item.icon className={cn("w-4 h-4 transition-colors", isActive ? "text-[#22D3EE]" : "text-slate-400 group-hover:text-white")} />
                     {item.label}
                   </button>
                 );
@@ -102,13 +100,13 @@ export function DashboardSidebar({ activeTab, setActiveTab }: SidebarProps) {
           <button
             type="button"
             onClick={() => openBooking({ source: 'dashboard_sidebar_audit' })}
-            className="w-full text-left bg-white/[0.02] border border-white/[0.08] rounded-xl p-4 cursor-pointer hover:bg-white/[0.06] hover:border-[#9AFD0D]/40 transition-all duration-200 group relative overflow-hidden"
+            className="w-full text-left bg-[#0D111C] border border-white/[0.08] rounded-xl p-4 cursor-pointer hover:bg-[#111827] hover:border-[#22D3EE]/45 transition-all duration-200 group relative overflow-hidden"
           >
-            <div className="w-8 h-8 rounded-lg bg-[#9AFD0D]/15 text-[#9AFD0D] flex items-center justify-center mb-3">
+            <div className="w-8 h-8 rounded-lg bg-[#22D3EE]/15 text-[#22D3EE] flex items-center justify-center mb-3">
               <Calendar className="w-4 h-4" />
             </div>
             <h4 className="text-white text-sm font-semibold mb-1">Book 45-Min Audit</h4>
-            <p className="text-xs text-[#86868B]">Get your live growth roadmap</p>
+            <p className="text-xs text-slate-400">Get your live growth roadmap</p>
           </button>
         </div>
       </div>

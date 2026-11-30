@@ -12,6 +12,9 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    "check-pin.js",
+    "inspect.js",
+    "screenshot.js",
   ]),
 ]);
 

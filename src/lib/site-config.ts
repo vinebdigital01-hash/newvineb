@@ -9,7 +9,7 @@ export const SITE_CONFIG = {
   udyamNumber: 'UDYAM-UP-29-0208780',
   domain: 'https://vinebdigital.com',
   email: 'hello@vinebdigital.com',
-  backupEmail: 'vinebdigital@gmail.com',
+  backupEmail: 'vinebdigital01@gmail.com',
   phoneDisplay: '+91 97174 66626',
   phoneE164: '+919717466626',
   whatsappDigits: '919717466626',
@@ -73,5 +73,5 @@ export function getTelUrl(): string {
  * Generates a mailto: URL targeting the agency inbox with a pre-filled subject.
  */
 export function getMailtoUrl(subject = 'Project Inquiry — Vine B Digital'): string {
-  return `mailto:${SITE_CONFIG.backupEmail}?cc=${SITE_CONFIG.email}&subject=${encodeURIComponent(subject)}`;
+  return `mailto:${SITE_CONFIG.email}?cc=${SITE_CONFIG.backupEmail}&subject=${encodeURIComponent(subject)}`;
 }

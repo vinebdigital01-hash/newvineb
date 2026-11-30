@@ -51,7 +51,13 @@ export function generateSEO({
       'Next.js development India',
       ...keywords,
     ],
-    alternates: { canonical: url },
+    alternates: {
+      canonical: url,
+      types: {
+        'application/rss+xml': `${SITE_CONFIG.domain}/feed.xml`,
+        'text/markdown': `${SITE_CONFIG.domain}/llms.txt`,
+      },
+    },
     openGraph: {
       title: fullTitle,
       description,

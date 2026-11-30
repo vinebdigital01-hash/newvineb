@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import { Inter, Plus_Jakarta_Sans, JetBrains_Mono } from "next/font/google";
 import "./original.css";
 import "./globals.css";
 import MobileBottomNav from "@/components/MobileBottomNav";
@@ -18,6 +18,20 @@ const inter = Inter({
   display: "swap",
 });
 
+const jakarta = Plus_Jakarta_Sans({
+  variable: "--font-display",
+  subsets: ["latin"],
+  weight: ["500", "600", "700", "800"],
+  display: "swap",
+});
+
+const jetbrainsMono = JetBrains_Mono({
+  variable: "--font-mono-code",
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
+  display: "swap",
+});
+
 export const metadata: Metadata = generateSEO({
   title: "Vine B Digital | Web Development, UI/UX, SEO & Growth Agency in Delhi NCR",
   description:
@@ -33,7 +47,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${inter.variable} font-sans antialiased bg-[var(--background)] text-[var(--foreground)] preloader-complete`}
+        className={`${inter.variable} ${jakarta.variable} ${jetbrainsMono.variable} font-sans antialiased bg-[var(--brand-dark)] text-white preloader-complete`}
       >
         <AgencyStructuredData />
         <AnalyticsScripts />

@@ -73,12 +73,12 @@ export default function MarqueeSection() {
         className="marquee-text whitespace-nowrap flex items-center gap-[24px] sm:gap-[32px] md:gap-[56px] lg:gap-[80px] text-white font-bold text-[44px] sm:text-[64px] md:text-[100px] lg:text-[160px] tracking-tighter w-fit will-change-transform"
       >
         {/* Left Side */}
-        <span className="text-transparent" style={{ WebkitTextStroke: '2px #9AFD0D' }}>
+        <span className="text-transparent" style={{ WebkitTextStroke: '2px #22D3EE' }}>
           MARKETING
         </span>
         
         {/* Visual Element 1: Star/Sparkle Icon */}
-        <div className="flex items-center justify-center text-[#9AFD0D]">
+        <div className="flex items-center justify-center text-[#22D3EE]">
           <svg width="0.8em" height="0.8em" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
             <path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z" />
           </svg>
@@ -87,21 +87,21 @@ export default function MarqueeSection() {
         <span>DRIVES</span>
         
         {/* Visual Element 2: Pill Shape with Right Arrow */}
-        <div className="w-[100px] h-[50px] md:w-[180px] md:h-[80px] lg:w-[240px] lg:h-[110px] rounded-full bg-[#9AFD0D] inline-flex items-center justify-center flex-shrink-0">
-            <svg width="0.6em" height="0.6em" viewBox="0 0 24 24" fill="none" stroke="black" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
+        <div className="w-[100px] h-[50px] md:w-[180px] md:h-[80px] lg:w-[240px] lg:h-[110px] rounded-full bg-gradient-to-r from-[#2563EB] to-[#22D3EE] inline-flex items-center justify-center flex-shrink-0 shadow-[0_0_30px_rgba(34,211,238,0.25)]">
+            <svg width="0.6em" height="0.6em" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
                 <path d="M5 12h14M12 5l7 7-7 7"/>
             </svg>
         </div>
         
         {/* Center: Stylized Text (GROWTH) */}
-        <span className="italic text-[#9AFD0D] font-serif font-medium relative">
+        <span className="italic text-transparent bg-clip-text bg-gradient-to-r from-[#38BDF8] to-[#22D3EE] font-display font-bold relative pr-2">
           GROWTH
-          <div className="absolute -bottom-1 md:-bottom-2 left-0 w-full h-[4px] md:h-[6px] bg-[#9AFD0D] rounded-full"></div>
+          <div className="absolute -bottom-1 md:-bottom-2 left-0 w-full h-[4px] md:h-[6px] bg-gradient-to-r from-[#2563EB] to-[#22D3EE] rounded-full"></div>
         </span>
         
         {/* Visual Element 3: Pill Shape with Left Arrow */}
-        <div className="w-[100px] h-[50px] md:w-[180px] md:h-[80px] lg:w-[240px] lg:h-[110px] rounded-full bg-[#9AFD0D] inline-flex items-center justify-center flex-shrink-0">
-            <svg width="0.6em" height="0.6em" viewBox="0 0 24 24" fill="none" stroke="black" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
+        <div className="w-[100px] h-[50px] md:w-[180px] md:h-[80px] lg:w-[240px] lg:h-[110px] rounded-full bg-gradient-to-r from-[#22D3EE] to-[#2563EB] inline-flex items-center justify-center flex-shrink-0 shadow-[0_0_30px_rgba(34,211,238,0.25)]">
+            <svg width="0.6em" height="0.6em" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
                 <path d="M19 12H5M12 5l-7 7 7 7"/>
             </svg>
         </div>
@@ -109,14 +109,14 @@ export default function MarqueeSection() {
         <span>DRIVES</span>
         
         {/* Visual Element 4: Star/Sparkle Icon */}
-        <div className="flex items-center justify-center text-[#9AFD0D]">
+        <div className="flex items-center justify-center text-[#22D3EE]">
           <svg width="0.8em" height="0.8em" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
             <path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z" />
           </svg>
         </div>
         
         {/* Right Side */}
-        <span className="text-transparent" style={{ WebkitTextStroke: '2px #9AFD0D' }}>
+        <span className="text-transparent" style={{ WebkitTextStroke: '2px #22D3EE' }}>
           MARKETING
         </span>
       </div>

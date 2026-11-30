@@ -46,15 +46,15 @@ export default function FinalCTASection() {
   return (
     <section
       ref={sectionRef}
-      className="bg-white relative overflow-hidden pt-20 pb-36 sm:pb-44 lg:py-40 flex flex-col items-center justify-center min-h-[75vh] lg:min-h-screen"
+      className="bg-[#F8FAFC] relative overflow-hidden pt-20 pb-36 sm:pb-44 lg:py-40 flex flex-col items-center justify-center min-h-[75vh] lg:min-h-screen border-t border-slate-200/70"
     >
       <div className="container mx-auto px-6 sm:px-8 lg:px-12 relative z-10 mb-14 sm:mb-20">
         <div className="cta-content flex flex-col items-center justify-center max-w-4xl mx-auto text-center space-y-6 sm:space-y-8">
-          <p className="font-mono text-xs uppercase tracking-[0.2em] text-zinc-500">
+          <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#0284C7] font-semibold">
             Delhi NCR · India &amp; Worldwide
           </p>
 
-          <h2 className="text-[38px] sm:text-[56px] lg:text-[78px] text-[#1D1D1D] tracking-tight leading-[1.08] font-semibold">
+          <h2 className="text-[38px] sm:text-[56px] lg:text-[78px] text-[#0F172A] tracking-tight leading-[1.08] font-semibold">
             Ready to dominate your market?
           </h2>
 
@@ -62,11 +62,11 @@ export default function FinalCTASection() {
             <button
               type="button"
               onClick={() => openBooking({ source: 'final_cta_strategy_call', mode: 'calendar' })}
-              className="pl-6 pr-2.5 py-2.5 rounded-full bg-[#090A0D] text-white flex items-center justify-center gap-4 hover:bg-zinc-800 hover:-translate-y-0.5 transition-all group w-full sm:w-auto cursor-pointer shadow-lg"
+              className="pl-6 pr-2.5 py-2.5 rounded-full bg-gradient-to-r from-[#2563EB] to-[#0891B2] hover:from-[#1D4ED8] hover:to-[#06B6D4] text-white flex items-center justify-center gap-4 hover:-translate-y-0.5 transition-all group w-full sm:w-auto cursor-pointer shadow-[0_12px_30px_rgba(37,99,235,0.3)]"
             >
               <span className="text-base sm:text-lg font-semibold">Book 45-Min Strategy Call</span>
-              <div className="bg-[#9AFD0D] rounded-full p-2 flex items-center justify-center group-hover:scale-105 transition-transform">
-                <ArrowRight className="w-5 h-5 text-black" />
+              <div className="bg-white/20 rounded-full p-2 flex items-center justify-center group-hover:scale-105 transition-transform">
+                <ArrowRight className="w-5 h-5 text-white" />
               </div>
             </button>
 
@@ -74,7 +74,7 @@ export default function FinalCTASection() {
               href={getWhatsAppUrl('Hi Vine B Digital, I am ready to discuss scaling my business.')}
               target="_blank"
               rel="noopener noreferrer"
-              className="px-6 py-3.5 rounded-full border border-zinc-300 bg-white text-[#1D1D1D] hover:border-black inline-flex items-center justify-center gap-2.5 font-medium text-base transition-colors w-full sm:w-auto"
+              className="px-6 py-3.5 rounded-full border border-slate-300 bg-white text-[#0F172A] hover:border-[#2563EB] inline-flex items-center justify-center gap-2.5 font-medium text-base transition-colors w-full sm:w-auto shadow-sm"
             >
               <MessageCircle className="w-5 h-5 text-[#25D366]" />
               WhatsApp {SITE_CONFIG.phoneDisplay}
@@ -83,11 +83,11 @@ export default function FinalCTASection() {
         </div>
       </div>
 
-      {/* Editorial Strategy Audit Session Card (Replaces placeholder skeleton) */}
-      <div className="cta-preview-card relative z-10 w-[calc(100%-32px)] max-w-3xl bg-[#090A0D] text-white border border-black/15 rounded-2xl sm:rounded-3xl shadow-[0_24px_60px_-15px_rgba(0,0,0,0.22)] p-6 sm:p-8 mx-auto">
+      {/* Editorial Strategy Audit Session Card */}
+      <div className="cta-preview-card relative z-10 w-[calc(100%-32px)] max-w-3xl bg-[#06080F] text-white border border-[#2563EB]/25 rounded-2xl sm:rounded-3xl shadow-[0_24px_60px_-15px_rgba(6,8,15,0.35)] p-6 sm:p-8 mx-auto">
         <div className="flex flex-wrap items-center justify-between gap-4 pb-5 mb-5 border-b border-white/10">
           <div>
-            <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#9AFD0D]">
+            <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#22D3EE]">
               Included Free in Your 45-Min Call
             </p>
             <h3 className="text-lg sm:text-xl font-semibold tracking-tight mt-1">
@@ -98,7 +98,7 @@ export default function FinalCTASection() {
             href={SITE_CONFIG.calBookingUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-black bg-[#9AFD0D] px-4 py-2 rounded-full font-semibold hover:bg-[#8fed00] transition-colors"
+            className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-white bg-gradient-to-r from-[#2563EB] to-[#0891B2] px-4 py-2 rounded-full font-semibold hover:brightness-110 transition-all shadow-[0_4px_16px_rgba(37,99,235,0.35)]"
           >
             <Calendar className="w-3.5 h-3.5" /> Cal.id Instant Slot
           </a>

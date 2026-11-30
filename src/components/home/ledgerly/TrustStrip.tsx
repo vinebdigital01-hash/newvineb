@@ -30,9 +30,9 @@ export default function TrustStrip() {
   }, []);
 
   return (
-    <section className="pt-20 pb-12 overflow-hidden bg-white border-b border-zinc-100">
+    <section className="pt-20 pb-12 overflow-hidden bg-[#F8FAFC] border-b border-slate-200/70">
       <div className="container mx-auto px-6 sm:px-8 lg:px-12 mb-8 text-center">
-        <p className="text-xs sm:text-sm text-zinc-500 uppercase tracking-[0.2em] font-mono">
+        <p className="text-xs sm:text-sm text-slate-500 uppercase tracking-[0.2em] font-mono">
           Engineering &amp; Acquisition Stack Built for High-Growth NCR &amp; D2C Brands
         </p>
       </div>
@@ -46,10 +46,10 @@ export default function TrustStrip() {
             <div key={dup} className="flex items-center">
               {capabilitiesStrip.map((item, i) => (
                 <div key={`${dup}-${i}`} className="mx-6 sm:mx-10 shrink-0 flex items-center gap-6 sm:gap-10">
-                  <span className="font-semibold text-zinc-800 text-lg sm:text-2xl tracking-tight whitespace-nowrap">
+                  <span className="font-semibold text-slate-800 text-lg sm:text-2xl tracking-tight whitespace-nowrap">
                     {item}
                   </span>
-                  <span className="w-1.5 h-1.5 rounded-full bg-zinc-300 shrink-0" />
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#0284C7] shrink-0" />
                 </div>
               ))}
             </div>

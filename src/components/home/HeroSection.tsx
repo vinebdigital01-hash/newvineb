@@ -157,8 +157,17 @@ export default function HeroSection() {
   return (
     <section
       ref={container}
-      className="hero-sections bg-[var(--brand-dark)] text-white relative overflow-x-clip"
+      className="hero-sections bg-[#06080F] text-white relative overflow-x-clip"
     >
+      {/* Subtle Logo-Matched Ambient Glow */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-[900px] h-[520px] opacity-35 blur-3xl"
+        style={{
+          background:
+            "radial-gradient(ellipse at center, rgba(37,99,235,0.34) 0%, rgba(6,182,212,0.16) 45%, transparent 72%)",
+        }}
+      />
       <div className="container mx-auto px-5 sm:px-8 lg:px-12 relative w-full pt-[96px] sm:pt-[148px] lg:pt-[200px] xl:pt-[220px] pb-[100px] md:pb-[48px] lg:pb-[60px]">
         <div className="hero-blocks w-full">
           <section
@@ -234,14 +243,14 @@ export default function HeroSection() {
                         type="button"
                         onClick={() => openBooking({ source: "hero_strategy_call" })}
                         aria-label="Book a 45-Minute Strategy Call"
-                        className="bg-[#9AFD0D] text-black font-semibold text-[14px] sm:text-[16px] px-[24px] sm:px-[30px] py-[12px] sm:py-[14px] rounded-full hover:scale-105 transition-transform duration-300 whitespace-nowrap cursor-pointer"
+                        className="bg-gradient-to-r from-[#2563EB] to-[#0891B2] hover:from-[#1D4ED8] hover:to-[#06B6D4] text-white font-semibold text-[14px] sm:text-[16px] px-[24px] sm:px-[30px] py-[12px] sm:py-[14px] rounded-full hover:scale-[1.03] transition-all duration-300 shadow-[0_10px_28px_rgba(37,99,235,0.35)] border border-white/15 whitespace-nowrap cursor-pointer"
                       >
                         Book Strategy Call
                       </button>
 
                       <a
                         aria-label="See Our Portfolio"
-                        className="border border-white/25 text-white hover:border-[#9AFD0D] hover:text-[#9AFD0D] font-medium text-[14px] sm:text-[16px] px-[22px] sm:px-[28px] py-[11px] sm:py-[13px] rounded-full transition-colors duration-300 whitespace-nowrap"
+                        className="border border-white/25 text-white hover:border-[#22D3EE] hover:text-[#22D3EE] font-medium text-[14px] sm:text-[16px] px-[22px] sm:px-[28px] py-[11px] sm:py-[13px] rounded-full transition-colors duration-300 whitespace-nowrap"
                         href="/projects"
                       >
                         See Our Work

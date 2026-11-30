@@ -1,4 +1,4 @@
-export const COLORS = ['#FF9F0A', '#30D158', '#0A84FF', '#BF5AF2', '#FF453A'];
+export const COLORS = ['#2563EB', '#06B6D4', '#38BDF8', '#0284C7', '#0F172A'];
 
 export const formatINR = (value: number) => {
   if (value >= 100000) return `₹${(value / 100000).toFixed(1)}L`;

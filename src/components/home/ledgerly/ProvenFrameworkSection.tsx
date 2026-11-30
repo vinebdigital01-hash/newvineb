@@ -70,7 +70,7 @@ export default function ProvenFrameworkSection() {
   const isReduced = typeof window !== 'undefined' ? window.matchMedia('(prefers-reduced-motion: reduce)').matches : false;
 
   return (
-    <section className="bg-zinc-50 py-4 md:py-6 overflow-hidden" ref={sectionRef}>
+    <section className="bg-[#F8FAFC] py-10 md:py-16 overflow-hidden border-b border-slate-200/70" ref={sectionRef}>
       
       {/* Injecting user's complex keyframes and exact shadows */}
       <style dangerouslySetInnerHTML={{__html: `
@@ -366,7 +366,7 @@ function AuditScreen({ inView, isReduced }: { inView: boolean, isReduced: boolea
               <p className="text-[10.5px] text-[#7b7c82] mt-[2px] whitespace-nowrap overflow-hidden text-ellipsis">{item.subtitle}</p>
             </div>
             <div className="flex items-center gap-[5px] shrink-0">
-               <div className={`w-[7px] h-[7px] rounded-full ${item.status === 'done' ? 'bg-[#1fae63] shadow-[0_0_0_3px_rgba(31,174,99,.18)]' : 'bg-[#d99a1b] shadow-[0_0_0_3px_rgba(217,154,27,.18)]'}`} />
+               <div className={`w-[7px] h-[7px] rounded-full ${item.status === 'done' ? 'bg-[#06B6D4] shadow-[0_0_0_3px_rgba(6,182,212,.22)]' : 'bg-[#2563EB] shadow-[0_0_0_3px_rgba(37,99,235,.22)]'}`} />
                <span className="text-[9.5px] text-[#8b8c92] font-semibold">{item.status === 'done' ? 'Done' : 'Review'}</span>
             </div>
           </motion.div>
@@ -397,7 +397,7 @@ function PerformanceScreen() {
                   initial={{ scaleY: 0 }}
                   animate={{ scaleY: 1 }}
                   transition={{ duration: 0.85, ease: [0.16, 1, 0.3, 1], delay: 0.1 + (i * 0.06) }}
-                  className="w-[18px] rounded-[5px_5px_2px_2px] bg-gradient-to-b from-[#5b93ff] to-[#1d4ed8] shadow-[inset_0_0_0_1px_rgba(255,255,255,.1)] origin-bottom"
+                  className="w-[18px] rounded-[5px_5px_2px_2px] bg-gradient-to-b from-[#22D3EE] to-[#2563EB] shadow-[inset_0_0_0_1px_rgba(255,255,255,.1)] origin-bottom"
                   style={{ height: `${score}%` }}
                 />
               </div>
@@ -412,7 +412,7 @@ function PerformanceScreen() {
           <div className="text-[10.5px] text-[#8b8c92] font-semibold mb-[4px]">Page speed score</div>
           <div className="text-[20px] text-white font-bold tracking-[-0.02em]">99 / 100</div>
         </div>
-        <div className="text-[12px] text-[#1fae63] font-bold bg-[#1fae631f] px-[9px] py-[5px] rounded-[8px]">
+        <div className="text-[12px] text-[#22D3EE] font-bold bg-[#22D3EE]/15 px-[9px] py-[5px] rounded-[8px]">
           +42% faster
         </div>
       </div>
@@ -428,21 +428,21 @@ function LiveScreen({ onOpenDashboard }: { onOpenDashboard: () => void }) {
         <span className="text-[16px] text-[#f2f2f3] font-bold tracking-[-0.01em]">Live performance</span>
       </div>
 
-      <div className="bg-gradient-to-b from-[#1fae6323] to-[#1fae630c] border border-[#1fae6359] rounded-[16px] p-[16px] mb-[12px]">
-        <div className="flex items-center gap-[6px] text-[11px] font-bold text-[#1fae63] mb-[10px] uppercase tracking-[0.03em]">
+      <div className="bg-gradient-to-b from-[#2563EB]/25 to-[#06B6D4]/10 border border-[#22D3EE]/35 rounded-[16px] p-[16px] mb-[12px]">
+        <div className="flex items-center gap-[6px] text-[11px] font-bold text-[#22D3EE] mb-[10px] uppercase tracking-[0.03em]">
           <motion.span 
             animate={{ opacity: [1, 0.4, 1], scale: [1, 1.3, 1] }}
             transition={{ repeat: Infinity, duration: 1.6, ease: 'easeInOut' }}
-            className="w-[6px] h-[6px] rounded-full bg-[#1fae63]" 
+            className="w-[6px] h-[6px] rounded-full bg-[#22D3EE]" 
           /> 
           Live campaign status
         </div>
         <h5 className="text-[15.5px] font-bold text-white tracking-[-0.01em] mb-[6px]">ROAS is up 3.4x this week</h5>
-        <p className="text-[11.5px] text-[#a7b3ad] leading-[1.4] mb-[12px]">Ad spend efficiency has improved since the new landing page deployment.</p>
+        <p className="text-[11.5px] text-slate-300 leading-[1.4] mb-[12px]">Ad spend efficiency has improved since the new landing page deployment.</p>
         <button
           type="button"
           onClick={onOpenDashboard}
-          className="inline-flex items-center gap-[6px] bg-[#1fae63] text-[#04150b] text-[12px] font-bold px-[14px] py-[9px] rounded-[10px] cursor-pointer hover:brightness-110 transition"
+          className="inline-flex items-center gap-[6px] bg-gradient-to-r from-[#2563EB] to-[#0891B2] text-white text-[12px] font-bold px-[14px] py-[9px] rounded-[10px] cursor-pointer hover:brightness-110 transition"
         >
           View command center
           <ArrowRight className="w-3 h-3" />
@@ -454,10 +454,10 @@ function LiveScreen({ onOpenDashboard }: { onOpenDashboard: () => void }) {
           <div className="text-[9.5px] text-[#8b8c92] font-semibold mb-[5px]">Ad spend</div>
           <div className="flex items-center justify-between">
             <span className="text-[14px] font-bold text-white">₹1,24,800</span>
-            <span className="text-[10px] text-[#1fae63] font-bold">↑18%</span>
+            <span className="text-[10px] text-[#22D3EE] font-bold">↑18%</span>
           </div>
           <svg className="mt-[6px] w-full" height="20" viewBox="0 0 100 20" preserveAspectRatio="none">
-            <polyline points="0,16 15,14 30,15 45,9 60,10 75,5 100,3" fill="none" stroke="#1fae63" strokeWidth="2"/>
+            <polyline points="0,16 15,14 30,15 45,9 60,10 75,5 100,3" fill="none" stroke="#22D3EE" strokeWidth="2"/>
           </svg>
         </div>
         
@@ -465,10 +465,10 @@ function LiveScreen({ onOpenDashboard }: { onOpenDashboard: () => void }) {
           <div className="text-[9.5px] text-[#8b8c92] font-semibold mb-[5px]">Conversions</div>
           <div className="flex items-center justify-between">
             <span className="text-[14px] font-bold text-white">842</span>
-            <span className="text-[10px] text-[#1fae63] font-bold">↑24%</span>
+            <span className="text-[10px] text-[#22D3EE] font-bold">↑24%</span>
           </div>
           <svg className="mt-[6px] w-full" height="20" viewBox="0 0 100 20" preserveAspectRatio="none">
-            <polyline points="0,17 15,13 30,14 45,8 60,9 75,4 100,2" fill="none" stroke="#1fae63" strokeWidth="2"/>
+            <polyline points="0,17 15,13 30,14 45,8 60,9 75,4 100,2" fill="none" stroke="#38BDF8" strokeWidth="2"/>
           </svg>
         </div>
       </div>

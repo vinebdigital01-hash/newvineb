@@ -1,71 +1,188 @@
-"use client";
+'use client';
 
-import { useEffect, useRef } from "react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
+import React from 'react';
+import { ArrowRight, Code2, Target, Compass, ShieldCheck, MapPin } from 'lucide-react';
+import { useBookingModal } from '@/components/BookingModalContext';
+import { SITE_CONFIG } from '@/lib/site-config';
+
+const STUDIO_PODS = [
+  {
+    code: '01',
+    role: 'Founder & Growth Strategist',
+    name: 'Neeraj Kumar',
+    focus: 'Conversion Architecture, Paid Acquisition & Local NCR Market Positioning',
+    Icon: Compass,
+  },
+  {
+    code: '02',
+    role: 'Full-Stack Web Engineering Pod',
+    name: 'Next.js & Storefront Team',
+    focus: 'Sub-second App Router web builds, Headless Shopify & custom Firebase/API systems',
+    Icon: Code2,
+  },
+  {
+    code: '03',
+    role: 'SEO, Maps & Performance Pod',
+    name: 'Search & Acquisition Team',
+    focus: 'Google Business Profile Local 3-Pack, Technical/GEO SEO & Meta/Google Ads scale',
+    Icon: Target,
+  },
+];
+
+const PRINCIPLES = [
+  {
+    title: 'Engineering before bloat',
+    detail:
+      'Every millisecond costs conversions. We build on clean custom Next.js and headless commerce stacks instead of slow recycled templates.',
+  },
+  {
+    title: 'Full client ownership',
+    detail:
+      'Your domain, ad accounts, analytics properties, and source code always remain 100% yours from day one.',
+  },
+  {
+    title: 'Revenue-backed attribution',
+    detail:
+      'Vanity clicks don’t pay bills. We measure WhatsApp leads, qualified bookings, Local 3-Pack calls, and net ROAS.',
+  },
+];
 
 export default function About() {
-  const imageRef = useRef<HTMLImageElement>(null);
-
-  useEffect(() => {
-    gsap.registerPlugin(ScrollTrigger);
-    
-    if (imageRef.current) {
-      gsap.to(imageRef.current, {
-        yPercent: 20,
-        ease: "none",
-        scrollTrigger: {
-          trigger: imageRef.current.parentElement,
-          start: "top bottom",
-          end: "bottom top",
-          scrub: true
-        }
-      });
-    }
-  }, []);
+  const { openBooking } = useBookingModal();
 
   return (
-    <div className="pt-32 pb-24">
-      <div className="px-6 md:px-12 max-w-7xl mx-auto mb-24">
-        <h1 className="text-5xl md:text-8xl font-bold tracking-tighter mb-8 max-w-4xl leading-[0.9]">
-          We are a team of <span className="text-gray-400">digital natives</span> and creative thinkers.
-        </h1>
-      </div>
-
-      <div className="w-full h-[60vh] md:h-[80vh] overflow-hidden relative mb-24">
-        <img 
-          ref={imageRef}
-          src="/images/image-2747.webp" 
-          alt="Agency Office" 
-          className="absolute top-[-20%] left-0 w-full h-[140%] object-cover"
-        />
-      </div>
-
-      <div className="px-6 md:px-12 max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-16 mb-32">
-        <h2 className="text-4xl md:text-6xl font-bold tracking-tighter">Our Story.</h2>
-        <div className="text-xl md:text-2xl text-gray-600 space-y-6">
-          <p>
-            Founded with a rebellious spirit and a lofty objective, Vineb Digital was built to challenge the status quo of web design.
+    <div className="bg-[#06080F] text-white min-h-screen pt-32 pb-28">
+      <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
+        {/* Hero */}
+        <div className="max-w-4xl mb-16 sm:mb-24">
+          <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#22D3EE] mb-4">
+            About {SITE_CONFIG.brandName} · Ghaziabad &amp; Delhi NCR
           </p>
-          <p>
-            We believe that every digital touchpoint is an opportunity to create a meaningful connection with your audience. That&apos;s why we blend striking aesthetics with robust engineering.
+          <h1 className="text-4xl sm:text-6xl lg:text-7xl font-bold tracking-tight leading-[1.04] mb-8">
+            Senior engineering and growth strategy under{' '}
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#38BDF8] to-[#22D3EE]">
+              one accountable roof.
+            </span>
+          </h1>
+          <p className="text-base sm:text-xl text-white/70 leading-relaxed max-w-2xl">
+            Headquartered in Ghaziabad, Vine B Digital builds high-converting digital products, Local SEO ecosystems, and predictable acquisition pipelines for ambitious brands across Delhi NCR and global markets.
           </p>
         </div>
-      </div>
 
-      <div className="bg-[var(--brand-dark)] text-white py-32 px-6 md:px-12">
-        <div className="max-w-7xl mx-auto">
-          <h2 className="text-4xl md:text-6xl font-bold tracking-tighter mb-16">The Team</h2>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {["Neeraj Kumar", "Lead Designer", "Lead Developer"].map((member, i) => (
-              <div key={i} className="group">
-                <div className="overflow-hidden rounded-3xl mb-6 bg-gray-800 aspect-[3/4]">
-                  <img src="/images/Team-Member-Image.webp" alt={member} className="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500" />
+        {/* Visual Editorial Feature */}
+        <div className="relative rounded-3xl overflow-hidden border border-white/10 bg-[#0D111C] mb-20 sm:mb-28">
+          <div className="grid grid-cols-1 lg:grid-cols-12 items-center">
+            <div className="lg:col-span-7 aspect-[16/10] lg:aspect-auto lg:h-[460px] overflow-hidden">
+              <img
+                src="/images/image-2747.webp"
+                alt="Vine B Digital Engineering & Strategy Studio"
+                className="w-full h-full object-cover"
+              />
+            </div>
+            <div className="lg:col-span-5 p-8 sm:p-12 space-y-6">
+              <div className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-[#22D3EE]">
+                <ShieldCheck className="w-4 h-4" /> MSME Registered · {SITE_CONFIG.udyamNumber}
+              </div>
+              <h2 className="text-2xl sm:text-3xl font-bold tracking-tight leading-snug">
+                Built to bridge the gap between design craft and measurable revenue.
+              </h2>
+              <p className="text-sm sm:text-base text-white/65 leading-relaxed">
+                Most businesses are forced to juggle one freelancer for web development, another for SEO, and a disconnected agency for ads. We replace that fragmentation with one integrated senior strike team.
+              </p>
+              <div className="pt-2 flex items-start gap-2.5 text-xs text-white/55">
+                <MapPin className="w-4 h-4 text-[#22D3EE] shrink-0 mt-0.5" />
+                <span>{SITE_CONFIG.address.full}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Operating Principles */}
+        <div className="mb-24 sm:mb-32">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+            <div>
+              <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#22D3EE] mb-2">
+                How We Work
+              </p>
+              <h2 className="text-3xl sm:text-5xl font-bold tracking-tight">
+                Standards behind every build.
+              </h2>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {PRINCIPLES.map((item, idx) => (
+              <div
+                key={item.title}
+                className="rounded-2xl bg-[#0D111C] border border-white/10 p-7 sm:p-8 flex flex-col justify-between"
+              >
+                <div>
+                  <span className="font-mono text-xs text-[#22D3EE] tracking-widest">
+                    0{idx + 1}
+                  </span>
+                  <h3 className="text-xl sm:text-2xl font-semibold mt-3 mb-3">{item.title}</h3>
+                  <p className="text-sm sm:text-base text-white/65 leading-relaxed">
+                    {item.detail}
+                  </p>
                 </div>
-                <h3 className="text-2xl font-bold">{member}</h3>
-                <p className="text-gray-400">Co-Founder</p>
               </div>
             ))}
+          </div>
+        </div>
+
+        {/* Leadership & Core Pods */}
+        <div className="border-t border-white/12 pt-16 sm:pt-24">
+          <div className="max-w-2xl mb-12">
+            <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#22D3EE] mb-2">
+              Team Structure
+            </p>
+            <h2 className="text-3xl sm:text-5xl font-bold tracking-tight mb-4">
+              Senior leads, zero handoff bloat.
+            </h2>
+            <p className="text-white/65 text-base sm:text-lg">
+              You collaborate directly with the strategists, engineers, and performance specialists shipping your work.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-16">
+            {STUDIO_PODS.map((pod) => (
+              <div
+                key={pod.code}
+                className="rounded-2xl bg-[#0D111C] border border-white/10 hover:border-[#22D3EE]/40 transition-colors p-7 sm:p-8 flex flex-col justify-between"
+              >
+                <div>
+                  <div className="flex items-center justify-between mb-6">
+                    <div className="w-11 h-11 rounded-xl bg-gradient-to-br from-[#2563EB]/25 to-[#06B6D4]/20 border border-[#22D3EE]/30 flex items-center justify-center text-[#22D3EE]">
+                      <pod.Icon className="w-5 h-5" />
+                    </div>
+                    <span className="font-mono text-xs text-white/40">{pod.code}</span>
+                  </div>
+                  <p className="font-mono text-[11px] uppercase tracking-wider text-[#22D3EE] mb-1.5">
+                    {pod.role}
+                  </p>
+                  <h3 className="text-2xl font-bold text-white mb-3">{pod.name}</h3>
+                  <p className="text-sm text-white/65 leading-relaxed">{pod.focus}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          <div className="rounded-2xl bg-[#0D111C] border border-[#2563EB]/30 p-8 sm:p-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
+            <div>
+              <h3 className="text-2xl sm:text-3xl font-bold tracking-tight mb-2">
+                Planning your next website or NCR growth sprint?
+              </h3>
+              <p className="text-sm sm:text-base text-white/65 max-w-xl">
+                Walk through your goals in a free 45-minute strategy &amp; architecture call.
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={() => openBooking({ source: 'about_page_cta' })}
+              className="inline-flex items-center justify-center gap-2 bg-gradient-to-r from-[#2563EB] to-[#0891B2] hover:brightness-110 text-white font-semibold text-sm sm:text-base px-7 py-3.5 rounded-full transition-all shadow-[0_8px_24px_rgba(37,99,235,0.35)] shrink-0 cursor-pointer"
+            >
+              Book 45-Min Strategy Call <ArrowRight className="w-4 h-4" />
+            </button>
           </div>
         </div>
       </div>

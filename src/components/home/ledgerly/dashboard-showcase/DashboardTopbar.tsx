@@ -69,23 +69,23 @@ export function DashboardTopbar({ activeTab, toggleSidebar }: TopbarProps) {
             )}
           >
             <Bell className="w-5 h-5" />
-            <span className="absolute top-1.5 right-1.5 w-2 h-2 bg-blue-500 rounded-full ring-2 ring-white" />
+            <span className="absolute top-1.5 right-1.5 w-2 h-2 bg-[#2563EB] rounded-full ring-2 ring-white" />
           </button>
 
           {showNotifications && (
             <div className="absolute right-0 mt-2 w-[260px] sm:w-80 max-w-[calc(100vw-48px)] bg-white border border-black/10 shadow-[0_8px_30px_rgb(0,0,0,0.12)] rounded-2xl overflow-hidden animate-in fade-in slide-in-from-top-2 duration-200 z-50">
               <div className="px-4 py-3 border-b border-black/5 flex justify-between items-center">
                 <span className="font-semibold text-sm">Notifications</span>
-                <span className="text-xs text-blue-500 font-medium cursor-pointer hover:text-blue-600">Mark all as read</span>
+                <span className="text-xs text-[#2563EB] font-medium cursor-pointer hover:text-[#1D4ED8]">Mark all as read</span>
               </div>
               <div className="max-h-[300px] overflow-y-auto">
                 {[
-                  { title: "Campaign goal reached", desc: "Summer Sale hit 300% ROAS.", time: "2m ago", unread: true },
-                  { title: "New lead captured", desc: "A high-value lead from organic search.", time: "1h ago", unread: false },
-                  { title: "Weekly report ready", desc: "Your traffic overview is generated.", time: "2h ago", unread: false },
+                  { title: "Campaign goal reached", desc: "D2C Retargeting hit 4.6x ROAS.", time: "2m ago", unread: true },
+                  { title: "New lead captured", desc: "High-intent inquiry from Delhi NCR search.", time: "1h ago", unread: false },
+                  { title: "Weekly report ready", desc: "Your traffic & GMB overview is ready.", time: "2h ago", unread: false },
                 ].map((n, i) => (
-                  <div key={i} className={cn("px-4 py-3 hover:bg-slate-50/50 cursor-pointer flex gap-3", n.unread ? "bg-blue-50/30" : "")}>
-                    <div className={cn("w-2 h-2 mt-1.5 rounded-full shrink-0", n.unread ? "bg-blue-500" : "bg-transparent")} />
+                  <div key={i} className={cn("px-4 py-3 hover:bg-slate-50/50 cursor-pointer flex gap-3", n.unread ? "bg-blue-50/40" : "")}>
+                    <div className={cn("w-2 h-2 mt-1.5 rounded-full shrink-0", n.unread ? "bg-[#2563EB]" : "bg-transparent")} />
                     <div>
                       <p className={cn("text-sm", n.unread ? "font-semibold text-slate-900" : "font-medium text-slate-700")}>{n.title}</p>
                       <p className="text-xs text-slate-500 mt-0.5">{n.desc}</p>
@@ -102,9 +102,9 @@ export function DashboardTopbar({ activeTab, toggleSidebar }: TopbarProps) {
         <div className="relative" ref={profileRef}>
           <button 
             onClick={() => setShowProfile(!showProfile)}
-            className="w-8 h-8 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center font-semibold text-sm hover:ring-2 hover:ring-blue-500/20 transition-all"
+            className="w-8 h-8 rounded-full bg-gradient-to-br from-[#2563EB] to-[#0891B2] text-white flex items-center justify-center font-semibold text-xs hover:ring-2 hover:ring-[#22D3EE]/40 transition-all shadow-sm"
           >
-            V
+            VB
           </button>
 
           {showProfile && (

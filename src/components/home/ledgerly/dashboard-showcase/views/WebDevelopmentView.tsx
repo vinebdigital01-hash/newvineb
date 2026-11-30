@@ -38,7 +38,7 @@ export function WebDevelopmentView({ onStatClick }: WebDevelopmentViewProps) {
                 <PolarGrid stroke="#E2E8F0" />
                 <PolarAngleAxis dataKey="subject" tick={{ fill: '#64748B', fontSize: 11, fontWeight: 500 }} />
                 <PolarRadiusAxis angle={30} domain={[0, 100]} tick={false} axisLine={false} />
-                <Radar name="Score" dataKey="A" stroke="#30D158" strokeWidth={2} fill="#30D158" fillOpacity={0.2} isAnimationActive={false} />
+                <Radar name="Score" dataKey="A" stroke="#2563EB" strokeWidth={2} fill="#06B6D4" fillOpacity={0.22} isAnimationActive={false} />
                 <RechartsTooltip contentStyle={{ borderRadius: '12px', border: 'none', boxShadow: '0 4px 20px rgba(0,0,0,0.08)' }} />
               </RadarChart>
             </ResponsiveContainer>
@@ -58,7 +58,7 @@ export function WebDevelopmentView({ onStatClick }: WebDevelopmentViewProps) {
                     <circle cx="50" cy="50" r="40" stroke="#F1F5F9" strokeWidth="8" fill="none" />
                     <circle 
                       cx="50" cy="50" r="40" 
-                      stroke={metric.A > 90 ? "#30D158" : metric.A > 80 ? "#FF9F0A" : "#FF453A"} 
+                      stroke={metric.A >= 98 ? "#06B6D4" : "#2563EB"} 
                       strokeWidth="8" 
                       fill="none" 
                       strokeDasharray="251.2" 

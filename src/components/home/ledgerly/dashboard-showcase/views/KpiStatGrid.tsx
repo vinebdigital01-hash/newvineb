@@ -32,18 +32,18 @@ export function KpiStatGrid({ items, onStatClick }: KpiStatGridProps) {
             className={cn(
               "group relative p-2.5 sm:p-4 rounded-xl border transition-all duration-200 cursor-pointer min-w-0",
               stat.accent
-                ? "bg-white border-emerald-500/35 shadow-[0_2px_12px_-2px_rgba(16,185,129,0.12)] hover:border-emerald-500/60"
-                : "bg-white border-zinc-200/80 shadow-[0_1px_2px_rgba(0,0,0,0.03)] hover:border-zinc-300"
+                ? "bg-white border-[#2563EB]/35 shadow-[0_4px_16px_-2px_rgba(37,99,235,0.12)] hover:border-[#06B6D4]/60"
+                : "bg-white border-slate-200/80 shadow-[0_1px_2px_rgba(0,0,0,0.03)] hover:border-slate-300"
             )}
           >
             <div className="flex flex-wrap items-center justify-between gap-1 mb-2">
-              <span className="text-[11px] sm:text-xs font-medium text-zinc-500 leading-tight">
+              <span className="text-[11px] sm:text-xs font-medium text-slate-500 leading-tight">
                 {stat.label}
               </span>
               <span
                 className={cn(
                   "inline-flex items-center gap-0.5 text-[10px] sm:text-[11px] font-semibold px-1.5 py-0.5 rounded-md tabular-nums shrink-0",
-                  positive ? "text-emerald-700 bg-emerald-50" : "text-rose-700 bg-rose-50"
+                  positive ? "text-[#0E7490] bg-[#ECFEFF]" : "text-rose-700 bg-rose-50"
                 )}
               >
                 {positive ? (

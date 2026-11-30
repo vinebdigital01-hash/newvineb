@@ -10,9 +10,9 @@ export const metadata: Metadata = generateSEO({
 
 export default function TermsPage() {
   return (
-    <div className="bg-[#04060D] text-white min-h-screen pt-32 pb-24">
+    <div className="bg-[#06080F] text-white min-h-screen pt-32 pb-24">
       <div className="max-w-3xl mx-auto px-6 sm:px-8 space-y-6">
-        <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#9AFD0D]">Legal</p>
+        <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#22D3EE]">Legal</p>
         <h1 className="text-4xl sm:text-5xl font-bold tracking-tight">Terms of Use</h1>
         <p className="text-sm text-white/50">Last updated: November 2026 · {SITE_CONFIG.brandName}</p>
 
@@ -34,8 +34,8 @@ export default function TermsPage() {
           <h2 className="text-xl font-semibold text-white">3. Jurisdiction &amp; Contact</h2>
           <p>
             All agreements are subject to Ghaziabad / Uttar Pradesh, India jurisdiction. Questions? Reach us at{' '}
-            <a href={`mailto:${SITE_CONFIG.backupEmail}`} className="text-[#9AFD0D] underline">
-              {SITE_CONFIG.backupEmail}
+            <a href={`mailto:${SITE_CONFIG.email}`} className="text-[#22D3EE] underline">
+              {SITE_CONFIG.email}
             </a>{' '}
             or {SITE_CONFIG.phoneDisplay}.
           </p>

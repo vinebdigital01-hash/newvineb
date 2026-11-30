@@ -133,8 +133,8 @@ function Marker({ marker, radius, defaultSize, onClick, onHover }: MarkerProps) 
           className={cn(
             "flex items-center justify-center w-8 h-8 rounded-full border transition-[transform,background-color,border-color,box-shadow] duration-300 cursor-pointer",
             hovered
-              ? "bg-blue-500/30 border-blue-400 scale-125 shadow-[0_0_15px_rgba(96,165,250,0.6)]"
-              : "bg-slate-900/60 border-slate-500/50"
+              ? "bg-[#22D3EE]/30 border-[#22D3EE] scale-125 shadow-[0_0_15px_rgba(34,211,238,0.65)]"
+              : "bg-[#0D111C]/75 border-cyan-400/40"
           )}
           style={{ opacity: 1, pointerEvents: "auto" }}
           onPointerEnter={handlePointerEnter}
@@ -144,7 +144,7 @@ function Marker({ marker, radius, defaultSize, onClick, onHover }: MarkerProps) 
           <MapPin
             className={cn(
               "w-4 h-4 transition-colors duration-300",
-              hovered ? "text-blue-300" : "text-slate-300"
+              hovered ? "text-[#22D3EE]" : "text-cyan-300"
             )}
           />
         </div>
