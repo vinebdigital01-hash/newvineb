@@ -6,33 +6,33 @@ import { motion } from "framer-motion"
 interface Avatar {
     avatar: string
     name: string
+    invert?: boolean
 }
 
 export interface MaskedAvatarsProps {
     avatars?: Avatar[]
-    size?: number // avatar size (responsive base)
+    size?: number
     border?: number
     column?: number
-    movement?: number // hover lift sensitivity
-    transition?: number // animation duration
+    movement?: number
+    transition?: number
     ltr?: boolean
     ringed?: boolean
-    offset?: number // text ring rotation offset
-    blurOnRest?: boolean // NEW: only blur when not hovered
+    offset?: number
+    blurOnRest?: boolean
     className?: string
 }
 
 const defaultAvatars: Avatar[] = [
-    { avatar: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nextjs/nextjs-original.svg", name: "Next.js" },
+    { avatar: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nextjs/nextjs-original.svg", name: "Next.js", invert: true },
     { avatar: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/react/react-original.svg", name: "React" },
-    { avatar: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/typescript/typescript-original.svg", name: "TypeScript" },
     { avatar: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/figma/figma-original.svg", name: "Figma" },
     { avatar: "https://cdn.simpleicons.org/shopify/95BF47", name: "Shopify" },
     { avatar: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/google/google-original.svg", name: "Google" },
     { avatar: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/firebase/firebase-plain.svg", name: "Firebase" },
     { avatar: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/mongodb/mongodb-original.svg", name: "MongoDB" },
     { avatar: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/tailwindcss/tailwindcss-original.svg", name: "Tailwind" },
-    { avatar: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/wordpress/wordpress-plain.svg", name: "WordPress" },
+    { avatar: "https://cdn.simpleicons.org/wordpress/38BDF8", name: "WordPress" },
 ]
 
 export function MaskedAvatars({
@@ -74,7 +74,14 @@ export function MaskedAvatars({
             role="group"
             aria-label="Animated avatar group"
         >
-            <div className="relative flex items-center">
+            <div
+                className="relative flex items-center"
+                style={{
+                    paddingRight: `${Math.max(16, size - column + 8)}px`,
+                    paddingTop: "6px",
+                    paddingBottom: `${Math.ceil((size - column) * 0.5) + 4}px`,
+                }}
+            >
                 <ul
                     className="m-0 p-0 list-none grid grid-flow-col content-end"
                     style={{
@@ -162,7 +169,7 @@ export function MaskedAvatars({
                                 <div className="avatar-holder absolute inset-0 grid content-end">
                                     <motion.span
                                         className={cn(
-                                            "avatar inline-block w-full aspect-square rounded-full relative overflow-hidden pointer-events-auto border-[2px] border-[#06080F] will-change-transform bg-[#F8FAFC] shadow-[0_4px_14px_rgba(0,0,0,0.4)]",
+                                            "avatar inline-block w-full aspect-square rounded-full relative overflow-hidden pointer-events-auto border-[2px] border-[#06080F] will-change-transform bg-[#0F1524] shadow-[inset_0_1px_1px_rgba(255,255,255,0.14),0_6px_18px_rgba(0,0,0,0.45)]",
                                             "focus:ring-2 focus:ring-offset-2 focus:ring-[#22D3EE]"
                                         )}
                                         role="img"
@@ -194,7 +201,10 @@ export function MaskedAvatars({
                                         <img
                                             src={person.avatar}
                                             alt={person.name}
-                                            className="absolute inset-0 w-full h-full object-contain p-[10px]"
+                                            className={cn(
+                                                "absolute inset-0 w-full h-full object-contain p-[11px]",
+                                                person.invert && "invert brightness-110"
+                                            )}
                                         />
                                     </motion.span>
                                 </div>

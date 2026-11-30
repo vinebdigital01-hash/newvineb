@@ -256,7 +256,7 @@ export default function HeroSection() {
                         See Our Work
                       </a>
 
-                      <div className="max-w-full overflow-x-clip flex justify-center origin-center">
+                      <div className="max-w-full flex justify-center origin-center">
                         <MaskedAvatars
                           size={avatarDims.size}
                           border={2}
