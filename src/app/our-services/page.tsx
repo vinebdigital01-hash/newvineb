@@ -72,7 +72,7 @@ export default function ServicesPage() {
                     {service.startingPriceInr}
                   </div>
                   <p className="text-[11px] text-white/50 mt-0.5">
-                    MSME Non-GST Invoice · Scope confirmed pre-pay
+                    Transparent INR Invoice · Scope confirmed pre-pay
                   </p>
                 </div>
 
@@ -99,8 +99,8 @@ export default function ServicesPage() {
             <p className="text-sm sm:text-base text-white/70 leading-relaxed">
               Projects are billed clearly in INR via UPI, Credit/Debit Cards, NetBanking, or Bank
               Transfer. One-time website builds follow 50% advance on scope sign-off and 50% prior
-              to launch; monthly SEO, GMB &amp; ads retainers bill per 30-day cycle. Paid media
-              spend goes directly from your account to Meta or Google.
+              to launch; monthly SEO, GMB &amp; ads retainers bill per 30-day cycle with formal INR
+              billing receipts. Paid media spend goes directly from your account to Meta or Google.
             </p>
             <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-white/60 pt-1">
               <span className="inline-flex items-center gap-1.5">

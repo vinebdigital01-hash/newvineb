@@ -8,7 +8,7 @@ import { SITE_CONFIG } from '@/lib/site-config';
 const STUDIO_PODS = [
   {
     code: '01',
-    role: 'Founder & Proprietor',
+    role: 'Founder & Growth Strategist',
     name: 'Neeraj Kumar',
     focus: 'Conversion Strategy, Paid Acquisition & Local NCR Market Positioning',
     Icon: Compass,
@@ -65,7 +65,7 @@ export default function About() {
             </span>
           </h1>
           <p className="text-base sm:text-xl text-white/70 leading-relaxed max-w-2xl">
-            Headquartered in Ghaziabad, Vine B Digital builds high-converting digital products, Local SEO ecosystems, and predictable acquisition pipelines for ambitious brands across Delhi NCR and global markets.
+            Based in Ghaziabad, Vine B Digital builds high-converting websites, online stores, Local SEO ecosystems, and predictable acquisition pipelines for ambitious brands across Delhi NCR and global markets.
           </p>
         </div>
 
@@ -96,11 +96,7 @@ export default function About() {
                 </div>
                 <p className="text-white/55">
                   <strong className="text-white/85">Legal Entity:</strong> {SITE_CONFIG.legalName} (
-                  {SITE_CONFIG.entityType}) · Proprietor: {SITE_CONFIG.founderName}
-                </p>
-                <p className="text-white/55">
-                  <strong className="text-white/85">Direct Verification:</strong>{' '}
-                  {SITE_CONFIG.callOnlyPhoneDisplay} (Call Only) · {SITE_CONFIG.grievanceEmail}
+                  {SITE_CONFIG.entityType})
                 </p>
               </div>
             </div>
@@ -172,6 +168,22 @@ export default function About() {
                   </p>
                   <h3 className="text-2xl font-bold text-white mb-3">{pod.name}</h3>
                   <p className="text-sm text-white/65 leading-relaxed">{pod.focus}</p>
+                  {pod.code === '01' && (
+                    <div className="mt-4 pt-3 border-t border-white/10 space-y-1 text-xs text-white/60">
+                      <p>
+                        <strong className="text-white/85">Email:</strong>{' '}
+                        <a href={`mailto:${SITE_CONFIG.grievanceEmail}`} className="text-[#22D3EE] hover:underline">
+                          {SITE_CONFIG.grievanceEmail}
+                        </a>
+                      </p>
+                      <p>
+                        <strong className="text-white/85">Founder Desk (Call Only):</strong>{' '}
+                        <a href={`tel:${SITE_CONFIG.callOnlyPhoneE164}`} className="text-white/85 hover:text-[#22D3EE] transition-colors">
+                          {SITE_CONFIG.callOnlyPhoneDisplay}
+                        </a>
+                      </p>
+                    </div>
+                  )}
                 </div>
               </div>
             ))}

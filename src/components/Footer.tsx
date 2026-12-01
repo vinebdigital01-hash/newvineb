@@ -15,7 +15,6 @@ import {
   SERVICE_OPTIONS,
   getWhatsAppUrl,
   getTelUrl,
-  getFounderTelUrl,
   getMailtoUrl,
 } from "@/lib/site-config";
 import { submitLead, trackEvent } from "@/lib/firebase";
@@ -389,7 +388,7 @@ export default function Footer() {
 
                 <div className="mt-6 space-y-2 text-sm text-slate-400">
                   <p>
-                    <strong className="text-white">HQ:</strong> {SITE_CONFIG.address.full}
+                    <strong className="text-white">Office:</strong> {SITE_CONFIG.address.full}
                   </p>
                   <p>
                     <strong className="text-white">Sales / WhatsApp:</strong>{" "}
@@ -398,20 +397,9 @@ export default function Footer() {
                     </a>
                   </p>
                   <p>
-                    <strong className="text-white">Founder Desk (Call Only):</strong>{" "}
-                    <a href={getFounderTelUrl()} className="hover:text-[#22D3EE] transition-colors">
-                      {SITE_CONFIG.callOnlyPhoneDisplay}
-                    </a>{" "}
-                    <span className="text-slate-500">({SITE_CONFIG.founderName})</span>
-                  </p>
-                  <p>
                     <strong className="text-white">Email:</strong>{" "}
                     <a href={getMailtoUrl()} className="hover:text-[#22D3EE] transition-colors">
                       {SITE_CONFIG.email}
-                    </a>{" "}
-                    ·{" "}
-                    <a href={`mailto:${SITE_CONFIG.grievanceEmail}`} className="hover:text-[#22D3EE] transition-colors">
-                      {SITE_CONFIG.grievanceEmail}
                     </a>
                   </p>
                   <p className="font-mono text-xs text-slate-500 pt-1">
@@ -519,7 +507,7 @@ export default function Footer() {
             <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 text-[#929292]">
               <div>
                 <p className="text-[14px]">
-                  © {new Date().getFullYear()} {SITE_CONFIG.legalName} (Proprietor: {SITE_CONFIG.founderName}). All rights reserved. · Ghaziabad, India
+                  © {new Date().getFullYear()} {SITE_CONFIG.brandName}. All rights reserved. · Ghaziabad, India
                 </p>
               </div>
               <div className="lg:text-right">

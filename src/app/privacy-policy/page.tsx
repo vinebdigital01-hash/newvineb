@@ -74,11 +74,10 @@ export default function PrivacyPolicyPage() {
         </section>
 
         <section className="space-y-3 text-white/75 leading-relaxed pt-4 border-t border-white/10">
-          <h2 className="text-xl font-semibold text-white">5. Grievance Officer Contact</h2>
+          <h2 className="text-xl font-semibold text-white">5. Grievance Desk Contact</h2>
           <div className="rounded-2xl bg-[#0D111C] border border-white/10 p-5 space-y-1.5 text-sm">
             <p>
-              <strong className="text-white">Grievance Officer / Proprietor:</strong>{' '}
-              {SITE_CONFIG.founderName}
+              <strong className="text-white">Compliance Officer:</strong> {SITE_CONFIG.legalName} Compliance Desk
             </p>
             <p>
               <strong className="text-white">Legal Entity:</strong> {SITE_CONFIG.legalName} (
@@ -86,14 +85,12 @@ export default function PrivacyPolicyPage() {
             </p>
             <p>
               <strong className="text-white">Email:</strong>{' '}
-              <a href={`mailto:${SITE_CONFIG.grievanceEmail}`} className="text-[#22D3EE] underline">
-                {SITE_CONFIG.grievanceEmail}
-              </a>{' '}
-              (Support: {SITE_CONFIG.email})
+              <a href={`mailto:${SITE_CONFIG.email}`} className="text-[#22D3EE] underline">
+                {SITE_CONFIG.email}
+              </a>
             </p>
             <p>
-              <strong className="text-white">Direct Phone:</strong> {SITE_CONFIG.callOnlyPhoneDisplay}{' '}
-              (Call Only) · Support/WhatsApp: {SITE_CONFIG.phoneDisplay}
+              <strong className="text-white">Support Phone / WhatsApp:</strong> {SITE_CONFIG.phoneDisplay}
             </p>
             <p>
               <strong className="text-white">Office Address:</strong> {SITE_CONFIG.address.full}

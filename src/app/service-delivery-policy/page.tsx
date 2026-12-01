@@ -108,12 +108,7 @@ export default function ServiceDeliveryPolicyPage() {
             <a href={`mailto:${SITE_CONFIG.email}`} className="text-[#22D3EE] underline">
               {SITE_CONFIG.email}
             </a>{' '}
-            or{' '}
-            <a href={`mailto:${SITE_CONFIG.grievanceEmail}`} className="text-[#22D3EE] underline">
-              {SITE_CONFIG.grievanceEmail}
-            </a>
-            , call {SITE_CONFIG.callOnlyPhoneDisplay} (Call Only), or reach support on{' '}
-            {SITE_CONFIG.phoneDisplay}. Registered office: {SITE_CONFIG.address.full}.
+            or reach support on {SITE_CONFIG.phoneDisplay}. Registered office: {SITE_CONFIG.address.full}.
           </p>
           <p className="text-xs text-white/50 pt-2">
             Related policies:{' '}

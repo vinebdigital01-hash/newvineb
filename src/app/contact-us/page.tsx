@@ -7,7 +7,6 @@ import {
   SERVICE_OPTIONS,
   getWhatsAppUrl,
   getTelUrl,
-  getFounderTelUrl,
   getMailtoUrl,
 } from '@/lib/site-config';
 import { submitLead, trackEvent } from '@/lib/firebase';
@@ -102,23 +101,11 @@ export default function Contact() {
                     <MessageCircle className="w-3.5 h-3.5" /> WhatsApp Chat
                   </a>
                 </div>
-                <div className="mt-3 pt-3 border-t border-white/10">
-                  <p className="font-mono text-[10px] uppercase tracking-wider text-white/45 mb-1">
-                    Proprietor &amp; Verification Direct (Call Only)
-                  </p>
-                  <a
-                    href={getFounderTelUrl()}
-                    className="inline-flex items-center gap-2 text-sm font-semibold text-white/90 hover:text-[#22D3EE] transition-colors"
-                  >
-                    <Phone className="w-3.5 h-3.5 text-[#22D3EE]" />
-                    {SITE_CONFIG.callOnlyPhoneDisplay} (Call Only · {SITE_CONFIG.founderName})
-                  </a>
-                </div>
               </div>
 
               <div>
                 <p className="font-mono text-[11px] uppercase tracking-wider text-white/45 mb-1.5">
-                  Email &amp; Grievance Desk
+                  Email &amp; Support Desk
                 </p>
                 <a
                   href={getMailtoUrl()}
@@ -127,12 +114,7 @@ export default function Contact() {
                   <Mail className="w-4 h-4 text-[#22D3EE]" />
                   {SITE_CONFIG.email}
                 </a>
-                <p className="text-xs text-white/60 mt-1">
-                  Founder / Compliance Email:{' '}
-                  <a href={`mailto:${SITE_CONFIG.grievanceEmail}`} className="text-[#22D3EE] hover:underline">
-                    {SITE_CONFIG.grievanceEmail}
-                  </a>
-                </p>
+                <p className="text-xs text-white/45 mt-1">Direct studio desk: {SITE_CONFIG.backupEmail}</p>
               </div>
 
               <div>

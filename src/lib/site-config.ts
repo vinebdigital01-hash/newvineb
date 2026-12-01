@@ -6,7 +6,7 @@
 export const SITE_CONFIG = {
   brandName: 'Vine B Digital',
   legalName: 'Vine B Digital',
-  entityType: 'Sole Proprietorship · MSME Registered (Non-GST)',
+  entityType: 'MSME Registered Agency',
   founderName: 'Neeraj Kumar',
   udyamNumber: 'UDYAM-UP-29-0208780',
   domain: 'https://vinebdigital.com',
@@ -85,5 +85,5 @@ export function getFounderTelUrl(): string {
  * Generates a mailto: URL targeting the agency inbox with a pre-filled subject.
  */
 export function getMailtoUrl(subject = 'Project Inquiry — Vine B Digital'): string {
-  return `mailto:${SITE_CONFIG.email}?cc=${SITE_CONFIG.grievanceEmail}&subject=${encodeURIComponent(subject)}`;
+  return `mailto:${SITE_CONFIG.email}?cc=${SITE_CONFIG.backupEmail}&subject=${encodeURIComponent(subject)}`;
 }

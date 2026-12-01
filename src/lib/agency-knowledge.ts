@@ -136,7 +136,7 @@ export const PUBLIC_FAQS = [
   {
     question: 'What are your pricing packages and billing terms?',
     answer:
-      'Starter Website Development projects start from ₹14,999 (one-time), Shopify & E-Commerce storefronts from ₹24,999, SEO / Google Business Profile retainers from ₹9,999/month, and Performance Marketing management from ₹12,000/month. Custom enterprise scopes are quoted clearly in INR before work begins. As an MSME-registered sole proprietorship (Non-GST), we issue clear digital invoices with no hidden tax surprises.',
+      'Starter Website Development projects start from ₹14,999 (one-time), Shopify & E-Commerce storefronts from ₹24,999, SEO / Google Business Profile retainers from ₹9,999/month, and Performance Marketing management from ₹12,000/month. Custom enterprise scopes are quoted clearly in INR with formal digital invoices before work begins.',
   },
   {
     question: 'Do we keep ownership of our domain, website code, and ad accounts?',
@@ -156,7 +156,7 @@ export const PUBLIC_FAQS = [
   {
     question: 'Do you serve businesses across Ghaziabad, Noida, Gurugram, and Delhi?',
     answer:
-      'Yes. Vine B Digital (Sole Proprietorship of Neeraj Kumar · UDYAM-UP-29-0208780) is headquartered in Ghaziabad (Patel Nagar 2nd, UP 201001) and serves clinics, D2C brands, real estate groups, manufacturers, and B2B companies across Delhi NCR and pan-India.',
+      'Yes. Vine B Digital (MSME Registered: UDYAM-UP-29-0208780) is based in Ghaziabad (Patel Nagar 2nd, UP 201001) and serves clinics, D2C brands, real estate groups, manufacturers, and B2B companies across Delhi NCR and pan-India.',
   },
 ] as const;
 
@@ -175,7 +175,7 @@ export function buildLlmsIndexMarkdown(): string {
 > ${SITE_CONFIG.brandName} (${base}) is a Delhi NCR and Ghaziabad website development, e-commerce, SEO, Google Business Profile, and performance marketing agency helping Indian & global brands convert online traffic into measurable leads and sales.
 
 - **Legal Entity:** ${SITE_CONFIG.legalName} (${SITE_CONFIG.entityType})
-- **Proprietor / Founder:** ${SITE_CONFIG.founderName}
+- **Founder & Strategist:** ${SITE_CONFIG.founderName}
 - **MSME Registration:** ${SITE_CONFIG.udyamNumber}
 
 ## Full Machine-Readable Knowledge Companion
@@ -186,8 +186,8 @@ export function buildLlmsIndexMarkdown(): string {
 - [Home & Capabilities Overview](${base}/): Overview of ${SITE_CONFIG.brandName}, website development, SEO, e-commerce, ads, NCR coverage, and 45-minute strategy call booking.
 - [Services & INR Pricing Packages](${base}/our-services): Transparent INR catalog—Website Development (from ₹14,999), E-Commerce & Shopify (from ₹24,999), SEO & GMB Retainers (from ₹9,999/mo), Performance Ads Management (from ₹12,000/mo), Marketplace Growth, and Sales Funnels.
 - [Selected Work & Capabilities](${base}/projects): Showcase of business websites, e-commerce storefronts, analytics portals, and brand creative systems.
-- [About ${SITE_CONFIG.brandName}](${base}/about-us): Studio background, Ghaziabad NCR headquarters (${SITE_CONFIG.udyamNumber}), proprietor Neeraj Kumar, and client ownership standards.
-- [Contact & Discovery Booking](${base}/contact-us): Project brief submission, WhatsApp (${SITE_CONFIG.phoneDisplay}), Call-Only Desk (${SITE_CONFIG.callOnlyPhoneDisplay}), emails (${SITE_CONFIG.email}, ${SITE_CONFIG.grievanceEmail}), and Cal.id scheduler.
+- [About ${SITE_CONFIG.brandName}](${base}/about-us): Agency background, based in Ghaziabad (${SITE_CONFIG.udyamNumber}), founder Neeraj Kumar, and client ownership standards.
+- [Contact & Discovery Booking](${base}/contact-us): Project brief submission, WhatsApp (${SITE_CONFIG.phoneDisplay}), email (${SITE_CONFIG.email}), and Cal.id scheduler.
 
 ## Published Insights & NCR Playbooks
 ${blogLines}
@@ -226,15 +226,13 @@ export function buildLlmsFullMarkdown(): string {
 
 ## 1. Organization Entity & Verified Contact Facts
 - **Brand & Legal Name:** ${SITE_CONFIG.legalName} (${SITE_CONFIG.entityType})
-- **Proprietor / Founder:** ${SITE_CONFIG.founderName}
+- **Founder & Strategist:** ${SITE_CONFIG.founderName}
 - **Official Domain:** ${base}
 - **MSME Registration (India):** ${SITE_CONFIG.udyamNumber}
-- **Headquarters Address:** ${SITE_CONFIG.address.full}
+- **Office Address:** ${SITE_CONFIG.address.full}
 - **Primary Service Areas:** ${SITE_CONFIG.serviceCities.join(', ')}, pan-India, and global remote clients
 - **Support & Inquiry Email:** ${SITE_CONFIG.email}
-- **Founder / Grievance Email:** ${SITE_CONFIG.grievanceEmail}
-- **Sales Phone / WhatsApp:** ${SITE_CONFIG.phoneDisplay} (${SITE_CONFIG.phoneE164})
-- **Founder Direct Phone (Call Only):** ${SITE_CONFIG.callOnlyPhoneDisplay} (${SITE_CONFIG.callOnlyPhoneE164})
+- **Phone / WhatsApp:** ${SITE_CONFIG.phoneDisplay} (${SITE_CONFIG.phoneE164})
 - **45-Min Strategy Call Booking:** ${SITE_CONFIG.calBookingUrl}
 - **Google Maps Profile:** ${SITE_CONFIG.googleMapsUrl}
 
@@ -242,7 +240,7 @@ export function buildLlmsFullMarkdown(): string {
 ${servicesBlock}
 
 ## 3. Billing, Refund & Digital Delivery Summary
-- **Payment Terms:** Starter fixed packages (upfront/milestone); Custom builds 50% advance + 50% upon delivery; Monthly retainers billed per 30-day cycle (Non-GST MSME billing).
+- **Payment Terms:** Starter fixed packages (upfront/milestone); Custom builds 50% advance + 50% upon delivery; Monthly retainers billed per 30-day cycle with formal INR invoices.
 - **Refund SLA:** Approved refunds processed back to original payment method within 5–7 working days ([Full Policy](${base}/refund-and-cancellation)).
 - **Delivery Mode:** 100% digital delivery (staging links, code repositories, credentials & reports via email; zero physical shipping) ([Full Policy](${base}/service-delivery-policy)).
 

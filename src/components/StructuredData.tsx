@@ -8,7 +8,7 @@ function safeJsonLd(data: unknown): string {
 
 /**
  * Renders verified Organization + ProfessionalService + OfferCatalog JSON-LD graph
- * connecting Vine B Digital's physical NCR headquarters, services, and AI citation entities.
+ * connecting Vine B Digital's physical Ghaziabad office, services, and AI citation entities.
  */
 export function AgencyStructuredData() {
   const schema = {
@@ -31,9 +31,7 @@ export function AgencyStructuredData() {
         founder: {
           '@type': 'Person',
           name: SITE_CONFIG.founderName,
-          email: SITE_CONFIG.grievanceEmail,
-          telephone: SITE_CONFIG.callOnlyPhoneE164,
-          jobTitle: 'Founder & Proprietor',
+          jobTitle: 'Founder & Growth Strategist',
         },
         knowsAbout: [
           'Website Development',

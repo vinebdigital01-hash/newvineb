@@ -29,7 +29,7 @@ export default function RefundAndCancellationPage() {
         <section className="space-y-3 text-white/75 leading-relaxed pt-6 border-t border-white/10">
           <h2 className="text-xl font-semibold text-white">1. Overview</h2>
           <p>
-            At {SITE_CONFIG.legalName} (Proprietor: {SITE_CONFIG.founderName}), all website
+            At {SITE_CONFIG.legalName} ({SITE_CONFIG.udyamNumber}), all website
             development, e-commerce, SEO, Google Business Profile, and performance marketing
             engagements are governed by transparent pre-approved project scopes or monthly service
             retainers billed in Indian Rupees (INR). This policy outlines how cancellations and
@@ -43,10 +43,6 @@ export default function RefundAndCancellationPage() {
           </h2>
           <p>
             If a client cancels an order in writing via email to{' '}
-            <a href={`mailto:${SITE_CONFIG.grievanceEmail}`} className="text-[#22D3EE] underline">
-              {SITE_CONFIG.grievanceEmail}
-            </a>{' '}
-            or{' '}
             <a href={`mailto:${SITE_CONFIG.email}`} className="text-[#22D3EE] underline">
               {SITE_CONFIG.email}
             </a>{' '}
@@ -114,22 +110,20 @@ export default function RefundAndCancellationPage() {
               {SITE_CONFIG.entityType})
             </p>
             <p>
-              <strong className="text-white">Proprietor / Grievance Contact:</strong>{' '}
-              {SITE_CONFIG.founderName}
+              <strong className="text-white">Billing &amp; Support Desk:</strong>{' '}
+              {SITE_CONFIG.legalName} Support Team
             </p>
             <p>
               <strong className="text-white">MSME Registration:</strong> {SITE_CONFIG.udyamNumber}
             </p>
             <p>
               <strong className="text-white">Email:</strong>{' '}
-              <a href={`mailto:${SITE_CONFIG.grievanceEmail}`} className="text-[#22D3EE] underline">
-                {SITE_CONFIG.grievanceEmail}
-              </a>{' '}
-              / {SITE_CONFIG.email}
+              <a href={`mailto:${SITE_CONFIG.email}`} className="text-[#22D3EE] underline">
+                {SITE_CONFIG.email}
+              </a>
             </p>
             <p>
-              <strong className="text-white">Phone:</strong> {SITE_CONFIG.callOnlyPhoneDisplay} (Call Only) ·{' '}
-              {SITE_CONFIG.phoneDisplay} (Support / WhatsApp)
+              <strong className="text-white">Phone / WhatsApp:</strong> {SITE_CONFIG.phoneDisplay}
             </p>
             <p>
               <strong className="text-white">Registered Address:</strong> {SITE_CONFIG.address.full}

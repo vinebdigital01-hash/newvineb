@@ -27,12 +27,11 @@ export default function TermsPage() {
         <section className="space-y-3 text-white/75 leading-relaxed pt-6 border-t border-white/10">
           <h2 className="text-xl font-semibold text-white">1. Contracting Entity &amp; Scope</h2>
           <p>
-            By accessing {SITE_CONFIG.domain} or engaging {SITE_CONFIG.legalName} (Sole
-            Proprietorship of {SITE_CONFIG.founderName}, MSME Registered: {SITE_CONFIG.udyamNumber}
-            ), you agree to these Terms &amp; Conditions. All Website Development, E-Commerce &amp;
-            Shopify Storefront, SEO, Google Business Profile, Performance Marketing, Marketplace
-            Management, and Lead Automation services are delivered per written proposals, package
-            specifications on{' '}
+            By accessing {SITE_CONFIG.domain} or engaging {SITE_CONFIG.legalName} (MSME
+            Registered: {SITE_CONFIG.udyamNumber}), you agree to these Terms &amp; Conditions. All
+            Website Development, E-Commerce &amp; Shopify Storefront, SEO, Google Business Profile,
+            Performance Marketing, Marketplace Management, and Lead Automation services are
+            delivered per written proposals, package specifications on{' '}
             <Link href="/our-services" className="text-[#22D3EE] underline">
               /our-services
             </Link>
@@ -42,15 +41,14 @@ export default function TermsPage() {
 
         <section className="space-y-3 text-white/75 leading-relaxed">
           <h2 className="text-xl font-semibold text-white">
-            2. Pricing, Billing &amp; Non-GST MSME Invoicing
+            2. Pricing, Billing &amp; Invoicing
           </h2>
           <p>
             Published service pricing is stated in Indian Rupees (INR). One-time website and
             e-commerce builds are typically billed at 50% advance prior to kickoff and 50% upon
             completion prior to final live deployment; starter packages and monthly retainers are
-            billed upfront per agreed billing cycle. {SITE_CONFIG.legalName} operates as an MSME
-            sole proprietorship (currently Non-GST) and provides formal payment receipts and invoices
-            for every transaction.
+            billed upfront per agreed billing cycle. {SITE_CONFIG.legalName} provides formal digital
+            invoices and payment receipts for every transaction.
           </p>
         </section>
 
@@ -115,15 +113,10 @@ export default function TermsPage() {
           <p>
             These Terms are governed by the laws of India, with exclusive jurisdiction vested in
             the competent courts of Ghaziabad, Uttar Pradesh. For legal or billing queries, write to{' '}
-            <a href={`mailto:${SITE_CONFIG.grievanceEmail}`} className="text-[#22D3EE] underline">
-              {SITE_CONFIG.grievanceEmail}
-            </a>{' '}
-            or{' '}
             <a href={`mailto:${SITE_CONFIG.email}`} className="text-[#22D3EE] underline">
               {SITE_CONFIG.email}
-            </a>
-            , call {SITE_CONFIG.callOnlyPhoneDisplay} (Call Only), or {SITE_CONFIG.phoneDisplay}.
-            Address: {SITE_CONFIG.address.full}.
+            </a>{' '}
+            or call {SITE_CONFIG.phoneDisplay}. Address: {SITE_CONFIG.address.full}.
           </p>
         </section>
       </div>
