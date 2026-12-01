@@ -152,8 +152,8 @@ export default function ProvenFrameworkSection() {
       <div className="container mx-auto px-6 sm:px-8 lg:px-12 max-w-7xl">
         
         {/* Header & Tabs */}
-        <div className="flex flex-col items-center mb-3 lg:mb-5 text-center">
-          <h2 className="text-3xl md:text-4xl lg:text-[42px] font-bold text-[#0b0b0d] tracking-tight leading-[1.12] mb-4">
+        <div className="flex flex-col items-center mb-10 lg:mb-14 text-center">
+          <h2 className="text-3xl md:text-4xl lg:text-[42px] font-bold text-[#0b0b0d] tracking-tight leading-[1.12] mb-6">
             Our proven framework <br className="hidden md:block"/> for explosive growth.
           </h2>
           
@@ -182,7 +182,7 @@ export default function ProvenFrameworkSection() {
         </div>
 
         {/* Two Column Layout */}
-        <div className="flex flex-col lg:flex-row gap-6 lg:gap-12 items-center justify-center max-w-5xl mx-auto">
+        <div className="flex flex-col lg:flex-row gap-10 lg:gap-20 items-center justify-center max-w-5xl mx-auto">
           
           {/* Left Column: iPhone Mockup
                Strategy: outer box is exactly 222×480px (=296×640 × 0.75) which controls layout space.
