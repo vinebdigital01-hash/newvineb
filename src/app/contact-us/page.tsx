@@ -7,6 +7,7 @@ import {
   SERVICE_OPTIONS,
   getWhatsAppUrl,
   getTelUrl,
+  getFounderTelUrl,
   getMailtoUrl,
 } from '@/lib/site-config';
 import { submitLead, trackEvent } from '@/lib/firebase';
@@ -81,7 +82,7 @@ export default function Contact() {
             <div className="border-t border-white/15 pt-6 space-y-6">
               <div>
                 <p className="font-mono text-[11px] uppercase tracking-wider text-white/45 mb-1.5">
-                  Phone &amp; WhatsApp
+                  Phone &amp; WhatsApp (Sales &amp; Support)
                 </p>
                 <div className="flex flex-wrap items-center gap-4">
                   <a
@@ -101,11 +102,23 @@ export default function Contact() {
                     <MessageCircle className="w-3.5 h-3.5" /> WhatsApp Chat
                   </a>
                 </div>
+                <div className="mt-3 pt-3 border-t border-white/10">
+                  <p className="font-mono text-[10px] uppercase tracking-wider text-white/45 mb-1">
+                    Proprietor &amp; Verification Direct (Call Only)
+                  </p>
+                  <a
+                    href={getFounderTelUrl()}
+                    className="inline-flex items-center gap-2 text-sm font-semibold text-white/90 hover:text-[#22D3EE] transition-colors"
+                  >
+                    <Phone className="w-3.5 h-3.5 text-[#22D3EE]" />
+                    {SITE_CONFIG.callOnlyPhoneDisplay} (Call Only · {SITE_CONFIG.founderName})
+                  </a>
+                </div>
               </div>
 
               <div>
                 <p className="font-mono text-[11px] uppercase tracking-wider text-white/45 mb-1.5">
-                  Email
+                  Email &amp; Grievance Desk
                 </p>
                 <a
                   href={getMailtoUrl()}
@@ -114,16 +127,24 @@ export default function Contact() {
                   <Mail className="w-4 h-4 text-[#22D3EE]" />
                   {SITE_CONFIG.email}
                 </a>
-                <p className="text-xs text-white/45 mt-1">Direct studio desk: {SITE_CONFIG.backupEmail}</p>
+                <p className="text-xs text-white/60 mt-1">
+                  Founder / Compliance Email:{' '}
+                  <a href={`mailto:${SITE_CONFIG.grievanceEmail}`} className="text-[#22D3EE] hover:underline">
+                    {SITE_CONFIG.grievanceEmail}
+                  </a>
+                </p>
               </div>
 
               <div>
                 <p className="font-mono text-[11px] uppercase tracking-wider text-white/45 mb-1.5">
-                  Ghaziabad HQ (By Appointment)
+                  Registered Office · Ghaziabad HQ
                 </p>
                 <p className="inline-flex items-start gap-2 text-sm sm:text-base text-white/85 leading-relaxed">
                   <MapPin className="w-4 h-4 text-[#22D3EE] shrink-0 mt-1" />
                   <span>{SITE_CONFIG.address.full}</span>
+                </p>
+                <p className="text-xs text-white/55 mt-2">
+                  {SITE_CONFIG.legalName} ({SITE_CONFIG.entityType}) · Mon–Sat, 10:00 AM – 7:30 PM IST
                 </p>
                 <div className="mt-3 flex flex-wrap gap-3">
                   <a
@@ -134,7 +155,7 @@ export default function Contact() {
                   >
                     Open in Google Maps &amp; Reviews <ArrowUpRight className="w-3.5 h-3.5" />
                   </a>
-                  <span className="text-xs font-mono text-white/40">
+                  <span className="text-xs font-mono text-white/45">
                     {SITE_CONFIG.udyamNumber}
                   </span>
                 </div>

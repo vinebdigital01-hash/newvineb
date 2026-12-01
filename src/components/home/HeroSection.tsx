@@ -8,17 +8,17 @@ import { MaskedAvatars } from "@/components/ui/MaskedAvatars";
 import { useBookingModal } from "@/components/BookingModalContext";
 
 const HERO_IMAGES = [
-  { src: "/images/hero/hero-10.webp", alt: "Mobile product UI/UX showcase" },
-  { src: "/images/hero/hero-5.webp", alt: "Interactive mobile web experience" },
-  { src: "/images/hero/hero-11.webp", alt: "Custom app interface design" },
-  { src: "/images/hero/hero-1.webp", alt: "Modern product onboarding flow" },
-  { src: "/images/hero/hero-2.webp", alt: "High-converting dark SaaS dashboard" },
+  { src: "/images/hero/hero-10.webp", alt: "Custom business website showcase" },
+  { src: "/images/hero/hero-5.webp", alt: "Mobile-first conversion website design" },
+  { src: "/images/hero/hero-11.webp", alt: "Lead generation web experience" },
+  { src: "/images/hero/hero-1.webp", alt: "Customer onboarding funnel flow" },
+  { src: "/images/hero/hero-2.webp", alt: "Analytics & lead tracking portal" },
   { src: "/images/hero/brand-identity-hero.webp", alt: "Brand identity and packaging system" },
-  { src: "/images/hero/hero-4.webp", alt: "Marketing performance analytics UI" },
-  { src: "/images/hero/hero-6.webp", alt: "Responsive web platform design" },
-  { src: "/images/hero/hero-8.webp", alt: "Conversion checkout optimization" },
-  { src: "/images/hero/hero-9.webp", alt: "Growth retention interface" },
-  { src: "/images/hero/hero-7.webp", alt: "Vine B Digital flagship product showcase" },
+  { src: "/images/hero/hero-4.webp", alt: "Digital marketing performance dashboard" },
+  { src: "/images/hero/hero-6.webp", alt: "Responsive corporate website development" },
+  { src: "/images/hero/hero-8.webp", alt: "E-commerce checkout optimization" },
+  { src: "/images/hero/hero-9.webp", alt: "Customer retention & SEO growth showcase" },
+  { src: "/images/hero/hero-7.webp", alt: "Vine B Digital web development portfolio" },
 ];
 
 export default function HeroSection() {
@@ -225,10 +225,9 @@ export default function HeroSection() {
 
               <div className="text-[14.5px] sm:text-[17px] md:text-[18px] lg:text-[20px] leading-[1.58] lg:leading-[1.64] mx-auto pt-[6px] sm:pt-[16px] lg:pt-[56px] max-w-[740px] text-[#B5B5B5] font-normal fade text-center px-2 sm:px-0">
                 <p className="description">
-                  We design high-performing websites, mobile apps, and SaaS
-                  platforms that delight users. And we build websites that turn
-                  those experiences into results. Enhance your brand, drive
-                  sales, and grow your revenue with us.
+                  We build high-converting websites, Shopify stores, SEO systems,
+                  and Meta &amp; Google ad campaigns that generate real calls,
+                  qualified leads, and measurable revenue for your business.
                 </p>
               </div>
             </div>

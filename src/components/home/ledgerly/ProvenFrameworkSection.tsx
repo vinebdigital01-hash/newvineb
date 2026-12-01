@@ -18,8 +18,8 @@ const tabContent = {
   },
   Build: {
     headline: 'Engineered for speed and sales.',
-    copy: 'Our developers and designers build blazing-fast Next.js websites, bespoke CRMs, and conversion-focused Shopify storefronts. Clean custom code built to rank and convert.',
-    cta: 'Explore Engineering Services',
+    copy: 'Our team builds high-speed business websites, Shopify online stores, and integrated lead-capture CRMs. Clean custom development built to rank on Google and convert visitors.',
+    cta: 'Explore Services & Pricing',
   },
   Scale: {
     headline: 'Turn on the traffic engine.',

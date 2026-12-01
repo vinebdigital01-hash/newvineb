@@ -33,9 +33,9 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = generateSEO({
-  title: "Vine B Digital | Web Development, UI/UX, SEO & Growth Agency in Delhi NCR",
+  title: "Vine B Digital | Website Development, SEO & Digital Marketing Agency in Delhi NCR",
   description:
-    "Delhi NCR & Ghaziabad performance digital agency specializing in Next.js web development, Headless Shopify, Google Business Profile (Local SEO), Meta & Google Ads, and high-converting sales funnels.",
+    "Delhi NCR & Ghaziabad full-service digital agency specializing in Custom Website Development, Shopify & E-Commerce Stores, Local SEO & Google Business Profile, Meta & Google Ads, and Marketplace Growth.",
   path: "/",
 });
 

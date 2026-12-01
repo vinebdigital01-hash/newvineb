@@ -7,30 +7,30 @@ import { useBookingModal } from '@/components/BookingModalContext';
 
 const SHOWCASE_WORK = [
   {
-    tag: 'Next.js Web Experience · Delhi NCR',
-    title: 'High-Speed Corporate & Service Platform',
-    scope: 'UI/UX Architecture, Custom Next.js App Router, Technical SEO & WhatsApp Lead Pipeline',
-    outcome: 'Sub-second first paint paired with clean conversion paths built for local B2B & service founders.',
+    tag: 'Website Development · Delhi NCR',
+    title: 'High-Speed Corporate & Service Website',
+    scope: 'Custom Web Architecture, Mobile Conversion Layout, Technical SEO & WhatsApp Lead Pipeline',
+    outcome: 'Fast-loading business website engineered around direct call & WhatsApp inquiries.',
     image: '/bento_web_experience_1784821364703.jpg',
   },
   {
-    tag: 'Headless Commerce · D2C',
-    title: 'Conversion-Focused E-Commerce Storefront',
-    scope: 'Custom Product Merchandising, Prepaid/COD Flow Tuning, Meta Retargeting & Google Shopping',
+    tag: 'Shopify & E-Commerce · D2C',
+    title: 'Conversion-Focused Online Storefront',
+    scope: 'Product Merchandising, UPI/Card/COD Checkout Tuning, Meta Retargeting & Google Shopping',
     outcome: 'Streamlined mobile checkout reducing cart drop-offs while maximizing average order value.',
     image: '/bento_commerce_1784821385431.jpg',
   },
   {
-    tag: 'Product & SaaS UI/UX',
-    title: 'Client Command Center & Growth Portals',
-    scope: 'Interactive Reporting UI, Design Systems, Funnel Visualization & Analytics Integration',
+    tag: 'Client Portals & Lead Automation',
+    title: 'Client Reporting & Growth Dashboards',
+    scope: 'Interactive Lead & ROAS Dashboards, Automated Follow-Ups & Google Analytics Tracking',
     outcome: 'Unified acquisition and performance dashboards replacing messy spreadsheets.',
     image: '/bento_product_design_1784821374070.jpg',
   },
   {
-    tag: 'Brand & Visual Identity',
-    title: 'Packaging, Digital Identity & Ad Creative Systems',
-    scope: 'Brand Architecture, 3D Visual Storytelling, Scroll-Stopping Performance Creatives',
+    tag: 'Brand Identity & Ad Creatives',
+    title: 'Packaging, Brand Guidelines & Performance Creatives',
+    scope: 'Brand Positioning, Visual Storytelling, Scroll-Stopping Meta & Google Ad Creatives',
     outcome: 'Cohesive omnichannel creative systems engineered for instant trust across Instagram, Google & Web.',
     image: '/images/hero/brand-identity-hero.webp',
   },
@@ -47,10 +47,10 @@ export default function ProjectsPage() {
             Selected Capabilities &amp; Builds
           </p>
           <h1 className="text-4xl sm:text-6xl lg:text-7xl font-bold tracking-tight leading-[1.05] mb-6">
-            Digital craft built to convert attention into revenue.
+            Websites &amp; growth systems built to convert attention into revenue.
           </h1>
           <p className="text-base sm:text-xl text-white/70 leading-relaxed max-w-2xl">
-            From sub-second Next.js platforms to D2C storefronts and local NCR growth systems—explore the architectures we build for partners.
+            From high-converting business websites to Shopify stores, Local SEO ecosystems, and paid ad systems—explore what we build for partners.
           </p>
         </div>
 

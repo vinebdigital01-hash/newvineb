@@ -22,38 +22,38 @@ interface Discipline {
 const disciplines: Discipline[] = [
   {
     num: '01',
-    navLabel: 'Web Architecture',
-    title: 'Engineered for sub-second speed.',
+    navLabel: 'Website Development',
+    title: 'Websites built for speed & conversion.',
     description:
-      'Bespoke Next.js storefronts, custom internal CRMs, and conversion-focused web platforms built cleanly from first principles — never stitched together from bloated templates.',
+      'Custom business websites, landing pages, and lead portals built cleanly for instant mobile loading, strong Google SEO, and effortless WhatsApp & booking inquiries.',
     specs: [
-      { label: 'Core Stack', value: 'Next.js & Edge SSR' },
-      { label: 'First Paint', value: '< 0.8s' },
-      { label: 'Codebase', value: '100% Custom' },
+      { label: 'Core Build', value: 'Custom Responsive Web' },
+      { label: 'First Paint', value: '< 0.8s Mobile' },
+      { label: 'Ownership', value: '100% Client Owned' },
     ],
   },
   {
     num: '02',
-    navLabel: 'Headless Commerce',
-    title: 'Storefronts built to lift AOV.',
+    navLabel: 'E-Commerce & Marketplaces',
+    title: 'Online stores engineered to lift sales.',
     description:
-      'Custom Shopify Plus checkouts, bundles, and merchandising flows engineered around buyer intent so every paid click converts at higher margin.',
+      'Custom Shopify storefronts and Amazon India / Flipkart catalog systems with smooth UPI/Card/COD checkouts built around buyer intent so every ad click converts.',
     specs: [
-      { label: 'Platform', value: 'Headless Shopify' },
-      { label: 'Checkout Flow', value: 'One-Tap Native' },
-      { label: 'Focus', value: 'AOV & Retention' },
+      { label: 'Platforms', value: 'Shopify & Custom Web' },
+      { label: 'Marketplaces', value: 'Amazon & Flipkart' },
+      { label: 'Focus', value: 'AOV & Prepaid Orders' },
     ],
   },
   {
     num: '03',
-    navLabel: 'Paid Acquisition',
+    navLabel: 'SEO & Paid Acquisition',
     title: 'Predictable customer acquisition.',
     description:
-      'Full-funnel Meta and Google Search systems paired with tight attribution and local search dominance — turning your platform into a measurable growth engine.',
+      'Full-funnel Meta Ads, Google Search campaigns, and Google Business Profile Local SEO — turning search and social traffic into qualified sales conversations.',
     specs: [
       { label: 'Channels', value: 'Meta, Search & Maps' },
       { label: 'Attribution', value: 'Revenue-Backed' },
-      { label: 'Cadence', value: 'Weekly Creative Testing' },
+      { label: 'Cadence', value: 'Weekly Ad Optimization' },
     ],
   },
 ];

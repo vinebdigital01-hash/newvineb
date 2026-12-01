@@ -15,6 +15,7 @@ import {
   SERVICE_OPTIONS,
   getWhatsAppUrl,
   getTelUrl,
+  getFounderTelUrl,
   getMailtoUrl,
 } from "@/lib/site-config";
 import { submitLead, trackEvent } from "@/lib/firebase";
@@ -383,7 +384,7 @@ export default function Footer() {
             <div className="grid grid-cols-12 lg:pb-[60px] gap-x-[20px] gap-y-[40px]">
               <div className="col-span-12 lg:col-span-5">
                 <p className="text-white text-[17px] leading-[28px] description max-w-md">
-                  Vine B Digital is a Delhi NCR UI/UX, Next.js web development, Local SEO &amp; performance marketing studio helping ambitious brands convert attention into measurable revenue.
+                  Vine B Digital is a Delhi NCR website development, e-commerce, SEO, Google Business Profile &amp; digital marketing agency helping ambitious brands convert online attention into measurable revenue.
                 </p>
 
                 <div className="mt-6 space-y-2 text-sm text-slate-400">
@@ -391,19 +392,30 @@ export default function Footer() {
                     <strong className="text-white">HQ:</strong> {SITE_CONFIG.address.full}
                   </p>
                   <p>
-                    <strong className="text-white">Phone / WhatsApp:</strong>{" "}
+                    <strong className="text-white">Sales / WhatsApp:</strong>{" "}
                     <a href={getTelUrl()} className="hover:text-[#22D3EE] transition-colors">
                       {SITE_CONFIG.phoneDisplay}
                     </a>
                   </p>
                   <p>
+                    <strong className="text-white">Founder Desk (Call Only):</strong>{" "}
+                    <a href={getFounderTelUrl()} className="hover:text-[#22D3EE] transition-colors">
+                      {SITE_CONFIG.callOnlyPhoneDisplay}
+                    </a>{" "}
+                    <span className="text-slate-500">({SITE_CONFIG.founderName})</span>
+                  </p>
+                  <p>
                     <strong className="text-white">Email:</strong>{" "}
                     <a href={getMailtoUrl()} className="hover:text-[#22D3EE] transition-colors">
                       {SITE_CONFIG.email}
+                    </a>{" "}
+                    ·{" "}
+                    <a href={`mailto:${SITE_CONFIG.grievanceEmail}`} className="hover:text-[#22D3EE] transition-colors">
+                      {SITE_CONFIG.grievanceEmail}
                     </a>
                   </p>
                   <p className="font-mono text-xs text-slate-500 pt-1">
-                    MSME Registered: {SITE_CONFIG.udyamNumber}
+                    {SITE_CONFIG.entityType} · {SITE_CONFIG.udyamNumber}
                   </p>
                 </div>
 
@@ -433,10 +445,10 @@ export default function Footer() {
                     <nav aria-label="Core Services menu">
                       <ul className="main-navigation flex flex-col gap-[4px] sm:gap-[8px]">
                         {[
-                          ["All Services", "/our-services"],
-                          ["Next.js & Web Dev", "/our-services"],
-                          ["Local SEO & GMB", "/our-services"],
-                          ["Headless Shopify", "/our-services"],
+                          ["Services & Pricing (INR)", "/our-services"],
+                          ["Website Development", "/our-services"],
+                          ["SEO & Google Maps", "/our-services"],
+                          ["Shopify & E-Commerce", "/our-services"],
                           ["Meta & Google Ads", "/our-services"],
                         ].map(([label, href], i) => (
                           <li key={`${href}-${i}`} className="nav-item">
@@ -504,31 +516,30 @@ export default function Footer() {
 
           <div className="devider bg-[#262525] w-full h-[1px] mt-[32px] md:mt-0" />
           <div className="footer-bottom-wrapper pt-[40px]">
-            <div className="grid lg:grid-cols-2 items-center text-[#929292]">
+            <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 text-[#929292]">
               <div>
                 <p className="text-[14px]">
-                  © {new Date().getFullYear()} {SITE_CONFIG.brandName}. All rights reserved. · Ghaziabad, India
+                  © {new Date().getFullYear()} {SITE_CONFIG.legalName} (Proprietor: {SITE_CONFIG.founderName}). All rights reserved. · Ghaziabad, India
                 </p>
               </div>
               <div className="lg:text-right">
                 <nav aria-label="Footer Bottom menu">
-                  <ul className="main-navigation flex flex-wrap gap-[8px] lg:justify-end">
-                    <li className="nav-item">
-                      <a
-                        className="inline-block px-0 sm:px-[12px] lg:px-[16px] text-[#929292] py-[12px] text-[15px] sm:text-[16px] hover:text-[var(--brand-accent)]"
-                        href="/privacy-policy"
-                      >
-                        Privacy Policy
-                      </a>
-                    </li>
-                    <li className="nav-item">
-                      <a
-                        className="inline-block px-0 sm:px-[12px] lg:px-[16px] text-[#929292] py-[12px] text-[15px] sm:text-[16px] hover:text-[var(--brand-accent)]"
-                        href="/terms-and-conditions"
-                      >
-                        Terms of Use
-                      </a>
-                    </li>
+                  <ul className="main-navigation flex flex-wrap gap-x-5 gap-y-2 lg:justify-end">
+                    {[
+                      ["Privacy Policy", "/privacy-policy"],
+                      ["Terms & Conditions", "/terms-and-conditions"],
+                      ["Refund & Cancellation", "/refund-and-cancellation"],
+                      ["Service Delivery Policy", "/service-delivery-policy"],
+                    ].map(([label, href]) => (
+                      <li key={href} className="nav-item">
+                        <a
+                          className="inline-block text-[#929292] py-[8px] text-[14px] sm:text-[15px] hover:text-[var(--brand-accent)] transition-colors"
+                          href={href}
+                        >
+                          {label}
+                        </a>
+                      </li>
+                    ))}
                   </ul>
                 </nav>
               </div>

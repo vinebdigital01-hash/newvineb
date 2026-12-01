@@ -12,7 +12,7 @@ const highlights = [
     summary:
       'Complete Google Business Profile rebuild, local landing architecture, and WhatsApp call tracking turning map searches into steady daily patient appointments.',
     metric: 'Local 3-Pack Visibility',
-    deliverable: 'GMB + Next.js Site',
+    deliverable: 'GMB + Website Dev',
   },
   {
     sector: 'D2C Consumer Brand · Delhi NCR',

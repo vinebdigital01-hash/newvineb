@@ -15,8 +15,8 @@ if (typeof window !== 'undefined') {
 const SERVICES = [
   {
     title: 'Website Development',
-    description: 'We build blazing-fast, highly converting Next.js websites and web applications tailored to scale your brand and rank across Delhi NCR & India.',
-    features: ['Next.js & React Architecture', 'Headless CMS Integration', 'Core Web Vitals Optimization', 'Bespoke UI/UX Design']
+    description: 'We build fast, conversion-focused business websites, corporate portals, and landing pages engineered to rank on Google and scale your leads across Delhi NCR & India.',
+    features: ['Custom Responsive Web Builds', 'CMS & Admin Portals', 'Mobile Speed Optimization', 'WhatsApp & CRM Lead Wiring']
   },
   {
     title: 'Search Engine Optimization',

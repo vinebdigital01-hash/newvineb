@@ -70,7 +70,7 @@ export default function LedgerlyHero() {
           </h2>
           
           <p className="hero-element text-base sm:text-xl text-slate-600 font-medium max-w-2xl mx-auto mb-8 sm:mb-10 leading-relaxed">
-            Dominate Delhi NCR and global markets with sub-second Next.js architecture, Local SEO, and revenue-backed Google &amp; Meta acquisition.
+            Scale across Delhi NCR and pan-India with high-converting websites, Local SEO, Google Maps visibility, and ROI-focused Meta &amp; Google Ads.
           </p>
 
           <div className="hero-element flex flex-col sm:flex-row items-center justify-center gap-4 mb-10 sm:mb-12">

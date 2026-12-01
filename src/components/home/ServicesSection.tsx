@@ -12,12 +12,12 @@ const CircularGallery = dynamic(() => import("@/components/ui/circular-gallery")
 });
 
 const SERVICE_GALLERY_ITEMS = [
-  { image: "/bento_web_experience_1784821364703.jpg", text: "Web Development", link: "/our-services" },
-  { image: "/bento_product_design_1784821374070.jpg", text: "UI / UX & SaaS", link: "/our-services" },
-  { image: "/bento_commerce_1784821385431.jpg", text: "E-Commerce", link: "/our-services" },
-  { image: "/images/hero/hero-11.webp", text: "Mobile Apps", link: "/projects" },
+  { image: "/bento_web_experience_1784821364703.jpg", text: "Website Development", link: "/our-services" },
+  { image: "/bento_product_design_1784821374070.jpg", text: "SEO & Google Maps", link: "/our-services" },
+  { image: "/bento_commerce_1784821385431.jpg", text: "E-Commerce & Shopify", link: "/our-services" },
+  { image: "/images/hero/hero-11.webp", text: "Sales Funnels", link: "/our-services" },
   { image: "/images/hero/brand-identity-hero.webp", text: "Brand Identity", link: "/projects" },
-  { image: "/images/hero/hero-4.webp", text: "Growth & Ads", link: "/our-services" },
+  { image: "/images/hero/hero-4.webp", text: "Meta & Google Ads", link: "/our-services" },
 ];
 
 export default function ServicesSection() {
@@ -89,9 +89,9 @@ export default function ServicesSection() {
                 <div className="services-descriptions lg:pl-[32px]">
                   <div className="text-[14px] sm:text-[16px] leading-[22px] sm:leading-[24px] mt-[8px] lg:mt-[24px]">
                     <p className="text-[#B5B5B5] text-[14px] sm:text-[18px] lg:text-[20px] lg:leading-[32px] font-normal">
-                      You need a partner who gets your business and covers
-                      everything. From branding to UI/UX design and web
-                      development, you can rely on us for everything.
+                      You need a partner who handles the complete digital engine.
+                      From custom website development and online stores to SEO,
+                      Google Maps, and paid ads—rely on one accountable team.
                     </p>
                   </div>
                   <div className="btn-wrapper mt-[16px] lg:mt-[48px] text-white">

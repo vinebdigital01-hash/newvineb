@@ -44,11 +44,11 @@ export function generateSEO({
     description,
     keywords: [
       'Vine B Digital',
-      'web development agency Ghaziabad',
+      'website development agency Ghaziabad',
       'digital marketing agency Delhi NCR',
       'SEO agency Noida Gurugram',
       'Google Business Profile optimization NCR',
-      'Next.js development India',
+      'Shopify ecommerce development India',
       ...keywords,
     ],
     alternates: {

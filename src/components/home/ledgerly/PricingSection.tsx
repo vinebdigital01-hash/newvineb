@@ -1,40 +1,61 @@
 'use client';
 
-import React, { useRef, useState } from 'react';
+import React, { useRef } from 'react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useGSAP } from '@gsap/react';
 import { Check } from 'lucide-react';
+import { useBookingModal } from '@/components/BookingModalContext';
 
 gsap.registerPlugin(ScrollTrigger);
 
 const pricingPlans = [
   {
-    name: 'Starter',
-    price: '$0',
-    description: 'Perfect for exploring the platform.',
-    features: ['Basic analytics', 'Up to 3 projects', 'Community support', '1GB storage'],
+    name: 'SEO & Local GMB',
+    price: '₹9,999',
+    unit: '/month',
+    description: 'For businesses targeting Google Maps Local 3-Pack & organic search leads.',
+    features: [
+      'Google Business Profile optimization',
+      'On-page & local city keyword SEO',
+      'Review velocity & NAP citations',
+      'Monthly ranking & call tracking report',
+    ],
     isPopular: false,
   },
   {
-    name: 'Growth',
-    price: '$19',
-    description: 'Best for growing businesses.',
-    features: ['Advanced analytics', 'Unlimited projects', 'Priority email support', '10GB storage', 'Custom domains'],
+    name: 'Business Website',
+    price: '₹14,999',
+    unit: 'one-time',
+    description: 'Custom responsive business website engineered for speed and inquiries.',
+    features: [
+      'Custom responsive multi-page site',
+      'WhatsApp & lead capture integration',
+      'On-page SEO & Google Analytics setup',
+      'Fast 7–14 business day delivery',
+      '100% client source & domain ownership',
+    ],
     isPopular: true,
   },
   {
-    name: 'Scale',
-    price: '$49',
-    description: 'For large scale organizations.',
-    features: ['Enterprise analytics', 'Unlimited everything', '24/7 phone support', 'Unlimited storage', 'Custom integrations', 'Dedicated account manager'],
+    name: 'Shopify & E-Commerce',
+    price: '₹24,999',
+    unit: 'one-time',
+    description: 'Conversion-focused online store ready for UPI, Card & COD orders.',
+    features: [
+      'Complete store & catalog setup',
+      'UPI / Card / NetBanking gateway wiring',
+      'Shipping courier & invoice workflow',
+      'Product SEO & conversion layout',
+      'Prepaid checkout optimization',
+    ],
     isPopular: false,
-  }
+  },
 ];
 
 export default function PricingSection() {
   const container = useRef<HTMLDivElement>(null);
-  const [isAnnual, setIsAnnual] = useState(false);
+  const { openBooking } = useBookingModal();
 
   useGSAP(() => {
     gsap.from('.pricing-card', {
@@ -46,91 +67,59 @@ export default function PricingSection() {
       scrollTrigger: {
         trigger: container.current,
         start: 'top 80%',
-      }
+      },
     });
   }, { scope: container });
 
   return (
-    <section ref={container} className="bg-white py-32 relative text-zinc-900">
+    <section ref={container} className="bg-[#06080F] py-24 relative text-white">
       <div className="container mx-auto px-[16px] 2xl:px-0">
         <div className="text-center mb-16">
-          <h2 className="text-[32px] md:text-[48px] lg:text-[56px] font-bold tracking-tight text-zinc-900 mb-6">
-            Simple, transparent pricing.
+          <h2 className="text-[32px] md:text-[48px] lg:text-[56px] font-bold tracking-tight text-white mb-4">
+            Transparent INR packages.
           </h2>
-          <div className="flex items-center justify-center">
-            <div className="bg-zinc-100 p-1 rounded-full inline-flex relative w-56">
-              <div 
-                className={`absolute top-1 bottom-1 w-[108px] bg-white rounded-full shadow-sm transition-all duration-300 ease-in-out ${isAnnual ? 'translate-x-[108px]' : 'translate-x-0'}`}
-              />
-              <button
-                onClick={() => setIsAnnual(false)}
-                className={`relative z-10 w-1/2 py-2 rounded-full text-sm font-medium transition-colors ${!isAnnual ? 'text-zinc-900' : 'text-zinc-500 hover:text-zinc-900'}`}
-              >
-                Monthly
-              </button>
-              <button
-                onClick={() => setIsAnnual(true)}
-                className={`relative z-10 w-1/2 py-2 rounded-full text-sm font-medium transition-colors ${isAnnual ? 'text-zinc-900' : 'text-zinc-500 hover:text-zinc-900'}`}
-              >
-                Annually
-              </button>
-            </div>
-          </div>
+          <p className="text-slate-400 text-base sm:text-lg max-w-xl mx-auto">
+            Clear starting pricing in INR for websites, e-commerce storefronts, and monthly growth retainers.
+          </p>
         </div>
 
         <div className="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
           {pricingPlans.map((plan, index) => (
             <div key={index} className="pricing-card h-full">
-              {plan.isPopular ? (
-                <div className="relative p-[2px] rounded-3xl overflow-hidden h-full flex flex-col group">
-                  <div className="absolute inset-[-50%] bg-[conic-gradient(from_0deg,transparent_0%,transparent_50%,#3B82F6_100%)] animate-[spin_3s_linear_infinite]" />
-                  <div className="absolute inset-[2px] bg-white rounded-[22px] z-10" />
-                  <div className="relative z-20 p-8 flex flex-col h-full bg-white rounded-[22px]">
-                    <div className="mb-8">
-                      <span className="bg-blue-100 text-blue-600 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider mb-4 inline-block">Most Popular</span>
-                      <h3 className="text-2xl font-bold mb-2">{plan.name}</h3>
-                      <div className="flex items-baseline gap-1 mb-2">
-                        <span className="text-4xl font-extrabold">{plan.price}</span>
-                        <span className="text-zinc-500">/month</span>
-                      </div>
-                      <p className="text-zinc-500 text-sm">{plan.description}</p>
-                    </div>
-                    <ul className="space-y-4 mb-8 flex-1">
-                      {plan.features.map((feature, i) => (
-                        <li key={i} className="flex items-start gap-3">
-                          <Check className="w-5 h-5 text-green-500 shrink-0" />
-                          <span className="text-zinc-600 text-sm">{feature}</span>
-                        </li>
-                      ))}
-                    </ul>
-                    <button className="w-full bg-blue-600 hover:bg-blue-700 text-white font-medium py-3 px-4 rounded-xl transition-colors">
-                      Get Started
-                    </button>
+              <div
+                className={`border rounded-3xl p-8 h-full flex flex-col bg-[#0D111C] ${
+                  plan.isPopular ? 'border-[#22D3EE]/50 shadow-[0_12px_40px_rgba(37,99,235,0.2)]' : 'border-white/10'
+                }`}
+              >
+                <div className="mb-8">
+                  {plan.isPopular && (
+                    <span className="bg-[#22D3EE]/15 text-[#22D3EE] border border-[#22D3EE]/30 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider mb-4 inline-block">
+                      Most Popular
+                    </span>
+                  )}
+                  <h3 className="text-2xl font-bold mb-2 text-white">{plan.name}</h3>
+                  <div className="flex items-baseline gap-1.5 mb-2">
+                    <span className="text-4xl font-extrabold text-white">{plan.price}</span>
+                    <span className="text-slate-400 text-sm">{plan.unit}</span>
                   </div>
+                  <p className="text-slate-400 text-sm">{plan.description}</p>
                 </div>
-              ) : (
-                <div className="border border-zinc-200 rounded-3xl p-8 h-full flex flex-col bg-white">
-                  <div className="mb-8 mt-8">
-                    <h3 className="text-2xl font-bold mb-2">{plan.name}</h3>
-                    <div className="flex items-baseline gap-1 mb-2">
-                      <span className="text-4xl font-extrabold">{plan.price}</span>
-                      <span className="text-zinc-500">/month</span>
-                    </div>
-                    <p className="text-zinc-500 text-sm">{plan.description}</p>
-                  </div>
-                  <ul className="space-y-4 mb-8 flex-1">
-                    {plan.features.map((feature, i) => (
-                      <li key={i} className="flex items-start gap-3">
-                        <Check className="w-5 h-5 text-green-500 shrink-0" />
-                        <span className="text-zinc-600 text-sm">{feature}</span>
-                      </li>
-                    ))}
-                  </ul>
-                  <button className="w-full bg-zinc-100 hover:bg-zinc-200 text-zinc-900 font-medium py-3 px-4 rounded-xl transition-colors">
-                    Get Started
-                  </button>
-                </div>
-              )}
+                <ul className="space-y-3.5 mb-8 flex-1">
+                  {plan.features.map((feature, i) => (
+                    <li key={i} className="flex items-start gap-3">
+                      <Check className="w-5 h-5 text-[#22D3EE] shrink-0" />
+                      <span className="text-slate-300 text-sm">{feature}</span>
+                    </li>
+                  ))}
+                </ul>
+                <button
+                  type="button"
+                  onClick={() => openBooking({ service: `${plan.name} (${plan.price})`, source: 'pricing_card' })}
+                  className="w-full bg-gradient-to-r from-[#2563EB] to-[#0891B2] hover:brightness-110 text-white font-semibold py-3 px-4 rounded-xl transition-all cursor-pointer"
+                >
+                  Request Scope &amp; Pay Link
+                </button>
+              </div>
             </div>
           ))}
         </div>

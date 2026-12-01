@@ -6,12 +6,17 @@
 export const SITE_CONFIG = {
   brandName: 'Vine B Digital',
   legalName: 'Vine B Digital',
+  entityType: 'Sole Proprietorship · MSME Registered (Non-GST)',
+  founderName: 'Neeraj Kumar',
   udyamNumber: 'UDYAM-UP-29-0208780',
   domain: 'https://vinebdigital.com',
   email: 'hello@vinebdigital.com',
+  grievanceEmail: 'neeraj@vinebdigital.com',
   backupEmail: 'vinebdigital01@gmail.com',
   phoneDisplay: '+91 97174 66626',
   phoneE164: '+919717466626',
+  callOnlyPhoneDisplay: '+91 82875 78025',
+  callOnlyPhoneE164: '+918287578025',
   whatsappDigits: '919717466626',
   calBookingUrl: 'https://cal.id/vinebdigital/strategy-call?duration=45',
   googleMapsUrl: 'https://share.google/BS5FOCbvrkhPYmqea',
@@ -41,14 +46,14 @@ export const SITE_CONFIG = {
 } as const;
 
 export const SERVICE_OPTIONS = [
-  'Next.js & Custom Web Development',
-  'Search Engine Optimization (SEO & GEO)',
+  'Website Development (Business & Custom Web)',
+  'Search Engine Optimization (SEO)',
   'Google Business Profile (GMB) & Local Pack',
   'Performance Marketing (Meta & Google Ads)',
-  'Headless Shopify & E-Commerce',
-  'Sales Funnels & Lead Automation',
+  'Shopify & E-Commerce Store Development',
   'Amazon & Flipkart Seller Management',
-  'UI/UX & Brand Identity Design',
+  'Sales Funnels & Lead Automation',
+  'Social Media & Brand Identity',
 ] as const;
 
 /**
@@ -63,15 +68,22 @@ export function getWhatsAppUrl(message?: string): string {
 }
 
 /**
- * Generates a tel: URL for one-tap mobile calling.
+ * Generates a tel: URL for one-tap mobile calling (Primary Desk).
  */
 export function getTelUrl(): string {
   return `tel:${SITE_CONFIG.phoneE164}`;
 }
 
 /**
+ * Generates a tel: URL for founder / verification desk (Call Only).
+ */
+export function getFounderTelUrl(): string {
+  return `tel:${SITE_CONFIG.callOnlyPhoneE164}`;
+}
+
+/**
  * Generates a mailto: URL targeting the agency inbox with a pre-filled subject.
  */
 export function getMailtoUrl(subject = 'Project Inquiry — Vine B Digital'): string {
-  return `mailto:${SITE_CONFIG.email}?cc=${SITE_CONFIG.backupEmail}&subject=${encodeURIComponent(subject)}`;
+  return `mailto:${SITE_CONFIG.email}?cc=${SITE_CONFIG.grievanceEmail}&subject=${encodeURIComponent(subject)}`;
 }

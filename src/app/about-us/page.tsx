@@ -8,32 +8,32 @@ import { SITE_CONFIG } from '@/lib/site-config';
 const STUDIO_PODS = [
   {
     code: '01',
-    role: 'Founder & Growth Strategist',
+    role: 'Founder & Proprietor',
     name: 'Neeraj Kumar',
-    focus: 'Conversion Architecture, Paid Acquisition & Local NCR Market Positioning',
+    focus: 'Conversion Strategy, Paid Acquisition & Local NCR Market Positioning',
     Icon: Compass,
   },
   {
     code: '02',
-    role: 'Full-Stack Web Engineering Pod',
-    name: 'Next.js & Storefront Team',
-    focus: 'Sub-second App Router web builds, Headless Shopify & custom Firebase/API systems',
+    role: 'Website & Storefront Pod',
+    name: 'Web & E-Commerce Team',
+    focus: 'High-speed business websites, Shopify online stores, landing pages & CRM integrations',
     Icon: Code2,
   },
   {
     code: '03',
-    role: 'SEO, Maps & Performance Pod',
+    role: 'SEO, Maps & Ads Pod',
     name: 'Search & Acquisition Team',
-    focus: 'Google Business Profile Local 3-Pack, Technical/GEO SEO & Meta/Google Ads scale',
+    focus: 'Google Business Profile Local 3-Pack, SEO rankings, Meta & Google Ads scale',
     Icon: Target,
   },
 ];
 
 const PRINCIPLES = [
   {
-    title: 'Engineering before bloat',
+    title: 'Speed & conversion first',
     detail:
-      'Every millisecond costs conversions. We build on clean custom Next.js and headless commerce stacks instead of slow recycled templates.',
+      'Slow, bloated websites lose buyers. We build fast, clean websites and online stores engineered for mobile visitors and Google rankings.',
   },
   {
     title: 'Full client ownership',
@@ -89,9 +89,19 @@ export default function About() {
               <p className="text-sm sm:text-base text-white/65 leading-relaxed">
                 Most businesses are forced to juggle one freelancer for web development, another for SEO, and a disconnected agency for ads. We replace that fragmentation with one integrated senior strike team.
               </p>
-              <div className="pt-2 flex items-start gap-2.5 text-xs text-white/55">
-                <MapPin className="w-4 h-4 text-[#22D3EE] shrink-0 mt-0.5" />
-                <span>{SITE_CONFIG.address.full}</span>
+              <div className="pt-2 space-y-2 text-xs text-white/65 border-t border-white/10">
+                <div className="flex items-start gap-2.5 pt-2">
+                  <MapPin className="w-4 h-4 text-[#22D3EE] shrink-0 mt-0.5" />
+                  <span>{SITE_CONFIG.address.full}</span>
+                </div>
+                <p className="text-white/55">
+                  <strong className="text-white/85">Legal Entity:</strong> {SITE_CONFIG.legalName} (
+                  {SITE_CONFIG.entityType}) · Proprietor: {SITE_CONFIG.founderName}
+                </p>
+                <p className="text-white/55">
+                  <strong className="text-white/85">Direct Verification:</strong>{' '}
+                  {SITE_CONFIG.callOnlyPhoneDisplay} (Call Only) · {SITE_CONFIG.grievanceEmail}
+                </p>
               </div>
             </div>
           </div>

@@ -5,14 +5,14 @@ import gsap from 'gsap';
 import { useGSAP } from '@gsap/react';
 
 const capabilitiesStrip = [
-  'Next.js Architecture',
+  'Website Development',
   'Local SEO · Delhi NCR',
   'Google Business Profile',
-  'Headless Shopify',
+  'Shopify & E-Commerce',
   'Meta & Google Ads',
-  'CRM & Funnel Systems',
+  'Amazon & Flipkart Growth',
+  'Sales Funnels & CRM',
   'Ghaziabad · Noida · Gurugram',
-  'Conversion Engineering',
 ];
 
 export default function TrustStrip() {
