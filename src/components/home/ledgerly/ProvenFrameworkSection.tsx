@@ -3,7 +3,7 @@
 import React, { useState, useRef, useEffect } from 'react';
 import Link from 'next/link';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Target, ArrowRight, Battery, Wifi, Signal } from 'lucide-react';
+import { Target, ArrowRight, Wifi, TrendingUp, Layers } from 'lucide-react';
 import { useBookingModal } from '@/components/BookingModalContext';
 
 type Tab = 'Strategize' | 'Build' | 'Scale';
@@ -34,6 +34,7 @@ export default function ProvenFrameworkSection() {
   const [inView, setInView] = useState(false);
   const [bounceKey, setBounceKey] = useState(0);
   const [isSpinning, setIsSpinning] = useState(false);
+  const [tilt, setTilt] = useState({ rx: 0, ry: 0 });
   const sectionRef = useRef<HTMLDivElement>(null);
   const phoneStageRef = useRef<HTMLDivElement>(null);
 
@@ -63,8 +64,21 @@ export default function ProvenFrameworkSection() {
 
   const handlePhoneClick = () => {
     if (isSpinning) return;
+    setTilt({ rx: 0, ry: 0 });
     setIsSpinning(true);
     setTimeout(() => setIsSpinning(false), 1200);
+  };
+
+  const handleStageMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    if (isReduced || isSpinning || !phoneStageRef.current) return;
+    const rect = phoneStageRef.current.getBoundingClientRect();
+    const x = (e.clientX - rect.left) / rect.width - 0.5;
+    const y = (e.clientY - rect.top) / rect.height - 0.5;
+    setTilt({ rx: Number((-y * 10).toFixed(2)), ry: Number((x * 12).toFixed(2)) });
+  };
+
+  const handleStageMouseLeave = () => {
+    setTilt({ rx: 0, ry: 0 });
   };
 
   const isReduced = typeof window !== 'undefined' ? window.matchMedia('(prefers-reduced-motion: reduce)').matches : false;
@@ -72,16 +86,13 @@ export default function ProvenFrameworkSection() {
   return (
     <section className="bg-[#F8FAFC] py-10 md:py-16 overflow-hidden border-b border-slate-200/70" ref={sectionRef}>
       
-      {/* Injecting user's complex keyframes and exact shadows */}
+      {/* Realistic 3D Titanium Chassis & Optical Glass Lighting */}
       <style dangerouslySetInnerHTML={{__html: `
         .phone-stage { perspective: 1700px; display: flex; justify-content: center; align-items: center; }
         .phone-wrap {
           transform-style: preserve-3d;
           transform: translateY(-660px) rotateY(180deg) rotateX(-10deg) rotateZ(-8deg) scale(.9);
           cursor: pointer;
-        }
-        .phone-wrap:hover {
-          filter: drop-shadow(0 10px 20px rgba(0,0,0,0.1));
         }
         .phone-wrap.reduced { transform: none !important; animation: none !important; }
         .phone-wrap.drop-anim { animation: dropFlip 1.55s cubic-bezier(.2,.65,.3,1) forwards; }
@@ -108,41 +119,70 @@ export default function ProvenFrameworkSection() {
           100% { transform: scale(1) rotateY(360deg) rotateX(0deg); }
         }
 
+        .titanium-chassis {
+          background: linear-gradient(
+            135deg,
+            #8d9098 0%,
+            #35373d 14%,
+            #1e1f24 34%,
+            #4b4e57 52%,
+            #1c1d22 72%,
+            #575a63 88%,
+            #90939b 100%
+          );
+          box-shadow:
+            0 44px 72px -20px rgba(6, 8, 15, 0.44),
+            0 18px 34px -12px rgba(6, 8, 15, 0.28),
+            inset 0 0 0 1px rgba(255, 255, 255, 0.36),
+            inset 0 0 3px 1px rgba(0, 0, 0, 0.65);
+        }
+
+        .titanium-btn-left {
+          background: linear-gradient(90deg, #5c5f67 0%, #999ca4 45%, #2e3036 100%);
+          box-shadow: -1px 0 2px rgba(0,0,0,0.45), inset 0 1px 0 rgba(255,255,255,0.45);
+        }
+
+        .titanium-btn-right {
+          background: linear-gradient(270deg, #5c5f67 0%, #999ca4 45%, #2e3036 100%);
+          box-shadow: 1px 0 2px rgba(0,0,0,0.45), inset 0 1px 0 rgba(255,255,255,0.45);
+        }
+
         .phone-back-glass {
-          background: linear-gradient(155deg,#2c2c2e 0%,#1c1c1e 55%,#101012 100%);
-          box-shadow: inset 0 0 0 2px rgba(0,0,0,.6);
+          background: linear-gradient(155deg,#2b2c30 0%,#1a1b1f 52%,#0e0f12 100%);
+          box-shadow: inset 0 0 0 2px rgba(255,255,255,.12), 0 34px 60px -18px rgba(0,0,0,.45);
         }
         .phone-back-glass::after {
-          content: ''; position: absolute; inset: 0;
-          background: linear-gradient(115deg, rgba(255,255,255,.09) 0%, rgba(255,255,255,0) 25%, rgba(255,255,255,0) 75%, rgba(255,255,255,.04) 100%);
+          content: ''; position: absolute; inset: 0; border-radius: 56px;
+          background: linear-gradient(115deg, rgba(255,255,255,.11) 0%, rgba(255,255,255,0) 28%, rgba(255,255,255,0) 72%, rgba(255,255,255,.05) 100%);
           pointer-events: none;
         }
 
         .camera-module {
-          background: linear-gradient(160deg,#232326,#131315);
-          box-shadow: inset 0 0 0 1px rgba(255,255,255,.06), 0 6px 14px rgba(0,0,0,.4);
+          background: linear-gradient(155deg,#28292e,#141518);
+          box-shadow: inset 0 0 0 1px rgba(255,255,255,.12), 0 8px 18px rgba(0,0,0,.5);
         }
         
         .cam-lens {
-          background: radial-gradient(circle at 35% 30%, #4a5a6b, #0d1216 65%);
-          box-shadow: inset 0 0 0 3px #05070a, inset 0 0 10px rgba(255,255,255,.08);
+          background: radial-gradient(circle at 38% 34%, #2d3e52 0%, #090c12 58%, #030406 100%);
+          box-shadow: 0 0 0 2px #4c4f57, inset 0 0 0 4px #06070a, inset 0 0 12px rgba(100,170,255,.16);
         }
         .cam-lens::after {
-          content: ''; position: absolute; inset: 22%; border-radius: 50%;
-          background: radial-gradient(circle at 40% 35%, rgba(120,170,255,.35), transparent 60%);
+          content: ''; position: absolute; inset: 24%; border-radius: 50%;
+          background: radial-gradient(circle at 38% 32%, rgba(56,189,248,.48) 0%, rgba(37,99,235,.22) 38%, transparent 68%);
         }
         
-        .flash-led { box-shadow: inset 0 0 0 2px #9a9b9f; }
+        .flash-led { box-shadow: inset 0 0 0 2px #9a9b9f, 0 0 6px rgba(255,250,220,.18); }
         
         .back-brand {
-          background: radial-gradient(circle at 35% 30%, rgba(255,255,255,.16), transparent 65%);
-          box-shadow: inset 0 0 0 1px rgba(255,255,255,.1);
+          background: radial-gradient(circle at 35% 30%, rgba(255,255,255,.18), transparent 65%);
+          box-shadow: inset 0 0 0 1px rgba(255,255,255,.12);
         }
 
         .screen-glass::after {
-          content: ''; position: absolute; inset: 0;
-          background: linear-gradient(115deg, rgba(255,255,255,.10) 0%, rgba(255,255,255,0) 22%, rgba(255,255,255,0) 78%, rgba(255,255,255,.05) 100%);
-          pointer-events: none; z-index: 8;
+          content: ''; position: absolute; inset: 0; border-radius: 44px;
+          background:
+            linear-gradient(122deg, rgba(255,255,255,.11) 0%, rgba(255,255,255,.025) 18%, rgba(255,255,255,0) 36%, rgba(255,255,255,0) 76%, rgba(255,255,255,.05) 100%);
+          pointer-events: none; z-index: 9;
         }
 
         .screen-flash { animation: flash .5s ease-out 1.05s forwards; }
@@ -184,107 +224,192 @@ export default function ProvenFrameworkSection() {
         {/* Two Column Layout */}
         <div className="flex flex-col lg:flex-row gap-10 lg:gap-20 items-center justify-center max-w-5xl mx-auto">
           
-          {/* Left Column: iPhone Mockup
+          {/* Left Column: Real iPhone 16 Pro 3D Hardware Mockup
                Strategy: outer box is exactly 222×480px (=296×640 × 0.75) which controls layout space.
-               Phone inside is position:absolute + scale(0.75) from top-left so it fills that box visually.
-               Section overflow:hidden clips the drop animation above the section boundary. */}
-          <div className="shrink-0" ref={phoneStageRef}
-            style={{ width: '222px', height: '480px', position: 'relative' }}>
-            <div style={{
-              position: 'absolute', top: 0, left: 0,
-              transformOrigin: 'top left',
-              transform: 'scale(0.75)'
-            }}>
-              <div 
-                id="phoneWrap"
-                key={isSpinning ? 'spin' : bounceKey}
-                className={`relative w-[296px] h-[640px] phone-wrap ${
-                  inView && !isReduced 
-                    ? (isSpinning ? 'spin-anim' : (bounceKey > 0 ? 'bounce' : 'drop-anim')) 
-                    : (isReduced ? 'reduced' : '')
-                }`}
-                onClick={handlePhoneClick}
-                title="Click to spin!"
+               Phone inside is position:absolute + scale(0.75) from top-left so it fills that box visually. */}
+          <div
+            className="shrink-0 relative"
+            ref={phoneStageRef}
+            onMouseMove={handleStageMouseMove}
+            onMouseLeave={handleStageMouseLeave}
+            style={{ width: '222px', height: '480px' }}
+          >
+            {/* Soft Studio Ground Contact Shadow */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -bottom-3.5 left-1/2 -translate-x-1/2 w-[176px] h-[20px] rounded-full bg-black/30 blur-md"
+            />
+
+            <div
+              style={{
+                position: 'absolute',
+                top: 0,
+                left: 0,
+                transformOrigin: 'top left',
+                transform: 'scale(0.75)',
+              }}
+            >
+              <div
+                style={{
+                  perspective: '1600px',
+                  transform: `rotateX(${tilt.rx}deg) rotateY(${tilt.ry}deg)`,
+                  transition: 'transform 0.28s cubic-bezier(0.22, 1, 0.36, 1)',
+                  transformStyle: 'preserve-3d',
+                }}
               >
-                
-                {/* Hardware Buttons */}
-                <div className="absolute left-[-3px] top-[118px] w-[4px] h-[24px] bg-gradient-to-b from-[#d9dadd] to-[#8b8c90] rounded-[4px] shadow-[inset_0_0_1px_rgba(255,255,255,.6)] z-30" />
-                <div className="absolute left-[-3px] top-[160px] w-[4px] h-[48px] bg-gradient-to-b from-[#d9dadd] to-[#8b8c90] rounded-[4px] shadow-[inset_0_0_1px_rgba(255,255,255,.6)] z-30" />
-                <div className="absolute left-[-3px] top-[216px] w-[4px] h-[48px] bg-gradient-to-b from-[#d9dadd] to-[#8b8c90] rounded-[4px] shadow-[inset_0_0_1px_rgba(255,255,255,.6)] z-30" />
-                
-                <div className="absolute right-[-3px] top-[182px] w-[4px] h-[64px] bg-gradient-to-b from-[#d9dadd] to-[#8b8c90] rounded-[4px] shadow-[inset_0_0_1px_rgba(255,255,255,.6)] z-30" />
+                <div
+                  id="phoneWrap"
+                  key={isSpinning ? 'spin' : bounceKey}
+                  className={`relative w-[296px] h-[640px] phone-wrap ${
+                    inView && !isReduced
+                      ? isSpinning
+                        ? 'spin-anim'
+                        : bounceKey > 0
+                        ? 'bounce'
+                        : 'drop-anim'
+                      : isReduced
+                      ? 'reduced'
+                      : ''
+                  }`}
+                  onClick={handlePhoneClick}
+                  title="Click to spin 360°"
+                >
+                  {/* Sculpted Metallic Titanium Hardware Buttons */}
+                  {/* Left Rail: Action Button + Volume Up + Volume Down */}
+                  <div className="titanium-btn-left absolute left-[-3.5px] top-[106px] w-[3.5px] h-[20px] rounded-l-[3px] z-30" />
+                  <div className="titanium-btn-left absolute left-[-3.5px] top-[142px] w-[3.5px] h-[44px] rounded-l-[3px] z-30" />
+                  <div className="titanium-btn-left absolute left-[-3.5px] top-[196px] w-[3.5px] h-[44px] rounded-l-[3px] z-30" />
 
-                {/* Back of Phone */}
-                <div className="absolute inset-0 rounded-[48px] phone-back-glass flex justify-center backface-hidden" style={{ transform: 'translateZ(-1px) rotateY(180deg)' }}>
-                  {/* Camera Module */}
-                  <div className="absolute top-[24px] left-[24px] w-[116px] h-[122px] rounded-[28px] camera-module flex flex-wrap justify-between p-3">
-                    <div className="w-[42px] h-[42px] rounded-full cam-lens relative" />
-                    <div className="w-[42px] h-[42px] rounded-full cam-lens relative" />
-                    <div className="w-[42px] h-[42px] rounded-full cam-lens relative" />
-                    <div className="w-[18px] h-[18px] rounded-full flash-led absolute right-[32px] top-[52px] bg-gradient-to-br from-[#f8f9fa] to-[#d2d3d7]" />
-                    <div className="w-[10px] h-[10px] rounded-full absolute right-[36px] bottom-[28px] bg-[#050505] shadow-[inset_0_0_2px_rgba(255,255,255,.1)]" />
-                  </div>
-                  
-                  {/* Brand Logo (Apple Logo placeholder) */}
-                  <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[34px] h-[40px] back-brand rounded-full" />
-                </div>
+                  {/* Right Rail: Power Button + Camera Control */}
+                  <div className="titanium-btn-right absolute right-[-3.5px] top-[168px] w-[3.5px] h-[64px] rounded-r-[3px] z-30" />
+                  <div className="absolute right-[-2.5px] bottom-[174px] w-[2.5px] h-[42px] rounded-r-[2px] bg-[#2a2c32] border-y border-white/15 z-30" />
 
-                {/* Phone Front */}
-                <div className="absolute inset-0 rounded-[58px] p-[4px] bg-gradient-to-br from-[#e2e3e5] via-[#75767a] to-[#e8e9eb] shadow-[0_42px_70px_-24px_rgba(0,0,0,.5),0_14px_24px_-10px_rgba(0,0,0,.35),inset_0_0_0_1px_rgba(255,255,255,.5)] backface-hidden" style={{ backfaceVisibility: 'hidden' }}>
-                  <div className="screen-glass relative w-full h-full bg-[#08080a] rounded-[55px] overflow-hidden shadow-[inset_0_0_0_2px_rgba(0,0,0,.6)]">
-                    
-                    {/* Screen Flash Sequence */}
-                    {inView && !isReduced && <div className="screen-flash absolute inset-0 bg-white z-[7] pointer-events-none" />}
+                  {/* Subtle Titanium Antenna Band Seams */}
+                  <div className="absolute left-[0px] top-[64px] w-[3.5px] h-[4px] bg-[#16171a] z-30 opacity-80" />
+                  <div className="absolute right-[0px] top-[64px] w-[3.5px] h-[4px] bg-[#16171a] z-30 opacity-80" />
+                  <div className="absolute left-[0px] bottom-[64px] w-[3.5px] h-[4px] bg-[#16171a] z-30 opacity-80" />
+                  <div className="absolute right-[0px] bottom-[64px] w-[3.5px] h-[4px] bg-[#16171a] z-30 opacity-80" />
 
-                    {/* Dynamic Island */}
-                    <motion.div 
-                      initial={isReduced ? { opacity: 1 } : { opacity: 0 }}
-                      animate={inView ? { opacity: 1 } : { opacity: 0 }}
-                      transition={{ delay: isReduced ? 0 : 1.25, duration: 0.5 }}
-                      className="absolute top-[14px] left-1/2 -translate-x-1/2 w-[96px] h-[26px] bg-black rounded-[20px] z-[6]"
-                    >
-                       <div className="absolute right-[14px] top-1/2 -translate-y-1/2 w-[7px] h-[7px] rounded-full bg-[#141a24] shadow-[inset_0_0_0_1px_#2a3542]" />
-                    </motion.div>
-
-                    {/* Status Bar */}
-                    <motion.div 
-                      initial={isReduced ? { opacity: 1 } : { opacity: 0 }}
-                      animate={inView ? { opacity: 1 } : { opacity: 0 }}
-                      transition={{ delay: isReduced ? 0 : 1.35, duration: 0.5 }}
-                      className="absolute top-[15px] left-0 right-0 z-[6] flex justify-between items-center px-6 h-[24px] text-white text-[13px] font-semibold tracking-[-0.01em]"
-                    >
-                      <span>9:41</span>
-                      <span className="flex items-center gap-[5px]">
-                        <Signal className="w-3.5 h-3.5 text-white fill-white" />
-                        <Wifi className="w-3.5 h-3.5 text-white" />
-                        <Battery className="w-[18px] h-[18px] text-white fill-white opacity-90" />
-                      </span>
-                    </motion.div>
-
-                    {/* App Content Area */}
-                    <div className="absolute inset-x-0 bottom-0 top-[52px] pt-5 px-4 pb-[22px] z-[5]">
-                      <AnimatePresence mode="wait">
-                        <motion.div
-                          key={activeTab}
-                          initial={{ opacity: 0, y: 10 }}
-                          animate={{ opacity: 1, y: 0 }}
-                          exit={{ opacity: 0, transition: { duration: 0.2 } }}
-                          transition={{ duration: 0.4, ease: 'easeOut', delay: (inView && !isReduced && activeTab === 'Strategize') ? 1.4 : 0 }}
-                          className="w-full h-full flex flex-col"
-                        >
-                          {activeTab === 'Strategize' && <AuditScreen inView={inView} isReduced={isReduced} />}
-                          {activeTab === 'Build' && <PerformanceScreen />}
-                          {activeTab === 'Scale' && <LiveScreen onOpenDashboard={() => {
-                            const el = document.getElementById('command-center');
-                            if (el) el.scrollIntoView({ behavior: 'smooth' });
-                          }} />}
-                        </motion.div>
-                      </AnimatePresence>
+                  {/* Back of Phone */}
+                  <div
+                    className="absolute inset-0 rounded-[56px] phone-back-glass flex justify-center backface-hidden"
+                    style={{ transform: 'translateZ(-1px) rotateY(180deg)' }}
+                  >
+                    {/* Triple Pro Camera Plateau */}
+                    <div className="absolute top-[22px] left-[22px] w-[118px] h-[124px] rounded-[30px] camera-module flex flex-wrap justify-between p-3">
+                      <div className="w-[42px] h-[42px] rounded-full cam-lens relative" />
+                      <div className="w-[42px] h-[42px] rounded-full cam-lens relative" />
+                      <div className="w-[42px] h-[42px] rounded-full cam-lens relative" />
+                      <div className="w-[16px] h-[16px] rounded-full flash-led absolute right-[32px] top-[52px] bg-gradient-to-br from-[#f8f9fa] to-[#d2d3d7]" />
+                      <div className="w-[10px] h-[10px] rounded-full absolute right-[35px] bottom-[28px] bg-[#050505] shadow-[inset_0_0_2px_rgba(255,255,255,.15)]" />
                     </div>
 
+                    {/* Subtle Matte Emblem */}
+                    <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[34px] h-[40px] back-brand rounded-full" />
+                  </div>
+
+                  {/* Phone Front: Titanium Chassis -> Uniform Black Glass Bezel -> OLED Display */}
+                  <div
+                    className="titanium-chassis absolute inset-0 rounded-[56px] p-[3.5px] backface-hidden"
+                    style={{ backfaceVisibility: 'hidden' }}
+                  >
+                    <div className="relative w-full h-full rounded-[52.5px] bg-[#040507] p-[8.5px] shadow-[inset_0_0_0_1px_rgba(255,255,255,0.08)]">
+                      {/* Top Micro Earpiece Speaker Slit */}
+                      <div className="absolute top-[3.5px] left-1/2 -translate-x-1/2 w-[44px] h-[2.5px] rounded-full bg-[#191b22] shadow-[inset_0_1px_1px_rgba(0,0,0,0.95)] z-20" />
+
+                      {/* OLED Screen Display */}
+                      <div className="screen-glass relative w-full h-full bg-[#06080E] rounded-[44px] overflow-hidden shadow-[inset_0_0_0_1px_rgba(255,255,255,0.04)]">
+                        {/* Subtle OLED Ambient Wallpaper Aura */}
+                        <div
+                          aria-hidden="true"
+                          className="pointer-events-none absolute inset-0 z-0"
+                          style={{
+                            background:
+                              'radial-gradient(ellipse 95% 55% at 50% -5%, rgba(37,99,235,0.28) 0%, rgba(6,182,212,0.11) 46%, transparent 76%), radial-gradient(circle at 80% 95%, rgba(34,211,238,0.08) 0%, transparent 55%)',
+                          }}
+                        />
+
+                        {/* Screen Flash Sequence */}
+                        {inView && !isReduced && (
+                          <div className="screen-flash absolute inset-0 bg-white z-[7] pointer-events-none" />
+                        )}
+
+                        {/* Dynamic Island with TrueDepth Sensor & Sapphire Camera Lens */}
+                        <motion.div
+                          initial={isReduced ? { opacity: 1 } : { opacity: 0 }}
+                          animate={inView ? { opacity: 1 } : { opacity: 0 }}
+                          transition={{ delay: isReduced ? 0 : 1.25, duration: 0.5 }}
+                          className="absolute top-[10px] left-1/2 -translate-x-1/2 w-[90px] h-[25px] bg-black rounded-full border border-white/[0.08] shadow-[inset_0_1px_2px_rgba(255,255,255,0.07)] z-[6] flex items-center justify-between px-3"
+                        >
+                          <div className="w-[10px] h-[10px] rounded-full bg-[#07090d]" />
+                          <div className="w-[10px] h-[10px] rounded-full bg-[#0c1424] shadow-[inset_0_0_0_1.5px_#1e293b] relative flex items-center justify-center">
+                            <div className="w-[4px] h-[4px] rounded-full bg-[#22D3EE]/55" />
+                          </div>
+                        </motion.div>
+
+                        {/* Authentic iOS Status Bar */}
+                        <motion.div
+                          initial={isReduced ? { opacity: 1 } : { opacity: 0 }}
+                          animate={inView ? { opacity: 1 } : { opacity: 0 }}
+                          transition={{ delay: isReduced ? 0 : 1.35, duration: 0.5 }}
+                          className="absolute top-[11px] left-0 right-0 z-[6] flex justify-between items-center px-[22px] h-[23px] text-white text-[12px] font-semibold tracking-[-0.02em]"
+                        >
+                          <span>9:41</span>
+                          <span className="flex items-center gap-[5px]">
+                            {/* Authentic Stepped Cellular Bars */}
+                            <svg width="14" height="10" viewBox="0 0 14 10" fill="none" aria-hidden="true">
+                              <rect x="0.5" y="7" width="2" height="3" rx="0.7" fill="currentColor" />
+                              <rect x="4" y="5" width="2" height="5" rx="0.7" fill="currentColor" />
+                              <rect x="7.5" y="2.8" width="2" height="7.2" rx="0.7" fill="currentColor" />
+                              <rect x="11" y="0.5" width="2" height="9.5" rx="0.7" fill="currentColor" />
+                            </svg>
+                            <Wifi className="w-[13px] h-[13px] text-white" strokeWidth={2.3} />
+                            {/* Authentic Filled iOS Battery */}
+                            <svg width="21" height="10" viewBox="0 0 21 10" fill="none" aria-hidden="true">
+                              <rect x="0.6" y="0.6" width="17.2" height="8.8" rx="2.4" stroke="rgba(255,255,255,0.45)" strokeWidth="1" />
+                              <rect x="2" y="2" width="14.4" height="6" rx="1.4" fill="white" />
+                              <path d="M19.2 3.3C19.9 3.6 20.3 4.2 20.3 5C20.3 5.8 19.9 6.4 19.2 6.7V3.3Z" fill="rgba(255,255,255,0.55)" />
+                            </svg>
+                          </span>
+                        </motion.div>
+
+                        {/* App Content Area */}
+                        <div className="relative w-full h-full pt-[48px] px-4 pb-[24px] z-[5] flex flex-col">
+                          <AnimatePresence mode="wait">
+                            <motion.div
+                              key={activeTab}
+                              initial={{ opacity: 0, y: 10 }}
+                              animate={{ opacity: 1, y: 0 }}
+                              exit={{ opacity: 0, transition: { duration: 0.2 } }}
+                              transition={{
+                                duration: 0.4,
+                                ease: 'easeOut',
+                                delay: inView && !isReduced && activeTab === 'Strategize' ? 1.4 : 0,
+                              }}
+                              className="w-full h-full flex flex-col justify-between"
+                            >
+                              {activeTab === 'Strategize' && (
+                                <AuditScreen inView={inView} isReduced={isReduced} />
+                              )}
+                              {activeTab === 'Build' && <PerformanceScreen />}
+                              {activeTab === 'Scale' && (
+                                <LiveScreen
+                                  onOpenDashboard={() => {
+                                    const el = document.getElementById('command-center');
+                                    if (el) el.scrollIntoView({ behavior: 'smooth' });
+                                  }}
+                                />
+                              )}
+                            </motion.div>
+                          </AnimatePresence>
+                        </div>
+
+                        {/* Authentic iOS Home Indicator */}
+                        <div className="pointer-events-none absolute bottom-[8px] left-1/2 -translate-x-1/2 w-[96px] h-[4px] rounded-full bg-white/75 z-[8]" />
+                      </div>
+                    </div>
                   </div>
                 </div>
-
               </div>
             </div>
           </div>
@@ -343,36 +468,85 @@ function AuditScreen({ inView, isReduced }: { inView: boolean, isReduced: boolea
   ];
 
   return (
-    <>
-      <div className="flex flex-col gap-[2px] mb-4">
-        <span className="text-[10.5px] text-[#8b8c92] font-semibold tracking-[0.02em]">VINE B / AUDIT · DELHI NCR</span>
-        <span className="text-[16px] text-[#f2f2f3] font-bold tracking-[-0.01em]">Discovery workspace</span>
+    <div className="flex flex-col justify-between h-full">
+      <div>
+        <div className="flex items-center justify-between mb-3.5">
+          <div className="flex flex-col gap-[2px]">
+            <span className="text-[10px] text-[#22D3EE] font-semibold tracking-[0.04em] uppercase">VINE B / AUDIT · DELHI NCR</span>
+            <span className="text-[16px] text-[#f2f2f3] font-bold tracking-[-0.01em]">Discovery workspace</span>
+          </div>
+          <span className="px-2 py-0.5 rounded-full bg-[#06B6D4]/15 border border-[#06B6D4]/30 text-[9px] font-semibold text-[#22D3EE]">
+            Sprint 01
+          </span>
+        </div>
+
+        <div className="space-y-[8px]">
+          {items.map((item, i) => (
+            <motion.div
+              initial={isReduced ? { opacity: 1, y: 0 } : { opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: isReduced ? 0 : (inView ? 1.5 + (i * 0.07) : i * 0.07), duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
+              key={i}
+              className="bg-white/[0.04] backdrop-blur-sm p-[10px_11px] rounded-[14px] border border-white/[0.08] flex items-center gap-[10px]"
+            >
+              <div className="w-[29px] h-[29px] rounded-[9px] bg-[#1a1f2e] border border-white/[0.06] flex items-center justify-center shrink-0">
+                <Target className="w-3.5 h-3.5 text-[#38BDF8]" />
+              </div>
+              <div className="flex-1 min-w-0">
+                <h5 className="text-[12px] font-semibold text-[#f1f5f9] tracking-[-0.01em] whitespace-nowrap overflow-hidden text-ellipsis">{item.title}</h5>
+                <p className="text-[10px] text-slate-400 mt-[2px] whitespace-nowrap overflow-hidden text-ellipsis">{item.subtitle}</p>
+              </div>
+              <div className="flex items-center gap-[5px] shrink-0">
+                <div className={`w-[6.5px] h-[6.5px] rounded-full ${item.status === 'done' ? 'bg-[#06B6D4] shadow-[0_0_0_3px_rgba(6,182,212,.22)]' : 'bg-[#2563EB] shadow-[0_0_0_3px_rgba(37,99,235,.22)]'}`} />
+                <span className="text-[9.5px] text-slate-300 font-semibold">{item.status === 'done' ? 'Done' : 'Review'}</span>
+              </div>
+            </motion.div>
+          ))}
+        </div>
       </div>
 
-      <div className="space-y-[9px]">
-        {items.map((item, i) => (
-          <motion.div 
-            initial={isReduced ? { opacity: 1, y: 0 } : { opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: isReduced ? 0 : (inView ? 1.5 + (i * 0.07) : i * 0.07), duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
-            key={i} 
-            className="bg-[#141417] p-[11px_12px] rounded-[14px] border border-[#1f1f23] flex items-center gap-[11px]"
-          >
-            <div className="w-[30px] h-[30px] rounded-[9px] bg-[#1e1e22] flex items-center justify-center shrink-0">
-               <Target className="w-3.5 h-3.5 text-[#a9abb3]" />
+      {/* Bottom Growth Blueprint Preview (fills lower iOS screen cleanly) */}
+      <div className="space-y-2.5 pt-2">
+        <div className="grid grid-cols-2 gap-2">
+          <div className="bg-white/[0.04] border border-white/[0.08] rounded-[14px] p-2.5">
+            <div className="flex items-center justify-between text-[9.5px] text-slate-400 font-medium mb-1">
+              <span>Est. Lift</span>
+              <TrendingUp className="w-3 h-3 text-[#22D3EE]" />
             </div>
-            <div className="flex-1 min-w-0">
-              <h5 className="text-[12.5px] font-semibold text-[#eaeaec] tracking-[-0.01em] whitespace-nowrap overflow-hidden text-ellipsis">{item.title}</h5>
-              <p className="text-[10.5px] text-[#7b7c82] mt-[2px] whitespace-nowrap overflow-hidden text-ellipsis">{item.subtitle}</p>
+            <div className="text-[16px] font-bold text-white tracking-tight">+2.8x CVR</div>
+            <div className="text-[9px] text-[#22D3EE] font-medium mt-0.5">NCR Baseline</div>
+          </div>
+
+          <div className="bg-white/[0.04] border border-white/[0.08] rounded-[14px] p-2.5">
+            <div className="flex items-center justify-between text-[9.5px] text-slate-400 font-medium mb-1">
+              <span>Mapped Scope</span>
+              <Layers className="w-3 h-3 text-[#38BDF8]" />
             </div>
-            <div className="flex items-center gap-[5px] shrink-0">
-               <div className={`w-[7px] h-[7px] rounded-full ${item.status === 'done' ? 'bg-[#06B6D4] shadow-[0_0_0_3px_rgba(6,182,212,.22)]' : 'bg-[#2563EB] shadow-[0_0_0_3px_rgba(37,99,235,.22)]'}`} />
-               <span className="text-[9.5px] text-[#8b8c92] font-semibold">{item.status === 'done' ? 'Done' : 'Review'}</span>
-            </div>
-          </motion.div>
-        ))}
+            <div className="text-[16px] font-bold text-white tracking-tight">18 Pages</div>
+            <div className="text-[9px] text-slate-400 font-medium mt-0.5">UI + SEO Graph</div>
+          </div>
+        </div>
+
+        <div className="bg-gradient-to-r from-[#2563EB]/20 via-[#0891B2]/15 to-white/[0.03] border border-[#22D3EE]/25 rounded-[14px] p-3">
+          <div className="flex items-center justify-between text-[10px] mb-1.5">
+            <span className="text-white font-semibold">Blueprint Readiness</span>
+            <span className="text-[#22D3EE] font-bold">88%</span>
+          </div>
+          <div className="w-full h-[5px] rounded-full bg-white/10 overflow-hidden">
+            <motion.div
+              initial={{ scaleX: 0 }}
+              animate={{ scaleX: 1 }}
+              transition={{ duration: 1.0, ease: [0.16, 1, 0.3, 1], delay: inView && !isReduced ? 1.65 : 0.2 }}
+              className="h-full w-[88%] origin-left rounded-full bg-gradient-to-r from-[#2563EB] to-[#22D3EE]"
+            />
+          </div>
+          <div className="flex items-center justify-between text-[9px] text-slate-400 mt-1.5">
+            <span>Architecture locked for Phase 02</span>
+            <span className="text-slate-200 font-semibold">Ready</span>
+          </div>
+        </div>
       </div>
-    </>
+    </div>
   );
 }
 
