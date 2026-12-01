@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
-import { Phone, Mail, MapPin, MessageCircle, Calendar, ArrowUpRight, Check } from 'lucide-react';
+import { Phone, Mail, MapPin, MessageCircle, Calendar, ArrowUpRight, Check, ChevronDown } from 'lucide-react';
 import {
   SITE_CONFIG,
   SERVICE_OPTIONS,
@@ -282,18 +282,22 @@ export default function Contact() {
                     <label htmlFor="contact-service" className="block text-xs font-mono uppercase tracking-wider text-white/55 mb-2">
                       Service Needed
                     </label>
-                    <select
-                      id="contact-service"
-                      value={service}
-                      onChange={(e) => setService(e.target.value)}
-                      className="w-full bg-[#06080F] border border-white/15 focus:border-[#22D3EE] rounded-lg px-4 py-3 text-sm text-white focus:outline-none transition-colors"
-                    >
-                      {SERVICE_OPTIONS.map((opt) => (
-                        <option key={opt} value={opt}>
-                          {opt}
-                        </option>
-                      ))}
-                    </select>
+                    <div className="relative">
+                      <select
+                        id="contact-service"
+                        value={service}
+                        onChange={(e) => setService(e.target.value)}
+                        style={{ WebkitAppearance: 'none', appearance: 'none' }}
+                        className="dark-form-select !w-full h-[46px] truncate whitespace-nowrap appearance-none bg-[#06080F] border border-white/15 focus:border-[#22D3EE] rounded-lg px-4 pr-10 text-sm text-white focus:outline-none transition-colors cursor-pointer"
+                      >
+                        {SERVICE_OPTIONS.map((opt) => (
+                          <option key={opt} value={opt} className="bg-[#0D111C] text-white">
+                            {opt}
+                          </option>
+                        ))}
+                      </select>
+                      <ChevronDown className="w-4 h-4 text-white/50 pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2" />
+                    </div>
                   </div>
                   <div>
                     <label htmlFor="contact-website" className="block text-xs font-mono uppercase tracking-wider text-white/55 mb-2">

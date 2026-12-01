@@ -1,7 +1,7 @@
 'use client';
 
 import React, { createContext, useContext, useState, useEffect, useCallback } from 'react';
-import { X, ArrowUpRight, Check, Calendar, MessageCircle, Phone } from 'lucide-react';
+import { X, ArrowUpRight, Check, Calendar, MessageCircle, Phone, ChevronDown } from 'lucide-react';
 import {
   SITE_CONFIG,
   SERVICE_OPTIONS,
@@ -275,17 +275,21 @@ export function BookingModalProvider({ children }: { children: React.ReactNode }
                         <label className="block text-[11px] font-mono uppercase tracking-wider text-white/55 mb-1.5">
                           Primary Focus
                         </label>
-                        <select
-                          value={service}
-                          onChange={(e) => setService(e.target.value)}
-                          className="w-full bg-[#06080F] border border-white/15 focus:border-[#22D3EE] rounded-lg px-3.5 py-2.5 text-sm text-white focus:outline-none transition-colors"
-                        >
-                          {SERVICE_OPTIONS.map((opt) => (
-                            <option key={opt} value={opt}>
-                              {opt}
-                            </option>
-                          ))}
-                        </select>
+                        <div className="relative">
+                          <select
+                            value={service}
+                            onChange={(e) => setService(e.target.value)}
+                            style={{ WebkitAppearance: 'none', appearance: 'none' }}
+                            className="dark-form-select !w-full h-[42px] truncate whitespace-nowrap appearance-none bg-[#06080F] border border-white/15 focus:border-[#22D3EE] rounded-lg px-3.5 pr-10 text-sm text-white focus:outline-none transition-colors cursor-pointer"
+                          >
+                            {SERVICE_OPTIONS.map((opt) => (
+                              <option key={opt} value={opt} className="bg-[#0D111C] text-white">
+                                {opt}
+                              </option>
+                            ))}
+                          </select>
+                          <ChevronDown className="w-4 h-4 text-white/50 pointer-events-none absolute right-3 top-1/2 -translate-y-1/2" />
+                        </div>
                       </div>
                       <div>
                         <label className="block text-[11px] font-mono uppercase tracking-wider text-white/55 mb-1.5">

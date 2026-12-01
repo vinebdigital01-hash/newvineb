@@ -175,3 +175,35 @@ h1, h2, .main-title, .font-display {
 .footer-inner .nav-item a:hover {
   color: #22d3ee !important;
 }
+
+.footer-inner {
+  background: #06080f !important;
+}
+
+.footer-main-wrap {
+  background: rgba(13, 17, 28, 0.9) !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  backdrop-filter: blur(12px) !important;
+}
+
+.contact-forms select {
+  width: 100% !important;
+  max-width: 100%;
+}
+
+.dark-form-select {
+  color-scheme: dark;
+  -webkit-appearance: none !important;
+  -moz-appearance: none !important;
+  appearance: none !important;
+  background-image: none !important;
+}
+
+.dark-form-select::-ms-expand {
+  display: none;
+}
+
+.dark-form-select option {
+  background-color: #0d111c;
+  color: #f8fafc;
+}

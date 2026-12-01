@@ -72,7 +72,10 @@ export default function TurnstileWidget({
   const containerRef = useRef<HTMLDivElement>(null);
   const widgetIdRef = useRef<string | null>(null);
   const onTokenRef = useRef(onToken);
-  onTokenRef.current = onToken;
+
+  useEffect(() => {
+    onTokenRef.current = onToken;
+  }, [onToken]);
 
   const siteKey = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY;
 
@@ -93,7 +96,7 @@ export default function TurnstileWidget({
         widgetIdRef.current = window.turnstile.render(containerRef.current, {
           sitekey: siteKey,
           theme,
-          size: 'flexible',
+          size: 'normal',
           callback: (token) => onTokenRef.current(token),
           'expired-callback': () => onTokenRef.current(''),
           'error-callback': () => onTokenRef.current(''),
@@ -118,5 +121,11 @@ export default function TurnstileWidget({
 
   if (!siteKey) return null;
 
-  return <div ref={containerRef} className={className} />;
+  return (
+    <div className={`w-full max-w-[300px] ${className}`}>
+      <div className="origin-top-left max-[430px]:scale-[0.9] max-[360px]:scale-[0.83]">
+        <div ref={containerRef} />
+      </div>
+    </div>
+  );
 }

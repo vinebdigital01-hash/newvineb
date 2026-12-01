@@ -13,7 +13,7 @@ export default function MobileBottomNav() {
     if (pathname === '/our-services') return 'services';
     if (pathname === '/projects') return 'work';
     if (pathname === '/contact-us') return 'contact';
-    if (pathname === '/more') return 'more';
+    if (pathname === '/about-us') return 'more';
     return 'home';
   };
   const activeTab = getActiveTab();

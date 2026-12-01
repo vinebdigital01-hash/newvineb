@@ -9,7 +9,7 @@ import {
   FaEnvelope,
   FaCalendarAlt,
 } from "react-icons/fa";
-import { Check, ArrowUpRight } from "lucide-react";
+import { Check, ArrowUpRight, ChevronDown } from "lucide-react";
 import {
   SITE_CONFIG,
   SERVICE_OPTIONS,
@@ -210,7 +210,7 @@ export default function Footer() {
 
       <section
         id="contact-us-form"
-        className="contact-forms px-6 sm:px-8 lg:px-12 bg-gradients-custom py-[64px] sm:py-[80px] lg:py-[140px]"
+        className="px-4 sm:px-8 lg:px-12 bg-gradients-custom py-[56px] sm:py-[80px] lg:py-[120px]"
       >
         <div className="container mx-auto">
           <div className="vineb-heading text-center md:!text-left">
@@ -233,16 +233,16 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="container mx-auto bg-white rounded-[20px] md:rounded-[32px] p-5 sm:p-8 lg:p-10 relative z-10 mt-[32px] lg:mt-[64px] text-[#0F172A] shadow-[0_24px_60px_-15px_rgba(0,0,0,0.45)]">
+        <div className="container mx-auto bg-[#0D111C]/95 border border-white/12 rounded-[20px] md:rounded-[28px] p-5 sm:p-8 lg:p-10 relative z-10 mt-[32px] lg:mt-[52px] text-white shadow-[0_24px_60px_-15px_rgba(0,0,0,0.65)] backdrop-blur-sm">
           {submitted ? (
             <div className="py-6 space-y-4">
-              <div className="inline-flex items-center gap-2 text-[#1D4ED8] font-semibold text-sm">
+              <div className="inline-flex items-center gap-2 text-[#22D3EE] font-semibold text-sm">
                 <Check className="w-4 h-4" /> Inquiry Saved Successfully
               </div>
-              <h3 className="text-2xl sm:text-3xl font-bold text-[#0F172A]">
+              <h3 className="text-2xl sm:text-3xl font-bold text-white">
                 Thanks {name}! Our team will call or message you shortly.
               </h3>
-              <p className="text-slate-600 max-w-xl">
+              <p className="text-white/70 max-w-xl">
                 Want to lock a dedicated 45-minute meeting time right away? Pick a slot on our calendar or chat on WhatsApp.
               </p>
               <div className="flex flex-wrap gap-3 pt-2">
@@ -257,7 +257,7 @@ export default function Footer() {
                   href={getWhatsAppUrl(`Hi Vine B Digital, I just submitted an inquiry as ${name} for ${service}.`)}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="border border-zinc-300 text-black font-medium px-6 py-3 rounded-full hover:border-black transition-colors"
+                  className="border border-white/20 text-white font-medium px-6 py-3 rounded-full hover:border-[#22D3EE] transition-colors"
                 >
                   Message on WhatsApp
                 </a>
@@ -265,9 +265,9 @@ export default function Footer() {
             </div>
           ) : (
             <form onSubmit={handleQuickSubmit} className="space-y-6">
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
                 <div>
-                  <label className="block text-xs font-semibold uppercase tracking-wider text-zinc-500 mb-1.5">
+                  <label className="block text-[11px] font-mono uppercase tracking-wider text-white/60 mb-2">
                     Your Name *
                   </label>
                   <input
@@ -276,11 +276,11 @@ export default function Footer() {
                     value={name}
                     onChange={(e) => setName(e.target.value)}
                     placeholder="e.g., Ankit Verma"
-                    className="w-full border border-zinc-300 focus:border-black rounded-xl px-4 py-3 text-sm text-black bg-zinc-50/70 focus:bg-white focus:outline-none transition-colors"
+                    className="w-full h-[46px] border border-white/15 focus:border-[#22D3EE] rounded-xl px-4 text-sm text-white placeholder:text-white/35 bg-[#06080F] focus:outline-none transition-colors"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold uppercase tracking-wider text-zinc-500 mb-1.5">
+                  <label className="block text-[11px] font-mono uppercase tracking-wider text-white/60 mb-2">
                     WhatsApp / Phone *
                   </label>
                   <input
@@ -289,11 +289,11 @@ export default function Footer() {
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
                     placeholder="+91 98XXXXXXXX"
-                    className="w-full border border-zinc-300 focus:border-black rounded-xl px-4 py-3 text-sm text-black bg-zinc-50/70 focus:bg-white focus:outline-none transition-colors"
+                    className="w-full h-[46px] border border-white/15 focus:border-[#22D3EE] rounded-xl px-4 text-sm text-white placeholder:text-white/35 bg-[#06080F] focus:outline-none transition-colors"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold uppercase tracking-wider text-zinc-500 mb-1.5">
+                  <label className="block text-[11px] font-mono uppercase tracking-wider text-white/60 mb-2">
                     Email
                   </label>
                   <input
@@ -301,32 +301,34 @@ export default function Footer() {
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="you@company.com"
-                    className="w-full border border-zinc-300 focus:border-black rounded-xl px-4 py-3 text-sm text-black bg-zinc-50/70 focus:bg-white focus:outline-none transition-colors"
+                    className="w-full h-[46px] border border-white/15 focus:border-[#22D3EE] rounded-xl px-4 text-sm text-white placeholder:text-white/35 bg-[#06080F] focus:outline-none transition-colors"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold uppercase tracking-wider text-zinc-500 mb-1.5">
+                  <label className="block text-[11px] font-mono uppercase tracking-wider text-white/60 mb-2">
                     Service Needed
                   </label>
-                  <select
-                    value={service}
-                    onChange={(e) => setService(e.target.value)}
-                    className="w-full border border-zinc-300 focus:border-black rounded-xl px-4 py-3 text-sm text-black bg-zinc-50/70 focus:bg-white focus:outline-none transition-colors"
-                  >
-                    {SERVICE_OPTIONS.map((opt) => (
-                      <option key={opt} value={opt}>
-                        {opt}
-                      </option>
-                    ))}
-                  </select>
+                  <div className="relative">
+                    <select
+                      value={service}
+                      onChange={(e) => setService(e.target.value)}
+                      style={{ WebkitAppearance: "none", appearance: "none" }}
+                      className="dark-form-select !w-full h-[46px] truncate whitespace-nowrap appearance-none border border-white/15 focus:border-[#22D3EE] rounded-xl px-4 pr-10 text-sm text-white bg-[#06080F] focus:outline-none transition-colors cursor-pointer"
+                    >
+                      {SERVICE_OPTIONS.map((opt) => (
+                        <option key={opt} value={opt} className="bg-[#0D111C] text-white">
+                          {opt}
+                        </option>
+                      ))}
+                    </select>
+                    <ChevronDown className="w-4 h-4 text-white/50 pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2" />
+                  </div>
                 </div>
               </div>
 
-              <TurnstileWidget theme="light" onToken={setTurnstileToken} />
-
               {errorMsg && (
-                <div className="rounded-xl border border-rose-200 bg-rose-50 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                  <p className="text-sm text-rose-700 font-medium">{errorMsg}</p>
+                <div className="rounded-xl border border-rose-500/30 bg-rose-500/10 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                  <p className="text-sm text-rose-300 font-medium">{errorMsg}</p>
                   <a
                     href={getWhatsAppUrl(`Hi Vine B Digital, I am ${name || 'a business owner'} looking for ${service}.`)}
                     target="_blank"
@@ -338,30 +340,35 @@ export default function Footer() {
                 </div>
               )}
 
-              <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4 pt-2">
-                <button
-                  type="submit"
-                  disabled={submitting}
-                  className="bg-gradient-to-r from-[#2563EB] to-[#0891B2] hover:from-[#1D4ED8] hover:to-[#06B6D4] text-white text-lg sm:text-xl font-semibold px-8 py-4 rounded-full inline-flex items-center justify-center gap-3 transition-all duration-300 cursor-pointer disabled:opacity-60 shadow-[0_10px_28px_rgba(37,99,235,0.3)]"
-                >
-                  <span>{submitting ? "Sending..." : "Get Free Growth Plan"}</span>
-                  <ArrowUpRight className="w-5 h-5 shrink-0" />
-                </button>
+              <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 pt-5 border-t border-white/[0.08]">
+                <TurnstileWidget theme="dark" onToken={setTurnstileToken} />
 
-                <button
-                  type="button"
-                  onClick={() => openBooking({ mode: "calendar", service, source: "footer_cal_button" })}
-                  className="border border-slate-300 hover:border-[#2563EB] text-[#0F172A] font-semibold px-6 py-4 rounded-full inline-flex items-center justify-center gap-2 transition-colors cursor-pointer"
-                >
-                  Book 45-Min Strategy Call on Cal.id <ArrowUpRight className="w-4 h-4" />
-                </button>
+                <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+                  <button
+                    type="submit"
+                    disabled={submitting}
+                    className="bg-gradient-to-r from-[#2563EB] to-[#0891B2] hover:brightness-110 text-white text-sm sm:text-base font-semibold px-6 py-3.5 rounded-full inline-flex items-center justify-center gap-2 transition-all duration-300 cursor-pointer disabled:opacity-60 shadow-[0_10px_28px_rgba(37,99,235,0.3)] whitespace-nowrap"
+                  >
+                    <span>{submitting ? "Sending..." : "Get Free Growth Plan"}</span>
+                    <ArrowUpRight className="w-4 h-4 shrink-0" />
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => openBooking({ mode: "calendar", service, source: "footer_cal_button" })}
+                    className="border border-white/20 hover:border-[#22D3EE] bg-white/[0.03] text-white text-sm sm:text-base font-semibold px-5 py-3.5 rounded-full inline-flex items-center justify-center gap-2 transition-colors cursor-pointer whitespace-nowrap"
+                  >
+                    <span>Book 45-Min Cal.id Call</span>
+                    <ArrowUpRight className="w-4 h-4 shrink-0 text-[#22D3EE]" />
+                  </button>
+                </div>
               </div>
             </form>
           )}
         </div>
       </section>
 
-      <div className="footer-inner relative bg-[#06080F]">
+      <div className="footer-inner relative bg-[#06080F] pb-[96px] lg:pb-[40px]">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute bottom-0 left-1/2 -translate-x-1/2 w-[780px] h-[320px] opacity-30 blur-3xl -z-0"
@@ -371,7 +378,7 @@ export default function Footer() {
           }}
         />
 
-        <div className="container px-6 sm:px-8 lg:px-12 mx-auto footer-main-wrap rounded-[20px] md:rounded-[36px] relative z-10 max-w-[93.333%] md:max-w-[96%] lg:max-w-[100%] max-sm:!pt-[24px]">
+        <div className="container px-5 sm:px-8 lg:px-12 mx-auto footer-main-wrap rounded-[20px] md:rounded-[36px] relative z-10 max-w-[94%] md:max-w-[96%] lg:max-w-[100%] max-sm:!pt-[24px]">
           <div className="footer-top-wrapper md:pb-[30px] lg:pb-0 overflow-hidden">
             <div className="grid grid-cols-12 lg:pb-[60px] gap-x-[20px] gap-y-[40px]">
               <div className="col-span-12 lg:col-span-5">
