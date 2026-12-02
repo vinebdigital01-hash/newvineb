@@ -132,23 +132,27 @@ export function BlogTableOfContents({ items }: { items: TocItem[] }) {
         )}
       </div>
 
-      {/* Desktop Sticky Sidebar */}
-      <aside className="hidden lg:block sticky top-28 space-y-6">
-        <div className="rounded-xl border border-white/12 bg-[#0B0E14] p-5">
-          <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#38BDF8] mb-3">
+      {/* Desktop Sticky Sidebar — Fixed cleanly via top-24 without hiding Meeting CTA */}
+      <aside className="hidden lg:block sticky top-24 space-y-4">
+        <div className="rounded-xl border border-white/12 bg-[#0B0E14] p-4">
+          <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#38BDF8] mb-2">
             Contents
           </p>
-          <nav aria-label="Table of Contents" className="space-y-1.5 border-l border-white/10">
+          <nav
+            aria-label="Table of Contents"
+            className="space-y-0.5 border-l border-white/10"
+          >
             {items.map((item) => {
               const isActive = activeId === item.id;
               return (
                 <a
                   key={item.id}
                   href={`#${item.id}`}
-                  className={`block pl-3.5 py-1 text-xs leading-snug border-l -ml-px transition-colors ${
+                  title={item.label}
+                  className={`block pl-3 py-1 text-[12px] leading-snug truncate border-l -ml-px transition-colors ${
                     isActive
                       ? 'border-[#38BDF8] text-white font-medium'
-                      : 'border-transparent text-white/55 hover:text-white/90'
+                      : 'border-transparent text-white/60 hover:text-white/95'
                   }`}
                 >
                   {item.label}
@@ -158,8 +162,8 @@ export function BlogTableOfContents({ items }: { items: TocItem[] }) {
           </nav>
         </div>
 
-        <div className="rounded-xl border border-white/12 bg-[#0B0E14] p-5 space-y-4">
-          <div className="space-y-1.5">
+        <div className="rounded-xl border border-white/12 bg-[#0B0E14] p-4 sm:p-5 space-y-3.5">
+          <div className="space-y-1">
             <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#38BDF8]">
               Vine B Digital · Delhi NCR
             </p>
@@ -167,22 +171,21 @@ export function BlogTableOfContents({ items }: { items: TocItem[] }) {
               Need an exact INR project breakdown?
             </h3>
             <p className="text-xs text-white/60 leading-relaxed">
-              Test 12 live websites first, then configure your custom Year-1 scope without calls
-              or popups.
+              Test 12 live websites first, then scope your Year-1 roadmap or book a call.
             </p>
           </div>
           <div className="space-y-2">
             <Link
-              href="/start"
+              href="/contact-us/call"
               className="w-full inline-flex items-center justify-center gap-1.5 bg-white hover:bg-slate-200 text-[#06080F] text-xs font-semibold px-4 py-2.5 rounded-lg transition-colors"
             >
-              Configure Project Scope <ArrowRight className="w-3.5 h-3.5" />
+              <Calendar className="w-3.5 h-3.5 text-[#06080F]" /> Book 45-Min Strategy Call
             </Link>
             <Link
-              href="/contact-us/call"
+              href="/start"
               className="w-full inline-flex items-center justify-center gap-1.5 border border-white/15 hover:border-white/35 text-white text-xs font-medium px-4 py-2.5 rounded-lg transition-colors"
             >
-              <Calendar className="w-3.5 h-3.5 text-[#38BDF8]" /> Book 45-Min Call
+              Configure Project Scope <ArrowRight className="w-3.5 h-3.5 text-[#38BDF8]" />
             </Link>
           </div>
         </div>

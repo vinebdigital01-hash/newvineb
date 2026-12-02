@@ -67,7 +67,7 @@ export default async function BlogPost({ params }: { params: Promise<{ slug: str
   ];
 
   return (
-    <article className="bg-[#06080F] text-white min-h-screen pt-28 sm:pt-36 pb-28 overflow-x-clip">
+    <article className="bg-[#06080F] text-white min-h-screen pt-28 sm:pt-36 pb-28 overflow-x-clip lg:overflow-x-visible">
       <BlogReadingProgress />
       <ArticleStructuredData article={article} />
       {article.faqs && article.faqs.length > 0 && <FAQStructuredData faqs={article.faqs} />}
@@ -132,8 +132,8 @@ export default async function BlogPost({ params }: { params: Promise<{ slug: str
           </div>
         </header>
 
-        {/* Main 12-Column Editorial Layout: strict min-w-0 prevents mobile grid expansion */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+        {/* Main 12-Column Editorial Layout: default stretch gives sticky sidebar full scroll runway */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14">
           <div className="lg:col-span-8 w-full min-w-0">
             {/* Mobile Compact Jump Menu */}
             <div className="lg:hidden">
@@ -375,8 +375,8 @@ export default async function BlogPost({ params }: { params: Promise<{ slug: str
             </div>
           </div>
 
-          {/* Right Desktop Sticky TOC & Quick Brief Sidebar */}
-          <div className="lg:col-span-4 hidden lg:block">
+          {/* Right Desktop Sticky TOC & Quick Brief Sidebar (Stretches full row height so aside sticks) */}
+          <div className="lg:col-span-4 hidden lg:block self-stretch">
             <BlogTableOfContents items={tocItems} />
           </div>
         </div>
