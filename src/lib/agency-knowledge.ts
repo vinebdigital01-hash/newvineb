@@ -185,7 +185,7 @@ export function buildLlmsIndexMarkdown(): string {
 ## Core Agency Pages & Transparent Pricing
 - [Home & Capabilities Overview](${base}/): Overview of ${SITE_CONFIG.brandName}, website development, SEO, e-commerce, ads, NCR coverage, and 45-minute strategy call booking.
 - [Services & INR Pricing Packages](${base}/our-services): Transparent INR catalog—Website Development (from ₹14,999), E-Commerce & Shopify (from ₹24,999), SEO & GMB Retainers (from ₹9,999/mo), Performance Ads Management (from ₹12,000/mo), Marketplace Growth, and Sales Funnels.
-- [Selected Work & Live Clients](${base}/projects): Showcase featuring live client builds (dutiheritage.co.in, skchevron.com) across 10+ delivered brands, plus D2C e-commerce, analytics portals, and brand systems.
+- [Selected Work & Live Interactive Demos](${base}/projects): Interactive Desktop/Mobile live preview stage featuring 12 verified clients & demos—Duti Heritage (dutiheritage.co.in), Cuberro UK (cuberro.com), SK Chevron (skchevron.com), Vastra Studio, fashion4rock, Vine B Digital Mall, Mara Kessler Real Estate, Safarnama Travel, Evergreen Academy, Neox Studio, LeadFind, and LeadGenius.
 - [About ${SITE_CONFIG.brandName}](${base}/about-us): Agency background, based in Ghaziabad (${SITE_CONFIG.udyamNumber}), founder Neeraj Kumar, and client ownership standards.
 - [Contact & Discovery Booking](${base}/contact-us): Project brief submission, WhatsApp (${SITE_CONFIG.phoneDisplay}), email (${SITE_CONFIG.email}), and Cal.id scheduler.
 

@@ -9,7 +9,6 @@ import { TrendingUp, Star, ShieldCheck, Zap } from 'lucide-react';
 import { MacBookMockup } from './dashboard-showcase/MacBookMockup';
 import { ClientCommandCenter } from './dashboard-showcase/ClientCommandCenter';
 import { ViewportVideo } from '@/components/ui/ViewportVideo';
-import { useBookingModal } from '@/components/BookingModalContext';
 
 if (typeof window !== 'undefined') {
   gsap.registerPlugin(ScrollTrigger);
@@ -17,7 +16,6 @@ if (typeof window !== 'undefined') {
 
 export default function LedgerlyHero() {
   const container = useRef<HTMLDivElement>(null);
-  const { openBooking } = useBookingModal();
 
   useGSAP(() => {
     gsap.from('.hero-element', {
@@ -74,18 +72,17 @@ export default function LedgerlyHero() {
           </p>
 
           <div className="hero-element flex flex-col sm:flex-row items-center justify-center gap-4 mb-10 sm:mb-12">
-            <button
-              type="button"
-              onClick={() => openBooking({ source: 'command_center_hero' })}
-              className="bg-gradient-to-r from-[#2563EB] to-[#0891B2] hover:from-[#1D4ED8] hover:to-[#06B6D4] text-white rounded-full px-8 py-4 font-semibold text-base sm:text-lg shadow-[0_10px_28px_rgba(37,99,235,0.28)] hover:-translate-y-0.5 transition-all w-full sm:w-auto cursor-pointer"
+            <Link
+              href="/contact-us#project-funnel"
+              className="bg-[#06080F] hover:bg-slate-800 text-white rounded-full px-8 py-4 font-semibold text-base sm:text-lg transition-colors w-full sm:w-auto text-center"
             >
-              Book 45-Min Strategy Call
-            </button>
+              Start Guided Project Brief
+            </Link>
             <Link
               href="/projects"
-              className="bg-white text-[#0F172A] border border-slate-200 hover:border-[#2563EB]/50 rounded-full px-8 py-4 font-semibold text-base sm:text-lg shadow-sm hover:bg-slate-50 hover:-translate-y-0.5 transition-all w-full sm:w-auto text-center"
+              className="bg-white text-[#0F172A] border border-slate-200 hover:border-slate-400 rounded-full px-8 py-4 font-semibold text-base sm:text-lg shadow-sm hover:bg-slate-50 transition-colors w-full sm:w-auto text-center"
             >
-              View Our Work
+              Watch Live Demos
             </Link>
           </div>
 

@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
+import Link from "next/link";
 import dynamic from "next/dynamic";
 import {
   FaWhatsapp,
@@ -18,7 +19,6 @@ import {
   getMailtoUrl,
 } from "@/lib/site-config";
 import { submitLead, trackEvent } from "@/lib/firebase";
-import { useBookingModal } from "@/components/BookingModalContext";
 import TurnstileWidget from "@/components/TurnstileWidget";
 import { openDpdpConsentModal } from "@/components/ConsentBanner";
 
@@ -109,7 +109,6 @@ function ParticlesWhenVisible() {
 }
 
 export default function Footer() {
-  const { openBooking } = useBookingModal();
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
   const [email, setEmail] = useState("");
@@ -247,18 +246,19 @@ export default function Footer() {
                 Want to lock a dedicated 45-minute meeting time right away? Pick a slot on our calendar or chat on WhatsApp.
               </p>
               <div className="flex flex-wrap gap-3 pt-2">
-                <button
-                  type="button"
-                  onClick={() => openBooking({ service, mode: "calendar", source: "footer_post_submit" })}
-                  className="bg-gradient-to-r from-[#2563EB] to-[#0891B2] text-white font-semibold px-6 py-3 rounded-full hover:brightness-110 transition-all cursor-pointer"
+                <a
+                  href={SITE_CONFIG.calBookingUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="bg-white hover:bg-slate-200 text-[#06080F] font-semibold px-6 py-3 rounded-xl transition-colors"
                 >
                   Pick 45-Min Cal.id Slot
-                </button>
+                </a>
                 <a
                   href={getWhatsAppUrl(`Hi Vine B Digital, I just submitted an inquiry as ${name} for ${service}.`)}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="border border-white/20 text-white font-medium px-6 py-3 rounded-full hover:border-[#22D3EE] transition-colors"
+                  className="border border-white/20 text-white font-medium px-6 py-3 rounded-xl hover:border-[#22D3EE] transition-colors"
                 >
                   Message on WhatsApp
                 </a>
@@ -363,20 +363,19 @@ export default function Footer() {
                   <button
                     type="submit"
                     disabled={submitting}
-                    className="bg-gradient-to-r from-[#2563EB] to-[#0891B2] hover:brightness-110 text-white text-sm sm:text-base font-semibold px-6 py-3.5 rounded-full inline-flex items-center justify-center gap-2 transition-all duration-300 cursor-pointer disabled:opacity-60 shadow-[0_10px_28px_rgba(37,99,235,0.3)] whitespace-nowrap"
+                    className="bg-white hover:bg-slate-200 text-[#06080F] text-sm sm:text-base font-semibold px-6 py-3.5 rounded-xl inline-flex items-center justify-center gap-2 transition-colors cursor-pointer disabled:opacity-60 whitespace-nowrap"
                   >
                     <span>{submitting ? "Sending..." : "Get Free Growth Plan"}</span>
                     <ArrowUpRight className="w-4 h-4 shrink-0" />
                   </button>
 
-                  <button
-                    type="button"
-                    onClick={() => openBooking({ mode: "calendar", service, source: "footer_cal_button" })}
-                    className="border border-white/20 hover:border-[#22D3EE] bg-white/[0.03] text-white text-sm sm:text-base font-semibold px-5 py-3.5 rounded-full inline-flex items-center justify-center gap-2 transition-colors cursor-pointer whitespace-nowrap"
+                  <Link
+                    href="/contact-us?mode=call#project-funnel"
+                    className="border border-white/20 hover:border-[#38BDF8] bg-white/[0.03] text-white text-sm sm:text-base font-semibold px-5 py-3.5 rounded-xl inline-flex items-center justify-center gap-2 transition-colors whitespace-nowrap"
                   >
-                    <span>Book 45-Min Cal.id Call</span>
-                    <ArrowUpRight className="w-4 h-4 shrink-0 text-[#22D3EE]" />
-                  </button>
+                    <span>Book 45-Min Call</span>
+                    <ArrowUpRight className="w-4 h-4 shrink-0 text-[#38BDF8]" />
+                  </Link>
                 </div>
               </div>
             </form>

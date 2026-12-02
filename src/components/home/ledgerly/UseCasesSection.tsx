@@ -1,8 +1,8 @@
 'use client';
 
 import React, { useState } from 'react';
+import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
-import { useBookingModal } from '@/components/BookingModalContext';
 
 const audiences = [
   {
@@ -49,7 +49,6 @@ const audiences = [
 
 export default function UseCasesSection() {
   const [activeId, setActiveId] = useState('dtc');
-  const { openBooking } = useBookingModal();
 
   return (
     <section className="bg-[#F8FAFC] py-16 lg:py-32 border-t border-slate-200/70">
@@ -111,19 +110,30 @@ export default function UseCasesSection() {
                       </div>
                     </div>
 
-                    <button
-                      type="button"
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        openBooking({
-                          service: audience.title,
-                          source: `usecase_${audience.id}`,
-                        });
-                      }}
-                      className="inline-flex items-center gap-2 text-sm font-semibold text-[#1D4ED8] hover:text-[#2563EB] hover:underline underline-offset-4 cursor-pointer"
-                    >
-                      Plan My Growth Roadmap <ArrowRight className="w-4 h-4" />
-                    </button>
+                    <div className="flex flex-wrap items-center gap-4">
+                      <Link
+                        href={
+                          audience.id === 'dtc'
+                            ? '/projects?category=ecommerce'
+                            : audience.id === 'local'
+                            ? '/projects?demo=leadfind'
+                            : audience.id === 'startups'
+                            ? '/projects?demo=neoxagency'
+                            : '/projects?category=ecommerce'
+                        }
+                        onClick={(e) => e.stopPropagation()}
+                        className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#0F172A] hover:text-[#1D4ED8] transition-colors"
+                      >
+                        See Live Demos <ArrowRight className="w-4 h-4" />
+                      </Link>
+                      <Link
+                        href={`/contact-us?service=${encodeURIComponent(audience.title)}#project-funnel`}
+                        onClick={(e) => e.stopPropagation()}
+                        className="inline-flex items-center gap-2 text-sm font-semibold text-[#1D4ED8] hover:text-[#2563EB] hover:underline underline-offset-4"
+                      >
+                        Plan Roadmap <ArrowRight className="w-4 h-4" />
+                      </Link>
+                    </div>
                   </div>
                 </div>
               </div>

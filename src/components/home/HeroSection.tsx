@@ -2,10 +2,10 @@
 
 import { useRef, useState, useEffect } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { MaskedAvatars } from "@/components/ui/MaskedAvatars";
-import { useBookingModal } from "@/components/BookingModalContext";
 
 const HERO_IMAGES = [
   { src: "/images/hero/hero-10.webp", alt: "Custom business website showcase" },
@@ -22,7 +22,6 @@ const HERO_IMAGES = [
 ];
 
 export default function HeroSection() {
-  const { openBooking } = useBookingModal();
   const container = useRef<HTMLElement>(null);
   const cardsRef = useRef<HTMLDivElement>(null);
   const headerRef = useRef<HTMLElement>(null);
@@ -238,22 +237,21 @@ export default function HeroSection() {
                 <div className="hero-inner">
                   <div className="flex justify-center items-center flex-row gap-[20px] flex-wrap md:flex-nowrap">
                     <div className="buttons-wrapper flex flex-col sm:flex-row gap-[14px] sm:gap-[20px] justify-center items-center w-full sm:w-auto">
-                      <button
-                        type="button"
-                        onClick={() => openBooking({ source: "hero_strategy_call" })}
-                        aria-label="Book a 45-Minute Strategy Call"
-                        className="bg-gradient-to-r from-[#2563EB] to-[#0891B2] hover:from-[#1D4ED8] hover:to-[#06B6D4] text-white font-semibold text-[14px] sm:text-[16px] px-[24px] sm:px-[30px] py-[12px] sm:py-[14px] rounded-full hover:scale-[1.03] transition-all duration-300 shadow-[0_10px_28px_rgba(37,99,235,0.35)] border border-white/15 whitespace-nowrap cursor-pointer"
+                      <Link
+                        href="/contact-us#project-funnel"
+                        aria-label="Start Guided Project Funnel"
+                        className="bg-white hover:bg-slate-200 text-[#06080F] font-semibold text-[14px] sm:text-[16px] px-[24px] sm:px-[30px] py-[12px] sm:py-[14px] rounded-full transition-colors duration-200 whitespace-nowrap"
                       >
-                        Book Strategy Call
-                      </button>
+                        Start Project
+                      </Link>
 
-                      <a
-                        aria-label="See Our Portfolio"
-                        className="border border-white/25 text-white hover:border-[#22D3EE] hover:text-[#22D3EE] font-medium text-[14px] sm:text-[16px] px-[22px] sm:px-[28px] py-[11px] sm:py-[13px] rounded-full transition-colors duration-300 whitespace-nowrap"
+                      <Link
+                        aria-label="Explore Live Demos"
+                        className="border border-white/25 text-white hover:border-[#38BDF8] hover:text-[#38BDF8] font-medium text-[14px] sm:text-[16px] px-[22px] sm:px-[28px] py-[11px] sm:py-[13px] rounded-full transition-colors duration-300 whitespace-nowrap"
                         href="/projects"
                       >
-                        See Our Work
-                      </a>
+                        Explore Live Demos
+                      </Link>
 
                       <div className="max-w-full flex justify-center origin-center">
                         <MaskedAvatars

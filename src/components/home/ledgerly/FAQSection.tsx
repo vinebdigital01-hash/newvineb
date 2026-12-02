@@ -1,12 +1,12 @@
 'use client';
 
 import React, { useRef, useState } from 'react';
+import Link from 'next/link';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useGSAP } from '@gsap/react';
 import { Plus, Minus, ArrowRight } from 'lucide-react';
 import { FAQStructuredData } from '@/components/StructuredData';
-import { useBookingModal } from '@/components/BookingModalContext';
 import { PUBLIC_FAQS } from '@/lib/agency-knowledge';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -16,7 +16,6 @@ const faqs = PUBLIC_FAQS;
 export default function FAQSection() {
   const container = useRef<HTMLDivElement>(null);
   const [openIndex, setOpenIndex] = useState<number | null>(0);
-  const { openBooking } = useBookingModal();
 
   useGSAP(() => {
     gsap.from('.faq-item', {
@@ -88,13 +87,12 @@ export default function FAQSection() {
         </div>
 
         <div className="mt-12 text-center">
-          <button
-            type="button"
-            onClick={() => openBooking({ source: 'faq_cta' })}
-            className="inline-flex items-center gap-2 text-sm sm:text-base font-semibold text-[#1D4ED8] hover:text-[#2563EB] hover:underline underline-offset-4 cursor-pointer"
+          <Link
+            href="/contact-us?mode=call#project-funnel"
+            className="inline-flex items-center gap-2 text-sm sm:text-base font-semibold text-[#1D4ED8] hover:text-[#2563EB] hover:underline underline-offset-4"
           >
             Still have project questions? Book a free 45-min call <ArrowRight className="w-4 h-4" />
-          </button>
+          </Link>
         </div>
       </div>
     </section>

@@ -2,10 +2,8 @@
 import { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
-import { useBookingModal } from '@/components/BookingModalContext';
 
 export default function Header() {
-  const { openBooking } = useBookingModal();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isVisible, setIsVisible] = useState(true);
   const lastScrollYRef = useRef(0);
@@ -59,7 +57,7 @@ export default function Header() {
           <nav className="component primary-navigation flex" role="navigation" aria-label="Main Menu menu">
             <ul className="main-navigation flex items-center gap-[16px] xl:gap-[32px]">
               <li className="nav-item"><Link className="inline-block px-[8px] text-[16px] font-medium text-slate-300 hover:text-[#22D3EE] transition-colors" href="/our-services">Services</Link></li>
-              <li className="nav-item"><Link className="inline-block px-[8px] text-[16px] font-medium text-slate-300 hover:text-[#22D3EE] transition-colors" href="/projects">Work</Link></li>
+              <li className="nav-item"><Link className="inline-block px-[8px] text-[16px] font-medium text-slate-300 hover:text-[#22D3EE] transition-colors" href="/projects">Demos</Link></li>
               <li className="nav-item"><Link className="inline-block px-[8px] text-[16px] font-medium text-slate-300 hover:text-[#22D3EE] transition-colors" href="/about-us">About Us</Link></li>
               <li className="nav-item"><Link className="inline-block px-[8px] text-[16px] font-medium text-slate-300 hover:text-[#22D3EE] transition-colors" href="/blog">Blog</Link></li>
             </ul>
@@ -68,14 +66,13 @@ export default function Header() {
         
         {/* Button */}
         <div className="header-button flex-shrink-0">
-          <button
-            type="button"
-            onClick={() => openBooking({ source: 'header_get_started' })}
-            className="bg-gradient-to-r from-[#2563EB] to-[#0891B2] hover:from-[#1D4ED8] hover:to-[#06B6D4] text-white font-semibold text-[15px] px-[26px] py-[12px] rounded-full hover:scale-[1.03] transition-all duration-300 shadow-[0_8px_24px_rgba(37,99,235,0.35)] border border-white/15 cursor-pointer"
-            aria-label="Book Strategy Call"
+          <Link
+            href="/contact-us#project-funnel"
+            className="inline-block bg-white hover:bg-slate-200 text-[#06080F] font-semibold text-[15px] px-[24px] py-[11px] rounded-full transition-colors duration-200"
+            aria-label="Start a Project"
           >
-            Get Started
-          </button>
+            Start Project
+          </Link>
         </div>
 
       </div>
@@ -117,22 +114,19 @@ export default function Header() {
     {isMobileMenuOpen && (
       <div className="lg:hidden bg-[#0B0F1A]/95 border border-white/12 rounded-3xl mt-4 p-6 text-left shadow-2xl backdrop-blur-xl animate-in slide-in-from-top-4 fade-in duration-300">
         <ul className="flex flex-col gap-6">
-          <li><Link href="/our-services" onClick={() => setIsMobileMenuOpen(false)} className="text-white text-lg font-medium block hover:text-[#22D3EE] transition-colors">Services</Link></li>
-          <li><Link href="/projects" onClick={() => setIsMobileMenuOpen(false)} className="text-white text-lg font-medium block hover:text-[#22D3EE] transition-colors">Work</Link></li>
+          <li><Link href="/our-services" onClick={() => setIsMobileMenuOpen(false)} className="text-white text-lg font-medium block hover:text-[#22D3EE] transition-colors">Services &amp; Pricing</Link></li>
+          <li><Link href="/projects" onClick={() => setIsMobileMenuOpen(false)} className="text-white text-lg font-medium block hover:text-[#22D3EE] transition-colors">Live Demos</Link></li>
           <li><Link href="/about-us" onClick={() => setIsMobileMenuOpen(false)} className="text-white text-lg font-medium block hover:text-[#22D3EE] transition-colors">About Us</Link></li>
           <li><Link href="/blog" onClick={() => setIsMobileMenuOpen(false)} className="text-white text-lg font-medium block hover:text-[#22D3EE] transition-colors">Blog</Link></li>
         </ul>
         <div className="mt-8">
-          <button
-            type="button"
-            onClick={() => {
-              setIsMobileMenuOpen(false);
-              openBooking({ source: 'mobile_menu_get_started' });
-            }}
-            className="w-full block text-center bg-gradient-to-r from-[#2563EB] to-[#0891B2] text-white font-semibold text-[16px] px-[28px] py-[14px] rounded-full hover:brightness-110 transition-all duration-300 cursor-pointer shadow-[0_8px_24px_rgba(37,99,235,0.35)]"
+          <Link
+            href="/contact-us#project-funnel"
+            onClick={() => setIsMobileMenuOpen(false)}
+            className="w-full block text-center bg-white hover:bg-slate-200 text-[#06080F] font-semibold text-[16px] px-[28px] py-[14px] rounded-full transition-colors duration-200"
           >
-            Book Strategy Call
-          </button>
+            Start Project Funnel
+          </Link>
         </div>
       </div>
     )}

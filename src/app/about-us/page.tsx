@@ -1,8 +1,8 @@
 'use client';
 
 import React from 'react';
+import Link from 'next/link';
 import { ArrowRight, Code2, Target, Compass, ShieldCheck, MapPin } from 'lucide-react';
-import { useBookingModal } from '@/components/BookingModalContext';
 import { SITE_CONFIG } from '@/lib/site-config';
 
 const STUDIO_PODS = [
@@ -48,8 +48,6 @@ const PRINCIPLES = [
 ];
 
 export default function About() {
-  const { openBooking } = useBookingModal();
-
   return (
     <div className="bg-[#06080F] text-white min-h-screen pt-32 pb-28">
       <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
@@ -198,13 +196,20 @@ export default function About() {
                 Walk through your goals in a free 45-minute strategy &amp; architecture call.
               </p>
             </div>
-            <button
-              type="button"
-              onClick={() => openBooking({ source: 'about_page_cta' })}
-              className="inline-flex items-center justify-center gap-2 bg-gradient-to-r from-[#2563EB] to-[#0891B2] hover:brightness-110 text-white font-semibold text-sm sm:text-base px-7 py-3.5 rounded-full transition-all shadow-[0_8px_24px_rgba(37,99,235,0.35)] shrink-0 cursor-pointer"
-            >
-              Book 45-Min Strategy Call <ArrowRight className="w-4 h-4" />
-            </button>
+            <div className="flex flex-wrap gap-3 shrink-0">
+              <Link
+                href="/projects"
+                className="inline-flex items-center justify-center gap-2 border border-white/20 hover:border-white/45 text-white font-medium text-sm sm:text-base px-6 py-3.5 rounded-xl transition-colors"
+              >
+                Watch Live Demos
+              </Link>
+              <Link
+                href="/contact-us#project-funnel"
+                className="inline-flex items-center justify-center gap-2 bg-white hover:bg-slate-200 text-[#06080F] font-semibold text-sm sm:text-base px-7 py-3.5 rounded-xl transition-colors"
+              >
+                Start Guided Brief <ArrowRight className="w-4 h-4" />
+              </Link>
+            </div>
           </div>
         </div>
       </div>

@@ -4,7 +4,6 @@ import React, { useState, useRef, useEffect } from 'react';
 import Link from 'next/link';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Target, ArrowRight, Wifi, TrendingUp, Layers } from 'lucide-react';
-import { useBookingModal } from '@/components/BookingModalContext';
 
 type Tab = 'Strategize' | 'Build' | 'Scale';
 
@@ -29,7 +28,6 @@ const tabContent = {
 };
 
 export default function ProvenFrameworkSection() {
-  const { openBooking } = useBookingModal();
   const [activeTab, setActiveTab] = useState<Tab>('Strategize');
   const [inView, setInView] = useState(false);
   const [bounceKey, setBounceKey] = useState(0);
@@ -431,14 +429,13 @@ export default function ProvenFrameworkSection() {
                   {tabContent[activeTab].copy}
                 </p>
                 {activeTab === 'Strategize' ? (
-                  <button
-                    type="button"
-                    onClick={() => openBooking({ service: 'Full-Stack Strategy & Audit', source: 'framework_strategize' })}
-                    className="inline-flex items-center justify-center lg:justify-start text-[#0b0b0d] font-semibold text-[15px] group outline-none focus-visible:ring-2 focus-visible:ring-[#0b0b0d] rounded-sm cursor-pointer"
+                  <Link
+                    href="/contact-us?service=Website%20Development#project-funnel"
+                    className="inline-flex items-center justify-center lg:justify-start text-[#0b0b0d] font-semibold text-[15px] group outline-none focus-visible:ring-2 focus-visible:ring-[#0b0b0d] rounded-sm"
                   >
                     {tabContent[activeTab].cta}
                     <ArrowRight className="w-4 h-4 ml-[7px] transform transition-transform group-hover:translate-x-[3px]" />
-                  </button>
+                  </Link>
                 ) : (
                   <Link
                     href="/our-services"

@@ -1,12 +1,12 @@
 'use client';
 
 import React, { useRef, useState, useEffect } from 'react';
+import Link from 'next/link';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useGSAP } from '@gsap/react';
 import OptionWheel, { OptionWheelHandle } from '@/components/ui/OptionWheel';
 import { ArrowRight, CheckCircle2 } from 'lucide-react';
-import { useBookingModal } from '@/components/BookingModalContext';
 
 if (typeof window !== 'undefined') {
   gsap.registerPlugin(ScrollTrigger);
@@ -66,7 +66,6 @@ const SERVICES = [
 ];
 
 export default function SecuritySection() {
-  const { openBooking } = useBookingModal();
   const containerRef = useRef<HTMLDivElement>(null);
   const pinnedRef = useRef<HTMLDivElement>(null);
   const contentRef = useRef<HTMLDivElement>(null);
@@ -245,25 +244,25 @@ export default function SecuritySection() {
               </div>
 
               <div className="flex flex-wrap items-center gap-3 sm:gap-5">
-                <button
-                  type="button"
-                  onClick={() =>
-                    openBooking({
-                      service: activeService.title,
-                      source: `security_wheel_${activeService.title.toLowerCase().replace(/\s+/g, '_')}`,
-                    })
-                  }
-                  className="group relative inline-flex items-center justify-center gap-2 lg:gap-3 bg-gradient-to-r from-[#2563EB] to-[#0891B2] hover:from-[#1D4ED8] hover:to-[#06B6D4] text-white px-5 py-2.5 sm:px-7 sm:py-3.5 lg:px-8 lg:py-4 rounded-full font-semibold text-sm sm:text-base lg:text-lg overflow-hidden transition-all hover:scale-[1.03] shadow-[0_8px_24px_rgba(37,99,235,0.35)] border border-white/15 cursor-pointer"
+                <Link
+                  href={`/contact-us?service=${encodeURIComponent(activeService.title)}#project-funnel`}
+                  className="group inline-flex items-center justify-center gap-2 lg:gap-3 bg-white hover:bg-slate-200 text-[#06080F] px-5 py-2.5 sm:px-7 sm:py-3.5 rounded-xl font-semibold text-sm sm:text-base transition-colors"
                 >
-                  <span className="relative z-10">Book a Strategy Call</span>
-                  <ArrowRight className="relative z-10 w-4 h-4 lg:w-5 lg:h-5 group-hover:translate-x-1 transition-transform" />
-                </button>
-                <a
+                  <span>Start This Service</span>
+                  <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                </Link>
+                <Link
+                  href="/projects"
+                  className="text-sm font-medium text-white/80 hover:text-[#38BDF8] underline underline-offset-4 transition-colors"
+                >
+                  Inspect Live Demos
+                </Link>
+                <Link
                   href="/our-services"
-                  className="text-sm font-medium text-white/75 hover:text-[#22D3EE] underline underline-offset-4 transition-colors"
+                  className="text-sm font-medium text-white/60 hover:text-white underline underline-offset-4 transition-colors"
                 >
-                  Explore all services
-                </a>
+                  INR Pricing
+                </Link>
               </div>
             </div>
           </div>

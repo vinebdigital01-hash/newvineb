@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useRef } from 'react';
+import Link from 'next/link';
 import gsap from 'gsap';
 import { useGSAP } from '@gsap/react';
 import { ArrowUpRight } from 'lucide-react';
@@ -8,36 +9,36 @@ import { SITE_CONFIG } from '@/lib/site-config';
 
 const highlights = [
   {
-    sector: 'Duti Heritage · Gurugram, Delhi NCR',
+    sector: 'Cuberro UK · Baby Gear D2C Store',
     summary:
-      'Pan-India women’s ethnic & fusion fashion e-commerce storefront featuring cotton suit sets, co-ord sets, and festive anarkalis with mobile-first shopping flows.',
-    metric: 'dutiheritage.co.in (Live)',
-    deliverable: 'D2C E-Commerce · Live Client',
-    url: 'https://dutiheritage.co.in',
+      'International e-commerce storefront organizing pushchairs, car seats, nursery furniture, and newborn essentials into fast mobile category shopping flows.',
+    metric: 'Inspect Cuberro Demo',
+    deliverable: 'Live Client · E-Commerce',
+    href: '/projects?demo=cuberro',
   },
   {
-    sector: 'SK Chevron · Global B2B Exporter',
+    sector: 'SK Chevron · Glass Interlayers Exporter',
     summary:
-      'Industrial & architectural website for EVA, PVB & SGP glass lamination interlayers, Switchable Smart PDLC films, and luxury metal/woven mesh inserts.',
-    metric: 'skchevron.com (Live)',
-    deliverable: 'B2B Website · Live Client',
-    url: 'https://www.skchevron.com',
+      'Global B2B industrial catalog showcasing EVA, PVB & SGP glass lamination films, Switchable Smart PDLC films, and technical specification inquiries.',
+    metric: 'Inspect SK Chevron Live',
+    deliverable: 'Live Client · B2B Exports',
+    href: '/projects?demo=skchevron',
   },
   {
-    sector: 'Local Clinic & Healthcare · Ghaziabad',
+    sector: 'Duti Heritage · Gurugram Ethnic D2C',
     summary:
-      'Complete Google Business Profile rebuild, local landing architecture, and WhatsApp call tracking turning map searches into steady daily patient appointments.',
-    metric: 'Local 3-Pack Visibility',
-    deliverable: 'GMB + Website Dev',
-    url: null,
+      'Pan-India women’s ethnic & fusion apparel storefront built for cotton suit sets, festive collections, and rapid mobile catalog browsing.',
+    metric: 'View Duti Heritage Case',
+    deliverable: 'Live Client · Gurugram D2C',
+    href: '/projects?demo=dutiheritage',
   },
   {
-    sector: 'Marketplace & Omnichannel · India',
+    sector: 'Real Estate, Schools, Travel & Funnels',
     summary:
-      'Listing keyword architecture, A+ visual assets, and controlled sponsored ads eliminating wasted clicks while scaling profitable SKU visibility on Amazon & Flipkart.',
-    metric: 'Higher Organic Share',
-    deliverable: 'Amazon + Flipkart SEO',
-    url: null,
+      'Interactive industry demos across Real Estate listings, CBSE Schools, Boutique Travel Packages, Lead Audit Tools, and D2C Brands ready to test.',
+    metric: 'Launch Interactive Stage',
+    deliverable: '12+ Live Builds & Demos',
+    href: '/projects',
   },
 ];
 
@@ -99,18 +100,12 @@ export default function LedgerlyTestimonials() {
                 </div>
                 <div>
                   <div className="w-12 h-[1px] bg-slate-200 mb-4" />
-                  {item.url ? (
-                    <a
-                      href={item.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 font-semibold text-[#1D4ED8] hover:text-[#2563EB] text-sm sm:text-base hover:underline"
-                    >
-                      {item.metric} <ArrowUpRight className="w-3.5 h-3.5" />
-                    </a>
-                  ) : (
-                    <div className="font-semibold text-[#0F172A] text-sm sm:text-base">{item.metric}</div>
-                  )}
+                  <Link
+                    href={item.href}
+                    className="inline-flex items-center gap-1 font-semibold text-[#1D4ED8] hover:text-[#2563EB] text-sm sm:text-base hover:underline"
+                  >
+                    {item.metric} <ArrowUpRight className="w-3.5 h-3.5" />
+                  </Link>
                   <div className="text-xs sm:text-sm text-slate-500 mt-0.5">{item.sector}</div>
                 </div>
               </div>

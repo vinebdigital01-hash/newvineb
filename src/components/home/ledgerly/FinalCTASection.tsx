@@ -1,18 +1,17 @@
 'use client';
 
 import React, { useRef } from 'react';
+import Link from 'next/link';
 import { ArrowRight, MessageCircle, Calendar } from 'lucide-react';
 import gsap from 'gsap';
 import { useGSAP } from '@gsap/react';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { useBookingModal } from '@/components/BookingModalContext';
 import { SITE_CONFIG, getWhatsAppUrl } from '@/lib/site-config';
 
 gsap.registerPlugin(ScrollTrigger);
 
 export default function FinalCTASection() {
   const sectionRef = useRef<HTMLElement>(null);
-  const { openBooking } = useBookingModal();
 
   useGSAP(() => {
     gsap.from('.cta-content > *', {
@@ -59,22 +58,21 @@ export default function FinalCTASection() {
           </h2>
 
           <div className="flex flex-col sm:flex-row items-center justify-center gap-3.5 sm:gap-4 w-full sm:w-auto pt-2">
-            <button
-              type="button"
-              onClick={() => openBooking({ source: 'final_cta_strategy_call', mode: 'calendar' })}
-              className="pl-6 pr-2.5 py-2.5 rounded-full bg-gradient-to-r from-[#2563EB] to-[#0891B2] hover:from-[#1D4ED8] hover:to-[#06B6D4] text-white flex items-center justify-center gap-4 hover:-translate-y-0.5 transition-all group w-full sm:w-auto cursor-pointer shadow-[0_12px_30px_rgba(37,99,235,0.3)]"
+            <Link
+              href="/contact-us#project-funnel"
+              className="pl-6 pr-2.5 py-2.5 rounded-full bg-[#06080F] hover:bg-slate-800 text-white flex items-center justify-center gap-4 transition-colors group w-full sm:w-auto"
             >
-              <span className="text-base sm:text-lg font-semibold">Book 45-Min Strategy Call</span>
-              <div className="bg-white/20 rounded-full p-2 flex items-center justify-center group-hover:scale-105 transition-transform">
+              <span className="text-base sm:text-lg font-semibold">Start Guided Project Brief</span>
+              <div className="bg-white/15 rounded-full p-2 flex items-center justify-center group-hover:scale-105 transition-transform">
                 <ArrowRight className="w-5 h-5 text-white" />
               </div>
-            </button>
+            </Link>
 
             <a
               href={getWhatsAppUrl('Hi Vine B Digital, I am ready to discuss scaling my business.')}
               target="_blank"
               rel="noopener noreferrer"
-              className="px-6 py-3.5 rounded-full border border-slate-300 bg-white text-[#0F172A] hover:border-[#2563EB] inline-flex items-center justify-center gap-2.5 font-medium text-base transition-colors w-full sm:w-auto shadow-sm"
+              className="px-6 py-3.5 rounded-full border border-slate-300 bg-white text-[#0F172A] hover:border-slate-500 inline-flex items-center justify-center gap-2.5 font-medium text-base transition-colors w-full sm:w-auto shadow-sm"
             >
               <MessageCircle className="w-5 h-5 text-[#25D366]" />
               WhatsApp {SITE_CONFIG.phoneDisplay}
