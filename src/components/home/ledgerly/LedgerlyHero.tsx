@@ -73,7 +73,7 @@ export default function LedgerlyHero() {
 
           <div className="hero-element flex flex-col sm:flex-row items-center justify-center gap-4 mb-10 sm:mb-12">
             <Link
-              href="/contact-us#project-funnel"
+              href="/start"
               className="bg-[#06080F] hover:bg-slate-800 text-white rounded-full px-8 py-4 font-semibold text-base sm:text-lg transition-colors w-full sm:w-auto text-center"
             >
               Start Guided Project Brief

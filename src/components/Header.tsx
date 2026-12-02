@@ -67,7 +67,7 @@ export default function Header() {
         {/* Button */}
         <div className="header-button flex-shrink-0">
           <Link
-            href="/contact-us#project-funnel"
+            href="/start"
             className="inline-block bg-white hover:bg-slate-200 text-[#06080F] font-semibold text-[15px] px-[24px] py-[11px] rounded-full transition-colors duration-200"
             aria-label="Start a Project"
           >
@@ -121,7 +121,7 @@ export default function Header() {
         </ul>
         <div className="mt-8">
           <Link
-            href="/contact-us#project-funnel"
+            href="/start"
             onClick={() => setIsMobileMenuOpen(false)}
             className="w-full block text-center bg-white hover:bg-slate-200 text-[#06080F] font-semibold text-[16px] px-[28px] py-[14px] rounded-full transition-colors duration-200"
           >

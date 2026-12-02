@@ -1,3 +1,27 @@
+export interface BlogSectionTable {
+  headers: string[];
+  rows: string[][];
+}
+
+export interface BlogSection {
+  heading: string;
+  body: string;
+  paragraphs?: string[];
+  bullets?: string[];
+  table?: BlogSectionTable;
+  note?: string;
+}
+
+export interface BlogFaqItem {
+  question: string;
+  answer: string;
+}
+
+export interface BlogSourceLink {
+  label: string;
+  url: string;
+}
+
 export interface BlogPostEntry {
   slug: string;
   title: string;
@@ -8,12 +32,227 @@ export interface BlogPostEntry {
   market: string;
   image: string;
   featured?: boolean;
+  author?: string;
   lead: string;
-  sections: { heading: string; body: string }[];
+  sections: BlogSection[];
+  faqs?: BlogFaqItem[];
+  sources?: BlogSourceLink[];
+  ctaLinks?: { label: string; href: string }[];
   takeaway: string;
 }
 
 export const BLOG_POSTS: BlogPostEntry[] = [
+  {
+    slug: "website-development-cost-delhi-ncr",
+    title: "Delhi NCR me Website aur Shopify Store Banwane ka Asli Kharch (2027 Guide)",
+    description:
+      "Delhi, Gurugram, Noida, Ghaziabad aur Faridabad me 2027 budgets ke liye business website (₹15k–₹50k market / Vine B Digital from ₹14,999), Shopify store setup (from ₹24,999), Year-1 running cost aur UPI/payment fees ka seedha INR breakdown.",
+    category: "Pricing & Scope",
+    readTime: "10 min read",
+    publishedDate: "2026-12-02",
+    market: "Delhi NCR · 2027 Budget Guide",
+    image: "/bento_web_experience_1784821364703.jpg",
+    featured: true,
+    author: "Neeraj Kumar, Vine B Digital",
+    lead: "Delhi NCR (Delhi, Gurugram, Noida, Ghaziabad, Faridabad) me 2027 ke liye ek basic business website ka market budget ₹15,000–₹50,000 (Vine B Digital starter custom websites ₹14,999 se), Shopify D2C store setup ₹24,999–₹1,50,000, aur custom web apps ₹1,00,000 se ₹10,00,000+ tak jata hai. Iske saath domain, hosting/Shopify plan, payment gateway fees aur maintenance ka running kharch judta hai.",
+    sections: [
+      {
+        heading: "Short Answer: Kitna Kharch Aur Time Lagta Hai?",
+        body: "Quote compare karte waqt sirf setup fee mat dekhein—Year-1 total investment (build + recurring plan + per-sale fees) aur launch timeline ek saath calculate karein. Neeche December 2026 ke public rates aur Delhi NCR market ranges ka quick snapshot diya gaya hai:",
+        table: {
+          headers: ["Kya banwana hai", "One-time build (Delhi NCR)", "Saalana running kharch", "Typical timeline"],
+          rows: [
+            [
+              "5–10 page business website",
+              "₹14,999 (Vine B Digital starter) · ₹15,000–₹50,000 market",
+              "~₹6,000–₹16,000 (domain + hosting)",
+              "1–3 hafte",
+            ],
+            [
+              "Shopify store (20–50 products)",
+              "₹24,999 (Vine B Digital starter) · ₹35,000–₹1,50,000 market",
+              "~₹21,226+ (Basic yearly + 18% GST) + apps",
+              "2–6 hafte",
+            ],
+            [
+              "Custom e-commerce / web app",
+              "₹1,00,000–₹10,00,000+",
+              "Project stack ke hisaab se",
+              "8+ hafte",
+            ],
+          ],
+        },
+        note: "Vine B Digital par custom business websites ₹14,999 se aur Shopify stores ₹24,999 se transparent 50% advance / 50% delivery milestones ke saath shuru hote hain; timeline scope par depend karti hai.",
+      },
+      {
+        heading: "1. Website ka Kharch 3 Hisson me Bantta Hai",
+        body: "Zyadatar founders sirf pehla quote compare karte hain, aur wahin galti hoti hai. Ek ₹40,000 ki Shopify site jo har mahine 4%+ payment fees aur mehenge paid apps khati hai, sahi configured ₹70,000 build se Year-1 me zyada mehngi pad sakti hai:",
+        bullets: [
+          "1. One-time build cost: UI/UX design, frontend/backend development, content setup, speed optimization aur QA testing.",
+          "2. Recurring cost: domain renewal, hosting ya Shopify monthly/yearly plan, paid apps aur ongoing maintenance.",
+          "3. Per-sale cost (e-commerce): payment gateway fee, Shopify third-party transaction fee aur 18% GST.",
+        ],
+      },
+      {
+        heading: "2. Delhi NCR me Website Type-wise Kitne me Banti Hai?",
+        body: "Market me ek hi jaisi dikhne wali site ka quote freelancer se ₹15,000 aur badi agency se ₹1,50,000 tak aa sakta hai. Yeh farak speed, on-page SEO/schema setup, security aur post-launch support se aata hai:",
+        table: {
+          headers: ["Website type", "Typical range (INR)", "Best fit for"],
+          rows: [
+            ["Template-based basic site", "₹10,000 se shuru", "Basic online presence / starter brochure"],
+            ["Business website (5–10 pages)", "₹14,999–₹50,000", "Clinic, CA, coaching, consultant, local service"],
+            ["Custom-designed business website", "₹50,000–₹1,00,000", "Brand-led companies, B2B exporters, manufacturers"],
+            ["E-commerce store (Shopify / custom)", "₹24,999–₹1,50,000", "D2C brands aur retail catalogs"],
+            ["Custom web app / portal", "₹1,00,000–₹10,00,000+", "Booking engines, SaaS, custom marketplaces"],
+            ["Enterprise platform", "₹2,00,000+ (8+ hafte)", "Multi-region companies aur complex integrations"],
+          ],
+        },
+        bullets: [
+          "Experience aur architecture: Custom Next.js + schema + WhatsApp/CRM automation wale builds generic page-builders se tez aur SEO-ready hote hain.",
+          "Scope boundaries: Copywriting, product shoot, product uploads, gateway/shipping API aur post-launch support quote me clearly likha hona chahiye.",
+        ],
+      },
+      {
+        heading: "3. Shopify Store Banwane ka Asli Kharch (4 Cost Layers)",
+        body: "India me Shopify chalane ke 4 alag-alag kharch hote hain: agency setup fee, Shopify INR plan, paid apps, aur per-sale transaction deduction.",
+        paragraphs: [
+          "1. Setup Cost: Vine B Digital par D2C Shopify store setup ₹24,999 se shuru hota hai; boutique NCR agencies me custom sections, migration aur multi-app integrations ke saath range ₹35,000–₹1,50,000 tak jaati hai.",
+          "2. Paid Apps & Theme: Reviews, WhatsApp COD confirmation, subscriptions, upsell aur Shiprocket/Delhivery jaisi courier apps ka monthly cost store ke hisaab se badhta hai—quote me pehle poochhein kaunsi app free hai aur kaunsi paid.",
+        ],
+        table: {
+          headers: ["Shopify India Plan", "Monthly Billing", "Yearly Billing (/mo)", "Third-Party Gateway Fee"],
+          rows: [
+            ["Starter", "~₹399", "—", "Link / social selling (~5%)"],
+            ["Basic", "₹1,994", "₹1,499 – ₹1,800", "2%"],
+            ["Grow", "₹7,447", "₹5,599 – ₹6,700", "1%"],
+            ["Advanced", "₹30,164", "₹22,680 – ₹27,100", "0.6%"],
+            ["Plus", "₹1,75,000+", "Custom", "0.2% (Negotiated)"],
+          ],
+        },
+        note: "Sabhi plans par 18% GST alag lagta hai. Example: Basic yearly ~₹1,499 × 12 = ₹17,988 + 18% GST = ~₹21,226/saal. Final plan rates Shopify India pricing page par confirm karein.",
+      },
+      {
+        heading: "4. Per-Sale Fees & 2026–2027 UPI MDR Update",
+        body: "Kyunki Shopify Payments India me available nahi hai, har store ko Razorpay, Cashfree ya PayU jaisa third-party gateway lagana padta hai. Prepaid online orders par Shopify ka third-party fee + gateway fee (~2%) + 18% GST milkar lagta hai (Basic plan par ₹1,000 prepaid order pe ~₹20 Shopify fee + ~₹20 gateway + ₹3.60 GST = ₹43.60 ya ~4.36% effective deduction). Cash-on-Delivery (COD) jaise manual orders Shopify ki third-party transaction fee se exempt hote hain.",
+        paragraphs: [
+          "UPI par MDR Update: Ministry of Finance aur NPCI ne ₹2,000 se upar ke person-to-merchant (P2M) UPI transactions par 0.4% MDR (₹75,000+ par ₹300 cap) ka framework notify kiya tha—₹2,000 tak UPI aur chhote merchants (up to ₹1 lakh/month P2PM) exempt hain. Originally 15 October 2026 ke liye slated is implementation ko festive season ke baad defer kiya gaya tha aur Supreme Court me PIL ke under notice (without interim stay) pending hai, isliye apne payment gateway se written rate zaroor confirm karein.",
+        ],
+      },
+      {
+        heading: "5. Worked Examples: 3 Illustrative Year-1 Budget Scenarios",
+        body: "Yeh public pricing par based illustrative calculations hain (kisi client ke results ka guarantee nahi), jisse aap apna Year-1 budget pehle se plan kar sakein:",
+        bullets: [
+          "Scenario A — Local Service Business (Clinic, CA, Coaching in Noida/Ghaziabad): Website build ₹14,999–₹50,000 + Domain & Hosting (~₹6,000–₹16,000/yr) = Year-1 total lagbhag ₹21,000–₹66,000 (zero per-sale gateway fees). Live B2B/Service builds ke liye /projects/skchevron ya /projects/school dekhein.",
+          "Scenario B — Naya D2C Brand (Shopify Basic in Gurugram, ₹2 Lakh/month prepaid sales): Setup ₹24,999–₹1,00,000 + Basic Yearly (~₹21,226 GST inclusive) = Year-1 fixed ~₹46,225–₹1,21,226 (apps/shoot alag) + ~₹8,720/month payment deductions (~4.36%). Live D2C storefronts /projects/cuberro aur /projects/dutiheritage par test karein.",
+          "Scenario C — Basic se Grow Plan Kab Upgrade Karein?: Basic (2%) aur Grow (1%) ke beech ~₹4,100/month yearly plan difference hai, yani ~₹4.1 lakh/month prepaid sales par break-even hota hai. ₹10 lakh/month prepaid sales par fee ₹20,000 se ₹10,000 ho jaati hai—plan delta hatakar lagbhag ₹5,900/month net bachat.",
+        ],
+      },
+      {
+        heading: "6. Shopify vs WordPress/WooCommerce aur Agency vs Freelancer",
+        body: "Sahi platform aapki monthly sales aur tech bandwidth par depend karta hai:",
+        table: {
+          headers: ["Factor", "Shopify", "WordPress + WooCommerce"],
+          rows: [
+            ["Platform fee", "₹1,499–₹5,599+/month (+18% GST)", "Plugin free"],
+            ["Hosting & Security", "Included & managed by Shopify", "~₹449–₹1,200+/month (maintenance aapki)"],
+            ["Platform transaction fee", "2% / 1% / 0.6% (prepaid third-party)", "Zero platform fee"],
+            ["Best fit", "Fast D2C launch & clean ops", "Content-heavy SEO sites ya high-volume zero platform fee"],
+          ],
+        },
+        bullets: [
+          "DIY: Sabse kam cash kharch, par design/SEO speed weak aur founder time zyada lagta hai.",
+          "Freelancer: Low initial cost, par single-person dependency aur uncertain post-launch support.",
+          "Accountable Agency (Vine B Digital): Design, Next.js/Shopify engineering, on-page SEO, GEO schema aur live testable demos ek team me—100% domain/code/ad-account ownership aapke naam.",
+        ],
+      },
+      {
+        heading: "7. Quote Lene se Pehle Har NCR Agency se Ye 10 Sawaal Poochhein",
+        body: "Kisi bhi proposal par sign karne se pehle in 10 points ki written clarity maangein—aur red flags (no live portfolio, zero source ownership, blurry unlimited scope) se door rahein:",
+        bullets: [
+          "1. Kya quote me domain, hosting aur SSL included hain ya client directly pay karega?",
+          "2. Website source code, domain aur hosting accounts 100% mere naam par honge ya nahi?",
+          "3. Fixed scope milestone hai ya hourly billing—extra features ka rate kya hoga?",
+          "4. Kitne design revision rounds included hain?",
+          "5. Mobile speed optimization, clean URLs, Schema (JSON-LD) aur XML sitemap included hai ya alag charge?",
+          "6. Kaunse paid apps/plugins lagenge aur unka monthly recurring kharch kitna hoga?",
+          "7. Copywriting, product shoot aur SKU uploads kaun karega?",
+          "8. Launch ke baad kitne din free bug-fix support milega?",
+          "9. Optional maintenance retainer ka monthly cost kya hai?",
+          "10. Kya main aapke pichle live client projects aur interactive demos pehle khud test kar sakta hoon?",
+        ],
+      },
+      {
+        heading: "8. 2027 Shifts: Pricing ke Saath GEO & AI Visibility Kyun Matter Karti Hai?",
+        body: "AI search (ChatGPT Search, Perplexity, Gemini aur Google AI Overviews) generic template sites ko skip karke un brands ko cite karti hai jinke paas seedhe jawab, clear INR pricing tables, Schema.org data, aur verified Google Business Profile reviews hote hain. Website banwate waqt hi clean static URLs, transparent pricing/deliverables aur FAQ schema ko scope me include karwana 2027 me sabse sasta acquisition edge hai.",
+      },
+    ],
+    faqs: [
+      {
+        question: "Delhi NCR me website banwane ka average kharch kitna hai?",
+        answer:
+          "Delhi NCR market me ek 5–10 page business website typically ₹15,000–₹50,000 ke beech banti hai (custom B2B/brand builds ₹50,000–₹1,00,000+). Vine B Digital par starter custom websites ₹14,999 se transparent deliverables ke saath shuru hoti hain.",
+      },
+      {
+        question: "Shopify store banwane ka kharch kitna hai?",
+        answer:
+          "Vine B Digital par D2C Shopify store setup ₹24,999 se shuru hota hai, aur boutique NCR agencies me custom theme sections, courier/ERP integrations ke saath market range ₹35,000–₹1,50,000 tak jaati hai. Shopify plan aur paid apps alag rehte hain.",
+      },
+      {
+        question: "India me Shopify ka monthly plan kitne ka hai?",
+        answer:
+          "Monthly billing me Basic ₹1,994, Grow ₹7,447 aur Advanced ₹30,164 (+18% GST) ke aas-paas hai; yearly billing me lagbhag ~25% bachat (~₹1,499/mo Basic tier range) hoti hai. Exact promotional rates Shopify India pricing page par verify karein.",
+      },
+      {
+        question: "Shopify par per-sale kitna fee lagta hai?",
+        answer:
+          "India me Shopify Payments na hone ke kaaran prepaid online orders par third-party gateway (~2% + 18% GST) ke saath Shopify apna fee (Basic 2%, Grow 1%, Advanced 0.6%) leta hai—yani Basic par effective deduction ~4.36% padta hai. COD orders Shopify ke third-party fee se exempt hote hain.",
+      },
+      {
+        question: "Kya Shopify Payments India me available hai?",
+        answer:
+          "Nahi. Indian merchants ko Razorpay, Cashfree ya PayU jaisa third-party Indian payment gateway integrate karna hota hai.",
+      },
+      {
+        question: "WordPress/WooCommerce ya Shopify: kaunsa sasta padta hai?",
+        answer:
+          "WooCommerce par Shopify ka 1%–2% platform fee nahi lagta, par server hosting, security aur updates aapko manage karne padte hain. Shopify speed aur operations aasaan banata hai. Kam technical headache ke liye Shopify aur high prepaid volume par fee bachane ke liye WooCommerce/custom stack compare karein.",
+      },
+      {
+        question: "Website ya Shopify store banne me kitna time lagta hai?",
+        answer:
+          "Vine B Digital par standard business websites 7–14 business days aur Shopify D2C storefronts 2–4 weeks me launch hote hain; complex custom web apps me 8+ hafte lag sakte hain.",
+      },
+      {
+        question: "Launch ke baad saalana running kharch kitna hota hai?",
+        answer:
+          "Business site me domain + hosting ~₹6,000–₹16,000/saal hota hai. Shopify Basic yearly plan 18% GST ke saath ~₹21,226/saal ke aas-paas aata hai, jisme paid apps ya maintenance retainer alag judte hain.",
+      },
+      {
+        question: "Freelancer se banwayein ya agency se?",
+        answer:
+          "Simple starter site low budget me freelancer kar sakta hai, par agar conversion design, fast performance, SEO/GEO schema aur reliable post-launch support chahiye toh fixed-scope agency better hoti hai—bas 100% asset ownership ensure karein.",
+      },
+      {
+        question: "Kya ₹2,000 se upar UPI payments par MDR lagta hai?",
+        answer:
+          "Ministry of Finance/NPCI ne ₹2,000+ P2M UPI par 0.4% MDR (₹75,000+ par ₹300 cap) framework notify kiya tha jisme small merchants aur <=₹2,000 UPI exempt hain; implementation festive season ke baad defer hui aur Supreme Court review ke under hai—apne gateway se latest rate confirm karein.",
+      },
+    ],
+    sources: [
+      { label: "Shopify India Official Pricing Plans (INR)", url: "https://www.shopify.in/pricing" },
+      { label: "Razorpay: Shopify Payment Gateway Cost in India", url: "https://razorpay.com/blog/shopify-payment-gateway-cost-india/" },
+      { label: "Business Today: NPCI UPI MDR Rules & ₹300 Cap FAQ", url: "https://www.businesstoday.in/personal-finance/story/upi-mdr-rules-rs12-on-rs3000-rs200-on-rs50000-and-rs300-cap-on-rs75000-payments-check-faqs-555724-2026-09-15" },
+      { label: "Outlook India: Supreme Court PIL on UPI MDR Over ₹2,000", url: "https://www.outlookindia.com/national/supreme-court-seeks-centre-reply-on-mdr-for-upi-payments-above-2000" },
+    ],
+    ctaLinks: [
+      { label: "Compare Transparent INR Packages (/our-services)", href: "/our-services" },
+      { label: "Test 12 Live Client & Demo Builds (/projects)", href: "/projects" },
+      { label: "Configure Website Scope (/start/website-development)", href: "/start/website-development" },
+      { label: "Configure Shopify Scope (/start/shopify-ecommerce)", href: "/start/shopify-ecommerce" },
+    ],
+    takeaway:
+      "Quote hamesha Year-1 total cost (setup + plan/hosting + per-sale fees) aur asset ownership ke hisaab se compare karein. Vine B Digital par business websites ₹14,999 se aur Shopify stores ₹24,999 se 100% client ownership ke saath start hote hain—pehle /projects par live demos test karein phir apna scope configure karein.",
+  },
   {
     slug: "ai-digital-marketing-delhi-ncr",
     title: "AI Digital Marketing for Delhi NCR Businesses: Practical Playbook vs Hype",
@@ -24,7 +263,6 @@ export const BLOG_POSTS: BlogPostEntry[] = [
     publishedDate: "2026-12-01",
     market: "Delhi NCR Playbook",
     image: "/bento_product_design_1784821374070.jpg",
-    featured: true,
     lead: "Every agency in Delhi NCR claims to be 'AI-powered' right now—yet most simply spin generic blog drafts and auto-generated ad copy that burn Meta & Google Ads budgets without lifting qualified WhatsApp or call leads.",
     sections: [
       {

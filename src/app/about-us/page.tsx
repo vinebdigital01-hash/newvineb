@@ -1,9 +1,17 @@
-'use client';
-
-import React from 'react';
+import type { Metadata } from 'next';
+import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowRight, Code2, Target, Compass, ShieldCheck, MapPin } from 'lucide-react';
 import { SITE_CONFIG } from '@/lib/site-config';
+import { generateSEO } from '@/lib/seo';
+import { BreadcrumbStructuredData } from '@/components/StructuredData';
+
+export const metadata: Metadata = generateSEO({
+  title: 'About Vine B Digital | Agency Story, Studio Pods & Ownership',
+  description:
+    'Meet Neeraj Kumar and the senior engineering & growth team at Vine B Digital (UDYAM-UP-29-0208780), based in Ghaziabad serving Delhi NCR & global brands with 100% client asset ownership.',
+  path: '/about-us',
+});
 
 const STUDIO_PODS = [
   {
@@ -50,6 +58,12 @@ const PRINCIPLES = [
 export default function About() {
   return (
     <div className="bg-[#06080F] text-white min-h-screen pt-32 pb-28">
+      <BreadcrumbStructuredData
+        items={[
+          { name: 'Home', url: SITE_CONFIG.domain },
+          { name: 'About Us', url: `${SITE_CONFIG.domain}/about-us` },
+        ]}
+      />
       <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
         {/* Hero */}
         <div className="max-w-4xl mb-16 sm:mb-24">
@@ -70,11 +84,14 @@ export default function About() {
         {/* Visual Editorial Feature */}
         <div className="relative rounded-3xl overflow-hidden border border-white/10 bg-[#0D111C] mb-20 sm:mb-28">
           <div className="grid grid-cols-1 lg:grid-cols-12 items-center">
-            <div className="lg:col-span-7 aspect-[16/10] lg:aspect-auto lg:h-[460px] overflow-hidden">
-              <img
+            <div className="relative lg:col-span-7 aspect-[16/10] lg:aspect-auto lg:h-[460px] overflow-hidden">
+              <Image
                 src="/images/image-2747.webp"
                 alt="Vine B Digital Engineering & Strategy Studio"
-                className="w-full h-full object-cover"
+                fill
+                sizes="(max-width: 1024px) 100vw, 58vw"
+                className="object-cover"
+                priority
               />
             </div>
             <div className="lg:col-span-5 p-8 sm:p-12 space-y-6">
@@ -204,7 +221,7 @@ export default function About() {
                 Watch Live Demos
               </Link>
               <Link
-                href="/contact-us#project-funnel"
+                href="/start"
                 className="inline-flex items-center justify-center gap-2 bg-white hover:bg-slate-200 text-[#06080F] font-semibold text-sm sm:text-base px-7 py-3.5 rounded-xl transition-colors"
               >
                 Start Guided Brief <ArrowRight className="w-4 h-4" />

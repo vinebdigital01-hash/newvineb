@@ -239,7 +239,7 @@ export function ShowcaseItemStructuredData({
   };
 }) {
   const pageUrl = `${SITE_CONFIG.domain}/projects/${item.id}`;
-  const orgId = `${SITE_CONFIG.domain}/#organization`;
+  const providerId = `${SITE_CONFIG.domain}/#localbusiness`;
 
   const schema = {
     '@context': 'https://schema.org',
@@ -251,9 +251,10 @@ export function ShowcaseItemStructuredData({
         headline: item.industry,
         description: item.summary,
         url: pageUrl,
+        mainEntityOfPage: pageUrl,
         sameAs: item.url,
-        creator: { '@id': orgId },
-        publisher: { '@id': orgId },
+        creator: { '@id': providerId },
+        publisher: { '@id': providerId },
         about: item.recommendedService,
         keywords: item.highlights.join(', '),
       },

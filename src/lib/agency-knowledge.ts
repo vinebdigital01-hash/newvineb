@@ -286,8 +286,25 @@ export function buildLlmsFullMarkdown(): string {
   ).join('\n\n');
 
   const articlesBlock = BLOG_POSTS.map((p) => {
-    const sections = p.sections.map((sec) => `#### ${sec.heading}\n${sec.body}`).join('\n\n');
-    return `### ${p.title}\n- URL: ${base}/blog/${p.slug}\n- Category: ${p.category} | Market: ${p.market} | Published: ${p.publishedDate}\n- Summary: ${p.lead}\n\n${sections}\n\n**Key Takeaway:** ${p.takeaway}`;
+    const sections = p.sections
+      .map((sec) => {
+        const parts = [`#### ${sec.heading}\n${sec.body}`];
+        if (sec.paragraphs?.length) parts.push(sec.paragraphs.join('\n\n'));
+        if (sec.bullets?.length) parts.push(sec.bullets.map((b) => `- ${b}`).join('\n'));
+        if (sec.table) {
+          const head = `| ${sec.table.headers.join(' | ')} |`;
+          const sep = `|${sec.table.headers.map(() => '---').join('|')}|`;
+          const rows = sec.table.rows.map((r) => `| ${r.join(' | ')} |`).join('\n');
+          parts.push(`${head}\n${sep}\n${rows}`);
+        }
+        if (sec.note) parts.push(`Note: ${sec.note}`);
+        return parts.join('\n\n');
+      })
+      .join('\n\n');
+    const faqs = p.faqs?.length
+      ? `\n\n#### FAQs\n${p.faqs.map((f) => `- **${f.question}**: ${f.answer}`).join('\n')}`
+      : '';
+    return `### ${p.title}\n- URL: ${base}/blog/${p.slug}\n- Category: ${p.category} | Market: ${p.market} | Published: ${p.publishedDate}\n- Summary: ${p.lead}\n\n${sections}${faqs}\n\n**Key Takeaway:** ${p.takeaway}`;
   }).join('\n\n---\n\n');
 
   return `# ${SITE_CONFIG.brandName} — Official Public Knowledge Compendium

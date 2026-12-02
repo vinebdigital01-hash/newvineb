@@ -238,7 +238,7 @@ export default function HeroSection() {
                   <div className="flex justify-center items-center flex-row gap-[20px] flex-wrap md:flex-nowrap">
                     <div className="buttons-wrapper flex flex-col sm:flex-row gap-[14px] sm:gap-[20px] justify-center items-center w-full sm:w-auto">
                       <Link
-                        href="/contact-us#project-funnel"
+                        href="/start"
                         aria-label="Start Guided Project Funnel"
                         className="bg-white hover:bg-slate-200 text-[#06080F] font-semibold text-[14px] sm:text-[16px] px-[24px] sm:px-[30px] py-[12px] sm:py-[14px] rounded-full transition-colors duration-200 whitespace-nowrap"
                       >

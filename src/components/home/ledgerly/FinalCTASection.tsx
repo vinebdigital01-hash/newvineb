@@ -59,7 +59,7 @@ export default function FinalCTASection() {
 
           <div className="flex flex-col sm:flex-row items-center justify-center gap-3.5 sm:gap-4 w-full sm:w-auto pt-2">
             <Link
-              href="/contact-us#project-funnel"
+              href="/start"
               className="pl-6 pr-2.5 py-2.5 rounded-full bg-[#06080F] hover:bg-slate-800 text-white flex items-center justify-center gap-4 transition-colors group w-full sm:w-auto"
             >
               <span className="text-base sm:text-lg font-semibold">Start Guided Project Brief</span>

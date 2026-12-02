@@ -27,9 +27,9 @@ export function ClientCommandCenter() {
           toggleSidebar={() => setIsSidebarOpen(!isSidebarOpen)}
         />
         
-        <main className="flex-1 overflow-y-auto overflow-x-hidden relative">
+        <div className="flex-1 overflow-y-auto overflow-x-hidden relative">
           <DashboardContent activeTab={activeTab} />
-        </main>
+        </div>
       </div>
 
       {/* Mobile Overlay */}

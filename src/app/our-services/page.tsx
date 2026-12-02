@@ -1,11 +1,12 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ArrowRight, ArrowUpRight, CheckCircle2, Clock, CreditCard, Monitor } from 'lucide-react';
-import { PUBLIC_SERVICES } from '@/lib/agency-knowledge';
+import { PUBLIC_FAQS, PUBLIC_SERVICES } from '@/lib/agency-knowledge';
 import { SITE_CONFIG } from '@/lib/site-config';
 import { getShowcaseByService } from '@/lib/demos';
 import { generateSEO } from '@/lib/seo';
 import { ServiceOrderButton } from '@/components/ServiceOrderButton';
+import { BreadcrumbStructuredData, FAQStructuredData } from '@/components/StructuredData';
 
 export const metadata: Metadata = generateSEO({
   title: 'Services, Live Demos & INR Pricing',
@@ -17,6 +18,13 @@ export const metadata: Metadata = generateSEO({
 export default function ServicesPage() {
   return (
     <div className="bg-[#06080F] text-white min-h-screen pt-28 sm:pt-36 pb-28">
+      <BreadcrumbStructuredData
+        items={[
+          { name: 'Home', url: SITE_CONFIG.domain },
+          { name: 'Services & INR Pricing', url: `${SITE_CONFIG.domain}/our-services` },
+        ]}
+      />
+      <FAQStructuredData faqs={PUBLIC_FAQS} />
       <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
         <div className="max-w-4xl mb-14 sm:mb-20">
           <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#38BDF8] mb-4">
@@ -189,6 +197,29 @@ export default function ServicesPage() {
             </Link>
           </div>
         </div>
+
+        {/* Service, Billing & Ownership FAQs (Matches FAQStructuredData) */}
+        <section className="mt-16 border-t border-white/12 pt-14">
+          <div className="max-w-3xl mb-8">
+            <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#38BDF8] mb-2">
+              Frequently Asked Questions
+            </p>
+            <h2 className="text-2xl sm:text-3xl font-bold tracking-tight">
+              Pricing, timelines &amp; asset ownership clarity.
+            </h2>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {PUBLIC_FAQS.map((faq) => (
+              <div
+                key={faq.question}
+                className="rounded-2xl bg-[#0B0E14] border border-white/10 p-6 space-y-2.5"
+              >
+                <h3 className="text-base font-semibold text-white">{faq.question}</h3>
+                <p className="text-sm text-white/65 leading-relaxed">{faq.answer}</p>
+              </div>
+            ))}
+          </div>
+        </section>
       </div>
     </div>
   );

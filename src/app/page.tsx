@@ -17,7 +17,7 @@ import {
 
 export default function Home() {
   return (
-    <main className="relative min-h-screen">
+    <div className="relative min-h-screen">
       <div className="relative z-10 bg-[var(--brand-dark)]">
         <HeroSection />
         <VideoSection />
@@ -41,6 +41,6 @@ export default function Home() {
         <FAQSection />
         <FinalCTASection />
       </div>
-    </main>
+    </div>
   );
 }
