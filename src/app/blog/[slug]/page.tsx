@@ -1,11 +1,17 @@
-import Link from "next/link";
-import Image from "next/image";
-import type { Metadata } from "next";
-import { notFound } from "next/navigation";
-import { ArrowLeft, ArrowUpRight, Calendar, ExternalLink } from "lucide-react";
-import { generateSEO } from "@/lib/seo";
-import { BLOG_POSTS, getBlogPostBySlug } from "@/lib/blog-posts";
-import { ArticleStructuredData, FAQStructuredData } from "@/components/StructuredData";
+import Link from 'next/link';
+import type { Metadata } from 'next';
+import { notFound } from 'next/navigation';
+import { ArrowLeft, ArrowRight, ArrowUpRight, Calendar, ExternalLink } from 'lucide-react';
+import { generateSEO } from '@/lib/seo';
+import { BLOG_POSTS, getBlogPostBySlug } from '@/lib/blog-posts';
+import { ArticleStructuredData, FAQStructuredData } from '@/components/StructuredData';
+import {
+  BlogFaqAccordion,
+  BlogReadingProgress,
+  BlogTableOfContents,
+  CopyArticleLinkButton,
+  type TocItem,
+} from '@/components/BlogArticleClient';
 
 export function generateStaticParams() {
   return BLOG_POSTS.map((post) => ({ slug: post.slug }));
@@ -20,10 +26,10 @@ export async function generateMetadata({
   const post = getBlogPostBySlug(slug);
   if (!post) {
     return generateSEO({
-      title: "Article Not Found",
+      title: 'Article Not Found',
       description:
-        "Explore digital engineering, Local SEO, and growth playbooks from Vine B Digital in Delhi NCR.",
-      path: "/blog",
+        'Explore digital engineering, Local SEO, and growth playbooks from Vine B Digital in Delhi NCR.',
+      path: '/blog',
       noIndex: true,
     });
   }
@@ -32,7 +38,7 @@ export async function generateMetadata({
     description: post.description,
     path: `/blog/${post.slug}`,
     image: post.image,
-    type: "article",
+    type: 'article',
     publishedTime: post.publishedDate,
   });
 }
@@ -44,223 +50,335 @@ export default async function BlogPost({ params }: { params: Promise<{ slug: str
     notFound();
   }
 
+  const currentIdx = BLOG_POSTS.findIndex((p) => p.slug === article.slug);
+  const nextArticle =
+    currentIdx >= 0 && BLOG_POSTS.length > 1
+      ? BLOG_POSTS[(currentIdx + 1) % BLOG_POSTS.length]
+      : null;
+
+  const tocItems: TocItem[] = [
+    ...article.sections.map((sec, idx) => ({
+      id: `section-${idx + 1}`,
+      label: sec.heading,
+    })),
+    ...(article.faqs && article.faqs.length > 0
+      ? [{ id: 'faq-section', label: 'Frequently Asked Questions' }]
+      : []),
+  ];
+
   return (
-    <article className="bg-[#06080F] text-white min-h-screen pt-32 pb-28">
+    <article className="bg-[#06080F] text-white min-h-screen pt-28 sm:pt-36 pb-28 overflow-x-clip">
+      <BlogReadingProgress />
       <ArticleStructuredData article={article} />
-      {article.faqs && article.faqs.length > 0 && (
-        <FAQStructuredData faqs={article.faqs} />
-      )}
+      {article.faqs && article.faqs.length > 0 && <FAQStructuredData faqs={article.faqs} />}
 
-      <div className="px-6 sm:px-8 max-w-4xl mx-auto mb-12">
-        <Link
-          href="/blog"
-          className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-white/60 hover:text-[#22D3EE] transition-colors mb-8"
-        >
-          <ArrowLeft className="w-3.5 h-3.5" /> Back to Insights
-        </Link>
+      <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
+        {/* Clean Top Breadcrumb + Navigation */}
+        <div className="flex flex-wrap items-center justify-between gap-4 pb-6 mb-10 border-b border-white/10">
+          <nav
+            aria-label="Breadcrumb"
+            className="flex flex-wrap items-center gap-2 text-xs font-mono text-white/50"
+          >
+            <Link href="/" className="hover:text-white transition-colors">
+              Home
+            </Link>
+            <span>/</span>
+            <Link href="/blog" className="hover:text-white transition-colors">
+              Insights
+            </Link>
+            <span>/</span>
+            <span className="text-[#38BDF8]">{article.category}</span>
+          </nav>
 
-        <div className="mb-6 flex flex-wrap items-center gap-3 text-xs font-mono uppercase tracking-wider">
-          <span className="text-[#22D3EE] border border-[#22D3EE]/35 bg-[#22D3EE]/10 px-3 py-1 rounded-full">
-            {article.category}
-          </span>
-          <time dateTime={article.publishedDate} className="text-white/45">
-            {article.publishedDate}
-          </time>
-          <span className="text-white/45">· {article.readTime}</span>
-          <span className="text-white/45">· {article.market}</span>
+          <div className="flex items-center gap-3">
+            <CopyArticleLinkButton />
+            <Link
+              href="/blog"
+              className="inline-flex items-center gap-1.5 text-xs font-mono uppercase tracking-wider text-white/60 hover:text-white transition-colors"
+            >
+              <ArrowLeft className="w-3.5 h-3.5" /> All Guides
+            </Link>
+          </div>
         </div>
 
-        <h1 className="text-3xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-[1.08]">
-          {article.title}
-        </h1>
-        {article.author && (
-          <p className="mt-4 text-xs sm:text-sm font-mono text-white/55">
-            By {article.author}
-          </p>
-        )}
-      </div>
+        {/* Crisp Editorial Masthead Above the Fold */}
+        <header className="max-w-4xl mb-10 sm:mb-12 space-y-6">
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-xs uppercase tracking-[0.16em] text-white/50">
+            <span className="text-[#38BDF8] font-semibold">{article.category}</span>
+            <span className="text-white/25">·</span>
+            <time dateTime={article.publishedDate}>{article.publishedDate}</time>
+            <span className="text-white/25">·</span>
+            <span>{article.readTime}</span>
+            <span className="text-white/25">·</span>
+            <span>{article.market}</span>
+          </div>
 
-      <div className="max-w-5xl mx-auto px-6 sm:px-8 mb-14">
-        <div className="overflow-hidden rounded-3xl border border-white/10 bg-[#0D111C] aspect-[16/9] relative">
-          <Image
-            src={article.image}
-            alt={article.title}
-            fill
-            sizes="(max-width: 1024px) 100vw, 1024px"
-            priority
-            className="object-cover"
-          />
-        </div>
-      </div>
+          <h1 className="text-3xl sm:text-5xl lg:text-[52px] font-bold tracking-tight leading-[1.1] text-white break-words">
+            {article.title}
+          </h1>
 
-      <div className="px-6 sm:px-8 max-w-3xl mx-auto space-y-10">
-        <p className="geo-summary text-xl sm:text-2xl leading-relaxed font-medium text-white">
-          {article.lead}
-        </p>
-
-        {article.sections.map((section) => (
-          <section key={section.heading} className="space-y-4 border-t border-white/10 pt-8">
-            <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-white">
-              {section.heading}
-            </h2>
-            <p className="text-base sm:text-lg text-white/75 leading-relaxed">
-              {section.body}
-            </p>
-
-            {section.paragraphs &&
-              section.paragraphs.map((para, pIdx) => (
-                <p key={pIdx} className="text-base sm:text-lg text-white/75 leading-relaxed">
-                  {para}
-                </p>
-              ))}
-
-            {section.bullets && section.bullets.length > 0 && (
-              <ul className="space-y-2.5 pl-1">
-                {section.bullets.map((bullet, bIdx) => (
-                  <li key={bIdx} className="flex items-start gap-3 text-base text-white/80 leading-relaxed">
-                    <span className="w-1.5 h-1.5 rounded-full bg-[#38BDF8] shrink-0 mt-2.5" />
-                    <span>{bullet}</span>
-                  </li>
-                ))}
-              </ul>
-            )}
-
-            {section.table && (
-              <div className="overflow-x-auto rounded-xl border border-white/12 bg-[#0B0E14]">
-                <table className="w-full text-left border-collapse text-sm">
-                  <thead>
-                    <tr className="border-b border-white/12 bg-white/[0.03]">
-                      {section.table.headers.map((header) => (
-                        <th
-                          key={header}
-                          className="py-3 px-4 font-mono text-xs uppercase tracking-wider text-[#38BDF8]"
-                        >
-                          {header}
-                        </th>
-                      ))}
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-white/10">
-                    {section.table.rows.map((row, rIdx) => (
-                      <tr key={rIdx} className="hover:bg-white/[0.02]">
-                        {row.map((cell, cIdx) => (
-                          <td
-                            key={cIdx}
-                            className={`py-3 px-4 leading-relaxed ${
-                              cIdx === 0 ? "font-medium text-white" : "text-white/75"
-                            }`}
-                          >
-                            {cell}
-                          </td>
-                        ))}
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-            )}
-
-            {section.note && (
-              <p className="text-xs sm:text-sm text-white/55 border-l-2 border-white/20 pl-3.5 leading-relaxed">
-                {section.note}
+          <div className="flex flex-wrap items-center gap-3 pt-1">
+            <span className="w-8 h-8 rounded-full bg-white text-[#06080F] font-mono text-xs font-bold inline-flex items-center justify-center shrink-0">
+              NK
+            </span>
+            <div className="text-xs sm:text-sm min-w-0">
+              <p className="font-medium text-white">
+                {article.author || 'Neeraj Kumar, Founder — Vine B Digital'}
               </p>
-            )}
-          </section>
-        ))}
-
-        {article.faqs && article.faqs.length > 0 && (
-          <section className="space-y-5 border-t border-white/12 pt-10">
-            <div>
-              <p className="font-mono text-xs uppercase tracking-widest text-[#38BDF8] mb-1">
-                Frequently Asked Questions
+              <p className="font-mono text-[11px] text-white/45">
+                Ghaziabad &amp; Delhi NCR · Verified Agency Playbook
               </p>
-              <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-white">
-                Common Buyer Questions Answered
-              </h2>
             </div>
-            <div className="space-y-4">
-              {article.faqs.map((faq) => (
-                <div
-                  key={faq.question}
-                  className="rounded-xl bg-[#0B0E14] border border-white/10 p-5 space-y-2"
+          </div>
+        </header>
+
+        {/* Main 12-Column Editorial Layout: strict min-w-0 prevents mobile grid expansion */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+          <div className="lg:col-span-8 w-full min-w-0">
+            {/* Mobile Compact Jump Menu */}
+            <div className="lg:hidden">
+              <BlogTableOfContents items={tocItems} />
+            </div>
+
+            {/* Answer-First Short Executive Capsule (Zero Filler Cover Image Above Content) */}
+            <div className="geo-summary rounded-r-xl border-l-2 border-[#38BDF8] bg-[#0B0E14] p-5 sm:p-8 mb-10 space-y-2 max-w-full">
+              <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#38BDF8] block">
+                Executive Summary · Quick Answer
+              </span>
+              <p className="text-base sm:text-xl leading-relaxed text-[#E2E8F0] font-normal">
+                {article.lead}
+              </p>
+            </div>
+
+            {/* Article Body */}
+            <div className="space-y-12 w-full max-w-full lg:max-w-[74ch] min-w-0">
+              {article.sections.map((section, idx) => (
+                <section
+                  key={section.heading}
+                  id={`section-${idx + 1}`}
+                  className="scroll-mt-32 space-y-5 border-t border-white/10 pt-9 first:border-t-0 first:pt-0 min-w-0"
                 >
-                  <h3 className="text-base sm:text-lg font-semibold text-white">
-                    {faq.question}
-                  </h3>
-                  <p className="text-sm sm:text-base text-white/70 leading-relaxed">
-                    {faq.answer}
+                  <div className="space-y-2">
+                    <span className="font-mono text-[11px] uppercase tracking-widest text-[#38BDF8] block">
+                      Section {String(idx + 1).padStart(2, '0')}
+                    </span>
+                    <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-white leading-snug break-words">
+                      {section.heading}
+                    </h2>
+                  </div>
+
+                  <p className="text-[16px] sm:text-[17px] text-[#CBD5E1] leading-[1.8]">
+                    {section.body}
                   </p>
+
+                  {section.paragraphs &&
+                    section.paragraphs.map((para, pIdx) => (
+                      <p
+                        key={pIdx}
+                        className="text-[16px] sm:text-[17px] text-[#CBD5E1] leading-[1.8]"
+                      >
+                        {para}
+                      </p>
+                    ))}
+
+                  {section.bullets && section.bullets.length > 0 && (
+                    <ul className="space-y-3 border-l border-white/15 pl-5 py-1">
+                      {section.bullets.map((bullet, bIdx) => (
+                        <li
+                          key={bIdx}
+                          className="text-[15px] sm:text-[16px] text-[#E2E8F0] leading-relaxed"
+                        >
+                          {bullet}
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+
+                  {section.table && (
+                    <div className="my-2">
+                      {/* Mobile Stacked Key-Value Cards (Zero Horizontal Overflow or Clipped Columns) */}
+                      <div className="sm:hidden divide-y divide-white/12 rounded-xl border border-white/12 bg-[#0B0E14]">
+                        {section.table.rows.map((row, rIdx) => (
+                          <div key={rIdx} className="p-4 space-y-2.5">
+                            {row.map((cell, cIdx) => (
+                              <div key={cIdx} className={cIdx === 0 ? 'pb-1' : 'flex flex-col gap-0.5'}>
+                                {cIdx === 0 ? (
+                                  <p className="text-sm font-semibold text-white">{cell}</p>
+                                ) : (
+                                  <>
+                                    <span className="font-mono text-[10px] uppercase tracking-wider text-[#38BDF8]">
+                                      {section.table?.headers[cIdx]}
+                                    </span>
+                                    <span className="text-sm text-[#CBD5E1] leading-snug">{cell}</span>
+                                  </>
+                                )}
+                              </div>
+                            ))}
+                          </div>
+                        ))}
+                      </div>
+
+                      {/* Desktop / Tablet Clean Multi-Column Table */}
+                      <div className="hidden sm:block overflow-x-auto rounded-xl border border-white/12 bg-[#0B0E14]">
+                        <table className="w-full text-left border-collapse text-sm">
+                          <thead>
+                            <tr className="border-b border-white/12 bg-[#0F141F]">
+                              {section.table.headers.map((header) => (
+                                <th
+                                  key={header}
+                                  className="py-3.5 px-4 font-mono text-[11px] uppercase tracking-wider text-[#38BDF8]"
+                                >
+                                  {header}
+                                </th>
+                              ))}
+                            </tr>
+                          </thead>
+                          <tbody className="divide-y divide-white/10">
+                            {section.table.rows.map((row, rIdx) => (
+                              <tr key={rIdx} className="hover:bg-white/[0.02] transition-colors">
+                                {row.map((cell, cIdx) => (
+                                  <td
+                                    key={cIdx}
+                                    className={`py-3.5 px-4 leading-relaxed ${
+                                      cIdx === 0
+                                        ? 'font-semibold text-white'
+                                        : 'text-[#CBD5E1]'
+                                    }`}
+                                  >
+                                    {cell}
+                                  </td>
+                                ))}
+                              </tr>
+                            ))}
+                          </tbody>
+                        </table>
+                      </div>
+                    </div>
+                  )}
+
+                  {section.note && (
+                    <p className="text-xs sm:text-sm text-white/60 border-l-2 border-white/20 pl-3.5 leading-relaxed">
+                      {section.note}
+                    </p>
+                  )}
+                </section>
+              ))}
+
+              {/* Clean Interactive FAQ Accordion */}
+              {article.faqs && article.faqs.length > 0 && (
+                <section id="faq-section" className="scroll-mt-32 space-y-5 border-t border-white/12 pt-10">
+                  <div>
+                    <p className="font-mono text-xs uppercase tracking-[0.18em] text-[#38BDF8] mb-1">
+                      Questions &amp; Answers
+                    </p>
+                    <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-white">
+                      Frequently Asked Buyer Questions
+                    </h2>
+                  </div>
+                  <BlogFaqAccordion faqs={article.faqs} />
+                </section>
+              )}
+
+              {/* Bottom Key Takeaway */}
+              <blockquote className="geo-takeaway rounded-xl border border-white/12 bg-[#0B0E14] p-6 sm:p-7 space-y-2">
+                <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#38BDF8] block">
+                  Bottom Line
+                </span>
+                <p className="text-base sm:text-lg font-medium text-white leading-relaxed">
+                  {article.takeaway}
+                </p>
+              </blockquote>
+
+              {/* Verified Official Primary Sources */}
+              {article.sources && article.sources.length > 0 && (
+                <section className="border-t border-white/10 pt-6 space-y-2.5">
+                  <p className="font-mono text-[11px] uppercase tracking-wider text-white/45">
+                    Primary Verification References
+                  </p>
+                  <ul className="space-y-1.5 text-xs sm:text-sm text-white/60">
+                    {article.sources.map((src) => (
+                      <li key={src.url} className="break-words">
+                        <a
+                          href={src.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1.5 hover:text-[#38BDF8] transition-colors"
+                        >
+                          <span>{src.label}</span>
+                          <ExternalLink className="w-3 h-3 shrink-0" />
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </section>
+              )}
+
+              {/* Crisp Editorial Conversion Bar (Clean Solid Contrast, Zero Raw Path Strings) */}
+              <section className="rounded-xl border border-white/12 bg-[#0B0E14] p-6 sm:p-8 space-y-6">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-5">
+                  <div className="space-y-1">
+                    <p className="font-mono text-[11px] uppercase tracking-wider text-[#38BDF8]">
+                      Actionable Next Step · Vine B Digital
+                    </p>
+                    <h3 className="text-xl sm:text-2xl font-bold text-white">
+                      Inspect live builds before scoping yours.
+                    </h3>
+                  </div>
+                  <div className="flex flex-wrap gap-3 shrink-0">
+                    <Link
+                      href="/start"
+                      className="inline-flex items-center gap-2 bg-white hover:bg-slate-200 text-[#06080F] text-sm font-semibold px-5 py-3 rounded-xl transition-colors"
+                    >
+                      Configure Scope <ArrowRight className="w-4 h-4" />
+                    </Link>
+                    <Link
+                      href="/contact-us/call"
+                      className="inline-flex items-center gap-1.5 border border-white/15 hover:border-white/35 text-white text-sm font-medium px-5 py-3 rounded-xl transition-colors"
+                    >
+                      <Calendar className="w-4 h-4 text-[#38BDF8]" /> 45-Min Call
+                    </Link>
+                  </div>
                 </div>
-              ))}
-            </div>
-          </section>
-        )}
 
-        <blockquote className="geo-takeaway border-l-4 border-[#22D3EE] bg-[#0D111C] rounded-r-2xl p-6 sm:p-8 text-lg sm:text-xl font-medium text-white">
-          {article.takeaway}
-        </blockquote>
+                {article.ctaLinks && article.ctaLinks.length > 0 && (
+                  <div className="flex flex-wrap gap-2 pt-4 border-t border-white/10">
+                    {article.ctaLinks.map((cta) => (
+                      <Link
+                        key={cta.href}
+                        href={cta.href}
+                        className="text-xs font-medium px-3.5 py-2 rounded-lg border border-white/12 bg-[#06080F] text-white/80 hover:text-white hover:border-[#38BDF8]/50 transition-colors"
+                      >
+                        {cta.label}
+                      </Link>
+                    ))}
+                  </div>
+                )}
+              </section>
 
-        {article.sources && article.sources.length > 0 && (
-          <section className="border-t border-white/10 pt-6 space-y-2.5">
-            <p className="font-mono text-xs uppercase tracking-wider text-white/50">
-              Primary Sources &amp; Verification References
-            </p>
-            <ul className="space-y-1.5 text-xs sm:text-sm text-white/65">
-              {article.sources.map((src) => (
-                <li key={src.url}>
-                  <a
-                    href={src.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 hover:text-[#38BDF8] transition-colors"
-                  >
-                    {src.label} <ExternalLink className="w-3 h-3" />
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </section>
-        )}
-
-        <div className="rounded-2xl bg-[#0D111C] border border-[#2563EB]/30 p-7 sm:p-9 space-y-5">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-6">
-            <div>
-              <p className="font-mono text-[11px] uppercase tracking-wider text-[#22D3EE] mb-1">
-                Transparent Year-1 Scope &amp; Quote
-              </p>
-              <h3 className="text-xl sm:text-2xl font-bold">
-                Want this implemented for your brand?
-              </h3>
-            </div>
-            <div className="flex flex-wrap gap-3 shrink-0">
-              <Link
-                href="/contact-us/call"
-                className="inline-flex items-center gap-2 bg-gradient-to-r from-[#2563EB] to-[#0891B2] text-white text-sm font-semibold px-5 py-3 rounded-full hover:brightness-110 transition-all"
-              >
-                <Calendar className="w-4 h-4" /> Book 45-Min Call
-              </Link>
-              <Link
-                href="/start"
-                className="inline-flex items-center gap-1.5 border border-white/20 text-white text-sm font-medium px-5 py-3 rounded-full hover:border-[#22D3EE] transition-colors"
-              >
-                Configure Brief <ArrowUpRight className="w-4 h-4" />
-              </Link>
+              {/* Next Playbook Navigation Strip */}
+              {nextArticle && (
+                <Link
+                  href={`/blog/${nextArticle.slug}`}
+                  className="group block border-t border-white/12 pt-8"
+                >
+                  <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-white/45 mb-2">
+                    Up Next Playbook
+                  </p>
+                  <div className="flex items-center justify-between gap-4">
+                    <h4 className="text-xl sm:text-2xl font-semibold text-white group-hover:text-[#38BDF8] transition-colors">
+                      {nextArticle.title}
+                    </h4>
+                    <ArrowUpRight className="w-5 h-5 text-white/50 group-hover:text-[#38BDF8] shrink-0 transition-colors" />
+                  </div>
+                </Link>
+              )}
             </div>
           </div>
 
-          {article.ctaLinks && article.ctaLinks.length > 0 && (
-            <div className="flex flex-wrap gap-2.5 pt-4 border-t border-white/10">
-              {article.ctaLinks.map((cta) => (
-                <Link
-                  key={cta.href}
-                  href={cta.href}
-                  className="text-xs font-mono px-3 py-1.5 rounded-lg border border-white/12 bg-white/[0.03] text-white/75 hover:text-white hover:border-[#38BDF8]/50 transition-colors"
-                >
-                  {cta.label}
-                </Link>
-              ))}
-            </div>
-          )}
+          {/* Right Desktop Sticky TOC & Quick Brief Sidebar */}
+          <div className="lg:col-span-4 hidden lg:block">
+            <BlogTableOfContents items={tocItems} />
+          </div>
         </div>
       </div>
     </article>

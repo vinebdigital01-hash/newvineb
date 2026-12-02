@@ -51,7 +51,7 @@ export const BLOG_POSTS: BlogPostEntry[] = [
     readTime: "10 min read",
     publishedDate: "2026-12-02",
     market: "Delhi NCR · 2027 Budget Guide",
-    image: "/bento_web_experience_1784821364703.jpg",
+    image: "/images/hero/hero-2.webp",
     featured: true,
     author: "Neeraj Kumar, Vine B Digital",
     lead: "Delhi NCR (Delhi, Gurugram, Noida, Ghaziabad, Faridabad) me 2027 ke liye ek basic business website ka market budget ₹15,000–₹50,000 (Vine B Digital starter custom websites ₹14,999 se), Shopify D2C store setup ₹24,999–₹1,50,000, aur custom web apps ₹1,00,000 se ₹10,00,000+ tak jata hai. Iske saath domain, hosting/Shopify plan, payment gateway fees aur maintenance ka running kharch judta hai.",
@@ -245,10 +245,10 @@ export const BLOG_POSTS: BlogPostEntry[] = [
       { label: "Outlook India: Supreme Court PIL on UPI MDR Over ₹2,000", url: "https://www.outlookindia.com/national/supreme-court-seeks-centre-reply-on-mdr-for-upi-payments-above-2000" },
     ],
     ctaLinks: [
-      { label: "Compare Transparent INR Packages (/our-services)", href: "/our-services" },
-      { label: "Test 12 Live Client & Demo Builds (/projects)", href: "/projects" },
-      { label: "Configure Website Scope (/start/website-development)", href: "/start/website-development" },
-      { label: "Configure Shopify Scope (/start/shopify-ecommerce)", href: "/start/shopify-ecommerce" },
+      { label: "Compare INR Packages", href: "/our-services" },
+      { label: "Test 12 Live Builds", href: "/projects" },
+      { label: "Scope a Business Website", href: "/start/website-development" },
+      { label: "Scope a Shopify Store", href: "/start/shopify-ecommerce" },
     ],
     takeaway:
       "Quote hamesha Year-1 total cost (setup + plan/hosting + per-sale fees) aur asset ownership ke hisaab se compare karein. Vine B Digital par business websites ₹14,999 se aur Shopify stores ₹24,999 se 100% client ownership ke saath start hote hain—pehle /projects par live demos test karein phir apna scope configure karein.",
@@ -290,7 +290,7 @@ export const BLOG_POSTS: BlogPostEntry[] = [
     readTime: "6 min read",
     publishedDate: "2026-11-28",
     market: "Delhi NCR Playbook",
-    image: "/bento_web_experience_1784821364703.jpg",
+    image: "/images/hero/hero-2.webp",
     lead: "In competitive markets across Delhi NCR, paying ₹40–₹150 per Google Search click only to send mobile visitors to a 4-second WordPress page destroys ROI before the headline even paints.",
     sections: [
       {

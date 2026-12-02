@@ -71,7 +71,7 @@ export default function ConsentBanner() {
     <div
       role="dialog"
       aria-label="Cookie Preferences"
-      className="fixed bottom-24 md:bottom-5 left-4 right-4 sm:right-auto sm:max-w-[360px] z-[99985] rounded-xl bg-[#0B0E14]/95 border border-white/10 px-4 py-3.5 text-white shadow-[0_16px_40px_rgba(0,0,0,0.55)] backdrop-blur-md"
+      className="fixed bottom-[108px] md:bottom-5 left-4 right-4 sm:right-auto sm:max-w-[360px] z-[99985] rounded-xl bg-[#0B0E14]/95 border border-white/10 px-4 py-3.5 text-white shadow-[0_16px_40px_rgba(0,0,0,0.55)] backdrop-blur-md"
     >
       <p className="text-[12.5px] text-slate-300 leading-relaxed mb-3">
         We use essential cookies for security and optional analytics to improve site performance.{' '}
