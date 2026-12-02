@@ -430,7 +430,7 @@ export default function ProvenFrameworkSection() {
                 </p>
                 {activeTab === 'Strategize' ? (
                   <Link
-                    href="/contact-us?service=Website%20Development#project-funnel"
+                    href="/start/website-development"
                     className="inline-flex items-center justify-center lg:justify-start text-[#0b0b0d] font-semibold text-[15px] group outline-none focus-visible:ring-2 focus-visible:ring-[#0b0b0d] rounded-sm"
                   >
                     {tabContent[activeTab].cta}

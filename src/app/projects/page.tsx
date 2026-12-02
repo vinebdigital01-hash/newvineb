@@ -1,7 +1,9 @@
-import React, { Suspense } from 'react';
+import React from 'react';
 import type { Metadata } from 'next';
 import DemoShowcaseStage from '@/components/DemoShowcaseStage';
+import { BreadcrumbStructuredData } from '@/components/StructuredData';
 import { generateSEO } from '@/lib/seo';
+import { SITE_CONFIG } from '@/lib/site-config';
 
 export const metadata: Metadata = generateSEO({
   title: 'Live Client Work & Interactive Website Demos',
@@ -13,6 +15,12 @@ export const metadata: Metadata = generateSEO({
 export default function ProjectsPage() {
   return (
     <div className="bg-[#06080F] text-white min-h-screen pt-28 sm:pt-36 pb-28">
+      <BreadcrumbStructuredData
+        items={[
+          { name: 'Home', url: SITE_CONFIG.domain },
+          { name: 'Selected Work & Live Demos', url: `${SITE_CONFIG.domain}/projects` },
+        ]}
+      />
       <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
         <header className="max-w-4xl mb-12 sm:mb-16">
           <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#38BDF8] mb-4">
@@ -27,13 +35,7 @@ export default function ProjectsPage() {
           </p>
         </header>
 
-        <Suspense
-          fallback={
-            <div className="h-[580px] rounded-2xl bg-[#0B0E14] border border-white/10 p-8 animate-pulse" />
-          }
-        >
-          <DemoShowcaseStage />
-        </Suspense>
+        <DemoShowcaseStage />
       </div>
     </div>
   );

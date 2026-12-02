@@ -1,6 +1,8 @@
 import type { MetadataRoute } from 'next';
 import { SITE_CONFIG } from '@/lib/site-config';
 import { BLOG_POSTS } from '@/lib/blog-posts';
+import { PUBLIC_SERVICES } from '@/lib/agency-knowledge';
+import { SHOWCASE_CATEGORIES, SHOWCASE_ITEMS } from '@/lib/demos';
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const base = SITE_CONFIG.domain;
@@ -13,12 +15,48 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.75,
   }));
 
+  const projectCategoryEntries: MetadataRoute.Sitemap = SHOWCASE_CATEGORIES.filter(
+    (c) => c.id !== 'all'
+  ).map((c) => ({
+    url: `${base}/projects/category/${c.id}`,
+    lastModified: now,
+    changeFrequency: 'monthly',
+    priority: 0.78,
+  }));
+
+  const projectDetailEntries: MetadataRoute.Sitemap = SHOWCASE_ITEMS.map((item) => ({
+    url: `${base}/projects/${item.id}`,
+    lastModified: now,
+    changeFrequency: 'monthly',
+    priority: 0.8,
+  }));
+
+  const serviceFunnelEntries: MetadataRoute.Sitemap = PUBLIC_SERVICES.map((s) => ({
+    url: `${base}/start/${s.slug}`,
+    lastModified: now,
+    changeFrequency: 'monthly',
+    priority: 0.82,
+  }));
+
+  const demoFunnelEntries: MetadataRoute.Sitemap = SHOWCASE_ITEMS.map((item) => ({
+    url: `${base}/start/demo/${item.id}`,
+    lastModified: now,
+    changeFrequency: 'monthly',
+    priority: 0.7,
+  }));
+
   return [
     { url: base, lastModified: now, changeFrequency: 'weekly', priority: 1.0 },
     { url: `${base}/our-services`, lastModified: now, changeFrequency: 'monthly', priority: 0.9 },
-    { url: `${base}/projects`, lastModified: now, changeFrequency: 'monthly', priority: 0.8 },
+    { url: `${base}/projects`, lastModified: now, changeFrequency: 'weekly', priority: 0.88 },
+    ...projectCategoryEntries,
+    ...projectDetailEntries,
+    { url: `${base}/start`, lastModified: now, changeFrequency: 'monthly', priority: 0.86 },
+    ...serviceFunnelEntries,
+    ...demoFunnelEntries,
     { url: `${base}/about-us`, lastModified: now, changeFrequency: 'monthly', priority: 0.7 },
     { url: `${base}/contact-us`, lastModified: now, changeFrequency: 'monthly', priority: 0.9 },
+    { url: `${base}/contact-us/call`, lastModified: now, changeFrequency: 'monthly', priority: 0.85 },
     { url: `${base}/blog`, lastModified: now, changeFrequency: 'weekly', priority: 0.85 },
     ...blogEntries,
     { url: `${base}/privacy-policy`, lastModified: now, changeFrequency: 'yearly', priority: 0.4 },

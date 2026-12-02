@@ -1,8 +1,7 @@
 'use client';
 
-import React, { useEffect, useMemo, useRef, useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import Link from 'next/link';
-import { useSearchParams } from 'next/navigation';
 import {
   ArrowRight,
   ArrowUpRight,
@@ -20,119 +19,70 @@ import {
 
 interface DemoShowcaseStageProps {
   initialDemoId?: string;
-  initialCategory?: string;
+  initialCategory?: 'all' | DemoCategory;
 }
 
 /**
  * Interactive Desktop / Mobile live demo stage paired with a zero-modal conversion funnel bridge.
- * Strictly avoids generic AI-slop cards, outer glows, and modal traps.
+ * Uses clean static SEO routes (/projects/[slug], /projects/category/[category], /start/demo/[slug])
+ * with zero query-string parameters for full search & AI crawler indexability.
  */
 export default function DemoShowcaseStage({
   initialDemoId,
-  initialCategory,
+  initialCategory = 'all',
 }: DemoShowcaseStageProps) {
-  const searchParams = useSearchParams();
-  const paramDemo = searchParams.get('demo') || initialDemoId;
-  const paramCat = searchParams.get('category') || initialCategory;
-
-  const validCat = SHOWCASE_CATEGORIES.some((c) => c.id === paramCat)
-    ? (paramCat as 'all' | DemoCategory)
+  const validCat = SHOWCASE_CATEGORIES.some((c) => c.id === initialCategory)
+    ? initialCategory
     : 'all';
 
+  const visibleItems = useMemo(() => {
+    if (validCat === 'all') return SHOWCASE_ITEMS;
+    return SHOWCASE_ITEMS.filter((item) => item.category === validCat);
+  }, [validCat]);
+
   const initialItem =
-    SHOWCASE_ITEMS.find((item) => item.id === paramDemo) ||
-    SHOWCASE_ITEMS.find((item) => item.id === 'skchevron') ||
+    visibleItems.find((item) => item.id === initialDemoId) ||
+    SHOWCASE_ITEMS.find((item) => item.id === initialDemoId) ||
+    visibleItems.find((item) => item.id === 'skchevron') ||
+    visibleItems[0] ||
     SHOWCASE_ITEMS[0];
 
-  const [selectedCategory, setSelectedCategory] = useState<'all' | DemoCategory>(validCat);
   const [selectedId, setSelectedId] = useState<string>(initialItem.id);
   const [viewport, setViewport] = useState<'desktop' | 'mobile'>('desktop');
   const [reloadTick, setReloadTick] = useState(0);
   const [isLoaded, setIsLoaded] = useState(false);
 
-  const stageRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const t = setTimeout(() => {
-      if (paramCat && SHOWCASE_CATEGORIES.some((c) => c.id === paramCat)) {
-        setSelectedCategory(paramCat as 'all' | DemoCategory);
-      }
-      if (paramDemo && SHOWCASE_ITEMS.some((item) => item.id === paramDemo)) {
-        setSelectedId(paramDemo);
-        setIsLoaded(false);
-      }
-    }, 0);
-    return () => clearTimeout(t);
-  }, [paramDemo, paramCat]);
-
-  const visibleItems = useMemo(() => {
-    if (selectedCategory === 'all') return SHOWCASE_ITEMS;
-    return SHOWCASE_ITEMS.filter((item) => item.category === selectedCategory);
-  }, [selectedCategory]);
-
   const activeItem: ShowcaseItem = useMemo(() => {
     return (
-      visibleItems.find((item) => item.id === selectedId) ||
+      SHOWCASE_ITEMS.find((item) => item.id === selectedId) ||
       visibleItems[0] ||
       SHOWCASE_ITEMS[0]
     );
   }, [visibleItems, selectedId]);
 
-  const handleSelectDemo = (item: ShowcaseItem, scrollToStage = false) => {
-    setSelectedId(item.id);
-    setIsLoaded(false);
-
-    if (typeof window !== 'undefined') {
-      const nextUrl = new URL(window.location.href);
-      nextUrl.searchParams.set('demo', item.id);
-      if (selectedCategory !== 'all') {
-        nextUrl.searchParams.set('category', selectedCategory);
-      } else {
-        nextUrl.searchParams.delete('category');
-      }
-      window.history.replaceState({}, '', nextUrl.toString());
-    }
-
-    if (scrollToStage && stageRef.current) {
-      stageRef.current.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
-  };
-
-  const handleCategoryChange = (cat: 'all' | DemoCategory) => {
-    setSelectedCategory(cat);
-    const matching =
-      cat === 'all' ? SHOWCASE_ITEMS : SHOWCASE_ITEMS.filter((i) => i.category === cat);
-    if (matching.length > 0 && !matching.some((m) => m.id === selectedId)) {
-      setSelectedId(matching[0].id);
-      setIsLoaded(false);
-    }
-  };
-
-  const funnelHref = `/contact-us?service=${encodeURIComponent(
-    activeItem.recommendedService
-  )}&demo=${encodeURIComponent(activeItem.id)}#project-funnel`;
+  const funnelHref = `/start/demo/${activeItem.id}`;
 
   return (
     <div className="space-y-20">
       {/* Category Navigation & Quick Index */}
-      <div ref={stageRef} className="scroll-mt-28 space-y-6">
+      <div className="scroll-mt-28 space-y-6">
         <div className="flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-white/10">
           <div className="flex flex-wrap items-center gap-2">
             {SHOWCASE_CATEGORIES.map((cat) => {
-              const active = selectedCategory === cat.id;
+              const active = validCat === cat.id;
+              const href = cat.id === 'all' ? '/projects' : `/projects/category/${cat.id}`;
               return (
-                <button
+                <Link
                   key={cat.id}
-                  type="button"
-                  onClick={() => handleCategoryChange(cat.id)}
-                  className={`px-4 py-2 rounded-lg text-xs sm:text-sm font-medium transition-colors cursor-pointer ${
+                  href={href}
+                  className={`px-4 py-2 rounded-lg text-xs sm:text-sm font-medium transition-colors ${
                     active
                       ? 'bg-white text-[#06080F] font-semibold'
                       : 'bg-white/[0.04] text-white/70 hover:text-white border border-white/10'
                   }`}
                 >
                   {cat.label}
-                </button>
+                </Link>
               );
             })}
           </div>
@@ -142,16 +92,19 @@ export default function DemoShowcaseStage({
           </span>
         </div>
 
-        {/* Horizontal Interactive Build Selector Bar */}
+        {/* Horizontal Clean SEO Build Selector Bar */}
         <div className="flex items-center gap-2 overflow-x-auto pb-2 hide-scrollbar">
           {visibleItems.map((item) => {
             const isSelected = activeItem.id === item.id;
             return (
-              <button
+              <Link
                 key={item.id}
-                type="button"
-                onClick={() => handleSelectDemo(item, false)}
-                className={`shrink-0 px-3.5 py-2.5 rounded-xl border text-left transition-colors cursor-pointer ${
+                href={`/projects/${item.id}`}
+                onClick={() => {
+                  setSelectedId(item.id);
+                  setIsLoaded(false);
+                }}
+                className={`shrink-0 px-3.5 py-2.5 rounded-xl border text-left transition-colors ${
                   isSelected
                     ? 'bg-[#0F172A] border-[#38BDF8] text-white'
                     : 'bg-[#0B0E14] border-white/10 text-white/65 hover:text-white hover:border-white/25'
@@ -170,7 +123,7 @@ export default function DemoShowcaseStage({
                 <span className="block font-mono text-[10px] text-white/40 mt-0.5 truncate max-w-[165px]">
                   {item.domain}
                 </span>
-              </button>
+              </Link>
             );
           })}
         </div>
@@ -441,13 +394,12 @@ export default function DemoShowcaseStage({
                 </div>
 
                 <div className="lg:col-span-3 flex flex-wrap items-center lg:justify-end gap-2.5">
-                  <button
-                    type="button"
-                    onClick={() => handleSelectDemo(item, true)}
-                    className="inline-flex items-center gap-1.5 text-xs font-semibold px-3.5 py-2 rounded-lg bg-white text-[#06080F] hover:bg-slate-200 transition-colors cursor-pointer"
+                  <Link
+                    href={`/projects/${item.id}`}
+                    className="inline-flex items-center gap-1.5 text-xs font-semibold px-3.5 py-2 rounded-lg bg-white text-[#06080F] hover:bg-slate-200 transition-colors"
                   >
                     Preview Demo
-                  </button>
+                  </Link>
                   <a
                     href={item.url}
                     target="_blank"

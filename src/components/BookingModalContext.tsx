@@ -3,6 +3,7 @@
 import React, { createContext, useContext, useCallback } from 'react';
 import { useRouter } from 'next/navigation';
 import { trackEvent } from '@/lib/firebase';
+import { getServiceSlug } from '@/lib/agency-knowledge';
 
 type BookingMode = 'calendar' | 'brief';
 
@@ -23,27 +24,31 @@ const BookingModalContext = createContext<BookingModalContextValue>({
 });
 
 /**
- * Hook allowing interactive sections across the site to route cleanly into the inline
- * Guided Project Funnel (/contact-us#project-funnel) without jarring modal popups.
+ * Hook allowing interactive sections across the site to route cleanly into static
+ * SEO funnel pages (/start, /start/[slug], /contact-us/call) without query strings or modals.
  */
 export function useBookingModal() {
   return useContext(BookingModalContext);
 }
 
 /**
- * Provides frictionless route-based handoff into the Guided Project Funnel.
+ * Provides frictionless route-based handoff into static SEO conversion routes.
  */
 export function BookingModalProvider({ children }: { children: React.ReactNode }) {
   const router = useRouter();
 
   const openBooking = useCallback(
     (options?: OpenOptions) => {
-      const params = new URLSearchParams();
-      if (options?.service) params.set('service', options.service);
-      if (options?.mode === 'calendar') params.set('mode', 'call');
-      const query = params.toString();
       void trackEvent('open_guided_funnel', { source: options?.source || 'cta' });
-      router.push(`/contact-us${query ? `?${query}` : ''}#project-funnel`);
+      if (options?.mode === 'calendar') {
+        router.push('/contact-us/call');
+        return;
+      }
+      if (options?.service) {
+        router.push(`/start/${getServiceSlug(options.service)}`);
+        return;
+      }
+      router.push('/start');
     },
     [router]
   );

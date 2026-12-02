@@ -1,0 +1,114 @@
+import React from 'react';
+import type { Metadata } from 'next';
+import Link from 'next/link';
+import { notFound } from 'next/navigation';
+import { CheckCircle2 } from 'lucide-react';
+import GuidedProjectFunnel from '@/components/GuidedProjectFunnel';
+import ContactDirectColumn from '@/components/ContactDirectColumn';
+import { BreadcrumbStructuredData } from '@/components/StructuredData';
+import { PUBLIC_SERVICES, getServiceBySlug } from '@/lib/agency-knowledge';
+import { generateSEO } from '@/lib/seo';
+import { SITE_CONFIG } from '@/lib/site-config';
+
+export function generateStaticParams() {
+  return PUBLIC_SERVICES.map((s) => ({ slug: s.slug }));
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
+  const { slug } = await params;
+  const service = getServiceBySlug(slug);
+  if (!service) {
+    return generateSEO({
+      title: 'Start a Project',
+      description: 'Configure your digital growth scope with Vine B Digital.',
+      path: '/start',
+      noIndex: true,
+    });
+  }
+
+  return generateSEO({
+    title: `Start ${service.name} (${service.startingPriceInr})`,
+    description: `${service.summary} Billing: ${service.billingModel} · Turnaround: ${service.deliveryTimeline}.`,
+    path: `/start/${service.slug}`,
+  });
+}
+
+export default async function StartServicePage({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) {
+  const { slug } = await params;
+  const service = getServiceBySlug(slug);
+
+  if (!service) {
+    notFound();
+  }
+
+  return (
+    <div className="bg-[#06080F] text-white min-h-screen pt-28 sm:pt-36 pb-28">
+      <BreadcrumbStructuredData
+        items={[
+          { name: 'Home', url: SITE_CONFIG.domain },
+          { name: 'Services', url: `${SITE_CONFIG.domain}/our-services` },
+          { name: service.name, url: `${SITE_CONFIG.domain}/start/${service.slug}` },
+        ]}
+      />
+      <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
+        <nav
+          aria-label="Breadcrumb"
+          className="flex flex-wrap items-center gap-2 text-xs font-mono text-white/50 mb-8"
+        >
+          <Link href="/" className="hover:text-white transition-colors">
+            Home
+          </Link>
+          <span>/</span>
+          <Link href="/our-services" className="hover:text-white transition-colors">
+            Services &amp; Pricing
+          </Link>
+          <span>/</span>
+          <span className="text-[#38BDF8]">{service.name}</span>
+        </nav>
+
+        <header className="max-w-4xl mb-12 sm:mb-14 space-y-5">
+          <div className="flex flex-wrap items-center gap-3 font-mono text-xs uppercase tracking-[0.18em] text-[#38BDF8]">
+            <span>{service.num} · Tailored Onboarding</span>
+            <span className="text-white/30">·</span>
+            <span className="text-white/75">Starts {service.startingPriceInr}</span>
+            <span className="text-white/30">·</span>
+            <span className="text-white/60">{service.deliveryTimeline}</span>
+          </div>
+          <h1 className="text-4xl sm:text-6xl font-bold tracking-tight leading-[1.05]">
+            Start your {service.name} roadmap.
+          </h1>
+          <p className="text-base sm:text-xl text-white/70 leading-relaxed max-w-3xl">
+            {service.summary}
+          </p>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-2">
+            {service.deliverables.map((item) => (
+              <div
+                key={item}
+                className="rounded-xl bg-[#0B0E14] border border-white/10 px-4 py-3 flex items-start gap-2.5 text-xs text-white/80"
+              >
+                <CheckCircle2 className="w-4 h-4 text-[#38BDF8] shrink-0 mt-0.5" />
+                <span>{item}</span>
+              </div>
+            ))}
+          </div>
+        </header>
+
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-start">
+          <ContactDirectColumn />
+          <div className="lg:col-span-7">
+            <GuidedProjectFunnel initialService={service.name} />
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}

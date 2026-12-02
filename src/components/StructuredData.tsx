@@ -198,3 +198,80 @@ export function ArticleStructuredData({ article }: { article: BlogPostEntry }) {
     />
   );
 }
+
+export function BreadcrumbStructuredData({
+  items,
+}: {
+  items: { name: string; url: string }[];
+}) {
+  const schema = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: items.map((entry, idx) => ({
+      '@type': 'ListItem',
+      position: idx + 1,
+      name: entry.name,
+      item: entry.url,
+    })),
+  };
+
+  return (
+    <script
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{ __html: safeJsonLd(schema) }}
+    />
+  );
+}
+
+export function ShowcaseItemStructuredData({
+  item,
+}: {
+  item: {
+    id: string;
+    name: string;
+    categoryLabel: string;
+    industry: string;
+    summary: string;
+    url: string;
+    recommendedService: string;
+    startingPriceInr: string;
+    highlights: string[];
+  };
+}) {
+  const pageUrl = `${SITE_CONFIG.domain}/projects/${item.id}`;
+  const orgId = `${SITE_CONFIG.domain}/#organization`;
+
+  const schema = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'CreativeWork',
+        '@id': `${pageUrl}#work`,
+        name: `${item.name} — ${item.categoryLabel}`,
+        headline: item.industry,
+        description: item.summary,
+        url: pageUrl,
+        sameAs: item.url,
+        creator: { '@id': orgId },
+        publisher: { '@id': orgId },
+        about: item.recommendedService,
+        keywords: item.highlights.join(', '),
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Home', item: SITE_CONFIG.domain },
+          { '@type': 'ListItem', position: 2, name: 'Selected Work', item: `${SITE_CONFIG.domain}/projects` },
+          { '@type': 'ListItem', position: 3, name: item.name, item: pageUrl },
+        ],
+      },
+    ],
+  };
+
+  return (
+    <script
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{ __html: safeJsonLd(schema) }}
+    />
+  );
+}

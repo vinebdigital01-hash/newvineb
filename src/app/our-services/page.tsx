@@ -82,7 +82,7 @@ export default function ServicesPage() {
                         {matchingDemos.slice(0, 4).map((demo) => (
                           <Link
                             key={demo.id}
-                            href={`/projects?demo=${encodeURIComponent(demo.id)}`}
+                            href={`/projects/${demo.id}`}
                             className="inline-flex items-center gap-1.5 text-xs font-medium px-3 py-1.5 rounded-lg bg-[#0B0E14] border border-white/12 hover:border-[#38BDF8] text-white/85 hover:text-white transition-colors"
                           >
                             <Monitor className="w-3 h-3 text-[#38BDF8]" />
@@ -120,7 +120,7 @@ export default function ServicesPage() {
                   <div className="flex flex-wrap lg:justify-end gap-2.5">
                     {matchingDemos[0] && (
                       <Link
-                        href={`/projects?demo=${encodeURIComponent(matchingDemos[0].id)}`}
+                        href={`/projects/${matchingDemos[0].id}`}
                         className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-medium px-4 py-2.5 rounded-xl border border-white/15 hover:border-white/35 text-white/85 hover:text-white transition-colors"
                       >
                         Watch Demo
@@ -128,6 +128,7 @@ export default function ServicesPage() {
                     )}
                     <ServiceOrderButton
                       serviceLabel={service.name}
+                      serviceSlug={service.slug}
                       demoId={matchingDemos[0]?.id}
                     />
                   </div>

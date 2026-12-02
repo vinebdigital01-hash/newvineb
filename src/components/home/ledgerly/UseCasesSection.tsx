@@ -3,6 +3,7 @@
 import React, { useState } from 'react';
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
+import { getServiceSlug } from '@/lib/agency-knowledge';
 
 const audiences = [
   {
@@ -114,12 +115,12 @@ export default function UseCasesSection() {
                       <Link
                         href={
                           audience.id === 'dtc'
-                            ? '/projects?category=ecommerce'
+                            ? '/projects/category/ecommerce'
                             : audience.id === 'local'
-                            ? '/projects?demo=leadfind'
+                            ? '/projects/leadfind'
                             : audience.id === 'startups'
-                            ? '/projects?demo=neoxagency'
-                            : '/projects?category=ecommerce'
+                            ? '/projects/neoxagency'
+                            : '/projects/category/ecommerce'
                         }
                         onClick={(e) => e.stopPropagation()}
                         className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#0F172A] hover:text-[#1D4ED8] transition-colors"
@@ -127,7 +128,7 @@ export default function UseCasesSection() {
                         See Live Demos <ArrowRight className="w-4 h-4" />
                       </Link>
                       <Link
-                        href={`/contact-us?service=${encodeURIComponent(audience.title)}#project-funnel`}
+                        href={`/start/${getServiceSlug(audience.title)}`}
                         onClick={(e) => e.stopPropagation()}
                         className="inline-flex items-center gap-2 text-sm font-semibold text-[#1D4ED8] hover:text-[#2563EB] hover:underline underline-offset-4"
                       >

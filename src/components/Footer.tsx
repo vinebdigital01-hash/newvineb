@@ -370,7 +370,7 @@ export default function Footer() {
                   </button>
 
                   <Link
-                    href="/contact-us?mode=call#project-funnel"
+                    href="/contact-us/call"
                     className="border border-white/20 hover:border-[#38BDF8] bg-white/[0.03] text-white text-sm sm:text-base font-semibold px-5 py-3.5 rounded-xl inline-flex items-center justify-center gap-2 transition-colors whitespace-nowrap"
                   >
                     <span>Book 45-Min Call</span>

@@ -1,8 +1,10 @@
 import { SITE_CONFIG } from './site-config';
 import { BLOG_POSTS } from './blog-posts';
+import { SHOWCASE_CATEGORIES, SHOWCASE_ITEMS } from './demos';
 
 export interface PublicServiceItem {
   num: string;
+  slug: string;
   name: string;
   startingPriceInr: string;
   startingPriceNumeric: number;
@@ -15,6 +17,7 @@ export interface PublicServiceItem {
 export const PUBLIC_SERVICES: PublicServiceItem[] = [
   {
     num: '01',
+    slug: 'website-development',
     name: 'Website Development',
     startingPriceInr: '₹14,999',
     startingPriceNumeric: 14999,
@@ -31,6 +34,7 @@ export const PUBLIC_SERVICES: PublicServiceItem[] = [
   },
   {
     num: '02',
+    slug: 'shopify-ecommerce',
     name: 'Shopify & E-Commerce Development',
     startingPriceInr: '₹24,999',
     startingPriceNumeric: 24999,
@@ -47,6 +51,7 @@ export const PUBLIC_SERVICES: PublicServiceItem[] = [
   },
   {
     num: '03',
+    slug: 'seo',
     name: 'Search Engine Optimization (SEO & GEO)',
     startingPriceInr: '₹9,999',
     startingPriceNumeric: 9999,
@@ -63,6 +68,7 @@ export const PUBLIC_SERVICES: PublicServiceItem[] = [
   },
   {
     num: '04',
+    slug: 'google-business-profile',
     name: 'Google Business Profile (GMB) & Local Pack',
     startingPriceInr: '₹9,999',
     startingPriceNumeric: 9999,
@@ -79,6 +85,7 @@ export const PUBLIC_SERVICES: PublicServiceItem[] = [
   },
   {
     num: '05',
+    slug: 'performance-marketing',
     name: 'Performance Marketing (Google & Meta Ads)',
     startingPriceInr: '₹12,000',
     startingPriceNumeric: 12000,
@@ -95,6 +102,7 @@ export const PUBLIC_SERVICES: PublicServiceItem[] = [
   },
   {
     num: '06',
+    slug: 'marketplace-management',
     name: 'Amazon & Flipkart Seller Management',
     startingPriceInr: '₹9,999',
     startingPriceNumeric: 9999,
@@ -111,6 +119,7 @@ export const PUBLIC_SERVICES: PublicServiceItem[] = [
   },
   {
     num: '07',
+    slug: 'sales-funnels',
     name: 'Sales Funnels & Lead Automation',
     startingPriceInr: '₹14,999',
     startingPriceNumeric: 14999,
@@ -126,6 +135,41 @@ export const PUBLIC_SERVICES: PublicServiceItem[] = [
     ],
   },
 ];
+
+export function getServiceBySlug(slug: string): PublicServiceItem | undefined {
+  return PUBLIC_SERVICES.find((s) => s.slug === slug);
+}
+
+/**
+ * Resolves any internal service label, short title, or slug into its canonical SEO route slug.
+ */
+export function getServiceSlug(input: string): string {
+  const clean = input.trim().toLowerCase();
+  const exact = PUBLIC_SERVICES.find(
+    (s) => s.slug === clean || s.name.toLowerCase() === clean
+  );
+  if (exact) return exact.slug;
+
+  if (clean.includes('shopify') || clean.includes('e-commerce') || clean.includes('ecommerce') || clean.includes('store')) {
+    return 'shopify-ecommerce';
+  }
+  if (clean.includes('gmb') || clean.includes('business profile') || clean.includes('local')) {
+    return 'google-business-profile';
+  }
+  if (clean.includes('seo') || clean.includes('search engine') || clean.includes('geo')) {
+    return 'seo';
+  }
+  if (clean.includes('marketplace') || clean.includes('amazon') || clean.includes('flipkart')) {
+    return 'marketplace-management';
+  }
+  if (clean.includes('performance') || clean.includes('ads') || clean.includes('meta') || clean.includes('google ads')) {
+    return 'performance-marketing';
+  }
+  if (clean.includes('funnel') || clean.includes('automation')) {
+    return 'sales-funnels';
+  }
+  return 'website-development';
+}
 
 export const PUBLIC_FAQS = [
   {
@@ -170,6 +214,18 @@ export function buildLlmsIndexMarkdown(): string {
     (p) => `- [${p.title}](${base}/blog/${p.slug}): ${p.description}`
   ).join('\n');
 
+  const serviceFunnelLines = PUBLIC_SERVICES.map(
+    (s) => `- [${s.name} — From ${s.startingPriceInr}](${base}/start/${s.slug}): ${s.summary}`
+  ).join('\n');
+
+  const categoryLines = SHOWCASE_CATEGORIES.filter((c) => c.id !== 'all')
+    .map((c) => `- [${c.label} Portfolio](${base}/projects/category/${c.id}): Curated client builds and interactive prototypes in ${c.label}.`)
+    .join('\n');
+
+  const projectLines = SHOWCASE_ITEMS.map(
+    (item) => `- [${item.name} — ${item.categoryLabel}](${base}/projects/${item.id}): ${item.industry} (${item.url})`
+  ).join('\n');
+
   return `# ${SITE_CONFIG.brandName}
 
 > ${SITE_CONFIG.brandName} (${base}) is a Delhi NCR and Ghaziabad website development, e-commerce, SEO, Google Business Profile, and performance marketing agency helping Indian & global brands convert online traffic into measurable leads and sales.
@@ -179,15 +235,24 @@ export function buildLlmsIndexMarkdown(): string {
 - **MSME Registration:** ${SITE_CONFIG.udyamNumber}
 
 ## Full Machine-Readable Knowledge Companion
-- [Full Content Compendium (llms-full.txt)](${base}/llms-full.txt): Complete Markdown knowledge file containing agency profile, INR pricing packages, deliverables, Delhi NCR markets, verified FAQs, and full text of published playbooks.
+- [Full Content Compendium (llms-full.txt)](${base}/llms-full.txt): Complete Markdown knowledge file containing agency profile, INR pricing packages, deliverables, live project showcases, Delhi NCR markets, verified FAQs, and full text of published playbooks.
 - [RSS Insights Feed (feed.xml)](${base}/feed.xml): Syndicated XML feed of latest playbooks and guides.
 
 ## Core Agency Pages & Transparent Pricing
 - [Home & Capabilities Overview](${base}/): Overview of ${SITE_CONFIG.brandName}, website development, SEO, e-commerce, ads, NCR coverage, and 45-minute strategy call booking.
 - [Services & INR Pricing Packages](${base}/our-services): Transparent INR catalog—Website Development (from ₹14,999), E-Commerce & Shopify (from ₹24,999), SEO & GMB Retainers (from ₹9,999/mo), Performance Ads Management (from ₹12,000/mo), Marketplace Growth, and Sales Funnels.
-- [Selected Work & Live Interactive Demos](${base}/projects): Interactive Desktop/Mobile live preview stage featuring 12 verified clients & demos—Duti Heritage (dutiheritage.co.in), Cuberro UK (cuberro.com), SK Chevron (skchevron.com), Vastra Studio, fashion4rock, Vine B Digital Mall, Mara Kessler Real Estate, Safarnama Travel, Evergreen Academy, Neox Studio, LeadFind, and LeadGenius.
+- [Selected Work & Live Interactive Demos](${base}/projects): Interactive Desktop/Mobile live preview stage featuring 12 verified clients & demos.
+- [Start Your Project Guided Funnel](${base}/start): 3-step guided project estimator & onboarding funnel without popups.
+- [Book a 45-Min Strategy Call](${base}/contact-us/call): Dedicated scheduling route for direct discovery & architecture calls.
 - [About ${SITE_CONFIG.brandName}](${base}/about-us): Agency background, based in Ghaziabad (${SITE_CONFIG.udyamNumber}), founder Neeraj Kumar, and client ownership standards.
 - [Contact & Discovery Booking](${base}/contact-us): Project brief submission, WhatsApp (${SITE_CONFIG.phoneDisplay}), email (${SITE_CONFIG.email}), and Cal.id scheduler.
+
+## Service Onboarding Funnels
+${serviceFunnelLines}
+
+## Portfolio Categories & Verified Client/Demo Builds
+${categoryLines}
+${projectLines}
 
 ## Published Insights & NCR Playbooks
 ${blogLines}
@@ -208,7 +273,12 @@ export function buildLlmsFullMarkdown(): string {
 
   const servicesBlock = PUBLIC_SERVICES.map(
     (s) =>
-      `### ${s.num}. ${s.name} — Starting ${s.startingPriceInr} (${s.billingModel} · Delivery: ${s.deliveryTimeline})\n${s.summary}\n**Key Deliverables:** ${s.deliverables.join(' · ')}`
+      `### ${s.num}. ${s.name} — Starting ${s.startingPriceInr} (${s.billingModel} · Delivery: ${s.deliveryTimeline})\n- Dedicated Brief Funnel: ${base}/start/${s.slug}\n${s.summary}\n**Key Deliverables:** ${s.deliverables.join(' · ')}`
+  ).join('\n\n');
+
+  const projectsBlock = SHOWCASE_ITEMS.map(
+    (p) =>
+      `### ${p.name} (${p.kind.toUpperCase()} · ${p.categoryLabel})\n- Canonical Case Page: ${base}/projects/${p.id}\n- Build Similar Funnel: ${base}/start/demo/${p.id}\n- External Live Build: ${p.url}\n- Scope: ${p.recommendedService} (${p.startingPriceInr} · ${p.deliveryTimeline})\n- Summary: ${p.summary}\n- Highlights: ${p.highlights.join(' · ')}`
   ).join('\n\n');
 
   const faqBlock = PUBLIC_FAQS.map(
@@ -222,7 +292,7 @@ export function buildLlmsFullMarkdown(): string {
 
   return `# ${SITE_CONFIG.brandName} — Official Public Knowledge Compendium
 
-> Verified agency facts, legal registration details, INR service pricing catalog, Delhi NCR geographic coverage, compliance policies, and published playbooks.
+> Verified agency facts, legal registration details, INR service pricing catalog, live client & demo builds, Delhi NCR geographic coverage, compliance policies, and published playbooks.
 
 ## 1. Organization Entity & Verified Contact Facts
 - **Brand & Legal Name:** ${SITE_CONFIG.legalName} (${SITE_CONFIG.entityType})
@@ -233,21 +303,24 @@ export function buildLlmsFullMarkdown(): string {
 - **Primary Service Areas:** ${SITE_CONFIG.serviceCities.join(', ')}, pan-India, and global remote clients
 - **Support & Inquiry Email:** ${SITE_CONFIG.email}
 - **Phone / WhatsApp:** ${SITE_CONFIG.phoneDisplay} (${SITE_CONFIG.phoneE164})
-- **45-Min Strategy Call Booking:** ${SITE_CONFIG.calBookingUrl}
+- **Strategy Call Route:** ${base}/contact-us/call (${SITE_CONFIG.calBookingUrl})
 - **Google Maps Profile:** ${SITE_CONFIG.googleMapsUrl}
 
 ## 2. Services & Transparent INR Pricing
 ${servicesBlock}
 
-## 3. Billing, Refund & Digital Delivery Summary
+## 3. Verified Client Builds & Live Interactive Demos
+${projectsBlock}
+
+## 4. Billing, Refund & Digital Delivery Summary
 - **Payment Terms:** Starter fixed packages (upfront/milestone); Custom builds 50% advance + 50% upon delivery; Monthly retainers billed per 30-day cycle with formal INR invoices.
 - **Refund SLA:** Approved refunds processed back to original payment method within 5–7 working days ([Full Policy](${base}/refund-and-cancellation)).
 - **Delivery Mode:** 100% digital delivery (staging links, code repositories, credentials & reports via email; zero physical shipping) ([Full Policy](${base}/service-delivery-policy)).
 
-## 4. Frequently Asked Questions
+## 5. Frequently Asked Questions
 ${faqBlock}
 
-## 5. Complete Published Insights & Playbooks
+## 6. Complete Published Insights & Playbooks
 ${articlesBlock}
 `;
 }

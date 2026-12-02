@@ -1,24 +1,29 @@
 import React from 'react';
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
+import { getServiceSlug } from '@/lib/agency-knowledge';
 
 export function ServiceOrderButton({
   serviceLabel,
+  serviceSlug,
   demoId,
   variant = 'primary',
 }: {
   serviceLabel: string;
+  serviceSlug?: string;
   priceInr?: string;
   billingModel?: string;
   source?: string;
   demoId?: string;
   variant?: 'primary' | 'secondary';
 }) {
-  const params = new URLSearchParams();
-  params.set('service', serviceLabel);
-  if (demoId) params.set('demo', demoId);
-
-  const href = `/contact-us?${params.toString()}#project-funnel`;
+  const isCustomProposal = serviceLabel.toLowerCase().includes('custom');
+  const resolvedSlug = serviceSlug || getServiceSlug(serviceLabel);
+  const href = demoId
+    ? `/start/demo/${demoId}`
+    : isCustomProposal
+    ? '/start'
+    : `/start/${resolvedSlug}`;
 
   if (variant === 'secondary') {
     return (

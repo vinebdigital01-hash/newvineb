@@ -6,6 +6,7 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useGSAP } from '@gsap/react';
 import OptionWheel, { OptionWheelHandle } from '@/components/ui/OptionWheel';
+import { getServiceSlug } from '@/lib/agency-knowledge';
 import { ArrowRight, CheckCircle2 } from 'lucide-react';
 
 if (typeof window !== 'undefined') {
@@ -245,7 +246,7 @@ export default function SecuritySection() {
 
               <div className="flex flex-wrap items-center gap-3 sm:gap-5">
                 <Link
-                  href={`/contact-us?service=${encodeURIComponent(activeService.title)}#project-funnel`}
+                  href={`/start/${getServiceSlug(activeService.title)}`}
                   className="group inline-flex items-center justify-center gap-2 lg:gap-3 bg-white hover:bg-slate-200 text-[#06080F] px-5 py-2.5 sm:px-7 sm:py-3.5 rounded-xl font-semibold text-sm sm:text-base transition-colors"
                 >
                   <span>Start This Service</span>

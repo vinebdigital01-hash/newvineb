@@ -14,7 +14,7 @@ const highlights = [
       'International e-commerce storefront organizing pushchairs, car seats, nursery furniture, and newborn essentials into fast mobile category shopping flows.',
     metric: 'Inspect Cuberro Demo',
     deliverable: 'Live Client · E-Commerce',
-    href: '/projects?demo=cuberro',
+    href: '/projects/cuberro',
   },
   {
     sector: 'SK Chevron · Glass Interlayers Exporter',
@@ -22,7 +22,7 @@ const highlights = [
       'Global B2B industrial catalog showcasing EVA, PVB & SGP glass lamination films, Switchable Smart PDLC films, and technical specification inquiries.',
     metric: 'Inspect SK Chevron Live',
     deliverable: 'Live Client · B2B Exports',
-    href: '/projects?demo=skchevron',
+    href: '/projects/skchevron',
   },
   {
     sector: 'Duti Heritage · Gurugram Ethnic D2C',
@@ -30,7 +30,7 @@ const highlights = [
       'Pan-India women’s ethnic & fusion apparel storefront built for cotton suit sets, festive collections, and rapid mobile catalog browsing.',
     metric: 'View Duti Heritage Case',
     deliverable: 'Live Client · Gurugram D2C',
-    href: '/projects?demo=dutiheritage',
+    href: '/projects/dutiheritage',
   },
   {
     sector: 'Real Estate, Schools, Travel & Funnels',

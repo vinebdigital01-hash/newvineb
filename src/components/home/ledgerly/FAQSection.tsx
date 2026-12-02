@@ -88,7 +88,7 @@ export default function FAQSection() {
 
         <div className="mt-12 text-center">
           <Link
-            href="/contact-us?mode=call#project-funnel"
+            href="/contact-us/call"
             className="inline-flex items-center gap-2 text-sm sm:text-base font-semibold text-[#1D4ED8] hover:text-[#2563EB] hover:underline underline-offset-4"
           >
             Still have project questions? Book a free 45-min call <ArrowRight className="w-4 h-4" />
