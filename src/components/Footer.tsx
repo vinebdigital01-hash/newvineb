@@ -20,6 +20,7 @@ import {
 import { submitLead, trackEvent } from "@/lib/firebase";
 import { useBookingModal } from "@/components/BookingModalContext";
 import TurnstileWidget from "@/components/TurnstileWidget";
+import { openDpdpConsentModal } from "@/components/ConsentBanner";
 
 const InteractiveParticles = dynamic(
   () => import("./ui/interactive-particles"),
@@ -340,6 +341,21 @@ export default function Footer() {
                 </div>
               )}
 
+              <label className="flex items-center gap-2.5 text-xs text-white/65 cursor-pointer select-none">
+                <input
+                  type="checkbox"
+                  required
+                  className="h-4 w-4 rounded border-white/25 bg-[#06080F] accent-[#22D3EE] shrink-0 cursor-pointer"
+                />
+                <span>
+                  I agree to the{" "}
+                  <a href="/privacy-policy" className="text-white underline underline-offset-2 hover:text-[#22D3EE]">
+                    Privacy Policy
+                  </a>{" "}
+                  and consent to being contacted regarding this inquiry.
+                </span>
+              </label>
+
               <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 pt-5 border-t border-white/[0.08]">
                 <TurnstileWidget theme="dark" onToken={setTurnstileToken} />
 
@@ -528,6 +544,15 @@ export default function Footer() {
                         </a>
                       </li>
                     ))}
+                    <li className="nav-item">
+                      <button
+                        type="button"
+                        onClick={openDpdpConsentModal}
+                        className="inline-block text-[#929292] py-[8px] text-[14px] sm:text-[15px] hover:text-[var(--brand-accent)] transition-colors cursor-pointer"
+                      >
+                        Cookie Settings
+                      </button>
+                    </li>
                   </ul>
                 </nav>
               </div>

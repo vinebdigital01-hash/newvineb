@@ -9,6 +9,7 @@ import Footer from "@/components/Footer";
 import { BookingModalProvider } from "@/components/BookingModalContext";
 import WhatsAppButton from "@/components/WhatsAppButton";
 import AnalyticsScripts from "@/components/AnalyticsScripts";
+import ConsentBanner from "@/components/ConsentBanner";
 import { AgencyStructuredData } from "@/components/StructuredData";
 import { generateSEO } from "@/lib/seo";
 
@@ -60,6 +61,7 @@ export default function RootLayout({
             <Footer />
           </SmoothScroll>
           <WhatsAppButton />
+          <ConsentBanner />
           <MobileBottomNav />
         </BookingModalProvider>
       </body>

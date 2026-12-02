@@ -307,6 +307,26 @@ export function BookingModalProvider({ children }: { children: React.ReactNode }
 
                     <TurnstileWidget theme="dark" onToken={setTurnstileToken} className="pt-1" />
 
+                    <label className="flex items-center gap-2.5 text-xs text-white/65 cursor-pointer select-none">
+                      <input
+                        type="checkbox"
+                        required
+                        className="h-4 w-4 rounded border-white/25 bg-[#06080F] accent-[#22D3EE] shrink-0 cursor-pointer"
+                      />
+                      <span>
+                        I agree to the{' '}
+                        <a
+                          href="/privacy-policy"
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="text-white underline underline-offset-2 hover:text-[#22D3EE]"
+                        >
+                          Privacy Policy
+                        </a>{' '}
+                        and consent to being contacted regarding this inquiry.
+                      </span>
+                    </label>
+
                     {errorMsg && (
                       <div className="rounded-xl border border-rose-500/30 bg-rose-500/10 p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
                         <p className="text-xs text-rose-300 font-medium">{errorMsg}</p>
