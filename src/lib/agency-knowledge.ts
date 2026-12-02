@@ -185,7 +185,7 @@ export function buildLlmsIndexMarkdown(): string {
 ## Core Agency Pages & Transparent Pricing
 - [Home & Capabilities Overview](${base}/): Overview of ${SITE_CONFIG.brandName}, website development, SEO, e-commerce, ads, NCR coverage, and 45-minute strategy call booking.
 - [Services & INR Pricing Packages](${base}/our-services): Transparent INR catalog—Website Development (from ₹14,999), E-Commerce & Shopify (from ₹24,999), SEO & GMB Retainers (from ₹9,999/mo), Performance Ads Management (from ₹12,000/mo), Marketplace Growth, and Sales Funnels.
-- [Selected Work & Capabilities](${base}/projects): Showcase of business websites, e-commerce storefronts, analytics portals, and brand creative systems.
+- [Selected Work & Live Clients](${base}/projects): Showcase featuring live client builds (dutiheritage.co.in, skchevron.com) across 10+ delivered brands, plus D2C e-commerce, analytics portals, and brand systems.
 - [About ${SITE_CONFIG.brandName}](${base}/about-us): Agency background, based in Ghaziabad (${SITE_CONFIG.udyamNumber}), founder Neeraj Kumar, and client ownership standards.
 - [Contact & Discovery Booking](${base}/contact-us): Project brief submission, WhatsApp (${SITE_CONFIG.phoneDisplay}), email (${SITE_CONFIG.email}), and Cal.id scheduler.
 

@@ -8,32 +8,36 @@ import { SITE_CONFIG } from '@/lib/site-config';
 
 const highlights = [
   {
+    sector: 'Duti Heritage · Gurugram, Delhi NCR',
+    summary:
+      'Pan-India women’s ethnic & fusion fashion e-commerce storefront featuring cotton suit sets, co-ord sets, and festive anarkalis with mobile-first shopping flows.',
+    metric: 'dutiheritage.co.in (Live)',
+    deliverable: 'D2C E-Commerce · Live Client',
+    url: 'https://dutiheritage.co.in',
+  },
+  {
+    sector: 'SK Chevron · Global B2B Exporter',
+    summary:
+      'Industrial & architectural website for EVA, PVB & SGP glass lamination interlayers, Switchable Smart PDLC films, and luxury metal/woven mesh inserts.',
+    metric: 'skchevron.com (Live)',
+    deliverable: 'B2B Website · Live Client',
+    url: 'https://www.skchevron.com',
+  },
+  {
     sector: 'Local Clinic & Healthcare · Ghaziabad',
     summary:
       'Complete Google Business Profile rebuild, local landing architecture, and WhatsApp call tracking turning map searches into steady daily patient appointments.',
     metric: 'Local 3-Pack Visibility',
     deliverable: 'GMB + Website Dev',
-  },
-  {
-    sector: 'D2C Consumer Brand · Delhi NCR',
-    summary:
-      'Custom fast-loading storefront paired with full-funnel Meta retargeting and high-intent search campaigns built to lift checkout completion and lower CPA.',
-    metric: 'Sub-Second Mobile Load',
-    deliverable: 'Storefront + Paid Ads',
-  },
-  {
-    sector: 'B2B Service & Industrial · Noida Sec 62',
-    summary:
-      'Structured SEO service pages paired with automated CRM lead routing and instant WhatsApp alerts so high-ticket inquiries never go cold overnight.',
-    metric: 'Zero Missed Inquiries',
-    deliverable: 'Web Dev + Lead CRM',
+    url: null,
   },
   {
     sector: 'Marketplace & Omnichannel · India',
     summary:
-      'Listing keyword architecture, A+ visual assets, and controlled sponsored ads eliminating wasted clicks while scaling profitable SKU visibility.',
+      'Listing keyword architecture, A+ visual assets, and controlled sponsored ads eliminating wasted clicks while scaling profitable SKU visibility on Amazon & Flipkart.',
     metric: 'Higher Organic Share',
     deliverable: 'Amazon + Flipkart SEO',
+    url: null,
   },
 ];
 
@@ -95,7 +99,18 @@ export default function LedgerlyTestimonials() {
                 </div>
                 <div>
                   <div className="w-12 h-[1px] bg-slate-200 mb-4" />
-                  <div className="font-semibold text-[#0F172A] text-sm sm:text-base">{item.metric}</div>
+                  {item.url ? (
+                    <a
+                      href={item.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 font-semibold text-[#1D4ED8] hover:text-[#2563EB] text-sm sm:text-base hover:underline"
+                    >
+                      {item.metric} <ArrowUpRight className="w-3.5 h-3.5" />
+                    </a>
+                  ) : (
+                    <div className="font-semibold text-[#0F172A] text-sm sm:text-base">{item.metric}</div>
+                  )}
                   <div className="text-xs sm:text-sm text-slate-500 mt-0.5">{item.sector}</div>
                 </div>
               </div>
