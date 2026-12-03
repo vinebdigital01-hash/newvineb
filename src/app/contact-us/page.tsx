@@ -1,27 +1,26 @@
 import type { Metadata } from 'next';
 import { SITE_CONFIG } from '@/lib/site-config';
+import { generateSEO } from '@/lib/seo';
+import { BreadcrumbStructuredData } from '@/components/StructuredData';
 import GuidedProjectFunnel from '@/components/GuidedProjectFunnel';
 import ContactDirectColumn from '@/components/ContactDirectColumn';
 
-export const metadata: Metadata = {
-  title: 'Contact Us & Project Funnel | Vine B Digital',
+export const metadata: Metadata = generateSEO({
+  title: 'Contact Us & Guided Project Funnel',
   description:
     'Configure your website, e-commerce, SEO, Google Business Profile, or ad growth brief and book a 45-minute strategy call with Vine B Digital in Delhi NCR.',
-  alternates: {
-    canonical: `${SITE_CONFIG.domain}/contact-us`,
-  },
-  openGraph: {
-    title: 'Contact Us & Guided Project Funnel | Vine B Digital',
-    description:
-      'Pick your service, attach a live demo style, choose your timeline, and request a clear INR proposal or book a strategy call.',
-    url: `${SITE_CONFIG.domain}/contact-us`,
-    type: 'website',
-  },
-};
+  path: '/contact-us',
+});
 
 export default function Contact() {
   return (
     <div className="bg-[#06080F] text-white min-h-screen pt-28 sm:pt-36 pb-28">
+      <BreadcrumbStructuredData
+        items={[
+          { name: 'Home', url: SITE_CONFIG.domain },
+          { name: 'Contact Us', url: `${SITE_CONFIG.domain}/contact-us` },
+        ]}
+      />
       <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
         {/* Top Heading */}
         <div className="max-w-3xl mb-14 sm:mb-16">

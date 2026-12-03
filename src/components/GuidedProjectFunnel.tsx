@@ -42,15 +42,50 @@ export interface GuidedProjectFunnelProps {
   initialMode?: 'brief' | 'calendar';
 }
 
+/**
+ * Normalizes service labels from route configs and demo items to a canonical SERVICE_OPTIONS entry.
+ */
+function resolveServiceOption(initialService: string): string {
+  const query = initialService.trim().toLowerCase();
+  if (!query) return SERVICE_OPTIONS[0];
+
+  const exactOrSubstring = SERVICE_OPTIONS.find(
+    (option) =>
+      option.toLowerCase().includes(query) || query.includes(option.toLowerCase())
+  );
+  if (exactOrSubstring) return exactOrSubstring;
+
+  const tokenize = (text: string) =>
+    text
+      .toLowerCase()
+      .replace(/e-commerce/g, 'ecommerce')
+      .split(/[^a-z0-9]+/)
+      .filter((token) => token.length >= 2);
+
+  const queryTokens = new Set(tokenize(query));
+  let bestOption: string = SERVICE_OPTIONS[0];
+  let bestScore = 0;
+
+  for (const option of SERVICE_OPTIONS) {
+    const score = tokenize(option).reduce(
+      (count, token) => (queryTokens.has(token) ? count + 1 : count),
+      0
+    );
+    if (score > bestScore) {
+      bestScore = score;
+      bestOption = option;
+    }
+  }
+
+  return bestOption;
+}
+
 export default function GuidedProjectFunnel({
   initialService = '',
   initialDemoId = '',
   initialMode = 'brief',
 }: GuidedProjectFunnelProps) {
-  const matchedService =
-    (initialService
-      ? SERVICE_OPTIONS.find((s) => s.toLowerCase().includes(initialService.toLowerCase()))
-      : undefined) || SERVICE_OPTIONS[0];
+  const matchedService = resolveServiceOption(initialService);
   const matchedDemo = initialDemoId
     ? SHOWCASE_ITEMS.find((d) => d.id === initialDemoId)
     : undefined;

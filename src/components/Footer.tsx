@@ -469,18 +469,19 @@ export default function Footer() {
                       <ul className="main-navigation flex flex-col gap-[4px] sm:gap-[8px]">
                         {[
                           ["Services & Pricing (INR)", "/our-services"],
-                          ["Website Development", "/our-services"],
-                          ["SEO & Google Maps", "/our-services"],
-                          ["Shopify & E-Commerce", "/our-services"],
-                          ["Meta & Google Ads", "/our-services"],
-                        ].map(([label, href], i) => (
-                          <li key={`${href}-${i}`} className="nav-item">
-                            <a
+                          ["Website Development", "/start/website-development"],
+                          ["SEO & GEO Retainers", "/start/seo"],
+                          ["Google Business Profile", "/start/google-business-profile"],
+                          ["Shopify & E-Commerce", "/start/shopify-ecommerce"],
+                          ["Meta & Google Ads", "/start/performance-marketing"],
+                        ].map(([label, href]) => (
+                          <li key={href} className="nav-item">
+                            <Link
                               className="inline-block px-0 sm:px-[12px] lg:px-[16px] text-[#929292] py-[8px] sm:py-[10px] text-[15px] sm:text-[16px] hover:text-[var(--brand-accent)]"
                               href={href}
                             >
                               {label}
-                            </a>
+                            </Link>
                           </li>
                         ))}
                       </ul>
