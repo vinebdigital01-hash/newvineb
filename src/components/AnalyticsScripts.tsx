@@ -20,8 +20,10 @@ const CLARITY_PROJECT_ID = process.env.NEXT_PUBLIC_CLARITY_ID || 'zn8go31yxn';
  * until explicit user opt-in.
  */
 export default function AnalyticsScripts() {
-  const measurementId =
-    process.env.NEXT_PUBLIC_FIREBASE_MEASUREMENT_ID || SITE_CONFIG.measurementId;
+  const ga4Id =
+    process.env.NEXT_PUBLIC_GA4_MEASUREMENT_ID || SITE_CONFIG.measurementId;
+  const firebaseGaId = process.env.NEXT_PUBLIC_FIREBASE_MEASUREMENT_ID;
+  const primaryTagId = ga4Id || firebaseGaId;
 
   useEffect(() => {
     try {
@@ -49,11 +51,11 @@ export default function AnalyticsScripts() {
 
   return (
     <>
-      {measurementId && (
+      {primaryTagId && (
         <>
           <Script
             strategy="afterInteractive"
-            src={`https://www.googletagmanager.com/gtag/js?id=${measurementId}`}
+            src={`https://www.googletagmanager.com/gtag/js?id=${primaryTagId}`}
           />
           <Script id="ga4-firebase-init" strategy="afterInteractive">
             {`
@@ -69,7 +71,8 @@ export default function AnalyticsScripts() {
                 ad_personalization: 'denied'
               });
               gtag('js', new Date());
-              gtag('config', '${measurementId}');
+              ${ga4Id ? `gtag('config', '${ga4Id}');` : ''}
+              ${firebaseGaId && firebaseGaId !== ga4Id ? `gtag('config', '${firebaseGaId}');` : ''}
             `}
           </Script>
         </>

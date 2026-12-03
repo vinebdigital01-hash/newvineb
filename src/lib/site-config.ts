@@ -48,7 +48,7 @@ export const SITE_CONFIG = {
     'Faridabad',
     'Greater Noida',
   ],
-  measurementId: 'G-2ZG7B483T2',
+  measurementId: 'G-S0KSWJM8X1',
 } as const;
 
 export const SERVICE_OPTIONS = [
