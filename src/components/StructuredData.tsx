@@ -26,6 +26,7 @@ export function AgencyStructuredData() {
         telephone: SITE_CONFIG.phoneE164,
         email: SITE_CONFIG.email,
         hasMap: SITE_CONFIG.googleMapsUrl,
+        sameAs: [...SITE_CONFIG.sameAs],
         identifier: SITE_CONFIG.udyamNumber,
         priceRange: '₹9,999 – ₹24,999+',
         founder: {

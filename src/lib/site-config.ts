@@ -20,6 +20,12 @@ export const SITE_CONFIG = {
   whatsappDigits: '919717466626',
   calBookingUrl: 'https://cal.id/vinebdigital/strategy-call?duration=45',
   googleMapsUrl: 'https://share.google/BS5FOCbvrkhPYmqea',
+  clutchUrl: 'https://clutch.co/profile/vine-b-digital',
+  goodfirmsUrl: 'https://www.goodfirms.co/company/vine-b-digital',
+  sameAs: [
+    'https://clutch.co/profile/vine-b-digital',
+    'https://www.goodfirms.co/company/vine-b-digital',
+  ],
   googleMapsEmbedUrl:
     'https://www.google.com/maps?q=Ravidas+Nagar,+Patel+Nagar+2nd,+Ghaziabad,+Uttar+Pradesh+201001&output=embed',
   address: {

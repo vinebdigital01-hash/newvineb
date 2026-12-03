@@ -420,6 +420,26 @@ export default function Footer() {
                   <p className="font-mono text-xs text-slate-500 pt-1">
                     {SITE_CONFIG.entityType} · {SITE_CONFIG.udyamNumber}
                   </p>
+                  <p className="text-xs text-slate-400 pt-1 flex flex-wrap items-center gap-x-2 gap-y-1">
+                    <span className="text-slate-500">Verified on:</span>
+                    <a
+                      href={SITE_CONFIG.clutchUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="hover:text-[#22D3EE] transition-colors underline underline-offset-2"
+                    >
+                      Clutch
+                    </a>
+                    <span aria-hidden="true" className="text-slate-600">·</span>
+                    <a
+                      href={SITE_CONFIG.goodfirmsUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="hover:text-[#22D3EE] transition-colors underline underline-offset-2"
+                    >
+                      GoodFirms
+                    </a>
+                  </p>
                 </div>
 
                 <div className="social-media-wrapper mt-[28px] flex flex-wrap gap-[12px]">

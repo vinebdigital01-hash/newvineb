@@ -322,6 +322,8 @@ export function buildLlmsFullMarkdown(): string {
 - **Phone / WhatsApp:** ${SITE_CONFIG.phoneDisplay} (${SITE_CONFIG.phoneE164})
 - **Strategy Call Route:** ${base}/contact-us/call (${SITE_CONFIG.calBookingUrl})
 - **Google Maps Profile:** ${SITE_CONFIG.googleMapsUrl}
+- **Clutch Verified Profile:** ${SITE_CONFIG.clutchUrl}
+- **GoodFirms Verified Profile:** ${SITE_CONFIG.goodfirmsUrl}
 
 ## 2. Services & Transparent INR Pricing
 ${servicesBlock}
