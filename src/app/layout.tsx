@@ -34,7 +34,7 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = generateSEO({
-  title: "Vine B Digital | Website Development, SEO & Digital Marketing Agency in Delhi NCR",
+  title: "Vine B Digital | Website Development & SEO Agency Delhi NCR",
   description:
     "Delhi NCR & Ghaziabad full-service digital agency specializing in Custom Website Development, Shopify & E-Commerce Stores, Local SEO & Google Business Profile, Meta & Google Ads, and Marketplace Growth.",
   path: "/",

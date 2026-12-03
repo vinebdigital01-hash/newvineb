@@ -30,7 +30,7 @@ export async function generateMetadata({
   }
 
   return generateSEO({
-    title: `${item.name} — ${item.categoryLabel} Live Case & Demo`,
+    title: `${item.name} (${item.categoryLabel})`,
     description: `${item.industry}. ${item.summary}`,
     path: `/projects/${item.id}`,
     keywords: [

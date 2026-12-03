@@ -25,6 +25,7 @@ export interface BlogSourceLink {
 export interface BlogPostEntry {
   slug: string;
   title: string;
+  seoTitle?: string;
   description: string;
   category: string;
   readTime: string;
@@ -45,6 +46,7 @@ export const BLOG_POSTS: BlogPostEntry[] = [
   {
     slug: "website-development-cost-delhi-ncr",
     title: "Delhi NCR me Website aur Shopify Store Banwane ka Asli Kharch (2027 Guide)",
+    seoTitle: "Website & Shopify Cost Delhi NCR (2027 Guide)",
     description:
       "Delhi, Gurugram, Noida, Ghaziabad aur Faridabad me 2027 budgets ke liye business website (₹15k–₹50k market / Vine B Digital from ₹14,999), Shopify store setup (from ₹24,999), Year-1 running cost aur UPI/payment fees ka seedha INR breakdown.",
     category: "Pricing & Scope",
@@ -256,6 +258,7 @@ export const BLOG_POSTS: BlogPostEntry[] = [
   {
     slug: "ai-digital-marketing-delhi-ncr",
     title: "AI Digital Marketing for Delhi NCR Businesses: Practical Playbook vs Hype",
+    seoTitle: "AI Digital Marketing Playbook for Delhi NCR",
     description:
       "How founders in Delhi, Noida, Gurugram, and Ghaziabad combine AI-assisted workflows, Next.js web speed, and human CRO strategy to drive measurable leads and ROI.",
     category: "AI & Growth",
@@ -284,6 +287,7 @@ export const BLOG_POSTS: BlogPostEntry[] = [
   {
     slug: "nextjs-ultimate-framework",
     title: "Next.js vs WordPress in 2026: Why Sub-Second Speed Wins High-Intent Leads",
+    seoTitle: "Next.js vs WordPress 2026: Speed & Lead Gen",
     description:
       "How edge-rendered React architecture lifts mobile conversion rates and Core Web Vitals compared to bloated page-builder themes.",
     category: "Engineering",
@@ -308,6 +312,7 @@ export const BLOG_POSTS: BlogPostEntry[] = [
   {
     slug: "future-of-web-design",
     title: "Google Business Profile Playbook for Ghaziabad, Noida & Gurugram",
+    seoTitle: "Google Business Profile Guide: Ghaziabad & NCR",
     description:
       "Category selection, city-keyword review velocity, and localized schema tactics that move local businesses into the Maps 3-Pack.",
     category: "Local SEO",
@@ -332,6 +337,7 @@ export const BLOG_POSTS: BlogPostEntry[] = [
   {
     slug: "mastering-gsap",
     title: "Conversion Engineering: Turning Cold Ad Clicks into WhatsApp & Calendar Calls",
+    seoTitle: "Conversion Engineering: Turning Clicks to Leads",
     description:
       "Why driving Meta and Google Search traffic to slow generic homepages wastes budget—and how dedicated interactive audit flows fix CPA.",
     category: "Performance",
@@ -356,6 +362,7 @@ export const BLOG_POSTS: BlogPostEntry[] = [
   {
     slug: "ecommerce-optimization",
     title: "D2C Checkout Optimization: Reducing COD Drop-Offs & Raising AOV",
+    seoTitle: "D2C Checkout Optimization: Cut COD Drop-Offs",
     description:
       "Practical UX and bundling tweaks on headless Shopify storefronts engineered for Indian mobile buyers.",
     category: "E-Commerce",

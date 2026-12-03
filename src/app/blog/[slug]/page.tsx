@@ -34,7 +34,7 @@ export async function generateMetadata({
     });
   }
   return generateSEO({
-    title: post.title,
+    title: post.seoTitle ?? post.title,
     description: post.description,
     path: `/blog/${post.slug}`,
     image: post.image,

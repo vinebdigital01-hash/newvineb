@@ -30,8 +30,13 @@ export async function generateMetadata({
     });
   }
 
+  const seoTitle =
+    service.name.length > 40
+      ? service.name
+      : `${service.name} (${service.startingPriceInr})`;
+
   return generateSEO({
-    title: `Start ${service.name} (${service.startingPriceInr})`,
+    title: seoTitle,
     description: `${service.summary} Billing: ${service.billingModel} · Turnaround: ${service.deliveryTimeline}.`,
     path: `/start/${service.slug}`,
   });

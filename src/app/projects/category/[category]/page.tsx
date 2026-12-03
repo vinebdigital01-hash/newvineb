@@ -33,7 +33,7 @@ export async function generateMetadata({
   }
 
   return generateSEO({
-    title: `${cat.label} — Live Client Builds & Interactive Demos`,
+    title: `${cat.label} Demos & Case Studies`,
     description: `Explore live ${cat.label.toLowerCase()} builds and interactive prototypes engineered by Vine B Digital with transparent INR starting packages.`,
     path: `/projects/category/${cat.id}`,
   });
