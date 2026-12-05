@@ -24,10 +24,10 @@ const MARKET_OPTIONS = [
 ] as const;
 
 const BUDGET_BANDS = [
-  '₹9,999 – ₹15,000 (Starter Build / Monthly Retainer)',
-  '₹15,000 – ₹35,000 (Custom Website / E-Commerce)',
-  '₹35,000 – ₹75,000+ (Full Store + Growth Funnel)',
-  'Custom Scope / International (USD)',
+  'Under ₹25,000 (Starter / Template Scope)',
+  '₹25,000 – ₹75,000 (Growth Website / Store / Funnel)',
+  '₹75,000 – ₹2,00,000 (Custom CRM / Web App / Scale)',
+  '₹2,00,000+ / International (USD)',
 ] as const;
 
 const TIMELINE_OPTIONS = [

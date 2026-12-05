@@ -57,6 +57,8 @@ export const SITE_CONFIG = {
 
 export const SERVICE_OPTIONS = [
   'Website Development (Business & Custom Web)',
+  'Custom CRM Development (WhatsApp & Lead Pipeline)',
+  'Custom Web Apps & System Design',
   'Search Engine Optimization (SEO)',
   'Google Business Profile (GMB) & Local Pack',
   'Performance Marketing (Meta & Google Ads)',

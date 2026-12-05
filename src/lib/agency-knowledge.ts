@@ -134,6 +134,40 @@ export const PUBLIC_SERVICES: PublicServiceItem[] = [
       'CRM / Google Sheets Pipeline Sync',
     ],
   },
+  {
+    num: '08',
+    slug: 'crm-development',
+    name: 'Custom CRM Development',
+    startingPriceInr: '₹25,000',
+    startingPriceNumeric: 25000,
+    billingModel: 'Milestone Project',
+    deliveryTimeline: '2–4 Weeks Delivery',
+    summary:
+      'Custom CRM built around how your team sells: captures leads from ads, website, and WhatsApp in one place, automates follow-up reminders, and tracks source-wise ROI with 100% code and data ownership.',
+    deliverables: [
+      'Lead Capture (Website, Ads & WhatsApp)',
+      'Custom Pipeline & Follow-Up Reminders',
+      'Role-Based Access & Quotation Flow',
+      'Full Code, Database & Domain Ownership',
+    ],
+  },
+  {
+    num: '09',
+    slug: 'custom-web-apps',
+    name: 'Custom Web Apps & System Design',
+    startingPriceInr: '₹45,000',
+    startingPriceNumeric: 45000,
+    billingModel: 'Milestone Project',
+    deliveryTimeline: '4–8 Weeks Delivery',
+    summary:
+      'Scalable Next.js web applications, client portals, inventory/billing tools, and startup MVPs engineered to replace manual Excel workflows with clean system architecture.',
+    deliverables: [
+      'System Architecture & Database Design',
+      'Client / Admin Portal & Auth',
+      'Payment Gateway & API Integrations',
+      'Production Deployment & Handover',
+    ],
+  },
 ];
 
 export function getServiceBySlug(slug: string): PublicServiceItem | undefined {
