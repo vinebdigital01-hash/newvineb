@@ -7,6 +7,7 @@ import GuidedProjectFunnel from '@/components/GuidedProjectFunnel';
 import ContactDirectColumn from '@/components/ContactDirectColumn';
 import { BreadcrumbStructuredData } from '@/components/StructuredData';
 import { PUBLIC_SERVICES, getServiceBySlug } from '@/lib/agency-knowledge';
+import { getShowcaseByService } from '@/lib/demos';
 import { generateSEO } from '@/lib/seo';
 import { SITE_CONFIG } from '@/lib/site-config';
 
@@ -54,8 +55,34 @@ export default async function StartServicePage({
     notFound();
   }
 
+  const relatedDemos = getShowcaseByService(service.name).slice(0, 4);
+  const serviceSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    name: service.name,
+    description: service.summary,
+    url: `${SITE_CONFIG.domain}/start/${service.slug}`,
+    areaServed: SITE_CONFIG.serviceCities.map((city) => ({
+      '@type': 'City',
+      name: city,
+    })),
+    provider: { '@id': `${SITE_CONFIG.domain}/#localbusiness` },
+    offers: {
+      '@type': 'Offer',
+      priceCurrency: 'INR',
+      price: service.startingPriceNumeric,
+      url: `${SITE_CONFIG.domain}/start/${service.slug}`,
+    },
+  };
+
   return (
     <div className="bg-[#06080F] text-white min-h-screen pt-28 sm:pt-36 pb-28">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(serviceSchema).replace(/</g, '\\u003c'),
+        }}
+      />
       <BreadcrumbStructuredData
         items={[
           { name: 'Home', url: SITE_CONFIG.domain },
@@ -105,6 +132,25 @@ export default async function StartServicePage({
               </div>
             ))}
           </div>
+
+          {relatedDemos.length > 0 && (
+            <div className="pt-3">
+              <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-white/50 mb-2.5">
+                Interactive Demo Inspiration ({relatedDemos.length})
+              </p>
+              <div className="flex flex-wrap gap-2">
+                {relatedDemos.map((demo) => (
+                  <Link
+                    key={demo.id}
+                    href={`/projects/${demo.id}`}
+                    className="text-xs font-mono px-3 py-1.5 rounded-lg border border-white/12 bg-white/[0.03] text-white/80 hover:text-white hover:border-[#38BDF8]/50 transition-colors"
+                  >
+                    {demo.name} · {demo.industry}
+                  </Link>
+                ))}
+              </div>
+            </div>
+          )}
         </header>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-start">

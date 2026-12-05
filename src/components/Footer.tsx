@@ -496,12 +496,12 @@ export default function Footer() {
                       <ul className="main-navigation flex flex-col gap-[4px] sm:gap-[8px]">
                         {["Ghaziabad", "Noida", "New Delhi", "Gurugram", "Faridabad"].map((city) => (
                           <li key={city} className="nav-item">
-                            <a
+                            <Link
                               className="inline-block px-0 sm:px-[12px] lg:px-[16px] text-[#929292] py-[8px] sm:py-[10px] text-[15px] sm:text-[16px] hover:text-[var(--brand-accent)]"
                               href="/contact-us"
                             >
                               {city}
-                            </a>
+                            </Link>
                           </li>
                         ))}
                       </ul>
@@ -522,12 +522,12 @@ export default function Footer() {
                           ["Insights & Blog", "/blog"],
                         ].map(([label, href]) => (
                           <li key={href} className="nav-item">
-                            <a
+                            <Link
                               className="inline-block px-0 sm:px-[12px] lg:px-[16px] text-[#929292] py-[8px] sm:py-[10px] text-[15px] sm:text-[16px] hover:text-[var(--brand-accent)]"
                               href={href}
                             >
                               {label}
-                            </a>
+                            </Link>
                           </li>
                         ))}
                       </ul>
@@ -556,12 +556,12 @@ export default function Footer() {
                       ["Service Delivery Policy", "/service-delivery-policy"],
                     ].map(([label, href]) => (
                       <li key={href} className="nav-item">
-                        <a
+                        <Link
                           className="inline-block text-[#929292] py-[8px] text-[14px] sm:text-[15px] hover:text-[var(--brand-accent)] transition-colors"
                           href={href}
                         >
                           {label}
-                        </a>
+                        </Link>
                       </li>
                     ))}
                     <li className="nav-item">
