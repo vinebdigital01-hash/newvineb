@@ -9,6 +9,10 @@ import {
   FaPhoneAlt,
   FaEnvelope,
   FaCalendarAlt,
+  FaLinkedinIn,
+  FaInstagram,
+  FaFacebookF,
+  FaPinterestP,
 } from "react-icons/fa";
 import { Check, ArrowUpRight, ChevronDown } from "lucide-react";
 import {
@@ -62,6 +66,34 @@ const directChannels = [
     Icon: FaEnvelope,
     external: false,
     event: "email_click",
+  },
+  {
+    name: "linkedin",
+    href: "https://in.linkedin.com/company/vinebdigital",
+    Icon: FaLinkedinIn,
+    external: true,
+    event: "linkedin_click",
+  },
+  {
+    name: "instagram",
+    href: "https://www.instagram.com/vinebdigital/",
+    Icon: FaInstagram,
+    external: true,
+    event: "instagram_click",
+  },
+  {
+    name: "facebook",
+    href: "https://www.facebook.com/people/Vinebdigital",
+    Icon: FaFacebookF,
+    external: true,
+    event: "facebook_click",
+  },
+  {
+    name: "pinterest",
+    href: "https://www.pinterest.com/vinebdigital/",
+    Icon: FaPinterestP,
+    external: true,
+    event: "pinterest_click",
   },
 ] as const;
 
