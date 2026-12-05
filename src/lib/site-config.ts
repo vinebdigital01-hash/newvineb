@@ -25,6 +25,10 @@ export const SITE_CONFIG = {
   sameAs: [
     'https://clutch.co/profile/vine-b-digital',
     'https://www.goodfirms.co/company/vine-b-digital',
+    'https://in.linkedin.com/company/vinebdigital',
+    'https://www.instagram.com/vinebdigital/',
+    'https://www.facebook.com/people/Vinebdigital',
+    'https://www.pinterest.com/vinebdigital/',
   ],
   googleMapsEmbedUrl:
     'https://www.google.com/maps?q=Ravidas+Nagar,+Patel+Nagar+2nd,+Ghaziabad,+Uttar+Pradesh+201001&output=embed',
