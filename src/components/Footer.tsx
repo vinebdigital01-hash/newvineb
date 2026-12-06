@@ -530,7 +530,13 @@ export default function Footer() {
                           <li key={city} className="nav-item">
                             <Link
                               className="inline-block px-0 sm:px-[12px] lg:px-[16px] text-[#929292] py-[8px] sm:py-[10px] text-[15px] sm:text-[16px] hover:text-[var(--brand-accent)]"
-                              href={city === "Ghaziabad" ? "/locations/ghaziabad" : "/contact-us"}
+                              href={
+                                city === "Ghaziabad"
+                                  ? "/locations/ghaziabad"
+                                  : city === "Noida"
+                                  ? "/locations/noida"
+                                  : "/contact-us"
+                              }
                             >
                               {city}
                             </Link>

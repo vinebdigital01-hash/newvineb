@@ -56,6 +56,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...demoFunnelEntries,
     { url: `${base}/about-us`, lastModified: now, changeFrequency: 'monthly', priority: 0.7 },
     { url: `${base}/locations/ghaziabad`, lastModified: now, changeFrequency: 'monthly', priority: 0.88 },
+    { url: `${base}/locations/noida`, lastModified: now, changeFrequency: 'monthly', priority: 0.86 },
     { url: `${base}/tools/roi-calculator`, lastModified: now, changeFrequency: 'monthly', priority: 0.82 },
     { url: `${base}/contact-us`, lastModified: now, changeFrequency: 'monthly', priority: 0.9 },
     { url: `${base}/contact-us/call`, lastModified: now, changeFrequency: 'monthly', priority: 0.85 },
