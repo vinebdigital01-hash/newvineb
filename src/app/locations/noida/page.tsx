@@ -15,6 +15,7 @@ import { generateSEO } from '@/lib/seo';
 import { SHOWCASE_ITEMS } from '@/lib/demos';
 import { SITE_CONFIG, getWhatsAppUrl } from '@/lib/site-config';
 import { BreadcrumbStructuredData, FAQStructuredData } from '@/components/StructuredData';
+import DemoShowcaseStage from '@/components/DemoShowcaseStage';
 
 export const metadata: Metadata = generateSEO({
   title: 'Website, CRM & Web App Agency in Noida',
@@ -333,6 +334,10 @@ export default function NoidaLocationPage() {
             >
               View All 12 Projects <ArrowUpRight className="w-4 h-4" />
             </Link>
+          </div>
+
+          <div className="mb-10">
+            <DemoShowcaseStage initialDemoId="leadgenius" />
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">

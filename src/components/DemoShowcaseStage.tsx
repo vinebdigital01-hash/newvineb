@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import {
   ArrowRight,
@@ -51,6 +51,14 @@ export default function DemoShowcaseStage({
   const [viewport, setViewport] = useState<'desktop' | 'mobile'>('desktop');
   const [reloadTick, setReloadTick] = useState(0);
   const [isLoaded, setIsLoaded] = useState(false);
+
+  useEffect(() => {
+    const mq = window.matchMedia('(max-width: 767px)');
+    const raf = requestAnimationFrame(() => {
+      if (mq.matches) setViewport('mobile');
+    });
+    return () => cancelAnimationFrame(raf);
+  }, []);
 
   const activeItem: ShowcaseItem = useMemo(() => {
     return (
