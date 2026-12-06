@@ -28,7 +28,7 @@ export function AgencyStructuredData() {
         hasMap: SITE_CONFIG.googleMapsUrl,
         sameAs: [...SITE_CONFIG.sameAs],
         identifier: SITE_CONFIG.udyamNumber,
-        priceRange: '₹9,999 – ₹24,999+',
+        priceRange: '₹9,999 – ₹45,000+',
         founder: {
           '@type': 'Person',
           name: SITE_CONFIG.founderName,

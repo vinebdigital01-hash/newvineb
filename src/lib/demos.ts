@@ -312,8 +312,8 @@ export function getShowcaseByService(serviceName: string): ShowcaseItem[] {
   if (normalized.includes('performance marketing') || normalized.includes('ads')) {
     return SHOWCASE_ITEMS.filter((d) => ['dutiheritage', 'cuberro', 'fashion4rock', 'tourtravel'].includes(d.id));
   }
-  if (normalized.includes('funnel') || normalized.includes('automation')) {
-    return SHOWCASE_ITEMS.filter((d) => ['neoxagency', 'leadfind', 'leadgenius', 'realestate'].includes(d.id));
+  if (normalized.includes('funnel') || normalized.includes('automation') || normalized.includes('crm') || normalized.includes('web app') || normalized.includes('system design')) {
+    return SHOWCASE_ITEMS.filter((d) => ['leadgenius', 'leadfind', 'neoxagency', 'realestate'].includes(d.id));
   }
   return SHOWCASE_ITEMS.filter((d) => ['skchevron', 'realestate', 'school', 'tourtravel', 'mall'].includes(d.id));
 }

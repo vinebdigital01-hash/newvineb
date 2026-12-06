@@ -199,6 +199,12 @@ export function getServiceSlug(input: string): string {
   if (clean.includes('performance') || clean.includes('ads') || clean.includes('meta') || clean.includes('google ads')) {
     return 'performance-marketing';
   }
+  if (clean.includes('crm')) {
+    return 'crm-development';
+  }
+  if (clean.includes('web app') || clean.includes('system design') || clean.includes('portal') || clean.includes('mvp')) {
+    return 'custom-web-apps';
+  }
   if (clean.includes('funnel') || clean.includes('automation')) {
     return 'sales-funnels';
   }
@@ -214,7 +220,7 @@ export const PUBLIC_FAQS = [
   {
     question: 'What are your pricing packages and billing terms?',
     answer:
-      'Starter Website Development projects start from ₹14,999 (one-time), Shopify & E-Commerce storefronts from ₹24,999, SEO / Google Business Profile retainers from ₹9,999/month, and Performance Marketing management from ₹12,000/month. Custom enterprise scopes are quoted clearly in INR with formal digital invoices before work begins.',
+      'Starter Website Development projects start from ₹14,999 (one-time), Shopify & E-Commerce storefronts from ₹24,999, Custom CRM Development from ₹25,000, Custom Web Apps & System Design from ₹45,000, SEO / Google Business Profile retainers from ₹9,999/month, and Performance Marketing management from ₹12,000/month. Custom enterprise scopes are quoted clearly in INR with formal digital invoices before work begins.',
   },
   {
     question: 'Do we keep ownership of our domain, website code, and ad accounts?',
