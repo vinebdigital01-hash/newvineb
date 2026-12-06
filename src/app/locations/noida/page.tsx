@@ -1,7 +1,18 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { ArrowRight, Calculator, CheckCircle2, MapPin, MessageCircle } from 'lucide-react';
+import {
+  ArrowRight,
+  ArrowUpRight,
+  Calculator,
+  CheckCircle2,
+  Clock,
+  MapPin,
+  MessageCircle,
+  Monitor,
+  ShieldCheck,
+} from 'lucide-react';
 import { generateSEO } from '@/lib/seo';
+import { SHOWCASE_ITEMS } from '@/lib/demos';
 import { SITE_CONFIG, getWhatsAppUrl } from '@/lib/site-config';
 import { BreadcrumbStructuredData, FAQStructuredData } from '@/components/StructuredData';
 
@@ -34,6 +45,11 @@ const NOIDA_FAQS = [
       'Yes. We capture leads from website forms, Meta lead ads, Google Ads, and portals into one pipeline, assign them by project or team, trigger instant WhatsApp alerts, and track source-wise booking ROI.',
   },
   {
+    question: 'What decides whether a Noida project costs ₹15,000 or ₹1,50,000+?',
+    answer:
+      'Budget depends on four concrete factors: number of custom workflows or user roles, third-party integrations (WhatsApp API, payment gateways, accounting, or ERP sync), data migration from Excel or legacy tools, and custom UI/portal requirements.',
+  },
+  {
     question: 'Do I own the source code, database, and domain?',
     answer:
       'Yes, 100%. All domains, cloud hosting, databases, source code, and ad accounts are set up in your company name from day one.',
@@ -63,7 +79,42 @@ const NOIDA_HUBS = [
   },
 ] as const;
 
+const NOIDA_PROCESS = [
+  {
+    step: '01',
+    title: 'Discovery & Scope Lock',
+    timeline: 'Day 1 to 2',
+    detail:
+      'We map where your leads come from, what breaks in Excel or your current site, and share a written INR scope and milestone plan.',
+  },
+  {
+    step: '02',
+    title: 'System Design & Prototype',
+    timeline: 'Week 1',
+    detail:
+      'Database schema, role permissions, page wireframes, and interactive demo alignment so you approve the flow before full build.',
+  },
+  {
+    step: '03',
+    title: 'Build, Integrations & Speed QA',
+    timeline: 'Weeks 2 to 3',
+    detail:
+      'Next.js frontend, WhatsApp API / form alerts, payment or CRM integrations, mobile Core Web Vitals optimization, and schema markup.',
+  },
+  {
+    step: '04',
+    title: 'Handover & 100% Ownership',
+    timeline: 'Launch Week',
+    detail:
+      'Domain, hosting, source repository, database backups, and credentials document delivered in your name with team walkthrough.',
+  },
+] as const;
+
+const NOIDA_DEMO_IDS = ['leadgenius', 'realestate', 'neoxagency', 'school', 'ethnicstore', 'leadfind'];
+
 export default function NoidaLocationPage() {
+  const noidaDemos = SHOWCASE_ITEMS.filter((item) => NOIDA_DEMO_IDS.includes(item.id));
+
   const localSchema = {
     '@context': 'https://schema.org',
     '@type': 'ProfessionalService',
@@ -152,7 +203,7 @@ export default function NoidaLocationPage() {
           <span className="text-[#38BDF8]">Noida</span>
         </nav>
 
-        <header className="max-w-4xl space-y-6 mb-14">
+        <header className="max-w-4xl space-y-6 mb-16">
           <div className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-[0.18em] text-[#38BDF8]">
             <MapPin className="w-3.5 h-3.5" /> Serving Noida Sector 62, 63, 18 &amp; Expressway (HQ: Ghaziabad)
           </div>
@@ -191,6 +242,136 @@ export default function NoidaLocationPage() {
           </div>
         </header>
 
+        {/* Pricing & Scope Table */}
+        <section className="mb-16">
+          <h2 className="text-2xl sm:text-3xl font-bold tracking-tight mb-6">
+            Transparent INR Pricing for Noida Teams
+          </h2>
+          <div className="rounded-2xl border border-white/12 overflow-x-auto bg-[#0B0E14]">
+            <table className="w-full text-left text-sm">
+              <thead className="bg-white/[0.04] font-mono text-xs uppercase text-white/70">
+                <tr>
+                  <th className="py-3.5 px-5">Service</th>
+                  <th className="py-3.5 px-5">Starting Price</th>
+                  <th className="py-3.5 px-5">Timeline</th>
+                  <th className="py-3.5 px-5">Best For</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-white/10 text-white/80">
+                <tr>
+                  <td className="py-4 px-5 font-semibold text-white">
+                    <Link href="/start/crm-development" className="hover:text-[#38BDF8] underline underline-offset-4">
+                      Custom CRM Development
+                    </Link>
+                  </td>
+                  <td className="py-4 px-5 font-mono text-[#38BDF8]">₹25,000</td>
+                  <td className="py-4 px-5">2 to 4 Weeks</td>
+                  <td className="py-4 px-5">Sales teams leaving Excel, WhatsApp alerts &amp; source-wise ROI</td>
+                </tr>
+                <tr>
+                  <td className="py-4 px-5 font-semibold text-white">
+                    <Link href="/start/custom-web-apps" className="hover:text-[#38BDF8] underline underline-offset-4">
+                      Custom Web Apps &amp; System Design
+                    </Link>
+                  </td>
+                  <td className="py-4 px-5 font-mono text-[#38BDF8]">₹45,000+</td>
+                  <td className="py-4 px-5">4 to 8 Weeks</td>
+                  <td className="py-4 px-5">Client/dealer portals, approvals, billing &amp; inventory tools</td>
+                </tr>
+                <tr>
+                  <td className="py-4 px-5 font-semibold text-white">
+                    <Link href="/start/website-development" className="hover:text-[#38BDF8] underline underline-offset-4">
+                      Business Website Development
+                    </Link>
+                  </td>
+                  <td className="py-4 px-5 font-mono text-[#38BDF8]">₹14,999</td>
+                  <td className="py-4 px-5">7 to 14 Days</td>
+                  <td className="py-4 px-5">Fast Next.js corporate sites, clinics &amp; B2B catalogs</td>
+                </tr>
+                <tr>
+                  <td className="py-4 px-5 font-semibold text-white">
+                    <Link href="/start/shopify-ecommerce" className="hover:text-[#38BDF8] underline underline-offset-4">
+                      Shopify &amp; E-Commerce Stores
+                    </Link>
+                  </td>
+                  <td className="py-4 px-5 font-mono text-[#38BDF8]">₹24,999</td>
+                  <td className="py-4 px-5">2 to 4 Weeks</td>
+                  <td className="py-4 px-5">Indian D2C brands with UPI, COD verification &amp; shipping</td>
+                </tr>
+                <tr>
+                  <td className="py-4 px-5 font-semibold text-white">
+                    <Link href="/start/seo" className="hover:text-[#38BDF8] underline underline-offset-4">
+                      SEO &amp; GEO Insights Retainer
+                    </Link>
+                  </td>
+                  <td className="py-4 px-5 font-mono text-[#38BDF8]">₹9,999 / month</td>
+                  <td className="py-4 px-5">Monthly</td>
+                  <td className="py-4 px-5">Monthly Search Console &amp; GBP insights report with analysis</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p className="text-xs text-white/55 mt-3">
+            Final quote depends on integrations, user roles, and custom workflows. You get a written scope before kickoff.
+          </p>
+        </section>
+
+        {/* Interactive Demos Grid */}
+        <section className="mb-16">
+          <div className="flex flex-wrap items-end justify-between gap-4 mb-6">
+            <div>
+              <p className="font-mono text-xs uppercase tracking-[0.18em] text-[#38BDF8] mb-2">
+                Interactive Showcase
+              </p>
+              <h2 className="text-2xl sm:text-3xl font-bold tracking-tight">
+                Live Demos &amp; Reference Architectures
+              </h2>
+            </div>
+            <Link
+              href="/projects"
+              className="text-sm font-medium text-[#38BDF8] hover:underline inline-flex items-center gap-1"
+            >
+              View All 12 Projects <ArrowUpRight className="w-4 h-4" />
+            </Link>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {noidaDemos.map((demo) => (
+              <div
+                key={demo.id}
+                className="rounded-2xl bg-[#0B0E14] border border-white/10 p-6 flex flex-col justify-between space-y-5 hover:border-[#38BDF8]/40 transition-colors"
+              >
+                <div className="space-y-3">
+                  <div className="flex items-center justify-between gap-2 text-xs font-mono text-[#38BDF8]">
+                    <span className="inline-flex items-center gap-1.5">
+                      <Monitor className="w-3.5 h-3.5" /> {demo.categoryLabel}
+                    </span>
+                    <span className="text-white/60">{demo.startingPriceInr}</span>
+                  </div>
+                  <h3 className="text-xl font-semibold text-white">{demo.name}</h3>
+                  <p className="text-xs font-mono text-white/50">{demo.industry}</p>
+                  <p className="text-sm text-white/70 leading-relaxed">{demo.summary}</p>
+                </div>
+
+                <div className="flex items-center justify-between gap-3 pt-4 border-t border-white/10 text-xs font-medium">
+                  <Link
+                    href={`/projects/${demo.id}`}
+                    className="text-white hover:text-[#38BDF8] inline-flex items-center gap-1 transition-colors"
+                  >
+                    Inspect Live Demo <ArrowUpRight className="w-3.5 h-3.5" />
+                  </Link>
+                  <Link
+                    href={`/start/demo/${demo.id}`}
+                    className="text-[#38BDF8] hover:underline"
+                  >
+                    Build Similar
+                  </Link>
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+
         {/* Noida Corridors */}
         <section className="mb-16">
           <h2 className="text-2xl sm:text-3xl font-bold tracking-tight mb-3">
@@ -217,31 +398,36 @@ export default function NoidaLocationPage() {
           </div>
         </section>
 
-        {/* Interactive Demo Inspiration */}
-        <section className="mb-16 rounded-2xl bg-[#0B0E14] border border-white/12 p-6 sm:p-8 space-y-4">
-          <h2 className="text-2xl font-bold tracking-tight">
-            Inspect Live Interactive Demos Before You Hire
+        {/* 4-Step Delivery Process */}
+        <section className="mb-16">
+          <h2 className="text-2xl sm:text-3xl font-bold tracking-tight mb-6">
+            How Delivery Works (With 100% Ownership)
           </h2>
-          <p className="text-sm sm:text-base text-white/70 max-w-3xl">
-            Preview working Desktop and Mobile builds on our showcase before requesting a quote,
-            including{' '}
-            <Link href="/projects/realestate" className="text-[#38BDF8] hover:underline">
-              Real Estate
-            </Link>
-            ,{' '}
-            <Link href="/projects/leadgenius" className="text-[#38BDF8] hover:underline">
-              LeadGenius Funnel
-            </Link>
-            ,{' '}
-            <Link href="/projects/school" className="text-[#38BDF8] hover:underline">
-              Education
-            </Link>
-            , and{' '}
-            <Link href="/projects/ethnicstore" className="text-[#38BDF8] hover:underline">
-              D2C Storefront
-            </Link>
-            .
-          </p>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            {NOIDA_PROCESS.map((item) => (
+              <div
+                key={item.step}
+                className="rounded-2xl bg-[#0B0E14] border border-white/10 p-5 space-y-2.5"
+              >
+                <div className="flex items-center justify-between text-xs font-mono">
+                  <span className="text-[#38BDF8]">STEP {item.step}</span>
+                  <span className="text-white/50 inline-flex items-center gap-1">
+                    <Clock className="w-3 h-3" /> {item.timeline}
+                  </span>
+                </div>
+                <h3 className="text-base font-semibold text-white">{item.title}</h3>
+                <p className="text-xs sm:text-sm text-white/70 leading-relaxed">{item.detail}</p>
+              </div>
+            ))}
+          </div>
+          <div className="mt-6 rounded-2xl bg-[#0B0E14] border border-emerald-500/25 p-5 flex flex-wrap items-center gap-3 text-sm text-white/80">
+            <ShieldCheck className="w-5 h-5 text-emerald-400 shrink-0" />
+            <span>
+              <strong>Zero Vendor Lock-In:</strong> Domains, cloud hosting, source code, database
+              backups, and Meta WhatsApp Business API credentials stay in your company name from day
+              one.
+            </span>
+          </div>
         </section>
 
         {/* FAQs */}
