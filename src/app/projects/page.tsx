@@ -6,9 +6,9 @@ import { generateSEO } from '@/lib/seo';
 import { SITE_CONFIG } from '@/lib/site-config';
 
 export const metadata: Metadata = generateSEO({
-  title: 'Live Client Work & Interactive Website Demos',
+  title: 'Live Websites, CRM & Shopify Demos (Test Online)',
   description:
-    'Test live websites and interactive industry demos built by Vine B Digital—covering E-Commerce (Cuberro, Duti Heritage, Vastra Studio), B2B Exports (SK Chevron), Real Estate, Schools, Travel & Lead Funnels.',
+    'Preview 12 interactive Desktop & Mobile demos built by Vine B Digital, covering Real Estate, Schools, Lead Funnels, B2B Portals, and Shopify D2C Stores.',
   path: '/projects',
 });
 

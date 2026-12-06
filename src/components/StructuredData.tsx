@@ -36,6 +36,8 @@ export function AgencyStructuredData() {
         },
         knowsAbout: [
           'Website Development',
+          'Custom CRM Development',
+          'Custom Web Apps & System Design',
           'Shopify & E-Commerce Development',
           'Search Engine Optimization (SEO)',
           'Google Business Profile Local SEO',
@@ -258,6 +260,16 @@ export function ShowcaseItemStructuredData({
         publisher: { '@id': providerId },
         about: item.recommendedService,
         keywords: item.highlights.join(', '),
+        offers: {
+          '@type': 'Offer',
+          priceCurrency: 'INR',
+          priceSpecification: {
+            '@type': 'PriceSpecification',
+            priceCurrency: 'INR',
+            minPrice: Number.parseInt(item.startingPriceInr.replace(/[^0-9]/g, ''), 10) || 14999,
+          },
+          url: `${SITE_CONFIG.domain}/start/demo/${item.id}`,
+        },
       },
       {
         '@type': 'BreadcrumbList',

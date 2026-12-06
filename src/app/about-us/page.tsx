@@ -7,9 +7,9 @@ import { generateSEO } from '@/lib/seo';
 import { BreadcrumbStructuredData } from '@/components/StructuredData';
 
 export const metadata: Metadata = generateSEO({
-  title: 'About Vine B Digital | Agency Story, Studio Pods & Ownership',
+  title: 'About Vine B Digital | Ghaziabad Web & CRM Studio',
   description:
-    'Meet Neeraj Kumar and the senior engineering & growth team at Vine B Digital (UDYAM-UP-29-0208780), based in Ghaziabad serving Delhi NCR & global brands with 100% client asset ownership.',
+    'Meet Neeraj Kumar and the engineering team at Vine B Digital (UDYAM-UP-29-0208780) in Ghaziabad. Custom websites, CRM systems & 100% client asset ownership across Delhi NCR.',
   path: '/about-us',
 });
 

@@ -9,9 +9,9 @@ import { SITE_CONFIG } from '@/lib/site-config';
 import { PUBLIC_SERVICES } from '@/lib/agency-knowledge';
 
 export const metadata: Metadata = generateSEO({
-  title: 'Start Your Project — Guided Scope & INR Funnel',
+  title: 'Start Website, CRM or SEO Project (INR Pricing)',
   description:
-    'Pick your website, Shopify e-commerce, SEO, Google Business Profile, or ad growth package, choose a live demo style, and receive an itemized INR proposal.',
+    'Pick your Custom CRM (from ₹25,000), Web App (from ₹45,000+), Website, Shopify store, or SEO package, preview a live demo, and get a written INR scope.',
   path: '/start',
 });
 

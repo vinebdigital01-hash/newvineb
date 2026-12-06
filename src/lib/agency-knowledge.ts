@@ -215,7 +215,7 @@ export const PUBLIC_FAQS = [
   {
     question: 'What core services does Vine B Digital provide?',
     answer:
-      'We specialize in Custom Website Development, Shopify & E-Commerce Storefronts, Search Engine Optimization (SEO), Google Business Profile (GMB / Local Maps), Performance Marketing (Google & Meta Ads), Amazon & Flipkart Seller Management, and Sales Funnels & Lead Automation.',
+      'We specialize in Custom Website Development, Custom CRM Development, Custom Web Apps & System Design, Shopify & E-Commerce Storefronts, Search Engine Optimization (SEO), Google Business Profile (GMB / Local Maps), Performance Marketing (Google & Meta Ads), Amazon & Flipkart Seller Management, and Sales Funnels & Lead Automation.',
   },
   {
     question: 'What are your pricing packages and billing terms?',
@@ -279,9 +279,12 @@ export function buildLlmsIndexMarkdown(): string {
 - [RSS Insights Feed (feed.xml)](${base}/feed.xml): Syndicated XML feed of latest playbooks and guides.
 
 ## Core Agency Pages & Transparent Pricing
-- [Home & Capabilities Overview](${base}/): Overview of ${SITE_CONFIG.brandName}, website development, SEO, e-commerce, ads, NCR coverage, and 45-minute strategy call booking.
-- [Services & INR Pricing Packages](${base}/our-services): Transparent INR catalog—Website Development (from ₹14,999), E-Commerce & Shopify (from ₹24,999), SEO & GMB Retainers (from ₹9,999/mo), Performance Ads Management (from ₹12,000/mo), Marketplace Growth, and Sales Funnels.
+- [Home & Capabilities Overview](${base}/): Overview of ${SITE_CONFIG.brandName}, website development, custom CRM, system design, SEO, e-commerce, ads, NCR coverage, and 45-minute strategy call booking.
+- [Services & INR Pricing Packages](${base}/our-services): Transparent INR catalog: Custom CRM Development (from ₹25,000), Custom Web Apps & System Design (from ₹45,000+), Website Development (from ₹14,999), E-Commerce & Shopify (from ₹24,999), SEO & GMB Retainers (from ₹9,999/mo), Performance Ads Management (from ₹12,000/mo), Marketplace Growth, and Sales Funnels.
 - [Selected Work & Live Interactive Demos](${base}/projects): Interactive Desktop/Mobile live preview stage featuring 12 verified clients & demos.
+- [Ghaziabad Agency Hub](${base}/locations/ghaziabad): Patel Nagar HQ page covering Indirapuram, Vaishali, Vasundhara, Raj Nagar Extension, Kaushambi, and Sahibabad.
+- [Noida Agency Hub](${base}/locations/noida): Sector 62, Sector 63, Sector 18, and Noida Expressway web systems, CRM, and e-commerce builds.
+- [CRM, Website & Shopify COD ROI Calculator](${base}/tools/roi-calculator): Interactive payback and lead-leakage estimator (estimates only).
 - [Start Your Project Guided Funnel](${base}/start): 3-step guided project estimator & onboarding funnel without popups.
 - [Book a 45-Min Strategy Call](${base}/contact-us/call): Dedicated scheduling route for direct discovery & architecture calls.
 - [About ${SITE_CONFIG.brandName}](${base}/about-us): Agency background, based in Ghaziabad (${SITE_CONFIG.udyamNumber}), founder Neeraj Kumar, and client ownership standards.

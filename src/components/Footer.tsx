@@ -501,11 +501,15 @@ export default function Footer() {
                       <ul className="main-navigation flex flex-col gap-[4px] sm:gap-[8px]">
                         {[
                           ["Services & Pricing (INR)", "/our-services"],
+                          ["Custom CRM (₹25,000+)", "/start/crm-development"],
+                          ["Web Apps & System Design", "/start/custom-web-apps"],
                           ["Website Development", "/start/website-development"],
+                          ["Shopify & E-Commerce", "/start/shopify-ecommerce"],
+                          ["Sales Funnels & Automation", "/start/sales-funnels"],
                           ["SEO & GEO Retainers", "/start/seo"],
                           ["Google Business Profile", "/start/google-business-profile"],
-                          ["Shopify & E-Commerce", "/start/shopify-ecommerce"],
                           ["Meta & Google Ads", "/start/performance-marketing"],
+                          ["ROI Calculator Tool", "/tools/roi-calculator"],
                         ].map(([label, href]) => (
                           <li key={href} className="nav-item">
                             <Link
