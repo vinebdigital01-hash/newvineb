@@ -45,7 +45,7 @@ export default function ContactDirectColumn() {
             {SITE_CONFIG.email}
           </a>
           <p className="text-xs text-white/45 mt-1">
-            Direct studio desk: {SITE_CONFIG.backupEmail}
+            Direct agency desk: {SITE_CONFIG.backupEmail}
           </p>
         </div>
 

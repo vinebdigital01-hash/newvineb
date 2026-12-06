@@ -758,7 +758,7 @@ export const BLOG_POSTS: BlogPostEntry[] = [
         heading: "3. Shopify Store Banwane ka Asli Kharch (4 Cost Layers)",
         body: "India me Shopify chalane ke 4 alag-alag kharch hote hain: agency setup fee, Shopify INR plan, paid apps, aur per-sale transaction deduction.",
         paragraphs: [
-          "1. Setup Cost: Vine B Digital par D2C Shopify store setup ₹24,999 se shuru hota hai; boutique NCR agencies me custom sections, migration aur multi-app integrations ke saath range ₹35,000–₹1,50,000 tak jaati hai.",
+          "1. Setup Cost: Vine B Digital par D2C Shopify store setup ₹24,999 se shuru hota hai; established NCR agencies me custom sections, migration aur multi-app integrations ke saath range ₹35,000–₹1,50,000 tak jaati hai.",
           "2. Paid Apps & Theme: Reviews, WhatsApp COD confirmation, subscriptions, upsell aur Shiprocket/Delhivery jaisi courier apps ka monthly cost store ke hisaab se badhta hai—quote me pehle poochhein kaunsi app free hai aur kaunsi paid.",
         ],
         table: {
@@ -837,7 +837,7 @@ export const BLOG_POSTS: BlogPostEntry[] = [
       {
         question: "Shopify store banwane ka kharch kitna hai?",
         answer:
-          "Vine B Digital par D2C Shopify store setup ₹24,999 se shuru hota hai, aur boutique NCR agencies me custom theme sections, courier/ERP integrations ke saath market range ₹35,000–₹1,50,000 tak jaati hai. Shopify plan aur paid apps alag rehte hain.",
+          "Vine B Digital par D2C Shopify store setup ₹24,999 se shuru hota hai, aur established NCR agencies me custom theme sections, courier/ERP integrations ke saath market range ₹35,000–₹1,50,000 tak jaati hai. Shopify plan aur paid apps alag rehte hain.",
       },
       {
         question: "India me Shopify ka monthly plan kitne ka hai?",

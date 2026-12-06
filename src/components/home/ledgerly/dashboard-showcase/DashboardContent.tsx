@@ -286,7 +286,7 @@ function TeamContent({ onAction }: { onAction: (source: string) => void }) {
           <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-slate-900">Team</h1>
           <p className="text-xs sm:text-sm text-slate-500 mt-1">{team.length} members · {team.filter(t => t.status === "Online").length} online</p>
         </div>
-        <button type="button" onClick={() => onAction('dashboard_book_team_call')} className="px-3.5 py-2 bg-gradient-to-r from-[#2563EB] to-[#0891B2] text-white text-xs sm:text-sm font-medium rounded-lg hover:brightness-110 transition-all whitespace-nowrap cursor-pointer">Schedule Call with Pod</button>
+        <button type="button" onClick={() => onAction('dashboard_book_team_call')} className="px-3.5 py-2 bg-gradient-to-r from-[#2563EB] to-[#0891B2] text-white text-xs sm:text-sm font-medium rounded-lg hover:brightness-110 transition-all whitespace-nowrap cursor-pointer">Schedule Strategy Call</button>
       </div>
       <div className="grid grid-cols-1 md:grid-cols-2 gap-3 sm:gap-4">
         {team.map((t, i) => (

@@ -7,32 +7,32 @@ import { generateSEO } from '@/lib/seo';
 import { BreadcrumbStructuredData } from '@/components/StructuredData';
 
 export const metadata: Metadata = generateSEO({
-  title: 'About Vine B Digital | Ghaziabad Web & CRM Studio',
+  title: 'About Vine B Digital | Full-Service Digital Agency',
   description:
     'Meet Neeraj Kumar and the engineering team at Vine B Digital (UDYAM-UP-29-0208780) in Ghaziabad. Custom websites, CRM systems & 100% client asset ownership across Delhi NCR.',
   path: '/about-us',
 });
 
-const STUDIO_PODS = [
+const AGENCY_DIVISIONS = [
   {
     code: '01',
-    role: 'Founder & Growth Strategist',
+    role: 'Founder & Managing Strategist',
     name: 'Neeraj Kumar',
-    focus: 'Conversion Strategy, Paid Acquisition & Local NCR Market Positioning',
+    focus: 'Conversion Architecture, Paid Acquisition Strategy & Multi-Market Scaling',
     Icon: Compass,
   },
   {
     code: '02',
-    role: 'Website & Storefront Pod',
-    name: 'Web & E-Commerce Team',
-    focus: 'High-speed business websites, Shopify online stores, landing pages & CRM integrations',
+    role: 'Engineering & E-Commerce Division',
+    name: 'Web, CRM & Storefront Engineering',
+    focus: 'Custom Next.js systems, full-stack business websites, Shopify stores & CRM pipelines',
     Icon: Code2,
   },
   {
     code: '03',
-    role: 'SEO, Maps & Ads Pod',
-    name: 'Search & Acquisition Team',
-    focus: 'Google Business Profile Local 3-Pack, SEO rankings, Meta & Google Ads scale',
+    role: 'Search, Local & Performance Division',
+    name: 'SEO, Google Maps & Paid Media',
+    focus: 'Organic search authority, Google Business Profile Local 3-Pack, Meta & Google Ads scale',
     Icon: Target,
   },
 ];
@@ -87,7 +87,7 @@ export default function About() {
             <div className="relative lg:col-span-7 aspect-[16/10] lg:aspect-auto lg:h-[460px] overflow-hidden">
               <Image
                 src="/images/image-2747.webp"
-                alt="Vine B Digital Engineering & Strategy Studio"
+                alt="Vine B Digital Full-Service Engineering & Growth Agency"
                 fill
                 sizes="(max-width: 1024px) 100vw, 58vw"
                 className="object-cover"
@@ -102,7 +102,7 @@ export default function About() {
                 Built to bridge the gap between design craft and measurable revenue.
               </h2>
               <p className="text-sm sm:text-base text-white/65 leading-relaxed">
-                Most businesses are forced to juggle one freelancer for web development, another for SEO, and a disconnected agency for ads. We replace that fragmentation with one integrated senior strike team.
+                Businesses should not have to coordinate separate vendors for web engineering, CRM systems, SEO, and paid media. Vine B Digital operates as one unified, full-service digital agency delivering design, software, and acquisition together.
               </p>
               <div className="pt-2 space-y-2 text-xs text-white/65 border-t border-white/10">
                 <div className="flex items-start gap-2.5 pt-2">
@@ -151,39 +151,39 @@ export default function About() {
           </div>
         </div>
 
-        {/* Leadership & Core Pods */}
+        {/* Leadership & Core Divisions */}
         <div className="border-t border-white/12 pt-16 sm:pt-24">
           <div className="max-w-2xl mb-12">
             <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#22D3EE] mb-2">
-              Team Structure
+              Agency Divisions
             </p>
             <h2 className="text-3xl sm:text-5xl font-bold tracking-tight mb-4">
-              Senior leads, zero handoff bloat.
+              Dedicated specialist divisions under one roof.
             </h2>
             <p className="text-white/65 text-base sm:text-lg">
-              You collaborate directly with the strategists, engineers, and performance specialists shipping your work.
+              Every project is backed by dedicated engineering, acquisition, and strategy specialists aligned on measurable revenue.
             </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-16">
-            {STUDIO_PODS.map((pod) => (
+            {AGENCY_DIVISIONS.map((division) => (
               <div
-                key={pod.code}
+                key={division.code}
                 className="rounded-2xl bg-[#0D111C] border border-white/10 hover:border-[#22D3EE]/40 transition-colors p-7 sm:p-8 flex flex-col justify-between"
               >
                 <div>
                   <div className="flex items-center justify-between mb-6">
                     <div className="w-11 h-11 rounded-xl bg-gradient-to-br from-[#2563EB]/25 to-[#06B6D4]/20 border border-[#22D3EE]/30 flex items-center justify-center text-[#22D3EE]">
-                      <pod.Icon className="w-5 h-5" />
+                      <division.Icon className="w-5 h-5" />
                     </div>
-                    <span className="font-mono text-xs text-white/40">{pod.code}</span>
+                    <span className="font-mono text-xs text-white/40">{division.code}</span>
                   </div>
                   <p className="font-mono text-[11px] uppercase tracking-wider text-[#22D3EE] mb-1.5">
-                    {pod.role}
+                    {division.role}
                   </p>
-                  <h3 className="text-2xl font-bold text-white mb-3">{pod.name}</h3>
-                  <p className="text-sm text-white/65 leading-relaxed">{pod.focus}</p>
-                  {pod.code === '01' && (
+                  <h3 className="text-2xl font-bold text-white mb-3">{division.name}</h3>
+                  <p className="text-sm text-white/65 leading-relaxed">{division.focus}</p>
+                  {division.code === '01' && (
                     <div className="mt-4 pt-3 border-t border-white/10 space-y-1 text-xs text-white/60">
                       <p>
                         <strong className="text-white/85">Email:</strong>{' '}
