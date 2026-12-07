@@ -8,17 +8,17 @@ import { useGSAP } from "@gsap/react";
 import { MaskedAvatars } from "@/components/ui/MaskedAvatars";
 
 const HERO_IMAGES = [
-  { src: "/images/hero/hero-10.webp", alt: "Custom business website showcase" },
-  { src: "/images/hero/hero-5.webp", alt: "Mobile-first conversion website design" },
-  { src: "/images/hero/hero-11.webp", alt: "Lead generation web experience" },
-  { src: "/images/hero/hero-1.webp", alt: "Customer onboarding funnel flow" },
-  { src: "/images/hero/hero-2.webp", alt: "Analytics & lead tracking portal" },
-  { src: "/images/hero/brand-identity-hero.webp", alt: "Brand identity and packaging system" },
-  { src: "/images/hero/hero-4.webp", alt: "Digital marketing performance dashboard" },
-  { src: "/images/hero/hero-6.webp", alt: "Responsive corporate website development" },
-  { src: "/images/hero/hero-8.webp", alt: "E-commerce checkout optimization" },
-  { src: "/images/hero/hero-9.webp", alt: "Customer retention & SEO growth showcase" },
-  { src: "/images/hero/hero-7.webp", alt: "Vine B Digital web development portfolio" },
+  { src: "/images/hero/hero-10.webp", alt: "Custom Next.js web engineering and mobile speed UI" },
+  { src: "/images/hero/hero-5.webp", alt: "Full-stack system architecture and portal workflow" },
+  { src: "/images/hero/hero-11.webp", alt: "Custom CRM software and automated lead pipeline" },
+  { src: "/images/hero/hero-1.webp", alt: "WhatsApp COD order confirmation and auto-cancel workflow" },
+  { src: "/images/hero/hero-2.webp", alt: "Revenue attribution and GA4 CAPI analytics portal" },
+  { src: "/images/hero/brand-identity-hero.webp", alt: "Shopify D2C storefront UX and slide-out cart system" },
+  { src: "/images/hero/hero-4.webp", alt: "Prepaid UPI checkout optimization and RTO protection" },
+  { src: "/images/hero/hero-6.webp", alt: "Core Web Vitals 4G mobile speed optimization" },
+  { src: "/images/hero/hero-8.webp", alt: "Google Search and Meta Reels paid acquisition funnel" },
+  { src: "/images/hero/hero-9.webp", alt: "Technical SEO, Google Maps Local 3-Pack, and AI search schema" },
+  { src: "/images/hero/hero-7.webp", alt: "Amazon, Flipkart, and multi-industry growth automation" },
 ];
 
 export default function HeroSection() {
@@ -55,8 +55,8 @@ export default function HeroSection() {
   useEffect(() => {
     const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (prefersReduced) {
-      setDeckPhase("inited");
-      return;
+      const reducedTimer = setTimeout(() => setDeckPhase("inited"), 0);
+      return () => clearTimeout(reducedTimer);
     }
 
     // Step 1: Trigger the "in" state quickly so cards land in sync with the split gap (~2.3s)
