@@ -539,7 +539,11 @@ export default function Footer() {
                                   ? "/locations/ghaziabad"
                                   : city === "Noida"
                                   ? "/locations/noida"
-                                  : "/contact-us"
+                                  : city === "Gurugram"
+                                  ? "/locations/gurugram"
+                                  : city === "New Delhi"
+                                  ? "/locations/delhi"
+                                  : "/locations/faridabad"
                               }
                             >
                               {city}

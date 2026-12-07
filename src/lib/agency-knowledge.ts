@@ -284,6 +284,9 @@ export function buildLlmsIndexMarkdown(): string {
 - [Selected Work & Live Interactive Demos](${base}/projects): Interactive Desktop/Mobile live preview stage featuring 12 verified clients & demos.
 - [Ghaziabad Agency Hub](${base}/locations/ghaziabad): Patel Nagar HQ page covering Indirapuram, Vaishali, Vasundhara, Raj Nagar Extension, Kaushambi, and Sahibabad.
 - [Noida Agency Hub](${base}/locations/noida): Sector 62, Sector 63, Sector 18, and Noida Expressway web systems, CRM, and e-commerce builds.
+- [Gurugram Agency Hub](${base}/locations/gurugram): DLF Cyber City, Golf Course Road, Udyog Vihar, and Sohna Road custom web apps, CRMs, and D2C builds.
+- [New Delhi Agency Hub](${base}/locations/delhi): South Delhi, Connaught Place, Okhla, and East Delhi websites, Shopify stores, and SEO retainers.
+- [Faridabad Agency Hub](${base}/locations/faridabad): Mathura Road, NIT Faridabad, Sector 15, and Neharpar B2B websites, CRMs, and marketplace growth.
 - [CRM, Website & Shopify COD ROI Calculator](${base}/tools/roi-calculator): Interactive payback and lead-leakage estimator (estimates only).
 - [Start Your Project Guided Funnel](${base}/start): 3-step guided project estimator & onboarding funnel without popups.
 - [Book a 45-Min Strategy Call](${base}/contact-us/call): Dedicated scheduling route for direct discovery & architecture calls.
