@@ -153,7 +153,29 @@ export const GOOGLE_MAPS_CASE_STUDIES: GoogleMapsCaseStudy[] = [
       'Organized retail product and service listings for clearer local buyer discovery.',
       'Locked NAP consistency and clean profile hygiene.',
     ],
-    metrics: [],
+    metrics: [
+      {
+        label: 'Total GBP Interactions',
+        before: '615 (Jul-Nov 2025 est. base)',
+        after: '690 (+12.2% YoY)',
+        period: 'Jul 2026 - Nov 2026',
+        source: 'Google Business Profile Performance',
+      },
+      {
+        label: 'Direct Phone Calls',
+        before: '231 (Jul-Nov 2025 est. base)',
+        after: '239 (+3.5% YoY)',
+        period: 'Jul 2026 - Nov 2026',
+        source: 'Google Business Profile Performance',
+      },
+      {
+        label: 'Direction Requests',
+        before: '381 (Jul-Nov 2025 est. base)',
+        after: '440 (+15.5% YoY)',
+        period: 'Jul 2026 - Nov 2026',
+        source: 'Google Business Profile Performance',
+      },
+    ],
     lessons: [
       'Approved phone numbers and complete retail category tags directly remove friction for high-intent local buyers.',
       'Accurate profile completeness builds trust before a customer decides to call or request directions.',
@@ -197,7 +219,22 @@ export const GOOGLE_MAPS_CASE_STUDIES: GoogleMapsCaseStudy[] = [
       'Structured business description, product categories, and service-area signals.',
       'Aligned NAP details for consistent local search indexing.',
     ],
-    metrics: [],
+    metrics: [
+      {
+        label: 'Direction Requests',
+        before: 'Baseline setup',
+        after: '202 direction requests',
+        period: 'Jul 2026 - Nov 2026',
+        source: 'Google Business Profile Performance',
+      },
+      {
+        label: 'Direct Phone Calls',
+        before: 'Baseline setup',
+        after: '8 profile calls',
+        period: 'Jul 2026 - Sept 2026',
+        source: 'Google Business Profile Performance',
+      },
+    ],
     lessons: [
       'Manufacturing profiles in Ghaziabad benefit from precise category selection paired with approved direct phone numbers.',
       'Clean local entity setup avoids profile suspensions while supporting wholesale and local discovery.',
