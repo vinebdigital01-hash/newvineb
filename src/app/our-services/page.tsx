@@ -128,6 +128,15 @@ export default function ServicesPage() {
                   </div>
 
                   <div className="flex flex-wrap lg:justify-end gap-2.5">
+                    {service.name.toLowerCase().includes('google business profile') && (
+                      <Link
+                        href="/case-studies/google-maps-optimization"
+                        className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-medium px-4 py-2.5 rounded-xl border border-[#38BDF8]/40 bg-[#38BDF8]/10 hover:bg-[#38BDF8]/20 text-[#38BDF8] transition-colors"
+                      >
+                        View GBP Case Studies
+                        <ArrowUpRight className="w-3.5 h-3.5" />
+                      </Link>
+                    )}
                     {matchingDemos[0] && (
                       <Link
                         href={`/projects/${matchingDemos[0].id}`}
