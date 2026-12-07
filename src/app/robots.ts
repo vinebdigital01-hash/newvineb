@@ -8,6 +8,8 @@ const PUBLIC_ALLOWED_PATHS = [
   '/our-services',
   '/projects',
   '/start',
+  '/locations/',
+  '/tools/',
   '/about-us',
   '/contact-us',
   '/blog',

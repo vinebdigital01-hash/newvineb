@@ -33,9 +33,11 @@ export default function ServicesPage() {
           <h1 className="text-4xl sm:text-6xl lg:text-[64px] font-bold tracking-tight leading-[1.05] mb-6">
             Clear INR pricing. Real demos to inspect first.
           </h1>
-          <p className="text-base sm:text-xl text-white/70 leading-relaxed max-w-2xl mb-8">
-            Preview matching live websites for any service below, then launch your guided project
-            brief with transparent INR scope, deliverables, and timelines.
+          <p className="text-base sm:text-xl text-white/70 leading-relaxed max-w-3xl mb-8">
+            Vine B Digital builds business websites from ₹14,999, Shopify stores from ₹24,999,
+            custom CRMs from ₹25,000, Next.js web apps from ₹45,000+, and SEO, Google Business
+            Profile, or ad retainers from ₹9,999/month. Preview live interactive demos first, then
+            start your guided brief with written deliverables, timelines, and 100% ownership.
           </p>
 
           {/* Top 3-Step Funnel Orientation */}

@@ -72,8 +72,9 @@ export default function GhaziabadLocationPage() {
   const localSchema = {
     '@context': 'https://schema.org',
     '@type': 'ProfessionalService',
-    '@id': `${SITE_CONFIG.domain}/#localbusiness`,
-    name: SITE_CONFIG.brandName,
+    '@id': `${SITE_CONFIG.domain}/locations/ghaziabad#localservice`,
+    parentOrganization: { '@id': `${SITE_CONFIG.domain}/#localbusiness` },
+    name: `${SITE_CONFIG.brandName} - Ghaziabad`,
     url: `${SITE_CONFIG.domain}/locations/ghaziabad`,
     telephone: SITE_CONFIG.phoneE164,
     email: SITE_CONFIG.email,

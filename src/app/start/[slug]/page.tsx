@@ -118,7 +118,9 @@ export default async function StartServicePage({
             Start your {service.name} roadmap.
           </h1>
           <p className="text-base sm:text-xl text-white/70 leading-relaxed max-w-3xl">
-            {service.summary}
+            {service.summary} Starting at {service.startingPriceInr} ({service.deliveryTimeline}),{' '}
+            {SITE_CONFIG.brandName} delivers structured milestones, written scope clarity, and
+            100% client ownership across Delhi NCR and pan-India.
           </p>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-2">

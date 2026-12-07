@@ -119,8 +119,9 @@ export default function NoidaLocationPage() {
   const localSchema = {
     '@context': 'https://schema.org',
     '@type': 'ProfessionalService',
-    '@id': `${SITE_CONFIG.domain}/#localbusiness`,
-    name: SITE_CONFIG.brandName,
+    '@id': `${SITE_CONFIG.domain}/locations/noida#localservice`,
+    parentOrganization: { '@id': `${SITE_CONFIG.domain}/#localbusiness` },
+    name: `${SITE_CONFIG.brandName} - Noida`,
     url: `${SITE_CONFIG.domain}/locations/noida`,
     telephone: SITE_CONFIG.phoneE164,
     email: SITE_CONFIG.email,
