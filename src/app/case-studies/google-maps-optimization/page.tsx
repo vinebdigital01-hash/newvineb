@@ -27,29 +27,34 @@ const GBP_CHECKLIST = [
 
 const HUB_FAQS = [
   {
-    question: 'What does Vine B Digital optimize on a Google Business Profile?',
+    question: 'What is Google Business Profile (Google My Business) optimization?',
     answer:
-      'Every GBP engagement covers primary and secondary categories, services and product catalogs, official phone number approval, NAP consistency, description hygiene, real owner photos, Q&A, weekly posts, service areas, and a compliant review process.',
+      'Google Business Profile optimization is the process of configuring your primary and secondary categories, services catalog, approved phone numbers, NAP consistency, photos, Q&A, and review workflows so your business ranks higher in Google Maps Local 3-Pack and AI search recommendations.',
   },
   {
-    question: 'How much does Google Maps optimization cost at Vine B Digital?',
+    question: 'How to optimize a Google Business Profile page for Local 3-Pack and AI Search?',
     answer:
-      'Google Business Profile (GMB) and Local 3-Pack management starts at ₹9,999/month, with initial setup completed in 7 days.',
+      'Set an exact primary category, populate every service and product tab, verify official phone numbers, match your Name, Address, and Phone (NAP) across your website and directories, upload real owner photos, post weekly updates, and collect non-gated WhatsApp reviews.',
+  },
+  {
+    question: 'What is the Google Business Profile optimization service price in India?',
+    answer:
+      'At Vine B Digital, Google Business Profile (GMB) and Local 3-Pack optimization starts at ₹9,999/month, with initial setup completed in 7 days.',
+  },
+  {
+    question: 'How do I choose a Google Business Profile optimization agency near me?',
+    answer:
+      'Choose an agency that keeps primary ownership in your Google account, avoids keyword-stuffed business names that risk suspension, tracks real calls and directions in GBP Performance, and aligns your Maps listing with structured website schema.',
   },
   {
     question: 'Why are some before/after metrics omitted on these case studies?',
     answer:
-      'Vine B Digital never invents numbers, rankings, or review counts. Metric blocks are displayed only when verifiable before/after GBP Performance data is available.',
+      'Vine B Digital never invents numbers, rankings, or review counts. Metric blocks are displayed only when verifiable before/after GBP Performance data is available, such as M/S Bhumika Kitchen Center (690 interactions, 239 calls, 440 directions) and Gauraa Creation (202 directions, 8 calls).',
   },
   {
     question: 'Can you help if our business phone number is not getting approved on Google Maps?',
     answer:
       'Yes. We regularly resolve pending or rejected phone number edits alongside full profile optimization, as completed for SK Chevron, M/S Bhumika Kitchen Center, and Gauraa Creation.',
-  },
-  {
-    question: 'Do we keep full ownership of our Google Business Profile?',
-    answer:
-      'Yes, 100%. Your listing remains under your primary Google account at all times.',
   },
 ] as const;
 
@@ -168,13 +173,21 @@ export default function GoogleMapsCaseStudiesHubPage() {
           <h2 className="text-2xl sm:text-3xl font-bold tracking-tight mb-6">
             What We Optimize on Every Google Business Profile
           </h2>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-8">
             {GBP_CHECKLIST.map((item) => (
               <div key={item} className="flex items-start gap-2.5 text-sm text-white/80">
                 <CheckCircle2 className="w-4 h-4 text-[#38BDF8] shrink-0 mt-0.5" />
                 <span>{item}</span>
               </div>
             ))}
+          </div>
+          <div className="pt-6 border-t border-white/10">
+            <h3 className="text-lg font-semibold text-white mb-2">
+              Why Google Maps Optimization Now Powers AI Search (GEO)
+            </h3>
+            <p className="text-sm text-white/70 leading-relaxed">
+              When buyers ask ChatGPT, Perplexity, Claude, or Google AI Mode for local agency or supplier recommendations, AI engines cross-check your verified Google Business Profile categories, phone number consistency, customer reviews, and structured website schema. Clean GBP + LocalBusiness JSON-LD gives both Google Maps and AI answers verifiable facts to cite.
+            </p>
           </div>
         </section>
 
