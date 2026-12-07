@@ -3,6 +3,7 @@ import { SITE_CONFIG } from '@/lib/site-config';
 import { BLOG_POSTS } from '@/lib/blog-posts';
 import { PUBLIC_SERVICES } from '@/lib/agency-knowledge';
 import { SHOWCASE_CATEGORIES, SHOWCASE_ITEMS } from '@/lib/demos';
+import { GOOGLE_MAPS_CASE_STUDIES } from '@/lib/case-studies';
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const base = SITE_CONFIG.domain;
@@ -45,6 +46,15 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.7,
   }));
 
+  const caseStudyEntries: MetadataRoute.Sitemap = GOOGLE_MAPS_CASE_STUDIES.filter(
+    (c) => c.clientConsent
+  ).map((c) => ({
+    url: `${base}/case-studies/google-maps-optimization/${c.slug}`,
+    lastModified: new Date(c.lastUpdated),
+    changeFrequency: 'monthly',
+    priority: 0.8,
+  }));
+
   return [
     { url: base, lastModified: now, changeFrequency: 'weekly', priority: 1.0 },
     { url: `${base}/our-services`, lastModified: now, changeFrequency: 'monthly', priority: 0.9 },
@@ -65,6 +75,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${base}/contact-us/call`, lastModified: now, changeFrequency: 'monthly', priority: 0.85 },
     { url: `${base}/blog`, lastModified: now, changeFrequency: 'weekly', priority: 0.85 },
     ...blogEntries,
+    { url: `${base}/case-studies/google-maps-optimization`, lastModified: now, changeFrequency: 'monthly', priority: 0.84 },
+    ...caseStudyEntries,
     { url: `${base}/privacy-policy`, lastModified: now, changeFrequency: 'yearly', priority: 0.4 },
     { url: `${base}/terms-and-conditions`, lastModified: now, changeFrequency: 'yearly', priority: 0.4 },
     { url: `${base}/refund-and-cancellation`, lastModified: now, changeFrequency: 'yearly', priority: 0.4 },

@@ -7,6 +7,7 @@ const PUBLIC_ALLOWED_PATHS = [
   '/_next/image',
   '/our-services',
   '/projects',
+  '/case-studies/',
   '/start',
   '/locations/',
   '/tools/',

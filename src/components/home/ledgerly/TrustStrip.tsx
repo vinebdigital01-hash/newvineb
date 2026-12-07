@@ -1,8 +1,10 @@
 'use client';
 
 import React, { useRef } from 'react';
+import Link from 'next/link';
 import gsap from 'gsap';
 import { useGSAP } from '@gsap/react';
+import { GOOGLE_MAPS_CASE_STUDIES } from '@/lib/case-studies';
 
 const capabilitiesStrip = [
   'Website Development',
@@ -53,6 +55,43 @@ export default function TrustStrip() {
                 </div>
               ))}
             </div>
+          ))}
+        </div>
+      </div>
+
+      {/* Compact Google Maps Proof Strip */}
+      <div className="container mx-auto px-6 sm:px-8 lg:px-12 mt-10 pt-8 border-t border-slate-200">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-5">
+          <div className="max-w-2xl">
+            <p className="text-[11px] font-mono uppercase tracking-[0.18em] text-[#0284C7] mb-1.5">
+              Verified Google Maps Optimization
+            </p>
+            <p className="text-sm text-slate-600 leading-relaxed">
+              Vine B Digital optimizes Google Business Profiles across Ghaziabad and Delhi NCR for category precision, official phone approvals, and Local 3-Pack calls across 4 documented client profiles.
+            </p>
+          </div>
+          <Link
+            href="/case-studies/google-maps-optimization"
+            className="text-xs sm:text-sm font-semibold text-[#0284C7] hover:underline whitespace-nowrap"
+          >
+            See all Google Maps case studies -&gt;
+          </Link>
+        </div>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+          {GOOGLE_MAPS_CASE_STUDIES.filter((c) => c.clientConsent).map((study) => (
+            <Link
+              key={study.slug}
+              href={`/case-studies/google-maps-optimization/${study.slug}`}
+              className="rounded-xl bg-white border border-slate-200 hover:border-[#0284C7]/50 p-4 transition-colors shadow-xs"
+            >
+              <p className="text-[10px] font-mono uppercase tracking-wider text-slate-500">
+                {study.industry} · {study.optimizedYear}
+              </p>
+              <p className="text-sm font-bold text-slate-900 mt-1">{study.clientName}</p>
+              <p className="text-xs text-[#0284C7] font-medium mt-1">
+                {study.phoneApproved ? 'Full GBP + Approved Phones' : 'Full GBP Optimization'}
+              </p>
+            </Link>
           ))}
         </div>
       </div>

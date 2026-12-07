@@ -508,6 +508,7 @@ export default function Footer() {
                           ["Sales Funnels & Automation", "/start/sales-funnels"],
                           ["SEO & GEO Retainers", "/start/seo"],
                           ["Google Business Profile", "/start/google-business-profile"],
+                          ["Google Maps Case Studies", "/case-studies/google-maps-optimization"],
                           ["Meta & Google Ads", "/start/performance-marketing"],
                           ["ROI Calculator Tool", "/tools/roi-calculator"],
                         ].map(([label, href]) => (
