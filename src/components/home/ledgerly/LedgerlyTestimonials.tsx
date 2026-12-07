@@ -94,6 +94,7 @@ export default function LedgerlyTestimonials() {
             {duplicatedHighlights.map((item, i) => (
               <div
                 key={i}
+                aria-hidden={i >= highlights.length ? 'true' : undefined}
                 className="bg-white p-6 sm:p-8 md:p-10 rounded-2xl border border-slate-200/80 shadow-[0_8px_30px_rgba(15,23,42,0.04)] w-[290px] sm:w-[360px] md:w-[440px] flex-shrink-0 flex flex-col justify-between"
               >
                 <div>

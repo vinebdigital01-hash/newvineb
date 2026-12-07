@@ -245,7 +245,7 @@ export default function DashboardMockup() {
   };
 
   return (
-    <div className="bg-white rounded-[24px] shadow-[0_30px_60px_rgba(0,0,0,0.15)] border border-gray-200/80 overflow-hidden flex h-[700px] text-left">
+    <div aria-hidden="true" className="bg-white rounded-[24px] shadow-[0_30px_60px_rgba(0,0,0,0.15)] border border-gray-200/80 overflow-hidden flex h-[700px] text-left">
       
       {/* Sidebar */}
       <div className="w-64 bg-[#0F172A] flex flex-col text-gray-400 shrink-0">
