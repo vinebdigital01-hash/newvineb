@@ -208,6 +208,7 @@ export default function GuidedProjectFunnel({
 
   const handleSubmit = async (e?: React.FormEvent) => {
     if (e) e.preventDefault();
+    if (step < totalSteps) return;
 
     if (!name.trim()) {
       setErrorMsg('Please enter your name.');
@@ -307,7 +308,7 @@ export default function GuidedProjectFunnel({
         </div>
       )}
 
-      <div className={isQuick ? 'p-6 sm:p-8 lg:p-10' : 'p-6 sm:p-9 lg:p-10'}>
+      <div className="p-4 sm:p-8 lg:p-10">
         {/* Top Bar: Step Progress Meta & Mode Switch */}
         <div className="flex flex-wrap items-center justify-between gap-4 pb-5 mb-6 border-b border-slate-200">
           <div>
@@ -709,7 +710,11 @@ export default function GuidedProjectFunnel({
                       className="w-full text-base sm:text-xl font-medium text-[#0F172A] placeholder:text-slate-400 bg-transparent border-b-2 border-slate-300 focus:border-[#0F172A] pb-3 pt-1 focus:outline-none transition-colors"
                     />
 
-                    <TurnstileWidget theme="light" onToken={setTurnstileToken} />
+                    <div className="max-w-full overflow-hidden">
+                      <div className="origin-left scale-[0.92] sm:scale-100">
+                        <TurnstileWidget theme="light" onToken={setTurnstileToken} />
+                      </div>
+                    </div>
 
                     <label className="flex items-start gap-2.5 text-xs text-slate-600 cursor-pointer select-none">
                       <input
@@ -966,8 +971,7 @@ export default function GuidedProjectFunnel({
                               id="funnel-demo"
                               value={demoId}
                               onChange={(e) => setDemoId(e.target.value)}
-                              style={{ WebkitAppearance: 'none', appearance: 'none' }}
-                              className="w-full h-[44px] truncate whitespace-nowrap appearance-none bg-slate-50 border border-slate-300 focus:border-[#0F172A] rounded-xl px-3.5 pr-9 text-sm text-[#0F172A] focus:outline-none transition-colors cursor-pointer"
+                              className="light-form-select !w-full h-[44px] truncate whitespace-nowrap bg-slate-50 border border-slate-300 focus:border-[#0F172A] rounded-xl px-3.5 pr-9 text-sm text-[#0F172A] focus:outline-none transition-colors cursor-pointer"
                             >
                               <option value="custom">Custom Design (No specific demo)</option>
                               {SHOWCASE_ITEMS.map((item) => (
@@ -1085,7 +1089,11 @@ export default function GuidedProjectFunnel({
                       />
                     </div>
 
-                    <TurnstileWidget theme="light" onToken={setTurnstileToken} />
+                    <div className="max-w-full overflow-hidden">
+                      <div className="origin-left scale-[0.92] sm:scale-100">
+                        <TurnstileWidget theme="light" onToken={setTurnstileToken} />
+                      </div>
+                    </div>
 
                     <label className="flex items-start gap-2.5 text-xs text-slate-600 cursor-pointer select-none">
                       <input
@@ -1128,13 +1136,13 @@ export default function GuidedProjectFunnel({
             )}
 
             {/* Bottom Controls: Back + Next / Skip / Submit */}
-            <div className="pt-6 mt-7 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3">
-              <div className="flex items-center gap-3">
+            <div className="pt-6 mt-7 border-t border-slate-200 flex flex-col-reverse sm:flex-row sm:items-center justify-between gap-3">
+              <div className="flex items-center justify-between sm:justify-start gap-3">
                 {step > 1 ? (
                   <button
                     type="button"
                     onClick={() => goToStep(step - 1)}
-                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-slate-600 hover:text-[#0F172A] transition-colors cursor-pointer"
+                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-slate-600 hover:text-[#0F172A] transition-colors cursor-pointer py-1"
                   >
                     <ArrowLeft className="w-4 h-4" /> Previous
                   </button>
@@ -1148,10 +1156,11 @@ export default function GuidedProjectFunnel({
                 )}
               </div>
 
-              <div className="flex items-center gap-3 ml-auto">
+              <div className="flex flex-wrap items-center justify-end gap-3 w-full sm:w-auto">
                 {/* Optional Skip on Step 5 of Full Mode */}
                 {!isQuick && step === 5 && (
                   <button
+                    key="btn-skip-step"
                     type="button"
                     onClick={() => goToStep(6)}
                     className="text-xs sm:text-sm font-medium text-slate-500 hover:text-[#0F172A] px-3 py-2 transition-colors cursor-pointer"
@@ -1163,6 +1172,7 @@ export default function GuidedProjectFunnel({
                 {/* Next / Continue Button for Selection Steps (fallback) & Text Steps */}
                 {step < totalSteps ? (
                   <button
+                    key="btn-next-step"
                     type="button"
                     onClick={() => {
                       if (isQuick && step === 2) handleValidateNameNext(3);
@@ -1170,7 +1180,7 @@ export default function GuidedProjectFunnel({
                       else if (!isQuick && step === 6) handleValidateNameNext(7);
                       else goToStep(step + 1);
                     }}
-                    className="inline-flex items-center gap-2 bg-[#0F172A] hover:bg-slate-800 text-white font-semibold text-sm px-5 py-3 rounded-xl transition-all active:scale-[0.98] cursor-pointer"
+                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-[#0F172A] hover:bg-slate-800 text-white font-semibold text-sm px-5 py-3 rounded-xl transition-all active:scale-[0.98] cursor-pointer"
                   >
                     <span>
                       {(isQuick && (step === 2 || step === 3)) || (!isQuick && (step === 5 || step === 6))
@@ -1186,16 +1196,17 @@ export default function GuidedProjectFunnel({
                   </button>
                 ) : (
                   <button
+                    key="btn-submit-step"
                     type="submit"
                     disabled={submitting}
-                    className="inline-flex items-center justify-center gap-2 bg-[#0F172A] hover:bg-slate-800 text-white font-semibold text-sm sm:text-base px-6 py-3.5 rounded-xl transition-all active:scale-[0.98] cursor-pointer disabled:opacity-60"
+                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-[#0F172A] hover:bg-slate-800 text-white font-semibold text-sm sm:text-base px-6 py-3.5 rounded-xl transition-all active:scale-[0.98] cursor-pointer disabled:opacity-60"
                   >
                     <span>
                       {submitting
                         ? 'Sending...'
                         : isQuick
                         ? 'Get Free Growth Plan'
-                        : 'Submit Scope & Request Proposal'}
+                        : 'Submit & Get Proposal'}
                     </span>
                     <ArrowRight className="w-4 h-4" />
                   </button>

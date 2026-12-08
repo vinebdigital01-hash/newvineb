@@ -207,3 +207,15 @@ h1, h2, .main-title, .font-display {
   background-color: #0d111c;
   color: #f8fafc;
 }
+
+.light-form-select {
+  color-scheme: light;
+  -webkit-appearance: none !important;
+  -moz-appearance: none !important;
+  appearance: none !important;
+  background-image: none !important;
+}
+
+.light-form-select::-ms-expand {
+  display: none;
+}
