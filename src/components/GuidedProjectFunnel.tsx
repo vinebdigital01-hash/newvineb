@@ -126,6 +126,7 @@ export default function GuidedProjectFunnel({
   const [funnelTab, setFunnelTab] = useState<'brief' | 'calendar'>(initialMode);
   const [step, setStep] = useState<number>(startingStep);
   const [direction, setDirection] = useState<1 | -1>(1);
+  const [demoMenuOpen, setDemoMenuOpen] = useState(false);
 
   const [service, setService] = useState<string>(matchedService);
   const [demoId, setDemoId] = useState<string>(matchedDemo?.id || 'custom');
@@ -173,6 +174,7 @@ export default function GuidedProjectFunnel({
       advanceTimerRef.current = null;
     }
     hasInteractedRef.current = true;
+    setDemoMenuOpen(false);
     setErrorMsg('');
     setDirection(nextStep >= step ? 1 : -1);
     setStep(Math.max(1, Math.min(totalSteps, nextStep)));
@@ -285,7 +287,7 @@ export default function GuidedProjectFunnel({
   return (
     <div
       id="project-funnel"
-      className="scroll-mt-28 bg-white text-[#0F172A] border border-slate-200 rounded-3xl overflow-hidden shadow-[0_28px_72px_-18px_rgba(0,0,0,0.5)]"
+      className="scroll-mt-28 w-full max-w-full min-w-0 bg-white text-[#0F172A] border border-slate-200 rounded-3xl overflow-hidden shadow-[0_28px_72px_-18px_rgba(0,0,0,0.5)]"
     >
       {/* Top Progress Completion Bar */}
       {funnelTab === 'brief' && (
@@ -550,7 +552,10 @@ export default function GuidedProjectFunnel({
             </div>
           </motion.div>
         ) : (
-          <form onSubmit={handleSubmit} className="min-h-[290px] flex flex-col justify-between">
+          <form
+            onSubmit={(e) => e.preventDefault()}
+            className="min-h-[290px] w-full max-w-full min-w-0 flex flex-col justify-between"
+          >
             <AnimatePresence mode="wait" custom={direction}>
               <motion.div
                 key={`${variant}-${step}`}
@@ -961,26 +966,70 @@ export default function GuidedProjectFunnel({
 
                         <div>
                           <label
-                            htmlFor="funnel-demo"
+                            htmlFor="funnel-demo-trigger"
                             className="block text-xs font-mono uppercase tracking-wider text-slate-500 mb-1.5"
                           >
                             Reference Demo Style (Optional)
                           </label>
                           <div className="relative">
-                            <select
-                              id="funnel-demo"
-                              value={demoId}
-                              onChange={(e) => setDemoId(e.target.value)}
-                              className="light-form-select !w-full h-[44px] truncate whitespace-nowrap bg-slate-50 border border-slate-300 focus:border-[#0F172A] rounded-xl px-3.5 pr-9 text-sm text-[#0F172A] focus:outline-none transition-colors cursor-pointer"
+                            <button
+                              id="funnel-demo-trigger"
+                              type="button"
+                              aria-expanded={demoMenuOpen}
+                              onClick={() => setDemoMenuOpen((open) => !open)}
+                              className="w-full h-[44px] bg-slate-50 border border-slate-300 hover:border-slate-400 focus:border-[#0F172A] rounded-xl px-3.5 text-sm text-[#0F172A] focus:outline-none transition-colors cursor-pointer flex items-center justify-between gap-2 text-left"
                             >
-                              <option value="custom">Custom Design (No specific demo)</option>
-                              {SHOWCASE_ITEMS.map((item) => (
-                                <option key={item.id} value={item.id}>
-                                  {item.name} ({item.categoryLabel})
-                                </option>
-                              ))}
-                            </select>
-                            <ChevronDown className="w-4 h-4 text-slate-500 pointer-events-none absolute right-3 top-1/2 -translate-y-1/2" />
+                              <span className="truncate">
+                                {activeDemo
+                                  ? `${activeDemo.name} (${activeDemo.categoryLabel})`
+                                  : 'Custom Design (No specific demo)'}
+                              </span>
+                              <ChevronDown
+                                className={`w-4 h-4 text-slate-500 shrink-0 transition-transform ${
+                                  demoMenuOpen ? 'rotate-180' : ''
+                                }`}
+                              />
+                            </button>
+
+                            {demoMenuOpen && (
+                              <div className="mt-1.5 max-h-56 overflow-y-auto rounded-xl border border-slate-200 bg-white shadow-lg p-1.5 space-y-0.5 z-30 relative">
+                                <button
+                                  type="button"
+                                  onClick={() => {
+                                    setDemoId('custom');
+                                    setDemoMenuOpen(false);
+                                  }}
+                                  className={`w-full text-left px-3 py-2 rounded-lg text-xs sm:text-sm transition-colors cursor-pointer flex items-center justify-between ${
+                                    demoId === 'custom'
+                                      ? 'bg-[#0F172A] text-white font-semibold'
+                                      : 'text-[#0F172A] hover:bg-slate-100'
+                                  }`}
+                                >
+                                  <span>Custom Design (No specific demo)</span>
+                                  {demoId === 'custom' && <Check className="w-3.5 h-3.5 shrink-0" />}
+                                </button>
+                                {SHOWCASE_ITEMS.map((item) => (
+                                  <button
+                                    key={item.id}
+                                    type="button"
+                                    onClick={() => {
+                                      setDemoId(item.id);
+                                      setDemoMenuOpen(false);
+                                    }}
+                                    className={`w-full text-left px-3 py-2 rounded-lg text-xs sm:text-sm transition-colors cursor-pointer flex items-center justify-between gap-2 ${
+                                      demoId === item.id
+                                        ? 'bg-[#0F172A] text-white font-semibold'
+                                        : 'text-[#0F172A] hover:bg-slate-100'
+                                    }`}
+                                  >
+                                    <span className="truncate">
+                                      {item.name} ({item.categoryLabel})
+                                    </span>
+                                    {demoId === item.id && <Check className="w-3.5 h-3.5 shrink-0" />}
+                                  </button>
+                                ))}
+                              </div>
+                            )}
                           </div>
                         </div>
                       </div>
@@ -1197,8 +1246,9 @@ export default function GuidedProjectFunnel({
                 ) : (
                   <button
                     key="btn-submit-step"
-                    type="submit"
+                    type="button"
                     disabled={submitting}
+                    onClick={() => void handleSubmit()}
                     className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-[#0F172A] hover:bg-slate-800 text-white font-semibold text-sm sm:text-base px-6 py-3.5 rounded-xl transition-all active:scale-[0.98] cursor-pointer disabled:opacity-60"
                   >
                     <span>

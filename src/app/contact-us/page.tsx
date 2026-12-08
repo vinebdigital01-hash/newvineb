@@ -40,7 +40,7 @@ export default function Contact() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-start">
           <ContactDirectColumn />
 
-          <div className="lg:col-span-7">
+          <div className="lg:col-span-7 min-w-0 w-full">
             <GuidedProjectFunnel />
           </div>
         </div>

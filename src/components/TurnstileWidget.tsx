@@ -122,7 +122,7 @@ export default function TurnstileWidget({
   if (!siteKey) return null;
 
   return (
-    <div className={`w-full max-w-[300px] ${className}`}>
+    <div className={`w-full max-w-[300px] overflow-hidden ${className}`}>
       <div className="origin-top-left max-[430px]:scale-[0.9] max-[360px]:scale-[0.83]">
         <div ref={containerRef} />
       </div>
