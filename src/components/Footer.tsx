@@ -14,16 +14,14 @@ import {
   FaFacebookF,
   FaPinterestP,
 } from "react-icons/fa";
-import { Check, ArrowUpRight, ChevronDown } from "lucide-react";
 import {
   SITE_CONFIG,
-  SERVICE_OPTIONS,
   getWhatsAppUrl,
   getTelUrl,
   getMailtoUrl,
 } from "@/lib/site-config";
-import { submitLead, trackEvent } from "@/lib/firebase";
-import TurnstileWidget from "@/components/TurnstileWidget";
+import { trackEvent } from "@/lib/firebase";
+import GuidedProjectFunnel from "@/components/GuidedProjectFunnel";
 import { openDpdpConsentModal } from "@/components/ConsentBanner";
 
 const InteractiveParticles = dynamic(
@@ -141,46 +139,6 @@ function ParticlesWhenVisible() {
 }
 
 export default function Footer() {
-  const [name, setName] = useState("");
-  const [phone, setPhone] = useState("");
-  const [email, setEmail] = useState("");
-  const [service, setService] = useState<string>(SERVICE_OPTIONS[0]);
-  const [turnstileToken, setTurnstileToken] = useState("");
-  const [submitting, setSubmitting] = useState(false);
-  const [submitted, setSubmitted] = useState(false);
-  const [errorMsg, setErrorMsg] = useState("");
-
-  const handleQuickSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!name.trim() || !phone.trim()) {
-      setErrorMsg("Please enter your name and WhatsApp/phone number.");
-      return;
-    }
-
-    setSubmitting(true);
-    setErrorMsg("");
-    try {
-      await submitLead({
-        name,
-        phone,
-        email,
-        service,
-        city: "Delhi NCR",
-        source: "footer_quick_form",
-        turnstileToken,
-      });
-      setSubmitted(true);
-    } catch (err) {
-      setErrorMsg(
-        err instanceof Error && err.message
-          ? err.message
-          : "Could not send right now — please tap WhatsApp or Call below."
-      );
-    } finally {
-      setSubmitting(false);
-    }
-  };
-
   return (
     <footer className="footer-wrapper overflow-hidden relative z-10 pb-[88px] md:pb-0 bg-[#06080F]">
       <section className="social-media-sections pt-[70px] md:pt-[80px] lg:pt-[140px] bg-[#0B0F1A] border-t border-white/[0.06] relative px-0 overflow-hidden">
@@ -265,153 +223,8 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="container mx-auto bg-[#0D111C]/95 border border-white/12 rounded-[20px] md:rounded-[28px] p-5 sm:p-8 lg:p-10 relative z-10 mt-[32px] lg:mt-[52px] text-white shadow-[0_24px_60px_-15px_rgba(0,0,0,0.65)] backdrop-blur-sm">
-          {submitted ? (
-            <div className="py-6 space-y-4">
-              <div className="inline-flex items-center gap-2 text-[#22D3EE] font-semibold text-sm">
-                <Check className="w-4 h-4" /> Inquiry Saved Successfully
-              </div>
-              <h3 className="text-2xl sm:text-3xl font-bold text-white">
-                Thanks {name}! Our team will call or message you shortly.
-              </h3>
-              <p className="text-white/70 max-w-xl">
-                Want to lock a dedicated 45-minute meeting time right away? Pick a slot on our calendar or chat on WhatsApp.
-              </p>
-              <div className="flex flex-wrap gap-3 pt-2">
-                <a
-                  href={SITE_CONFIG.calBookingUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="bg-white hover:bg-slate-200 text-[#06080F] font-semibold px-6 py-3 rounded-xl transition-colors"
-                >
-                  Pick 45-Min Cal.id Slot
-                </a>
-                <a
-                  href={getWhatsAppUrl(`Hi Vine B Digital, I just submitted an inquiry as ${name} for ${service}.`)}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="border border-white/20 text-white font-medium px-6 py-3 rounded-xl hover:border-[#22D3EE] transition-colors"
-                >
-                  Message on WhatsApp
-                </a>
-              </div>
-            </div>
-          ) : (
-            <form onSubmit={handleQuickSubmit} className="space-y-6">
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
-                <div>
-                  <label className="block text-[11px] font-mono uppercase tracking-wider text-white/60 mb-2">
-                    Your Name *
-                  </label>
-                  <input
-                    type="text"
-                    required
-                    value={name}
-                    onChange={(e) => setName(e.target.value)}
-                    placeholder="e.g., Ankit Verma"
-                    className="w-full h-[46px] border border-white/15 focus:border-[#22D3EE] rounded-xl px-4 text-sm text-white placeholder:text-white/35 bg-[#06080F] focus:outline-none transition-colors"
-                  />
-                </div>
-                <div>
-                  <label className="block text-[11px] font-mono uppercase tracking-wider text-white/60 mb-2">
-                    WhatsApp / Phone *
-                  </label>
-                  <input
-                    type="tel"
-                    required
-                    value={phone}
-                    onChange={(e) => setPhone(e.target.value)}
-                    placeholder="+91 98XXXXXXXX"
-                    className="w-full h-[46px] border border-white/15 focus:border-[#22D3EE] rounded-xl px-4 text-sm text-white placeholder:text-white/35 bg-[#06080F] focus:outline-none transition-colors"
-                  />
-                </div>
-                <div>
-                  <label className="block text-[11px] font-mono uppercase tracking-wider text-white/60 mb-2">
-                    Email
-                  </label>
-                  <input
-                    type="email"
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                    placeholder="you@company.com"
-                    className="w-full h-[46px] border border-white/15 focus:border-[#22D3EE] rounded-xl px-4 text-sm text-white placeholder:text-white/35 bg-[#06080F] focus:outline-none transition-colors"
-                  />
-                </div>
-                <div>
-                  <label className="block text-[11px] font-mono uppercase tracking-wider text-white/60 mb-2">
-                    Service Needed
-                  </label>
-                  <div className="relative">
-                    <select
-                      value={service}
-                      onChange={(e) => setService(e.target.value)}
-                      style={{ WebkitAppearance: "none", appearance: "none" }}
-                      className="dark-form-select !w-full h-[46px] truncate whitespace-nowrap appearance-none border border-white/15 focus:border-[#22D3EE] rounded-xl px-4 pr-10 text-sm text-white bg-[#06080F] focus:outline-none transition-colors cursor-pointer"
-                    >
-                      {SERVICE_OPTIONS.map((opt) => (
-                        <option key={opt} value={opt} className="bg-[#0D111C] text-white">
-                          {opt}
-                        </option>
-                      ))}
-                    </select>
-                    <ChevronDown className="w-4 h-4 text-white/50 pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2" />
-                  </div>
-                </div>
-              </div>
-
-              {errorMsg && (
-                <div className="rounded-xl border border-rose-500/30 bg-rose-500/10 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                  <p className="text-sm text-rose-300 font-medium">{errorMsg}</p>
-                  <a
-                    href={getWhatsAppUrl(`Hi Vine B Digital, I am ${name || 'a business owner'} looking for ${service}.`)}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center justify-center gap-1.5 text-xs font-semibold bg-[#25D366] text-black px-4 py-2 rounded-full hover:brightness-105 transition-all shrink-0"
-                  >
-                    Send on WhatsApp →
-                  </a>
-                </div>
-              )}
-
-              <label className="flex items-center gap-2.5 text-xs text-white/65 cursor-pointer select-none">
-                <input
-                  type="checkbox"
-                  required
-                  className="h-4 w-4 rounded border-white/25 bg-[#06080F] accent-[#22D3EE] shrink-0 cursor-pointer"
-                />
-                <span>
-                  I agree to the{" "}
-                  <a href="/privacy-policy" className="text-white underline underline-offset-2 hover:text-[#22D3EE]">
-                    Privacy Policy
-                  </a>{" "}
-                  and consent to being contacted regarding this inquiry.
-                </span>
-              </label>
-
-              <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 pt-5 border-t border-white/[0.08]">
-                <TurnstileWidget theme="dark" onToken={setTurnstileToken} />
-
-                <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
-                  <button
-                    type="submit"
-                    disabled={submitting}
-                    className="bg-white hover:bg-slate-200 text-[#06080F] text-sm sm:text-base font-semibold px-6 py-3.5 rounded-xl inline-flex items-center justify-center gap-2 transition-colors cursor-pointer disabled:opacity-60 whitespace-nowrap"
-                  >
-                    <span>{submitting ? "Sending..." : "Get Free Growth Plan"}</span>
-                    <ArrowUpRight className="w-4 h-4 shrink-0" />
-                  </button>
-
-                  <Link
-                    href="/contact-us/call"
-                    className="border border-white/20 hover:border-[#38BDF8] bg-white/[0.03] text-white text-sm sm:text-base font-semibold px-5 py-3.5 rounded-xl inline-flex items-center justify-center gap-2 transition-colors whitespace-nowrap"
-                  >
-                    <span>Book 45-Min Call</span>
-                    <ArrowUpRight className="w-4 h-4 shrink-0 text-[#38BDF8]" />
-                  </Link>
-                </div>
-              </div>
-            </form>
-          )}
+        <div className="container mx-auto mt-[32px] lg:mt-[48px] relative z-10 max-w-4xl">
+          <GuidedProjectFunnel variant="quick" />
         </div>
       </section>
 
