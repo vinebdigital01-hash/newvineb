@@ -179,18 +179,18 @@ export default function HeroSection() {
                 <h1 className="hero-title-main contents">
                   <div className="flex flex-wrap justify-center gap-x-2.5 sm:gap-x-4 lg:contents text-[34px] sm:text-[48px] md:text-[60px] lg:text-[clamp(38px,4.4vw,76px)] leading-[1.12] font-bold tracking-tight">
                     <span className="w split-left lg:col-start-1 lg:row-start-1 lg:text-right lg:whitespace-nowrap inline-block relative z-30" data-i="1">
-                      Websites, SEO
+                      We Design
                     </span>
                     <span className="w split-right lg:col-start-3 lg:row-start-1 lg:text-left lg:whitespace-nowrap inline-block relative z-30" data-i="2">
-                      &amp; Ads
+                      &amp; Build
                     </span>
                   </div>
                   <div className="flex flex-wrap justify-center gap-x-2.5 sm:gap-x-4 mt-1 lg:mt-0 lg:contents text-[34px] sm:text-[48px] md:text-[60px] lg:text-[clamp(38px,4.4vw,76px)] leading-[1.12] font-bold tracking-tight">
                     <span className="w split-left-2 lg:col-start-1 lg:row-start-2 lg:text-right lg:whitespace-nowrap inline-block relative z-30 drop-shadow-md" data-i="3">
-                      Built to Rank
+                      Experiences
                     </span>
                     <span className="w split-right-2 lg:col-start-3 lg:row-start-2 lg:text-left lg:whitespace-nowrap inline-block relative z-30 drop-shadow-md" data-i="4">
-                      in Delhi NCR
+                      That Convert
                     </span>
                   </div>
                 </h1>
