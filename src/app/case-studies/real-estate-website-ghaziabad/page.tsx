@@ -421,6 +421,82 @@ export default function RealEstateGhaziabadCaseStudyPage() {
           </div>
         </section>
 
+        {/* ₹14,999 Showcase vs ₹25,000+ Full Portal Tier */}
+        <section className="mb-16 rounded-2xl bg-[#0B0E14] border border-white/10 p-7 sm:p-9 space-y-6">
+          <div className="space-y-2">
+            <p className="font-mono text-xs uppercase tracking-[0.18em] text-[#38BDF8]">
+              Live Scope Benchmark · ₹14,999 Website vs. ₹25,000+ Decision Portal
+            </p>
+            <h2 className="text-2xl sm:text-3xl font-bold tracking-tight">
+              Green Homes (₹14,999 Tier) vs. Maa Kali Property Solution (₹25,000+ Tier)
+            </h2>
+            <p className="text-sm text-white/70 max-w-3xl leading-relaxed">
+              Real estate teams in Ghaziabad often ask what a ₹15,000 website looks like compared
+              to a ₹25,000+ multi-tool portal. Both builds are live so you can inspect the exact
+              difference before ordering.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div className="rounded-xl bg-[#06080F] border border-white/10 p-6 space-y-3">
+              <div className="flex items-center justify-between gap-2">
+                <h3 className="text-lg font-semibold text-white">Green Homes (₹14,999 Reference)</h3>
+                <span className="font-mono text-xs px-2.5 py-1 rounded bg-white/10 text-[#38BDF8]">
+                  7–10 Days
+                </span>
+              </div>
+              <p className="text-sm text-white/70 leading-relaxed">
+                Editorial &ldquo;Private Estate Monograph&rdquo; showcase built with warm ivory
+                (<code className="text-white/90">#FBF9F5</code>), deep forest green (
+                <code className="text-white/90">#0F291E</code>), Cormorant Garamond typography,
+                architectural property dossiers, carpet efficiency metrics, and legal due diligence
+                sections.
+              </p>
+              <div className="flex flex-wrap gap-3 pt-2">
+                <Link
+                  href="/projects/greenhomes"
+                  className="text-xs font-semibold text-[#38BDF8] hover:underline underline-offset-4"
+                >
+                  Inspect Interactive Demo &rarr;
+                </Link>
+                <a
+                  href="https://greenhomes-vineb.vercel.app"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-xs font-medium text-white/75 hover:text-white underline underline-offset-4"
+                >
+                  Open greenhomes-vineb.vercel.app
+                </a>
+              </div>
+            </div>
+
+            <div className="rounded-xl bg-[#06080F] border border-[#38BDF8]/30 p-6 space-y-3">
+              <div className="flex items-center justify-between gap-2">
+                <h3 className="text-lg font-semibold text-white">
+                  Maa Kali Property (₹25,000+ Full Portal)
+                </h3>
+                <span className="font-mono text-xs px-2.5 py-1 rounded bg-[#38BDF8]/15 text-[#38BDF8]">
+                  2–3 Weeks
+                </span>
+              </div>
+              <p className="text-sm text-white/70 leading-relaxed">
+                Full decision engine with multi-intent filtering, 3-unit side-by-side comparison,
+                UP Stamp Duty (Female/Joint/Male) calculator, per-unit EMI sliders, 12-year legal
+                checklists, off-market query fallback, and <code className="text-white/90">localStorage</code>{' '}
+                shortlisting.
+              </p>
+              <div className="flex flex-wrap gap-3 pt-2">
+                <Link
+                  href="/projects/category/realestate"
+                  className="text-xs font-semibold text-[#38BDF8] hover:underline underline-offset-4"
+                >
+                  View All Real Estate Projects &rarr;
+                </Link>
+              </div>
+            </div>
+          </div>
+        </section>
+
         {/* FAQs */}
         <section className="mb-16 space-y-6">
           <h2 className="text-2xl sm:text-3xl font-bold tracking-tight">

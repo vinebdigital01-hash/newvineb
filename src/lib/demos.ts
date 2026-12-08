@@ -211,6 +211,28 @@ export const SHOWCASE_ITEMS: ShowcaseItem[] = [
     canEmbed: true,
   },
   {
+    id: 'greenhomes',
+    name: 'Green Homes',
+    domain: 'greenhomes-vineb.vercel.app',
+    url: 'https://greenhomes-vineb.vercel.app',
+    kind: 'Interactive Demo',
+    category: 'realestate',
+    categoryLabel: 'Real Estate',
+    industry: 'Editorial Private Estate Advisory (₹14,999 Tier Showcase)',
+    location: 'Delhi NCR · Ghaziabad',
+    summary:
+      'Reference ₹14,999 real estate website build featuring an editorial Private Estate Monograph aesthetic (#FBF9F5 ivory & #0F291E forest green), architectural property dossiers, carpet efficiency metrics, and legal due diligence layout.',
+    highlights: [
+      'Editorial Monograph Design (#FBF9F5 & #0F291E Trust Palette)',
+      'Architectural Property Dossiers & Carpet Efficiency Metrics',
+      'Legal Due Diligence Overview & Fast ₹14,999 Launch Scope',
+    ],
+    recommendedService: 'Website Development',
+    startingPriceInr: '₹14,999',
+    deliveryTimeline: '7–10 Business Days',
+    canEmbed: true,
+  },
+  {
     id: 'tourtravel',
     name: 'Safarnama Journeys',
     domain: 'tourtravel-vineb.vercel.app',
