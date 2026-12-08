@@ -43,7 +43,7 @@ export const SHOWCASE_ITEMS: ShowcaseItem[] = [
     industry: 'Architectural Glass Manufacturing & Exports',
     location: 'Delhi NCR · Global Exports',
     summary:
-      'B2B industrial product catalog for EVA, PVB & SGP glass lamination interlayers, Switchable Smart PDLC films, and architectural mesh inserts—built to convert architect and distributor inquiries.',
+      'B2B industrial product catalog for EVA, PVB & SGP glass lamination interlayers, Switchable Smart PDLC films, and architectural mesh inserts, built to convert architect and distributor inquiries.',
     highlights: [
       'Technical SKU & Interlayer Product Catalog',
       'Direct Sales Quotation & Technical Support Flow',
@@ -197,7 +197,7 @@ export const SHOWCASE_ITEMS: ShowcaseItem[] = [
     industry: 'Bespoke Indian & International Holidays',
     location: 'Boutique Travel Agency',
     summary:
-      'Curated holiday and itinerary builder built for travel agencies—highlighting bespoke stays, destination packages, and direct trip inquiry forms.',
+      'Curated holiday and itinerary builder built for travel agencies, highlighting bespoke stays, destination packages, and direct trip inquiry forms.',
     highlights: [
       'Curated Itinerary & Destination Packages',
       'Custom Holiday Quotation Lead Funnel',

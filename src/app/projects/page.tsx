@@ -27,11 +27,11 @@ export default function ProjectsPage() {
             Interactive Demo Stage &amp; Live Client Work · 10+ Delivered Brands
           </p>
           <h1 className="text-4xl sm:text-6xl lg:text-[64px] font-bold tracking-tight leading-[1.04] mb-5">
-            Inspect our live builds before you start yours.
+            Live Website, Shopify, CRM &amp; Funnel Demos in Delhi NCR
           </h1>
           <p className="text-base sm:text-xl text-white/70 leading-relaxed max-w-2xl">
             Switch between Desktop and Mobile views below across live client platforms and
-            industry demos—then launch a tailored project brief in one click.
+            industry demos, then launch a tailored project brief in one click.
           </p>
         </header>
 

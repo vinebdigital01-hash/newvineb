@@ -1,5 +1,6 @@
 "use client";
 import React from "react";
+import Link from "next/link";
 import dynamic from "next/dynamic";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
@@ -91,11 +92,11 @@ export default function ServicesSection() {
                     <p className="text-[#B5B5B5] text-[14px] sm:text-[18px] lg:text-[20px] lg:leading-[32px] font-normal">
                       You need a partner who handles the complete digital engine.
                       From custom website development and online stores to SEO,
-                      Google Maps, and paid ads—rely on one accountable team.
+                      Google Maps, and paid ads: rely on one accountable team.
                     </p>
                   </div>
                   <div className="btn-wrapper mt-[16px] lg:mt-[48px] text-white">
-                    <a
+                    <Link
                       className="solid-buttons button-slide transition-all duration-300 ease-in-out max-sm:!py-[10px]"
                       href="/our-services"
                     >
@@ -108,7 +109,7 @@ export default function ServicesSection() {
                           See All Services
                         </span>
                       </div>
-                    </a>
+                    </Link>
                   </div>
                 </div>
               </div>

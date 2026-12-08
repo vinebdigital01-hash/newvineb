@@ -108,31 +108,31 @@ export default function HeroSection() {
       return;
     }
 
-    // Hero title word-by-word reveal
+    // Hero title subtle settle (keep opacity: 1 immediately for instant LCP)
     gsap.fromTo(
       ".hero-title-main .w",
-      { y: 80, opacity: 0 },
+      { y: 12, opacity: 1 },
       {
         y: 0,
         opacity: 1,
-        duration: 1,
-        stagger: 0.08,
-        ease: "power4.out",
-        delay: 0.6,
+        duration: 0.45,
+        stagger: 0.04,
+        ease: "power3.out",
+        delay: 0,
       }
     );
 
-    // Description and buttons fade in
+    // Description and buttons subtle settle (no opacity: 0 delay blocking CTAs)
     gsap.fromTo(
       ".fade",
-      { opacity: 0, y: 20 },
+      { y: 10, opacity: 1 },
       {
         opacity: 1,
         y: 0,
-        duration: 0.8,
-        stagger: 0.12,
+        duration: 0.45,
+        stagger: 0.06,
         ease: "power3.out",
-        delay: 1.2,
+        delay: 0,
       }
     );
 
@@ -179,18 +179,18 @@ export default function HeroSection() {
                 <h1 className="hero-title-main contents">
                   <div className="flex flex-wrap justify-center gap-x-2.5 sm:gap-x-4 lg:contents text-[34px] sm:text-[48px] md:text-[60px] lg:text-[clamp(38px,4.4vw,76px)] leading-[1.12] font-bold tracking-tight">
                     <span className="w split-left lg:col-start-1 lg:row-start-1 lg:text-right lg:whitespace-nowrap inline-block relative z-30" data-i="1">
-                      We Design
+                      Websites, SEO
                     </span>
                     <span className="w split-right lg:col-start-3 lg:row-start-1 lg:text-left lg:whitespace-nowrap inline-block relative z-30" data-i="2">
-                      &amp; Build
+                      &amp; Ads
                     </span>
                   </div>
                   <div className="flex flex-wrap justify-center gap-x-2.5 sm:gap-x-4 mt-1 lg:mt-0 lg:contents text-[34px] sm:text-[48px] md:text-[60px] lg:text-[clamp(38px,4.4vw,76px)] leading-[1.12] font-bold tracking-tight">
                     <span className="w split-left-2 lg:col-start-1 lg:row-start-2 lg:text-right lg:whitespace-nowrap inline-block relative z-30 drop-shadow-md" data-i="3">
-                      Experiences
+                      Built to Rank
                     </span>
                     <span className="w split-right-2 lg:col-start-3 lg:row-start-2 lg:text-left lg:whitespace-nowrap inline-block relative z-30 drop-shadow-md" data-i="4">
-                      That Convert
+                      in Delhi NCR
                     </span>
                   </div>
                 </h1>

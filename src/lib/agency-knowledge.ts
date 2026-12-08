@@ -75,7 +75,7 @@ export const PUBLIC_SERVICES: PublicServiceItem[] = [
     billingModel: 'Monthly Retainer',
     deliveryTimeline: '7 Days Setup · Monthly',
     summary:
-      'Built for local businesses across Ghaziabad, Noida, Gurugram, New Delhi & Faridabad—turning Google Maps searches into direct phone calls, direction clicks, and walk-in customers.',
+      'Built for local businesses across Ghaziabad, Noida, Gurugram, New Delhi & Faridabad, turning Google Maps searches into direct phone calls, direction clicks, and walk-in customers.',
     deliverables: [
       'Primary/Secondary Category Optimization',
       'Customer Review Growth Workflows',
@@ -109,7 +109,7 @@ export const PUBLIC_SERVICES: PublicServiceItem[] = [
     billingModel: 'Monthly Retainer',
     deliveryTimeline: '5 Days Catalog Audit · Monthly',
     summary:
-      'End-to-end marketplace growth for Indian sellers across Amazon India and Flipkart—improving organic catalog ranking, A+ detail pages, and profitable sponsored product ads.',
+      'End-to-end marketplace growth for Indian sellers across Amazon India and Flipkart, improving organic catalog ranking, A+ detail pages, and profitable sponsored product ads.',
     deliverables: [
       'Keyword-Indexed Product Titles & Bullets',
       'A+ Brand Story & Visual Graphics',
@@ -255,7 +255,7 @@ export function buildLlmsIndexMarkdown(): string {
   ).join('\n');
 
   const serviceFunnelLines = PUBLIC_SERVICES.map(
-    (s) => `- [${s.name} — From ${s.startingPriceInr}](${base}/start/${s.slug}): ${s.summary}`
+    (s) => `- [${s.name} - From ${s.startingPriceInr}](${base}/start/${s.slug}): ${s.summary}`
   ).join('\n');
 
   const categoryLines = SHOWCASE_CATEGORIES.filter((c) => c.id !== 'all')
@@ -263,7 +263,7 @@ export function buildLlmsIndexMarkdown(): string {
     .join('\n');
 
   const projectLines = SHOWCASE_ITEMS.map(
-    (item) => `- [${item.name} — ${item.categoryLabel}](${base}/projects/${item.id}): ${item.industry} (${item.url})`
+    (item) => `- [${item.name} - ${item.categoryLabel}](${base}/projects/${item.id}): ${item.industry} (${item.url})`
   ).join('\n');
 
   return `# ${SITE_CONFIG.brandName}
@@ -320,7 +320,7 @@ export function buildLlmsFullMarkdown(): string {
 
   const servicesBlock = PUBLIC_SERVICES.map(
     (s) =>
-      `### ${s.num}. ${s.name} — Starting ${s.startingPriceInr} (${s.billingModel} · Delivery: ${s.deliveryTimeline})\n- Dedicated Brief Funnel: ${base}/start/${s.slug}\n${s.summary}\n**Key Deliverables:** ${s.deliverables.join(' · ')}`
+      `### ${s.num}. ${s.name} - Starting ${s.startingPriceInr} (${s.billingModel} · Delivery: ${s.deliveryTimeline})\n- Dedicated Brief Funnel: ${base}/start/${s.slug}\n${s.summary}\n**Key Deliverables:** ${s.deliverables.join(' · ')}`
   ).join('\n\n');
 
   const projectsBlock = SHOWCASE_ITEMS.map(
@@ -354,7 +354,7 @@ export function buildLlmsFullMarkdown(): string {
     return `### ${p.title}\n- URL: ${base}/blog/${p.slug}\n- Category: ${p.category} | Market: ${p.market} | Published: ${p.publishedDate}\n- Summary: ${p.lead}\n\n${sections}${faqs}\n\n**Key Takeaway:** ${p.takeaway}`;
   }).join('\n\n---\n\n');
 
-  return `# ${SITE_CONFIG.brandName} — Official Public Knowledge Compendium
+  return `# ${SITE_CONFIG.brandName} - Official Public Knowledge Compendium
 
 > Verified agency facts, legal registration details, INR service pricing catalog, live client & demo builds, Delhi NCR geographic coverage, compliance policies, and published playbooks.
 
