@@ -92,6 +92,70 @@ export default async function ProjectCategoryPage({
         </header>
 
         <DemoShowcaseStage key={cat.id} initialCategory={cat.id} />
+
+        {/* Category & Case Study Recommendations */}
+        <section className="mt-20 pt-14 border-t border-white/10 space-y-8">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+            <div>
+              <p className="font-mono text-xs uppercase tracking-[0.18em] text-[#38BDF8] mb-2">
+                Recommended Next Steps
+              </p>
+              <h2 className="text-2xl sm:text-3xl font-bold tracking-tight">
+                Explore Other Categories &amp; Case Studies
+              </h2>
+            </div>
+            <Link
+              href="/projects"
+              className="text-sm font-medium text-[#38BDF8] hover:underline underline-offset-4"
+            >
+              View All {SHOWCASE_ITEMS.length} Builds &rarr;
+            </Link>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            {INDEXABLE_CATEGORIES.filter((other) => other.id !== cat.id).map((other) => {
+              const count = SHOWCASE_ITEMS.filter((item) => item.category === other.id).length;
+              return (
+                <Link
+                  key={other.id}
+                  href={`/projects/category/${other.id}`}
+                  className="rounded-2xl bg-[#0B0E14] border border-white/10 hover:border-[#38BDF8]/50 p-5 space-y-1.5 transition-colors block"
+                >
+                  <p className="font-mono text-[11px] uppercase tracking-wider text-[#38BDF8]">
+                    {count} {count === 1 ? 'Build' : 'Builds'}
+                  </p>
+                  <h3 className="text-base font-semibold text-white">{other.label}</h3>
+                  <p className="text-xs text-white/60">
+                    Inspect live desktop &amp; mobile demos in {other.label}.
+                  </p>
+                </Link>
+              );
+            })}
+
+            <Link
+              href={
+                cat.id === 'realestate'
+                  ? '/case-studies/real-estate-website-ghaziabad'
+                  : '/case-studies/google-maps-optimization'
+              }
+              className="rounded-2xl bg-[#0B0E14] border border-[#38BDF8]/30 hover:border-[#38BDF8] p-5 space-y-1.5 transition-colors block"
+            >
+              <p className="font-mono text-[11px] uppercase tracking-wider text-[#38BDF8]">
+                Detailed Case Study
+              </p>
+              <h3 className="text-base font-semibold text-white">
+                {cat.id === 'realestate'
+                  ? 'Ghaziabad Real Estate Case Study'
+                  : 'Google Maps & Local SEO Case Studies'}
+              </h3>
+              <p className="text-xs text-white/60">
+                {cat.id === 'realestate'
+                  ? 'Full architecture breakdown of Maa Kali Property Solution.'
+                  : '4 verified GBP & Local 3-Pack client case studies.'}
+              </p>
+            </Link>
+          </div>
+        </section>
       </div>
     </div>
   );

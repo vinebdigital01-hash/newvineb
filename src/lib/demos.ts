@@ -1,7 +1,8 @@
 export type DemoCategory =
   | 'ecommerce'
   | 'business'
-  | 'realestate-travel'
+  | 'realestate'
+  | 'travel'
   | 'growth-tools';
 
 export interface ShowcaseItem {
@@ -27,7 +28,8 @@ export const SHOWCASE_CATEGORIES: { id: 'all' | DemoCategory; label: string }[] 
   { id: 'all', label: 'All Work & Demos' },
   { id: 'ecommerce', label: 'E-Commerce & Stores' },
   { id: 'business', label: 'Business & Institutions' },
-  { id: 'realestate-travel', label: 'Real Estate & Travel' },
+  { id: 'realestate', label: 'Real Estate' },
+  { id: 'travel', label: 'Travel & Hospitality' },
   { id: 'growth-tools', label: 'Lead Tools & Funnels' },
 ];
 
@@ -104,8 +106,8 @@ export const SHOWCASE_ITEMS: ShowcaseItem[] = [
     domain: 'realestate-vineb.vercel.app',
     url: 'https://realestate-vineb.vercel.app',
     kind: 'Interactive Demo',
-    category: 'realestate-travel',
-    categoryLabel: 'Real Estate & Travel',
+    category: 'realestate',
+    categoryLabel: 'Real Estate',
     industry: 'Independent Real Estate & Property Showings',
     location: 'Residential Brokerage Architecture',
     summary:
@@ -192,8 +194,8 @@ export const SHOWCASE_ITEMS: ShowcaseItem[] = [
     domain: 'maakaliproperties-vineb.vercel.app',
     url: 'https://maakaliproperties-vineb.vercel.app',
     kind: 'Live Client',
-    category: 'realestate-travel',
-    categoryLabel: 'Real Estate & Travel',
+    category: 'realestate',
+    categoryLabel: 'Real Estate',
     industry: 'Crossings Republik & NH-24 Real Estate Advisory, Ghaziabad',
     location: 'Crossings Republik, Ghaziabad',
     summary:
@@ -214,8 +216,8 @@ export const SHOWCASE_ITEMS: ShowcaseItem[] = [
     domain: 'tourtravel-vineb.vercel.app',
     url: 'https://tourtravel-vineb.vercel.app',
     kind: 'Interactive Demo',
-    category: 'realestate-travel',
-    categoryLabel: 'Real Estate & Travel',
+    category: 'travel',
+    categoryLabel: 'Travel & Hospitality',
     industry: 'Bespoke Indian & International Holidays',
     location: 'Boutique Travel Agency',
     summary:
