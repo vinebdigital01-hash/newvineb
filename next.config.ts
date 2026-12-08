@@ -5,6 +5,15 @@ const nextConfig: NextConfig = {
   images: {
     formats: ["image/avif", "image/webp"],
   },
+  async redirects() {
+    return [
+      {
+        source: "/projects/category/realestate-travel",
+        destination: "/projects/category/realestate",
+        permanent: true,
+      },
+    ];
+  },
   async headers() {
     return [
       {
