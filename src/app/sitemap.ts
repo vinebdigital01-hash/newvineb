@@ -76,6 +76,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${base}/blog`, lastModified: now, changeFrequency: 'weekly', priority: 0.85 },
     ...blogEntries,
     { url: `${base}/case-studies/google-maps-optimization`, lastModified: now, changeFrequency: 'monthly', priority: 0.84 },
+    { url: `${base}/case-studies/real-estate-website-ghaziabad`, lastModified: now, changeFrequency: 'monthly', priority: 0.85 },
     ...caseStudyEntries,
     { url: `${base}/privacy-policy`, lastModified: now, changeFrequency: 'yearly', priority: 0.4 },
     { url: `${base}/terms-and-conditions`, lastModified: now, changeFrequency: 'yearly', priority: 0.4 },

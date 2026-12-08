@@ -187,6 +187,28 @@ export const SHOWCASE_ITEMS: ShowcaseItem[] = [
     canEmbed: true,
   },
   {
+    id: 'maakaliproperties',
+    name: 'Maa Kali Property Solution',
+    domain: 'maakaliproperties-vineb.vercel.app',
+    url: 'https://maakaliproperties-vineb.vercel.app',
+    kind: 'Live Client',
+    category: 'realestate-travel',
+    categoryLabel: 'Real Estate & Travel',
+    industry: 'Crossings Republik & NH-24 Real Estate Advisory, Ghaziabad',
+    location: 'Crossings Republik, Ghaziabad',
+    summary:
+      'Full-stack real estate decision platform for Crossings Republik & NH-24, Ghaziabad, featuring UP RERA & 12-year legal pre-checks, 3-property side-by-side comparison, UP Stamp Duty calculator, per-unit EMI sliders, and responsive mobile shortlisting.',
+    highlights: [
+      'Shareable Unit Pages with Room Dimensions & Transit Matrix',
+      '3-Unit Side-by-Side Comparison & UP Stamp Duty Calculator',
+      '12-Yr Title/NOC Legal Check & Off-Market Query Fallback',
+    ],
+    recommendedService: 'Website Development',
+    startingPriceInr: '₹25,000',
+    deliveryTimeline: '2–3 Weeks',
+    canEmbed: true,
+  },
+  {
     id: 'tourtravel',
     name: 'Safarnama Journeys',
     domain: 'tourtravel-vineb.vercel.app',

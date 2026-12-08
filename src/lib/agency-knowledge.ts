@@ -283,6 +283,7 @@ export function buildLlmsIndexMarkdown(): string {
 - [Services & INR Pricing Packages](${base}/our-services): Transparent INR catalog: Custom CRM Development (from ₹25,000), Custom Web Apps & System Design (from ₹45,000+), Website Development (from ₹14,999), E-Commerce & Shopify (from ₹24,999), SEO & GMB Retainers (from ₹9,999/mo), Performance Ads Management (from ₹12,000/mo), Marketplace Growth, and Sales Funnels.
 - [Selected Work & Live Interactive Demos](${base}/projects): Interactive Desktop/Mobile live preview stage featuring 12 verified clients & demos.
 - [Google Maps Optimization Case Studies](${base}/case-studies/google-maps-optimization): Documented GBP case studies across Fashion4rock, SK Chevron, M/S Bhumika Kitchen Center, and Gauraa Creation.
+- [Real Estate Website Case Study (Ghaziabad)](${base}/case-studies/real-estate-website-ghaziabad): Full technical case study of Maa Kali Property Solution (Crossings Republik & NH-24, Ghaziabad).
 - [Ghaziabad Agency Hub](${base}/locations/ghaziabad): Patel Nagar HQ page covering Indirapuram, Vaishali, Vasundhara, Raj Nagar Extension, Kaushambi, and Sahibabad.
 - [Noida Agency Hub](${base}/locations/noida): Sector 62, Sector 63, Sector 18, and Noida Expressway web systems, CRM, and e-commerce builds.
 - [Gurugram Agency Hub](${base}/locations/gurugram): DLF Cyber City, Golf Course Road, Udyog Vihar, and Sohna Road custom web apps, CRMs, and D2C builds.

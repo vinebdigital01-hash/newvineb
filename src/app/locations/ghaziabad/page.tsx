@@ -266,6 +266,49 @@ export default function GhaziabadLocationPage() {
           </p>
         </section>
 
+        {/* Ghaziabad Case Studies */}
+        <section className="mb-16">
+          <h2 className="text-2xl sm:text-3xl font-bold tracking-tight mb-3">
+            Verified Ghaziabad Case Studies
+          </h2>
+          <p className="text-white/70 mb-6 max-w-3xl">
+            Inspect how we build conversion-focused websites and Google Maps ranking systems for
+            Ghaziabad businesses.
+          </p>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <Link
+              href="/case-studies/real-estate-website-ghaziabad"
+              className="rounded-2xl bg-[#0B0E14] border border-white/10 hover:border-[#38BDF8]/50 p-6 space-y-2 transition-colors block"
+            >
+              <p className="font-mono text-xs uppercase tracking-wider text-[#38BDF8]">
+                Real Estate Web Engineering · Crossings Republik
+              </p>
+              <h3 className="text-lg font-semibold text-white">
+                Maa Kali Property Solution (maakaliproperty.in)
+              </h3>
+              <p className="text-sm text-white/70 leading-relaxed">
+                3-unit side-by-side comparison, UP Stamp Duty calculator, RERA legal checklists, and
+                responsive buyer shortlisting.
+              </p>
+            </Link>
+            <Link
+              href="/case-studies/google-maps-optimization"
+              className="rounded-2xl bg-[#0B0E14] border border-white/10 hover:border-[#38BDF8]/50 p-6 space-y-2 transition-colors block"
+            >
+              <p className="font-mono text-xs uppercase tracking-wider text-[#38BDF8]">
+                Google Maps &amp; Local 3-Pack · Ghaziabad &amp; NCR
+              </p>
+              <h3 className="text-lg font-semibold text-white">
+                4 Documented GBP Optimization Case Studies
+              </h3>
+              <p className="text-sm text-white/70 leading-relaxed">
+                Fashion4rock, SK Chevron, M/S Bhumika Kitchen Center, and Gauraa Creation with
+                verified GBP Performance metrics.
+              </p>
+            </Link>
+          </div>
+        </section>
+
         {/* Ghaziabad Neighbourhoods */}
         <section className="mb-16">
           <h2 className="text-2xl sm:text-3xl font-bold tracking-tight mb-3">
