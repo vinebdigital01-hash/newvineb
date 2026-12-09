@@ -8,7 +8,7 @@ import { SITE_CONFIG } from '@/lib/site-config';
 export const metadata: Metadata = generateSEO({
   title: 'Live Websites, CRM & Shopify Demos (Test Online)',
   description:
-    'Preview 12 interactive Desktop & Mobile demos built by Vine B Digital, covering Real Estate, Schools, Lead Funnels, B2B Portals, and Shopify D2C Stores.',
+    'Preview 14 interactive Desktop & Mobile demos built by Vine B Digital, covering Real Estate, Schools, Lead Funnels, B2B Portals, and Shopify D2C Stores.',
   path: '/projects',
 });
 

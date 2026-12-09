@@ -250,7 +250,7 @@ export function ShowcaseItemStructuredData({
       {
         '@type': 'CreativeWork',
         '@id': `${pageUrl}#work`,
-        name: `${item.name} — ${item.categoryLabel}`,
+        name: `${item.name} - ${item.categoryLabel}`,
         headline: item.industry,
         description: item.summary,
         url: pageUrl,

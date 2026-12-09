@@ -96,6 +96,6 @@ export function getFounderTelUrl(): string {
 /**
  * Generates a mailto: URL targeting the agency inbox with a pre-filled subject.
  */
-export function getMailtoUrl(subject = 'Project Inquiry — Vine B Digital'): string {
+export function getMailtoUrl(subject = 'Project Inquiry - Vine B Digital'): string {
   return `mailto:${SITE_CONFIG.email}?cc=${SITE_CONFIG.backupEmail}&subject=${encodeURIComponent(subject)}`;
 }

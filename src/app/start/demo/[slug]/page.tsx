@@ -48,8 +48,32 @@ export default async function StartDemoFunnelPage({
     notFound();
   }
 
+  const numericPrice = demo.startingPriceInr.replace(/[^\d]/g, '') || '14999';
+  const serviceSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    name: `${demo.recommendedService} (${demo.name} Architecture)`,
+    description: `${demo.summary} Timeline: ${demo.deliveryTimeline}.`,
+    url: `${SITE_CONFIG.domain}/start/demo/${demo.id}`,
+    provider: { '@id': `${SITE_CONFIG.domain}/#localbusiness` },
+    areaServed: ['Ghaziabad', 'Noida', 'Gurugram', 'New Delhi', 'Faridabad'],
+    offers: {
+      '@type': 'Offer',
+      priceCurrency: 'INR',
+      price: numericPrice,
+      availability: 'https://schema.org/InStock',
+      url: `${SITE_CONFIG.domain}/start/demo/${demo.id}`,
+    },
+  };
+
   return (
     <div className="bg-[#06080F] text-white min-h-screen pt-28 sm:pt-36 pb-28">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(serviceSchema).replace(/</g, '\\u003c'),
+        }}
+      />
       <BreadcrumbStructuredData
         items={[
           { name: 'Home', url: SITE_CONFIG.domain },

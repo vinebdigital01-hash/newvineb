@@ -82,7 +82,7 @@ export default function ServicesPage() {
                     {service.summary}
                   </p>
 
-                  {/* Matching Live Demo Chips — Direct to Interactive Preview Stage */}
+                  {/* Matching Live Demo Chips: Direct to Interactive Preview Stage */}
                   {matchingDemos.length > 0 && (
                     <div className="pt-4 border-t border-white/10">
                       <p className="font-mono text-[10px] uppercase tracking-wider text-white/45 mb-2.5">
@@ -204,7 +204,7 @@ export default function ServicesPage() {
               href="/projects"
               className="inline-flex items-center justify-center gap-2 text-xs sm:text-sm font-medium text-white/75 hover:text-white transition-colors"
             >
-              Browse All 12 Live Demos &amp; Clients <ArrowRight className="w-3.5 h-3.5" />
+              Browse All 14 Live Demos &amp; Clients <ArrowRight className="w-3.5 h-3.5" />
             </Link>
           </div>
         </div>
