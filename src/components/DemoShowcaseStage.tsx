@@ -347,7 +347,7 @@ export default function DemoShowcaseStage({
         </div>
       </div>
 
-      {/* Editorial Directory Table — Click Any Build to Inspect Live Above */}
+      {/* Editorial Directory Table - Click Any Build to Inspect Live Above */}
       <div className="space-y-6">
         <div className="flex flex-wrap items-end justify-between gap-4 border-b border-white/12 pb-4">
           <div>

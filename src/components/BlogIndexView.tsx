@@ -21,7 +21,7 @@ export default function BlogIndexView({ posts }: { posts: BlogPostEntry[] }) {
 
   return (
     <div className="space-y-16 sm:space-y-20">
-      {/* Editorial Hero Lead Story — Clean Split with Structured Pricing Snapshot (Zero Stock Clip-Art) */}
+      {/* Editorial Hero Lead Story - Clean Split with Structured Pricing Snapshot (Zero Stock Clip-Art) */}
       {featured && (
         <section className="border-y border-white/12 py-10 sm:py-14">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">

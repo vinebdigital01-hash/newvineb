@@ -1,0 +1,2 @@
+experiment_id,date_started,hypothesis,surface,metric_tracked,baseline,target,duration_days,status,result
+EXP-001,2026-11-27,"Adding direct WhatsApp chat and click-to-call CTA on Flagship page increases inquiry conversion rate by >30%","Flagship Landing Page",inquiry_conversion_rate,UNKNOWN,"> 3% visitor-to-inquiry",30,planned,pending_baseline

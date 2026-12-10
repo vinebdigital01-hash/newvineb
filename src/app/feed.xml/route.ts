@@ -31,7 +31,7 @@ export function GET() {
   const rssXml = `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>${escapeXml(SITE_CONFIG.brandName)} — Engineering, SEO &amp; Growth Playbooks</title>
+    <title>${escapeXml(SITE_CONFIG.brandName)} - Engineering, SEO &amp; Growth Playbooks</title>
     <link>${escapeXml(base)}/blog</link>
     <description>Verified Delhi NCR &amp; global insights on Next.js web architecture, AI digital marketing, Local SEO, Google Business Profile, and performance acquisition.</description>
     <language>en-in</language>

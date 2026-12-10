@@ -32,7 +32,9 @@ export async function generateMetadata({
   }
 
   const seoTitle =
-    service.name.length > 40
+    slug === 'seo'
+      ? `SEO & AI Search (GEO) Retainers (${service.startingPriceInr}/mo)`
+      : service.name.length > 40
       ? service.name
       : `${service.name} (${service.startingPriceInr})`;
 

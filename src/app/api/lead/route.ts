@@ -170,7 +170,7 @@ async function notifyResend(payload: LeadPayload): Promise<void> {
           from: fromAddress,
           to: [alertTo],
           reply_to: payload.email?.trim() || undefined,
-          subject: `New Lead: ${payload.name || 'Visitor'} — ${payload.service || 'Inquiry'}`,
+          subject: `New Lead: ${payload.name || 'Visitor'} - ${payload.service || 'Inquiry'}`,
           html: `
             <div style="font-family:Arial,sans-serif;max-width:560px;margin:0 auto;padding:24px;background:#06080F;color:#ffffff;border-radius:12px;border:1px solid #1E293B;">
               <p style="color:#22D3EE;font-size:11px;letter-spacing:2px;text-transform:uppercase;margin:0 0 8px;">Vine B Digital · New Lead</p>
@@ -208,7 +208,7 @@ async function notifyResend(payload: LeadPayload): Promise<void> {
           from: fromAddress,
           to: [payload.email.trim()],
           reply_to: SITE_CONFIG.email,
-          subject: `We received your brief, ${payload.name?.trim() || 'there'} — Vine B Digital`,
+          subject: `We received your brief, ${payload.name?.trim() || 'there'} - Vine B Digital`,
           html: `
             <div style="font-family:Arial,sans-serif;max-width:580px;margin:0 auto;padding:28px;background:#06080F;color:#ffffff;border-radius:12px;border:1px solid #1E293B;">
               <p style="color:#22D3EE;font-size:11px;letter-spacing:2px;text-transform:uppercase;margin:0 0 10px;">Vine B Digital · Delhi NCR</p>

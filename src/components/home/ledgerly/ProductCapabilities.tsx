@@ -49,7 +49,7 @@ const disciplines: Discipline[] = [
     navLabel: 'SEO & Paid Acquisition',
     title: 'Predictable customer acquisition.',
     description:
-      'Full-funnel Meta Ads, Google Search campaigns, and Google Business Profile Local SEO — turning search and social traffic into qualified sales conversations.',
+      'Full-funnel Meta Ads, Google Search campaigns, and Google Business Profile Local SEO - turning search and social traffic into qualified sales conversations.',
     specs: [
       { label: 'Channels', value: 'Meta, Search & Maps' },
       { label: 'Attribution', value: 'Revenue-Backed' },
@@ -133,7 +133,7 @@ export default function ProductCapabilities() {
       ref={sectionRef}
       className="relative bg-[#06080F] overflow-x-clip min-h-[100dvh] flex flex-col justify-end lg:justify-center pt-28 pb-[92px] md:pb-12 lg:py-0"
     >
-      {/* Background Video — source skylight & fish live at ~76% X before -scale-x-100 mirror */}
+      {/* Background Video - source skylight & fish live at ~76% X before -scale-x-100 mirror */}
       <div className="absolute inset-0 pointer-events-none z-0 overflow-hidden">
         <ViewportVideo
           autoPlay
@@ -156,7 +156,7 @@ export default function ProductCapabilities() {
       {/* Padded Container */}
       <div className="w-full max-w-[1360px] mx-auto px-5 sm:px-10 lg:px-14 xl:px-16 relative z-10 lg:h-[82dvh] lg:min-h-[540px] lg:max-h-[760px] flex items-end lg:items-center">
         <div className="w-full lg:h-full grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-8 lg:gap-12 xl:gap-20 items-center">
-          {/* Left Column — Pinned Still While Scrolling; Skylight Visible Above */}
+          {/* Left Column - Pinned Still While Scrolling; Skylight Visible Above */}
           <div className="lg:col-span-5 lg:h-full flex flex-col justify-end lg:pb-6">
             <h2 className="text-[26px] sm:text-[36px] lg:text-[38px] xl:text-[46px] font-semibold text-white tracking-[-0.03em] leading-[1.08] mb-2 sm:mb-3 drop-shadow-sm">
               One team.{' '}
@@ -194,7 +194,7 @@ export default function ProductCapabilities() {
             </nav>
           </div>
 
-          {/* Right Column — Pinned Single-Discipline Specification Stage */}
+          {/* Right Column - Pinned Single-Discipline Specification Stage */}
           <div className="lg:col-span-7 relative h-[245px] sm:h-[295px] lg:h-[380px] xl:h-[400px] lg:pl-10 lg:border-l lg:border-white/12">
             {disciplines.map((item, index) => (
               <div
@@ -221,7 +221,7 @@ export default function ProductCapabilities() {
                   {item.description}
                 </p>
 
-                {/* Crisp Key-Value Ledger — zero badges/icons */}
+                {/* Crisp Key-Value Ledger - zero badges/icons */}
                 <div className="grid grid-cols-3 gap-3 sm:gap-8 pt-3.5 sm:pt-6 mt-3.5 sm:mt-8 border-t border-white/15">
                   {item.specs.map((spec) => (
                     <div key={spec.label} className="min-w-0">

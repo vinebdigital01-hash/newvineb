@@ -192,7 +192,7 @@ export default function SecuritySection() {
         />
 
         <div className="container mx-auto px-6 sm:px-8 lg:px-12 max-w-7xl relative z-10 flex flex-col lg:grid lg:grid-cols-2 gap-4 sm:gap-6 lg:gap-12 items-center h-full lg:h-[80dvh] pt-[74px] pb-[94px] md:pt-12 md:pb-12 lg:py-0">
-          {/* LEFT: Option Wheel (single clean selector on both mobile & PC — zero redundant pill strip) */}
+          {/* LEFT: Option Wheel (single clean selector on both mobile & PC - zero redundant pill strip) */}
           <div className="h-[150px] sm:h-[190px] lg:h-full w-full relative flex items-center justify-start">
             <OptionWheel
               ref={wheelRef}

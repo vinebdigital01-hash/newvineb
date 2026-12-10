@@ -51,7 +51,7 @@ export default function HeroSection() {
     return () => window.removeEventListener("resize", updateAvatarDims);
   }, []);
 
-  // Card cycling logic — pure React state so resize/re-renders never fight DOM mutations
+  // Card cycling logic - pure React state so resize/re-renders never fight DOM mutations
   useEffect(() => {
     const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (prefersReduced) {
@@ -195,7 +195,7 @@ export default function HeroSection() {
                   </div>
                 </h1>
 
-                {/* Stacked Card Deck — mobile: centered below headline; desktop: centered inside the expanding middle column */}
+                {/* Stacked Card Deck - mobile: centered below headline; desktop: centered inside the expanding middle column */}
                 <div
                   ref={gapRef}
                   aria-hidden="true"
@@ -231,7 +231,7 @@ export default function HeroSection() {
               </div>
             </div>
 
-            {/* Hero Footer — CTAs */}
+            {/* Hero Footer - CTAs */}
             <div className="homeHeader__footer">
               <div className="hero-bottom-block pt-[16px] sm:pt-[24px] md:pt-[40px] fade">
                 <div className="hero-inner">

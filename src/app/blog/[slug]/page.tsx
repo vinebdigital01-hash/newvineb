@@ -123,7 +123,7 @@ export default async function BlogPost({ params }: { params: Promise<{ slug: str
             </span>
             <div className="text-xs sm:text-sm min-w-0">
               <p className="font-medium text-white">
-                {article.author || 'Neeraj Kumar, Founder — Vine B Digital'}
+                {article.author || 'Neeraj Kumar, Founder - Vine B Digital'}
               </p>
               <p className="font-mono text-[11px] text-white/45">
                 Ghaziabad &amp; Delhi NCR · Verified Agency Playbook

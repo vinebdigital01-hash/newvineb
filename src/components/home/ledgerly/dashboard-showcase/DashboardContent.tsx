@@ -68,11 +68,11 @@ function ActiveProjectsContent({ onAction }: { onAction: (source: string) => voi
 
 function CampaignROASContent() {
   const campaigns = [
-    { name: "Meta — Kaya D2C Retargeting", spend: "₹12,400", revenue: "₹58,200", roas: "4.69x", clicks: "3,241", ctr: "2.8%", status: "Active" },
-    { name: "Google Search — Noida Realty", spend: "₹8,600", revenue: "₹41,800", roas: "4.86x", clicks: "2,105", ctr: "3.1%", status: "Active" },
-    { name: "Instagram — Indirapuram Clinic", spend: "₹6,200", revenue: "₹18,600", roas: "3.00x", clicks: "5,890", ctr: "1.9%", status: "Active" },
-    { name: "Google Display — B2B Catalog", spend: "₹4,800", revenue: "₹9,120", roas: "1.90x", clicks: "8,420", ctr: "0.6%", status: "Paused" },
-    { name: "Google Shopping — Kaya D2C", spend: "₹13,500", revenue: "₹87,800", roas: "6.50x", clicks: "1,240", ctr: "4.2%", status: "Active" },
+    { name: "Meta - Kaya D2C Retargeting", spend: "₹12,400", revenue: "₹58,200", roas: "4.69x", clicks: "3,241", ctr: "2.8%", status: "Active" },
+    { name: "Google Search - Noida Realty", spend: "₹8,600", revenue: "₹41,800", roas: "4.86x", clicks: "2,105", ctr: "3.1%", status: "Active" },
+    { name: "Instagram - Indirapuram Clinic", spend: "₹6,200", revenue: "₹18,600", roas: "3.00x", clicks: "5,890", ctr: "1.9%", status: "Active" },
+    { name: "Google Display - B2B Catalog", spend: "₹4,800", revenue: "₹9,120", roas: "1.90x", clicks: "8,420", ctr: "0.6%", status: "Paused" },
+    { name: "Google Shopping - Kaya D2C", spend: "₹13,500", revenue: "₹87,800", roas: "6.50x", clicks: "1,240", ctr: "4.2%", status: "Active" },
   ];
 
   return (
@@ -196,8 +196,8 @@ function FunnelTestsContent({ onAction }: { onAction: (source: string) => void }
   const tests = [
     { name: "Homepage → Pricing CTA", variant: "B (Cyan CTA)", lift: "+18.4%", confidence: "97%", status: "Winner", visitors: "12,450" },
     { name: "Landing Page Headline", variant: "A (Original)", lift: "+2.1%", confidence: "62%", status: "Running", visitors: "8,200" },
-    { name: "Checkout Flow — 1-step vs 3-step", variant: "1-Step", lift: "+24.6%", confidence: "99%", status: "Winner", visitors: "5,800" },
-    { name: "Lead Magnet — Audit vs Webinar", variant: "45m Audit", lift: "+11.2%", confidence: "88%", status: "Running", visitors: "3,400" },
+    { name: "Checkout Flow - 1-step vs 3-step", variant: "1-Step", lift: "+24.6%", confidence: "99%", status: "Winner", visitors: "5,800" },
+    { name: "Lead Magnet - Audit vs Webinar", variant: "45m Audit", lift: "+11.2%", confidence: "88%", status: "Running", visitors: "3,400" },
   ];
   const statusStyle: Record<string, string> = { Winner: "bg-[#ECFEFF] text-[#0E7490]", Running: "bg-blue-50 text-[#1D4ED8]" };
 
@@ -234,7 +234,7 @@ function ReportsContent({ onAction }: { onAction: (source: string) => void }) {
   const reports = [
     { name: "Monthly Performance Benchmark", client: "All Clients", date: "Latest Cycle", type: "Monthly", status: "Ready" },
     { name: "Quarterly Growth Attribution", client: "All Clients", date: "Q3 Summary", type: "Quarterly", status: "Ready" },
-    { name: "GMB & Local SEO Audit — Noida", client: "Noida Realty Hub", date: "Verified", type: "Audit", status: "Ready" },
+    { name: "GMB & Local SEO Audit - Noida", client: "Noida Realty Hub", date: "Verified", type: "Audit", status: "Ready" },
     { name: "Core Web Vitals Speed Report", client: "Kaya D2C Store", date: "97 / 100", type: "Engineering", status: "Ready" },
   ];
 
@@ -409,7 +409,7 @@ export function DashboardContent({ activeTab }: DashboardContentProps) {
         </div>
       </div>
 
-      {/* Service Switcher — segmented control bar without ugly scrollbar */}
+      {/* Service Switcher - segmented control bar without ugly scrollbar */}
       <div className="flex items-center gap-1 p-1 bg-zinc-200/60 rounded-lg w-fit max-w-full overflow-x-auto hide-scrollbar mb-4 sm:mb-5 relative z-20">
         {SERVICES.map(service => (
           <button

@@ -511,7 +511,7 @@ export default function GuidedProjectFunnel({
               <Check className="w-4 h-4" /> Brief Confirmed &amp; Logged
             </div>
             <h3 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#0F172A]">
-              Thanks {name} — we&apos;ve received your brief.
+              Thanks {name} - we&apos;ve received your brief.
             </h3>
             <p className="text-slate-600 leading-relaxed max-w-xl text-sm sm:text-base">
               We&apos;ve logged <strong>{service}</strong>
@@ -669,7 +669,7 @@ export default function GuidedProjectFunnel({
                         Hi {name}, what&apos;s your WhatsApp or phone number?
                       </label>
                       <p className="text-sm text-slate-600 mt-1">
-                        We&apos;ll message your tailored INR scope here — zero spam calls.
+                        We&apos;ll message your tailored INR scope here - zero spam calls.
                       </p>
                     </div>
 
@@ -807,7 +807,7 @@ export default function GuidedProjectFunnel({
                         What investment range fits this project?
                       </h2>
                       <p className="text-sm text-slate-600 mt-1">
-                        Helps us recommend the exact deliverables — tap to continue.
+                        Helps us recommend the exact deliverables - tap to continue.
                       </p>
                     </div>
 
@@ -921,7 +921,7 @@ export default function GuidedProjectFunnel({
                         Any current website or goal we should see?
                       </h2>
                       <p className="text-sm text-slate-600 mt-1">
-                        Optional — type a quick note or skip straight to the next question.
+                        Optional - type a quick note or skip straight to the next question.
                       </p>
                     </div>
 
@@ -1048,7 +1048,7 @@ export default function GuidedProjectFunnel({
                         What&apos;s your name?
                       </label>
                       <p className="text-sm text-slate-600 mt-1">
-                        Almost done — one final detail after this.
+                        Almost done - one final detail after this.
                       </p>
                     </div>
 

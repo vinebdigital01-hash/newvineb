@@ -22,7 +22,7 @@ export default function ServiceDeliveryPolicyPage() {
         {
           code: '01 · 100% DIGITAL',
           title: 'Zero physical shipping',
-          detail: 'All deliverables are digital (staging URLs, code, credentials & reports)—zero courier fees or delays.',
+          detail: 'All deliverables are digital (staging URLs, code, credentials & reports)-zero courier fees or delays.',
         },
         {
           code: '02 · 24–48H KICKOFF',
@@ -118,9 +118,9 @@ export default function ServiceDeliveryPolicyPage() {
         <span className="font-mono text-xs text-[#22D3EE]">04 / HANDOVER</span>
         <h2 className="text-2xl font-bold tracking-tight text-white">Mode of Digital Delivery</h2>
         <p>
-          Completed deliverables—live website deployment on client domain, staging preview links,
+          Completed deliverables-live website deployment on client domain, staging preview links,
           source repositories, dashboard logins, audit PDFs, creative files, and monthly analytics
-          reports—are delivered electronically to the client&apos;s registered email and WhatsApp /
+          reports-are delivered electronically to the client&apos;s registered email and WhatsApp /
           project workspace.
         </p>
       </section>

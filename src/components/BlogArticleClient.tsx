@@ -132,7 +132,7 @@ export function BlogTableOfContents({ items }: { items: TocItem[] }) {
         )}
       </div>
 
-      {/* Desktop Sticky Sidebar — Fixed cleanly via top-24 without hiding Meeting CTA */}
+      {/* Desktop Sticky Sidebar - Fixed cleanly via top-24 without hiding Meeting CTA */}
       <aside className="hidden lg:block sticky top-24 space-y-4">
         <div className="rounded-xl border border-white/12 bg-[#0B0E14] p-4">
           <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#38BDF8] mb-2">

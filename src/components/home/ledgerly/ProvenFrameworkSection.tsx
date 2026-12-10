@@ -459,7 +459,7 @@ export default function ProvenFrameworkSection() {
 
 function AuditScreen({ inView, isReduced }: { inView: boolean, isReduced: boolean }) {
   const items = [
-    { title: 'Funnel audit — checkout flow', subtitle: '14 screens mapped · exported to Figma', status: 'done' },
+    { title: 'Funnel audit - checkout flow', subtitle: '14 screens mapped · exported to Figma', status: 'done' },
     { title: 'Competitor positioning report', subtitle: '6 competitors benchmarked', status: 'done' },
     { title: 'Ad + sitemap architecture', subtitle: 'Meta, Google & SEO structure', status: 'review' },
   ];

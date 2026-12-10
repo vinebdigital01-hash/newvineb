@@ -60,7 +60,7 @@ const directChannels = [
   },
   {
     name: "email studio",
-    href: getMailtoUrl("Project Inquiry — Vine B Digital"),
+    href: getMailtoUrl("Project Inquiry - Vine B Digital"),
     Icon: FaEnvelope,
     external: false,
     event: "email_click",

@@ -1,0 +1,5 @@
+task_id,created_at,priority,theme,task_description,owner,due_date,status,done_when,kpi_impact
+TASK-001,2026-11-27,P0,Setup,"Complete Phase 0 project folders, state files, and skills",AGENT,2026-11-28,done,"All folders and skills created without errors",Operational baseline
+TASK-002,2026-11-27,P0,Conversion,"Wire /contact-us form to backend API or email notification",ME,2026-12-02,done,"Live test submitted on 2026-12-04; email notification confirmed by founder",Lead capture
+TASK-003,2026-11-27,P1,Audit,"Audit 404 links in Footer.tsx and map to existing routes",AGENT,2026-12-03,done,"Footer Core Services links mapped directly to /start/* routes in commit 3e9aa4e",Crawl health
+TASK-004,2026-11-27,P1,Data,"Export Google Search Console and GA4 queries into /data",ME,2026-12-04,done,"GSC and GA4 API auto-fetch wired via scripts/fetch-analytics.mjs; CSVs saved in /data",Baseline SEO metrics

@@ -16,7 +16,7 @@ export default function PrivacyPolicyPage() {
       activePath="/privacy-policy"
       eyebrow="Privacy & Data Protection · India DPDP Act 2023"
       title="Your data belongs to you."
-      subtitle="Zero dark patterns, zero spam brokers, and clear consent controls—how Vine B Digital handles inquiry details, analytics, and online payments."
+      subtitle="Zero dark patterns, zero spam brokers, and clear consent controls-how Vine B Digital handles inquiry details, analytics, and online payments."
       updatedLabel="December 2026"
       tldr={[
         {
@@ -48,7 +48,7 @@ export default function PrivacyPolicyPage() {
       <section id="itemized-notice" className="pb-10 space-y-4">
         <span className="font-mono text-xs text-[#22D3EE]">01 / DATA &amp; PURPOSE</span>
         <h2 className="text-2xl font-bold tracking-tight text-white">
-          Itemized DPDP Notice — What We Collect &amp; Why
+          Itemized DPDP Notice - What We Collect &amp; Why
         </h2>
         <p className="text-white/75 leading-relaxed">
           Under India&apos;s <strong>Digital Personal Data Protection (DPDP) Act, 2023</strong> and{' '}

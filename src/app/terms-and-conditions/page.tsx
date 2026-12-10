@@ -16,7 +16,7 @@ export default function TermsPage() {
       activePath="/terms-and-conditions"
       eyebrow="Terms of Engagement · Agency Standards"
       title="Clear rules. Client-first ownership."
-      subtitle="No hidden lock-ins, no confusing fine print—everything governing scopes, INR billing, ad budgets, and 100% client ownership."
+      subtitle="No hidden lock-ins, no confusing fine print-everything governing scopes, INR billing, ad budgets, and 100% client ownership."
       updatedLabel="December 2026"
       tldr={[
         {
@@ -27,7 +27,7 @@ export default function TermsPage() {
         {
           code: '02 · TRANSPARENT ADS',
           title: 'Ad spend goes straight to platforms',
-          detail: 'Meta, Google & Amazon ad budgets are paid directly by you to those platforms—zero hidden markup.',
+          detail: 'Meta, Google & Amazon ad budgets are paid directly by you to those platforms-zero hidden markup.',
         },
         {
           code: '03 · CLEAR MILESTONES',

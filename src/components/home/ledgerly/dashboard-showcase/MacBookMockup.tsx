@@ -3,7 +3,7 @@ import { cn } from "@/lib/utils";
 
 /**
  * Studio-grade Apple MacBook Pro hardware silhouette (Apple.com front unibody profile).
- * Zero heavy 3D CSS DOM bloat — crisp, realistic brushed aluminum + obsidian glass
+ * Zero heavy 3D CSS DOM bloat - crisp, realistic brushed aluminum + obsidian glass
  * across Mobile (375px), iPhone, Surface Duo, iPad, and Mac.
  */
 export function MacBookMockup({

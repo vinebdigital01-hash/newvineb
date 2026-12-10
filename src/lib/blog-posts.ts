@@ -803,7 +803,7 @@ export const BLOG_POSTS: BlogPostEntry[] = [
     market: "Delhi NCR · CRM & System Design",
     image: "/bento_product_design_1784821374070.jpg",
     author: "Neeraj Kumar, Vine B Digital",
-    lead: "A custom CRM with WhatsApp automation for a single Delhi NCR sales team starts at ₹25,000 and delivers in 2 to 4 weeks. Leave Excel or Google Sheets when your team handles 20 to 30+ leads a day, follow-ups slip, or you need source-wise ROI reports—and ensure the database, hosting, and Meta WhatsApp API credentials sit in your name from day one. Multi-department portals and approval workflows belong in a custom web app starting at ₹45,000+.",
+    lead: "A custom CRM with WhatsApp automation for a single Delhi NCR sales team starts at ₹25,000 and delivers in 2 to 4 weeks. Leave Excel or Google Sheets when your team handles 20 to 30+ leads a day, follow-ups slip, or you need source-wise ROI reports-and ensure the database, hosting, and Meta WhatsApp API credentials sit in your name from day one. Multi-department portals and approval workflows belong in a custom web app starting at ₹45,000+.",
     sections: [
       {
         heading: "1. When Should a Delhi NCR Team Leave Excel or Google Sheets?",
@@ -858,7 +858,7 @@ export const BLOG_POSTS: BlogPostEntry[] = [
       },
       {
         heading: "5. ₹25,000 Custom CRM vs. ₹45,000+ Custom Web App",
-        body: "Scope decides the budget—not buzzwords. Both tiers include full ownership of database, hosting, domain, and Meta API credentials from day one.",
+        body: "Scope decides the budget-not buzzwords. Both tiers include full ownership of database, hosting, domain, and Meta API credentials from day one.",
         table: {
           headers: ["Dimension", "Custom CRM (From ₹25,000)", "Custom Web App & System Design (From ₹45,000+)"],
           rows: [
@@ -871,7 +871,7 @@ export const BLOG_POSTS: BlogPostEntry[] = [
       },
       {
         heading: "6. Handover Ownership & India DPDP Compliance Checklist",
-        body: "Before paying any developer, verify that domain, hosting billing, database backups, and your Meta Business portfolio sit in your own name—not the agency's. Also align your CRM with India's Digital Personal Data Protection (DPDP) Rules, 2025 (consent manager rules from 13 Nov 2026; main business obligations from 13 May 2027) by logging form opt-in timestamps, restricting role access, and supporting data export/deletion.",
+        body: "Before paying any developer, verify that domain, hosting billing, database backups, and your Meta Business portfolio sit in your own name-not the agency's. Also align your CRM with India's Digital Personal Data Protection (DPDP) Rules, 2025 (consent manager rules from 13 Nov 2026; main business obligations from 13 May 2027) by logging form opt-in timestamps, restricting role access, and supporting data export/deletion.",
       },
     ],
     faqs: [
@@ -917,21 +917,21 @@ export const BLOG_POSTS: BlogPostEntry[] = [
       { label: "Book 45-Min Discovery Call", href: "/contact-us/call" },
     ],
     takeaway:
-      "Leave Excel once you cross 20–30+ daily leads or lose follow-ups—and insist on owning your database, hosting, and Meta WhatsApp API credentials from day one.",
+      "Leave Excel once you cross 20–30+ daily leads or lose follow-ups-and insist on owning your database, hosting, and Meta WhatsApp API credentials from day one.",
   },
   {
     slug: "nextjs-system-design-website-development-delhi-ncr",
     title: "Website Development & Web System Design in Delhi NCR: Next.js Architecture for Speed, SEO & Scale",
     seoTitle: "Website Development & System Design Delhi NCR",
     description:
-      "How a Next.js web developer in Delhi NCR architects scalable web systems—covering SSR/SSG rendering, API security, database & caching layers, Core Web Vitals, and transparent INR website development pricing.",
+      "How a Next.js web developer in Delhi NCR architects scalable web systems-covering SSR/SSG rendering, API security, database & caching layers, Core Web Vitals, and transparent INR website development pricing.",
     category: "Web Engineering",
     readTime: "7 min read",
     publishedDate: "2026-12-05",
     market: "Delhi NCR · Engineering & System Design",
     image: "/bento_web_experience_1784821364703.jpg",
     author: "Neeraj Kumar, Vine B Digital",
-    lead: "Modern website development is no longer just assembling templates—it is system design. Whether you are hiring a web developer in Ghaziabad, Noida, Gurugram, or New Delhi for a fast business website, a custom portal, or a D2C storefront, your rendering strategy, API security, caching layer, and Core Web Vitals directly determine Google rankings and lead conversion.",
+    lead: "Modern website development is no longer just assembling templates-it is system design. Whether you are hiring a web developer in Ghaziabad, Noida, Gurugram, or New Delhi for a fast business website, a custom portal, or a D2C storefront, your rendering strategy, API security, caching layer, and Core Web Vitals directly determine Google rankings and lead conversion.",
     sections: [
       {
         heading: "1. What Good Web System Design Looks Like for Growing Businesses",
@@ -968,7 +968,7 @@ export const BLOG_POSTS: BlogPostEntry[] = [
       },
       {
         heading: "3. Inspect Live Industry Demos Before You Hire a Developer",
-        body: "Instead of judging a web development agency by static screenshots, inspect working interactive builds across Desktop and Mobile viewports on /projects—including Real Estate (Mara Kessler Real Estate), Education (Evergreen Academy), Lead Funnels (Neox Studio, LeadFind), and E-Commerce (Cuberro UK, Vastra Studio).",
+        body: "Instead of judging a web development agency by static screenshots, inspect working interactive builds across Desktop and Mobile viewports on /projects-including Real Estate (Mara Kessler Real Estate), Education (Evergreen Academy), Lead Funnels (Neox Studio, LeadFind), and E-Commerce (Cuberro UK, Vastra Studio).",
       },
     ],
     faqs: [
@@ -1004,14 +1004,14 @@ export const BLOG_POSTS: BlogPostEntry[] = [
       { label: "Book 45-Min Architecture Call", href: "/contact-us/call" },
     ],
     takeaway:
-      "Strong website development combines clean system design, sub-second Next.js delivery, and conversion-ready lead routing—giving Delhi NCR businesses a fast, scalable asset they fully own.",
+      "Strong website development combines clean system design, sub-second Next.js delivery, and conversion-ready lead routing-giving Delhi NCR businesses a fast, scalable asset they fully own.",
   },
   {
     slug: "cro-landing-page-audit-delhi-ncr",
     title: "Why Delhi NCR Ad Clicks Don't Convert: The 5-Minute Landing Page CRO Audit",
     seoTitle: "Landing Page CRO Audit Delhi NCR: Fix Ad Leaks",
     description:
-      "Why Google Ads and Meta Ads clicks bounce on slow Delhi NCR landing pages—and how mobile speed, short forms, transparent INR packages, and instant WhatsApp + call routing fix lead conversion.",
+      "Why Google Ads and Meta Ads clicks bounce on slow Delhi NCR landing pages-and how mobile speed, short forms, transparent INR packages, and instant WhatsApp + call routing fix lead conversion.",
     category: "CRO & Funnels",
     readTime: "7 min read",
     publishedDate: "2026-12-04",
@@ -1022,7 +1022,7 @@ export const BLOG_POSTS: BlogPostEntry[] = [
     sections: [
       {
         heading: "1. The Speed & First-Screen Tax on Mobile Ad Clicks",
-        body: "When a buyer in Noida, Gurugram, or Ghaziabad taps your ad on mobile 4G/5G, they decide whether to stay or bounce in under 3 seconds. If your landing page is a heavy theme loading unoptimized images and scripts, visitors leave before ever reaching your form—meaning you pay for the click twice: once in wasted ad spend, and again via a lower Google Ads Quality Score.",
+        body: "When a buyer in Noida, Gurugram, or Ghaziabad taps your ad on mobile 4G/5G, they decide whether to stay or bounce in under 3 seconds. If your landing page is a heavy theme loading unoptimized images and scripts, visitors leave before ever reaching your form-meaning you pay for the click twice: once in wasted ad spend, and again via a lower Google Ads Quality Score.",
         bullets: [
           "What you do: State your exact service (Custom Next.js Websites, Shopify D2C Stores, Local SEO) in the first headline.",
           "Who and where you serve: Name Delhi NCR & Pan-India clearly so local buyers know you operate in their market.",
@@ -1041,17 +1041,17 @@ export const BLOG_POSTS: BlogPostEntry[] = [
         body: "Real patterns observed across Delhi NCR client accounts and custom builds like dutiheritage.co.in and skchevron.com:",
         bullets: [
           "Two Most Common Pre-Hire Mistakes: Mobile slowness (visitors bounce before reaching the form) and 7-8 field forms (visitors who reach the form abandon it). The fix is straightforward: fix mobile speed first, then trim the form down to essentials like name and phone.",
-          "WhatsApp + Booking Impact: Switching from a generic 'Submit' form to instant WhatsApp and calendar booking immediately improved response speed—buyers get an instant reply or booking slot instead of waiting. Since many buyers are comparing prices for later, a direct WhatsApp button also keeps a chat record for warm follow-up.",
+          "WhatsApp + Booking Impact: Switching from a generic 'Submit' form to instant WhatsApp and calendar booking immediately improved response speed-buyers get an instant reply or booking slot instead of waiting. Since many buyers are comparing prices for later, a direct WhatsApp button also keeps a chat record for warm follow-up.",
           "Built-In Conversion From Day One (skchevron.com & dutiheritage.co.in): Because we built both sites from scratch, we baked in fast mobile load, short simple forms, and direct WhatsApp chat buttons during development rather than patching friction afterward.",
           "Handling 'No INR Price' Hesitation: When a service page hides pricing, Indian buyers assume it is unpredictable and leave. We solve this with two anchors: clear 3-tier packages (Basic, Standard, Premium) so buyers self-select, plus a low-risk free consultation or audit for anyone still deciding.",
         ],
       },
       {
         heading: "4. 15-Minute Quick Fix You Can Do Today (Without Rebuilding)",
-        body: "If you run a business in Ghaziabad or Noida and cannot rebuild your entire website today, start with heavy images—they are the #1 cause of slow mobile load times:",
+        body: "If you run a business in Ghaziabad or Noida and cannot rebuild your entire website today, start with heavy images-they are the #1 cause of slow mobile load times:",
         bullets: [
           "1. Convert heavy PNG/JPG files to WebP using free tools like Squoosh or TinyPNG.",
-          "2. Resize images to their actual display dimensions—never upload a 4000px photo into a 400px container.",
+          "2. Resize images to their actual display dimensions-never upload a 4000px photo into a 400px container.",
           "3. Enable lazy loading on all images below the hero fold so the first screen paints immediately.",
         ],
       },
@@ -1115,7 +1115,7 @@ export const BLOG_POSTS: BlogPostEntry[] = [
       },
       {
         heading: "2. How ChatGPT, Perplexity & Google AI Overviews Pick Sources (Hype vs. Reality)",
-        body: "Each AI discovery surface retrieves and validates sources differently, which is why single-trick SEO tactics fail. Understanding crawler behavior prevents wasted effort—especially around trends like /llms.txt versus core HTML and off-site consensus.",
+        body: "Each AI discovery surface retrieves and validates sources differently, which is why single-trick SEO tactics fail. Understanding crawler behavior prevents wasted effort-especially around trends like /llms.txt versus core HTML and off-site consensus.",
         table: {
           headers: ["AI Surface", "Primary Retrieval Signal", "What Earns Citations"],
           rows: [
@@ -1136,7 +1136,7 @@ export const BLOG_POSTS: BlogPostEntry[] = [
             ],
           ],
         },
-        note: "Reality check on /llms.txt: While we maintain /llms.txt and /llms-full.txt on vinebdigital.com as clean Markdown indexes for AI agents, search crawlers from Google and major LLMs still rely primarily on raw server-rendered HTML, structured schema, and off-site consensus—never treat /llms.txt as a substitute for solid on-page engineering.",
+        note: "Reality check on /llms.txt: While we maintain /llms.txt and /llms-full.txt on vinebdigital.com as clean Markdown indexes for AI agents, search crawlers from Google and major LLMs still rely primarily on raw server-rendered HTML, structured schema, and off-site consensus-never treat /llms.txt as a substitute for solid on-page engineering.",
       },
       {
         heading: "3. Four On-Site Engineering Upgrades Every NCR Website Should Ship",
@@ -1144,13 +1144,13 @@ export const BLOG_POSTS: BlogPostEntry[] = [
         bullets: [
           "1. Clean Static Canonical URLs (Zero Query Traps): Replace parameterized links like ?demo=1 or ?service=seo with dedicated static routes such as /projects/skchevron, /start/seo, and /our-services so crawlers index every core offer cleanly.",
           "2. Answer-First (40-60 Word BLUF) Blocks & Tables: Open commercial headings with a direct factual summary before adding context. Break pricing, deliverables, and comparisons into clean HTML tables rather than burying them inside PDFs or images.",
-          "3. Transparent INR Pricing & Scope Boundaries: AI assistants struggle to recommend vendors whose sites say 'Contact for price.' Publishing realistic starting tiers—such as custom websites from ₹14,999, Shopify stores from ₹24,999, and SEO/GBP retainers from ₹9,999/month—gives buyers and answer engines concrete numbers to quote.",
+          "3. Transparent INR Pricing & Scope Boundaries: AI assistants struggle to recommend vendors whose sites say 'Contact for price.' Publishing realistic starting tiers-such as custom websites from ₹14,999, Shopify stores from ₹24,999, and SEO/GBP retainers from ₹9,999/month-gives buyers and answer engines concrete numbers to quote.",
           "4. Crawler Access & Complete JSON-LD Entity Graph: Verify robots.ts allows OAI-SearchBot, GPTBot, PerplexityBot, ClaudeBot, and Google-Extended on public routes while blocking internal paths. Wire Organization/LocalBusiness, FAQPage, Article, and CreativeWork schemas to match visible page copy verbatim.",
         ],
       },
       {
         heading: "4. Off-Site Consensus & Google Maps: Where AI Models Verify Your Brand",
-        body: "Industry analyses of AI recommendation pipelines confirm that a large share of brand citations come from third-party corroboration rather than a company's own homepage. If external profiles contradict your website—or do not exist at all—AI assistants hesitate to endorse you.",
+        body: "Industry analyses of AI recommendation pipelines confirm that a large share of brand citations come from third-party corroboration rather than a company's own homepage. If external profiles contradict your website-or do not exist at all-AI assistants hesitate to endorse you.",
         paragraphs: [
           "In Delhi NCR, off-site entity verification runs on two tracks: local consumer/service aggregators (Google Business Profile, Justdial, Sulekha, IndiaMART) and B2B authority directories (Clutch, GoodFirms, LinkedIn). Keeping identical Name, Address, Phone (NAP) formatting across all profiles and linking them via Schema.org sameAs reinforces both Local 3-Pack map rankings and AI citation confidence.",
           "On Google Business Profile specifically, primary category accuracy (~32% local ranking weight) and steady client reviews mentioning the exact service and city (~16-20% weight) directly feed Gemini and Google Maps recommendations.",
@@ -1160,10 +1160,10 @@ export const BLOG_POSTS: BlogPostEntry[] = [
         heading: "5. Field Notes from Delhi NCR Discovery Calls & Live Client Builds",
         body: "First-hand observations from recent NCR founder calls and production rollouts on skchevron.com, cuberro.com, and dutiheritage.co.in:",
         bullets: [
-          "Early AI Discovery Signal: On recent discovery calls across NCR, only one or two founders mentioned checking ChatGPT or Perplexity—it is an early signal, not a mainstream trend yet. Most buyer questions still focus on what a website or SEO costs and how to show up on Google.",
+          "Early AI Discovery Signal: On recent discovery calls across NCR, only one or two founders mentioned checking ChatGPT or Perplexity-it is an early signal, not a mainstream trend yet. Most buyer questions still focus on what a website or SEO costs and how to show up on Google.",
           "Speed & Schema Cleanup Together: On skchevron.com, cuberro.com, and dutiheritage.co.in, we shipped speed and schema cleanup together, improving PageSpeed scores on all three. We have not yet isolated or measured the downstream impact on leads or crawlability, so we make no unverified claims there.",
-          "Top NCR GBP Mistake: Across B2B manufacturers, clinics, and home-service businesses in NCR, the biggest Google Business Profile mistake is missing services or products—leaving the profile with only a name and primary category, which makes it harder for Google to match the listing to specific searches.",
-          "Why Transparent Pricing Works: After publishing starting prices on /our-services and our Delhi NCR website cost guide (₹14,999 / ₹24,999 / ₹9,999 per month), the objection that faded fastest was 'why not a cheaper ₹5,000 website?'—because buyers can see exact deliverables, inspect live websites, and verify full ownership of domain, source code, and ad accounts upfront.",
+          "Top NCR GBP Mistake: Across B2B manufacturers, clinics, and home-service businesses in NCR, the biggest Google Business Profile mistake is missing services or products-leaving the profile with only a name and primary category, which makes it harder for Google to match the listing to specific searches.",
+          "Why Transparent Pricing Works: After publishing starting prices on /our-services and our Delhi NCR website cost guide (₹14,999 / ₹24,999 / ₹9,999 per month), the objection that faded fastest was 'why not a cheaper ₹5,000 website?'-because buyers can see exact deliverables, inspect live websites, and verify full ownership of domain, source code, and ad accounts upfront.",
         ],
       },
       {
@@ -1229,7 +1229,7 @@ export const BLOG_POSTS: BlogPostEntry[] = [
       { label: "Inspect 12 Live Builds", href: "/projects" },
     ],
     takeaway:
-      "AI search does not reward gimmicks—it rewards clarity, speed, verifiable client proof, and external consensus. Ship clean static URLs, answer-first INR scope pages, complete schema, and consistent Google Business Profile + directory citations to convert search and AI discovery into real strategy calls.",
+      "AI search does not reward gimmicks-it rewards clarity, speed, verifiable client proof, and external consensus. Ship clean static URLs, answer-first INR scope pages, complete schema, and consistent Google Business Profile + directory citations to convert search and AI discovery into real strategy calls.",
   },
   {
     slug: "website-development-cost-delhi-ncr",
@@ -1248,7 +1248,7 @@ export const BLOG_POSTS: BlogPostEntry[] = [
     sections: [
       {
         heading: "Short Answer: Kitna Kharch Aur Time Lagta Hai?",
-        body: "Quote compare karte waqt sirf setup fee mat dekhein—Year-1 total investment (build + recurring plan + per-sale fees) aur launch timeline ek saath calculate karein. Neeche December 2026 ke public rates aur Delhi NCR market ranges ka quick snapshot diya gaya hai:",
+        body: "Quote compare karte waqt sirf setup fee mat dekhein-Year-1 total investment (build + recurring plan + per-sale fees) aur launch timeline ek saath calculate karein. Neeche December 2026 ke public rates aur Delhi NCR market ranges ka quick snapshot diya gaya hai:",
         table: {
           headers: ["Kya banwana hai", "One-time build (Delhi NCR)", "Saalana running kharch", "Typical timeline"],
           rows: [
@@ -1307,12 +1307,12 @@ export const BLOG_POSTS: BlogPostEntry[] = [
         body: "India me Shopify chalane ke 4 alag-alag kharch hote hain: agency setup fee, Shopify INR plan, paid apps, aur per-sale transaction deduction.",
         paragraphs: [
           "1. Setup Cost: Vine B Digital par D2C Shopify store setup ₹24,999 se shuru hota hai; established NCR agencies me custom sections, migration aur multi-app integrations ke saath range ₹35,000–₹1,50,000 tak jaati hai.",
-          "2. Paid Apps & Theme: Reviews, WhatsApp COD confirmation, subscriptions, upsell aur Shiprocket/Delhivery jaisi courier apps ka monthly cost store ke hisaab se badhta hai—quote me pehle poochhein kaunsi app free hai aur kaunsi paid.",
+          "2. Paid Apps & Theme: Reviews, WhatsApp COD confirmation, subscriptions, upsell aur Shiprocket/Delhivery jaisi courier apps ka monthly cost store ke hisaab se badhta hai-quote me pehle poochhein kaunsi app free hai aur kaunsi paid.",
         ],
         table: {
           headers: ["Shopify India Plan", "Monthly Billing", "Yearly Billing (/mo)", "Third-Party Gateway Fee"],
           rows: [
-            ["Starter", "~₹399", "—", "Link / social selling (~5%)"],
+            ["Starter", "~₹399", "-", "Link / social selling (~5%)"],
             ["Basic", "₹1,994", "₹1,499 – ₹1,800", "2%"],
             ["Grow", "₹7,447", "₹5,599 – ₹6,700", "1%"],
             ["Advanced", "₹30,164", "₹22,680 – ₹27,100", "0.6%"],
@@ -1325,16 +1325,16 @@ export const BLOG_POSTS: BlogPostEntry[] = [
         heading: "4. Per-Sale Fees & 2026–2027 UPI MDR Update",
         body: "Kyunki Shopify Payments India me available nahi hai, har store ko Razorpay, Cashfree ya PayU jaisa third-party gateway lagana padta hai. Prepaid online orders par Shopify ka third-party fee + gateway fee (~2%) + 18% GST milkar lagta hai (Basic plan par ₹1,000 prepaid order pe ~₹20 Shopify fee + ~₹20 gateway + ₹3.60 GST = ₹43.60 ya ~4.36% effective deduction). Cash-on-Delivery (COD) jaise manual orders Shopify ki third-party transaction fee se exempt hote hain.",
         paragraphs: [
-          "UPI par MDR Update: Ministry of Finance aur NPCI ne ₹2,000 se upar ke person-to-merchant (P2M) UPI transactions par 0.4% MDR (₹75,000+ par ₹300 cap) ka framework notify kiya tha—₹2,000 tak UPI aur chhote merchants (up to ₹1 lakh/month P2PM) exempt hain. Originally 15 October 2026 ke liye slated is implementation ko festive season ke baad defer kiya gaya tha aur Supreme Court me PIL ke under notice (without interim stay) pending hai, isliye apne payment gateway se written rate zaroor confirm karein.",
+          "UPI par MDR Update: Ministry of Finance aur NPCI ne ₹2,000 se upar ke person-to-merchant (P2M) UPI transactions par 0.4% MDR (₹75,000+ par ₹300 cap) ka framework notify kiya tha-₹2,000 tak UPI aur chhote merchants (up to ₹1 lakh/month P2PM) exempt hain. Originally 15 October 2026 ke liye slated is implementation ko festive season ke baad defer kiya gaya tha aur Supreme Court me PIL ke under notice (without interim stay) pending hai, isliye apne payment gateway se written rate zaroor confirm karein.",
         ],
       },
       {
         heading: "5. Worked Examples: 3 Illustrative Year-1 Budget Scenarios",
         body: "Yeh public pricing par based illustrative calculations hain (kisi client ke results ka guarantee nahi), jisse aap apna Year-1 budget pehle se plan kar sakein:",
         bullets: [
-          "Scenario A — Local Service Business (Clinic, CA, Coaching in Noida/Ghaziabad): Website build ₹14,999–₹50,000 + Domain & Hosting (~₹6,000–₹16,000/yr) = Year-1 total lagbhag ₹21,000–₹66,000 (zero per-sale gateway fees). Live B2B/Service builds ke liye /projects/skchevron ya /projects/school dekhein.",
-          "Scenario B — Naya D2C Brand (Shopify Basic in Gurugram, ₹2 Lakh/month prepaid sales): Setup ₹24,999–₹1,00,000 + Basic Yearly (~₹21,226 GST inclusive) = Year-1 fixed ~₹46,225–₹1,21,226 (apps/shoot alag) + ~₹8,720/month payment deductions (~4.36%). Live D2C storefronts /projects/cuberro aur /projects/dutiheritage par test karein.",
-          "Scenario C — Basic se Grow Plan Kab Upgrade Karein?: Basic (2%) aur Grow (1%) ke beech ~₹4,100/month yearly plan difference hai, yani ~₹4.1 lakh/month prepaid sales par break-even hota hai. ₹10 lakh/month prepaid sales par fee ₹20,000 se ₹10,000 ho jaati hai—plan delta hatakar lagbhag ₹5,900/month net bachat.",
+          "Scenario A - Local Service Business (Clinic, CA, Coaching in Noida/Ghaziabad): Website build ₹14,999–₹50,000 + Domain & Hosting (~₹6,000–₹16,000/yr) = Year-1 total lagbhag ₹21,000–₹66,000 (zero per-sale gateway fees). Live B2B/Service builds ke liye /projects/skchevron ya /projects/school dekhein.",
+          "Scenario B - Naya D2C Brand (Shopify Basic in Gurugram, ₹2 Lakh/month prepaid sales): Setup ₹24,999–₹1,00,000 + Basic Yearly (~₹21,226 GST inclusive) = Year-1 fixed ~₹46,225–₹1,21,226 (apps/shoot alag) + ~₹8,720/month payment deductions (~4.36%). Live D2C storefronts /projects/cuberro aur /projects/dutiheritage par test karein.",
+          "Scenario C - Basic se Grow Plan Kab Upgrade Karein?: Basic (2%) aur Grow (1%) ke beech ~₹4,100/month yearly plan difference hai, yani ~₹4.1 lakh/month prepaid sales par break-even hota hai. ₹10 lakh/month prepaid sales par fee ₹20,000 se ₹10,000 ho jaati hai-plan delta hatakar lagbhag ₹5,900/month net bachat.",
         ],
       },
       {
@@ -1352,16 +1352,16 @@ export const BLOG_POSTS: BlogPostEntry[] = [
         bullets: [
           "DIY: Sabse kam cash kharch, par design/SEO speed weak aur founder time zyada lagta hai.",
           "Freelancer: Low initial cost, par single-person dependency aur uncertain post-launch support.",
-          "Accountable Agency (Vine B Digital): Design, Next.js/Shopify engineering, on-page SEO, GEO schema aur live testable demos ek team me—100% domain/code/ad-account ownership aapke naam.",
+          "Accountable Agency (Vine B Digital): Design, Next.js/Shopify engineering, on-page SEO, GEO schema aur live testable demos ek team me-100% domain/code/ad-account ownership aapke naam.",
         ],
       },
       {
         heading: "7. Quote Lene se Pehle Har NCR Agency se Ye 10 Sawaal Poochhein",
-        body: "Kisi bhi proposal par sign karne se pehle in 10 points ki written clarity maangein—aur red flags (no live portfolio, zero source ownership, blurry unlimited scope) se door rahein:",
+        body: "Kisi bhi proposal par sign karne se pehle in 10 points ki written clarity maangein-aur red flags (no live portfolio, zero source ownership, blurry unlimited scope) se door rahein:",
         bullets: [
           "1. Kya quote me domain, hosting aur SSL included hain ya client directly pay karega?",
           "2. Website source code, domain aur hosting accounts 100% mere naam par honge ya nahi?",
-          "3. Fixed scope milestone hai ya hourly billing—extra features ka rate kya hoga?",
+          "3. Fixed scope milestone hai ya hourly billing-extra features ka rate kya hoga?",
           "4. Kitne design revision rounds included hain?",
           "5. Mobile speed optimization, clean URLs, Schema (JSON-LD) aur XML sitemap included hai ya alag charge?",
           "6. Kaunse paid apps/plugins lagenge aur unka monthly recurring kharch kitna hoga?",
@@ -1395,7 +1395,7 @@ export const BLOG_POSTS: BlogPostEntry[] = [
       {
         question: "Shopify par per-sale kitna fee lagta hai?",
         answer:
-          "India me Shopify Payments na hone ke kaaran prepaid online orders par third-party gateway (~2% + 18% GST) ke saath Shopify apna fee (Basic 2%, Grow 1%, Advanced 0.6%) leta hai—yani Basic par effective deduction ~4.36% padta hai. COD orders Shopify ke third-party fee se exempt hote hain.",
+          "India me Shopify Payments na hone ke kaaran prepaid online orders par third-party gateway (~2% + 18% GST) ke saath Shopify apna fee (Basic 2%, Grow 1%, Advanced 0.6%) leta hai-yani Basic par effective deduction ~4.36% padta hai. COD orders Shopify ke third-party fee se exempt hote hain.",
       },
       {
         question: "Kya Shopify Payments India me available hai?",
@@ -1420,12 +1420,12 @@ export const BLOG_POSTS: BlogPostEntry[] = [
       {
         question: "Freelancer se banwayein ya agency se?",
         answer:
-          "Simple starter site low budget me freelancer kar sakta hai, par agar conversion design, fast performance, SEO/GEO schema aur reliable post-launch support chahiye toh fixed-scope agency better hoti hai—bas 100% asset ownership ensure karein.",
+          "Simple starter site low budget me freelancer kar sakta hai, par agar conversion design, fast performance, SEO/GEO schema aur reliable post-launch support chahiye toh fixed-scope agency better hoti hai-bas 100% asset ownership ensure karein.",
       },
       {
         question: "Kya ₹2,000 se upar UPI payments par MDR lagta hai?",
         answer:
-          "Ministry of Finance/NPCI ne ₹2,000+ P2M UPI par 0.4% MDR (₹75,000+ par ₹300 cap) framework notify kiya tha jisme small merchants aur <=₹2,000 UPI exempt hain; implementation festive season ke baad defer hui aur Supreme Court review ke under hai—apne gateway se latest rate confirm karein.",
+          "Ministry of Finance/NPCI ne ₹2,000+ P2M UPI par 0.4% MDR (₹75,000+ par ₹300 cap) framework notify kiya tha jisme small merchants aur <=₹2,000 UPI exempt hain; implementation festive season ke baad defer hui aur Supreme Court review ke under hai-apne gateway se latest rate confirm karein.",
       },
     ],
     sources: [
@@ -1441,7 +1441,7 @@ export const BLOG_POSTS: BlogPostEntry[] = [
       { label: "Scope a Shopify Store", href: "/start/shopify-ecommerce" },
     ],
     takeaway:
-      "Quote hamesha Year-1 total cost (setup + plan/hosting + per-sale fees) aur asset ownership ke hisaab se compare karein. Vine B Digital par business websites ₹14,999 se aur Shopify stores ₹24,999 se 100% client ownership ke saath start hote hain—pehle /projects par live demos test karein phir apna scope configure karein.",
+      "Quote hamesha Year-1 total cost (setup + plan/hosting + per-sale fees) aur asset ownership ke hisaab se compare karein. Vine B Digital par business websites ₹14,999 se aur Shopify stores ₹24,999 se 100% client ownership ke saath start hote hain-pehle /projects par live demos test karein phir apna scope configure karein.",
   },
   {
     slug: "ai-digital-marketing-delhi-ncr",
@@ -1454,7 +1454,7 @@ export const BLOG_POSTS: BlogPostEntry[] = [
     publishedDate: "2026-12-01",
     market: "Delhi NCR Playbook",
     image: "/bento_product_design_1784821374070.jpg",
-    lead: "Every agency in Delhi NCR claims to be 'AI-powered' right now—yet most simply spin generic blog drafts and auto-generated ad copy that burn Meta & Google Ads budgets without lifting qualified WhatsApp or call leads.",
+    lead: "Every agency in Delhi NCR claims to be 'AI-powered' right now-yet most simply spin generic blog drafts and auto-generated ad copy that burn Meta & Google Ads budgets without lifting qualified WhatsApp or call leads.",
     sections: [
       {
         heading: "1. Where AI Fails NCR Local & D2C Businesses",
@@ -1466,7 +1466,7 @@ export const BLOG_POSTS: BlogPostEntry[] = [
       },
       {
         heading: "3. Why Sub-Second Next.js Architecture Multiplies Every AI Campaign",
-        body: "Sending high-intent ad clicks to a heavy 5-second WordPress page kills acquisition efficiency regardless of how smart your ad targeting is. Custom Next.js App Router sites render under a second on Indian 4G/5G mobile connections—turning paid & organic traffic into booked 45-minute strategy calls.",
+        body: "Sending high-intent ad clicks to a heavy 5-second WordPress page kills acquisition efficiency regardless of how smart your ad targeting is. Custom Next.js App Router sites render under a second on Indian 4G/5G mobile connections-turning paid & organic traffic into booked 45-minute strategy calls.",
       },
     ],
     takeaway:
@@ -1495,7 +1495,7 @@ export const BLOG_POSTS: BlogPostEntry[] = [
       },
     ],
     takeaway:
-      "Fast engineering isn't cosmetic polish—it is your highest-leverage multiplier on every rupee spent across SEO and paid ads.",
+      "Fast engineering isn't cosmetic polish-it is your highest-leverage multiplier on every rupee spent across SEO and paid ads.",
   },
   {
     slug: "future-of-web-design",
@@ -1508,7 +1508,7 @@ export const BLOG_POSTS: BlogPostEntry[] = [
     publishedDate: "2026-11-25",
     market: "Delhi NCR Playbook",
     image: "/bento_product_design_1784821374070.jpg",
-    lead: "Ranking in the Google Maps Local 3-Pack brings the highest-intent phone calls and showroom visits in NCR—often converting 3x higher than broad social ads.",
+    lead: "Ranking in the Google Maps Local 3-Pack brings the highest-intent phone calls and showroom visits in NCR-often converting 3x higher than broad social ads.",
     sections: [
       {
         heading: "1. Category Precision & Service-Area Alignment",
@@ -1527,13 +1527,13 @@ export const BLOG_POSTS: BlogPostEntry[] = [
     title: "Conversion Engineering: Turning Cold Ad Clicks into WhatsApp & Calendar Calls",
     seoTitle: "Conversion Engineering: Turning Clicks to Leads",
     description:
-      "Why driving Meta and Google Search traffic to slow generic homepages wastes budget—and how dedicated interactive audit flows fix CPA.",
+      "Why driving Meta and Google Search traffic to slow generic homepages wastes budget-and how dedicated interactive audit flows fix CPA.",
     category: "Performance",
     readTime: "5 min read",
     publishedDate: "2026-11-22",
     market: "Delhi NCR Playbook",
     image: "/images/hero/hero-4.webp",
-    lead: "Traffic isn't the bottleneck for most growing founders—leaky post-click destinations are.",
+    lead: "Traffic isn't the bottleneck for most growing founders-leaky post-click destinations are.",
     sections: [
       {
         heading: "1. Frictionless Dual Handoff (Form + Direct Schedule)",

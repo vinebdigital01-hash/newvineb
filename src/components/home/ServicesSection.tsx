@@ -116,7 +116,7 @@ export default function ServicesSection() {
             </div>
           </div>
 
-          {/* Full-bleed Circular Gallery — clean borderless edge-to-edge circular arc */}
+          {/* Full-bleed Circular Gallery - clean borderless edge-to-edge circular arc */}
           <div className="text-white relative w-full mt-[12px] sm:mt-[24px] md:mt-[36px] lg:mt-[48px] pb-[12px] md:pb-[48px]">
             <div
               className="service-splide-container w-full h-[350px] sm:h-[420px] md:h-[500px] lg:h-[68vh] lg:min-h-[540px] lg:max-h-[680px]"
