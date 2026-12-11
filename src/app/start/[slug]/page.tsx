@@ -5,7 +5,7 @@ import { notFound } from 'next/navigation';
 import { CheckCircle2 } from 'lucide-react';
 import GuidedProjectFunnel from '@/components/GuidedProjectFunnel';
 import ContactDirectColumn from '@/components/ContactDirectColumn';
-import { BreadcrumbStructuredData } from '@/components/StructuredData';
+import { BreadcrumbStructuredData, FAQStructuredData } from '@/components/StructuredData';
 import { PUBLIC_SERVICES, getServiceBySlug } from '@/lib/agency-knowledge';
 import { getShowcaseByService } from '@/lib/demos';
 import { generateSEO } from '@/lib/seo';
@@ -77,8 +77,24 @@ export default async function StartServicePage({
     },
   };
 
+  const serviceFaqs = [
+    {
+      question: `How much does ${service.name} cost at Vine B Digital?`,
+      answer: `${service.name} starts at ${service.startingPriceInr} (${service.billingModel}). Final scope and milestone pricing are confirmed in writing before kickoff with zero hidden charges.`,
+    },
+    {
+      question: `What is the delivery timeline for ${service.name}?`,
+      answer: `Typical delivery for ${service.name} is ${service.deliveryTimeline}, including ${service.deliverables.slice(0, 2).join(' and ')} across Delhi NCR and remote India.`,
+    },
+    {
+      question: `Do I retain 100% ownership of my code, domain, and ad accounts?`,
+      answer: `Yes. Every client retains 100% ownership of source code, domains, GA4, Search Console, Google Business Profile, and ad accounts from day one.`,
+    },
+  ];
+
   return (
     <div className="bg-[#06080F] text-white min-h-screen pt-28 sm:pt-36 pb-28">
+      <FAQStructuredData faqs={serviceFaqs} />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -163,6 +179,29 @@ export default async function StartServicePage({
             <GuidedProjectFunnel initialService={service.name} />
           </div>
         </div>
+
+        {/* 3-Question Service FAQ (Matches FAQStructuredData) */}
+        <section className="mt-16 border-t border-white/12 pt-12 space-y-6">
+          <div className="max-w-3xl">
+            <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#38BDF8] mb-2">
+              Frequently Asked Questions
+            </p>
+            <h2 className="text-2xl sm:text-3xl font-bold tracking-tight">
+              {service.name}: Pricing, Timeline &amp; Ownership
+            </h2>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+            {serviceFaqs.map((faq) => (
+              <div
+                key={faq.question}
+                className="rounded-2xl bg-[#0B0E14] border border-white/10 p-6 space-y-2"
+              >
+                <h3 className="text-base font-semibold text-white">{faq.question}</h3>
+                <p className="text-sm text-white/70 leading-relaxed">{faq.answer}</p>
+              </div>
+            ))}
+          </div>
+        </section>
       </div>
     </div>
   );

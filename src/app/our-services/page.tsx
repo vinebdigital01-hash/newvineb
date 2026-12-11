@@ -200,12 +200,26 @@ export default function ServicesPage() {
               serviceLabel="Custom Agency Proposal"
               variant="secondary"
             />
-            <Link
-              href="/projects"
-              className="inline-flex items-center justify-center gap-2 text-xs sm:text-sm font-medium text-white/75 hover:text-white transition-colors"
-            >
-              Browse All 14 Live Demos &amp; Clients <ArrowRight className="w-3.5 h-3.5" />
-            </Link>
+            <div className="flex flex-wrap items-center justify-center lg:justify-end gap-4 text-xs sm:text-sm font-medium">
+              <Link
+                href="/projects"
+                className="inline-flex items-center gap-1.5 text-white/75 hover:text-white transition-colors"
+              >
+                Browse All 14 Live Demos <ArrowRight className="w-3.5 h-3.5" />
+              </Link>
+              <Link
+                href="/tools/roi-calculator"
+                className="text-[#38BDF8] hover:underline underline-offset-4"
+              >
+                ROI Calculator
+              </Link>
+              <Link
+                href="/contact-us/call"
+                className="text-white/75 hover:text-white underline underline-offset-4"
+              >
+                Book 45-Min Call
+              </Link>
+            </div>
           </div>
         </div>
 

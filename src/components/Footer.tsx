@@ -59,7 +59,7 @@ const directChannels = [
     event: "phone_click",
   },
   {
-    name: "email studio",
+    name: "email agency",
     href: getMailtoUrl("Project Inquiry - Vine B Digital"),
     Icon: FaEnvelope,
     external: false,
