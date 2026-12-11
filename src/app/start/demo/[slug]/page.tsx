@@ -125,6 +125,46 @@ export default async function StartDemoFunnelPage({
             />
           </div>
         </div>
+
+        {/* Unique Crawlable Scope Breakdown per Demo Funnel */}
+        <section className="mt-16 border-t border-white/12 pt-12 grid grid-cols-1 lg:grid-cols-12 gap-8">
+          <div className="lg:col-span-5 space-y-3">
+            <p className="font-mono text-xs uppercase tracking-widest text-[#38BDF8]">
+              Architecture &amp; Deliverables
+            </p>
+            <h2 className="text-2xl font-bold tracking-tight">
+              What a {demo.name}-style build includes
+            </h2>
+            <p className="text-sm text-white/70 leading-relaxed">{demo.summary}</p>
+            <div className="flex flex-wrap gap-4 pt-2 text-xs font-mono">
+              <Link href={`/projects/${demo.id}`} className="text-[#38BDF8] hover:underline">
+                Inspect {demo.name} Preview &rarr;
+              </Link>
+              <Link
+                href={`/projects/category/${demo.category}`}
+                className="text-white/75 hover:text-white underline underline-offset-4"
+              >
+                All {demo.categoryLabel} Builds
+              </Link>
+            </div>
+          </div>
+
+          <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
+            {demo.highlights.map((h) => (
+              <div
+                key={h}
+                className="rounded-xl bg-[#0B0E14] border border-white/10 p-5 text-sm text-white/85"
+              >
+                {h}
+              </div>
+            ))}
+            <div className="rounded-xl bg-[#0B0E14] border border-[#38BDF8]/25 p-5 text-sm text-white/85">
+              Starting at <strong className="text-[#38BDF8]">{demo.startingPriceInr}</strong> ·
+              Delivery in <strong>{demo.deliveryTimeline}</strong> with 100% client code &amp;
+              domain ownership.
+            </div>
+          </div>
+        </section>
       </div>
     </div>
   );

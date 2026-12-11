@@ -150,12 +150,26 @@ export default async function ProjectDetailPage({
               clean semantic HTML, structured schema markup, and direct WhatsApp &amp; CRM lead
               routing.
             </p>
-            <div className="pt-3">
+            <div className="pt-3 flex flex-wrap gap-4">
+              <Link
+                href={`/projects/category/${item.category}`}
+                className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-[#38BDF8] hover:underline"
+              >
+                All {item.categoryLabel} Builds <ArrowRight className="w-3.5 h-3.5" />
+              </Link>
+              {item.category === 'realestate' && (
+                <Link
+                  href="/case-studies/real-estate-website-ghaziabad"
+                  className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-white/80 hover:text-[#38BDF8] transition-colors"
+                >
+                  Read Ghaziabad Real Estate Case Study <ArrowRight className="w-3.5 h-3.5" />
+                </Link>
+              )}
               <Link
                 href="/projects"
                 className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-white/60 hover:text-white transition-colors"
               >
-                <ArrowLeft className="w-3.5 h-3.5" /> Back to All Portfolio Categories
+                <ArrowLeft className="w-3.5 h-3.5" /> All Portfolio Categories
               </Link>
             </div>
           </div>
@@ -172,6 +186,32 @@ export default async function ProjectDetailPage({
             ))}
           </div>
         </section>
+
+        {/* Sibling Builds in Same Category for Strong Internal Linking */}
+        {SHOWCASE_ITEMS.some((other) => other.category === item.category && other.id !== item.id) && (
+          <section className="mt-14 border-t border-white/12 pt-10 space-y-6">
+            <h2 className="text-xl sm:text-2xl font-bold tracking-tight">
+              More {item.categoryLabel} Projects by Vine B Digital
+            </h2>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+              {SHOWCASE_ITEMS.filter(
+                (other) => other.category === item.category && other.id !== item.id
+              ).map((other) => (
+                <Link
+                  key={other.id}
+                  href={`/projects/${other.id}`}
+                  className="rounded-2xl bg-[#0B0E14] border border-white/10 hover:border-[#38BDF8]/50 p-6 space-y-2 transition-colors block"
+                >
+                  <p className="font-mono text-xs uppercase tracking-wider text-[#38BDF8]">
+                    {other.kind} · {other.startingPriceInr}
+                  </p>
+                  <h3 className="text-lg font-semibold text-white">{other.name}</h3>
+                  <p className="text-sm text-white/70 leading-relaxed">{other.summary}</p>
+                </Link>
+              ))}
+            </div>
+          </section>
+        )}
       </div>
     </div>
   );

@@ -376,6 +376,8 @@ export default function Footer() {
                       <ul className="main-navigation flex flex-col gap-[4px] sm:gap-[8px]">
                         {[
                           ["Our Work", "/projects"],
+                          ["Real Estate Projects", "/projects/category/realestate"],
+                          ["Real Estate Case Study", "/case-studies/real-estate-website-ghaziabad"],
                           ["About Us", "/about-us"],
                           ["Contact Us", "/contact-us"],
                           ["FAQs", "/#faq"],
