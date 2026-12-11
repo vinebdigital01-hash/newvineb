@@ -15,6 +15,144 @@ export function generateStaticParams() {
   return PUBLIC_SERVICES.map((s) => ({ slug: s.slug }));
 }
 
+interface ServiceSeoOverride {
+  title: string;
+  description: string;
+  h1: string;
+  keywords: string[];
+  stackTitle: string;
+  stackItems: string[];
+  relatedLinks: { label: string; href: string }[];
+}
+
+const SERVICE_SEO_OVERRIDES: Record<string, ServiceSeoOverride> = {
+  'shopify-ecommerce': {
+    title: 'Shopify Development Agency Delhi NCR & India (From ₹24,999)',
+    description:
+      'Custom Shopify store development, Shopify Liquid & headless Next.js storefronts, prepaid UPI checkout optimization, COD RTO WhatsApp verification, and Shiprocket/Delhivery setup across Delhi NCR & India.',
+    h1: 'Shopify Development & High-Converting E-Commerce Stores',
+    keywords: [
+      'shopify development',
+      'shopify development agency india',
+      'shopify developer delhi ncr',
+      'shopify store development ghaziabad noida gurugram',
+      'shopify cod rto optimization',
+      'custom shopify theme development india',
+    ],
+    stackTitle: 'Shopify Engineering Stack & D2C Conversion Architecture',
+    stackItems: [
+      'Custom Shopify Liquid themes & headless Next.js storefronts built for 4G mobile speed',
+      'Razorpay, Cashfree & PayU prepaid UPI checkout discounts to reduce Cash-on-Delivery RTO',
+      'WhatsApp automated COD order confirmation & Shiprocket / Delhivery fulfillment sync',
+      'Meta Pixel + CAPI, Google Merchant Center feed & Enhanced Conversions setup',
+    ],
+    relatedLinks: [
+      { label: 'Shopify COD RTO Reduction Guide', href: '/blog/shopify-cod-rto-reduction-whatsapp-india' },
+      { label: 'Shopify & Website Cost Guide (NCR)', href: '/blog/website-development-cost-delhi-ncr' },
+      { label: 'Google PMax vs Meta Advantage+ D2C', href: '/blog/google-pmax-vs-meta-advantage-plus-d2c-roas-india' },
+      { label: 'Inspect Live E-Commerce Demos', href: '/projects/category/ecommerce' },
+    ],
+  },
+  'website-development': {
+    title: 'Website Development Company Ghaziabad & Delhi NCR | Next.js Web Dev',
+    description:
+      'Custom Next.js & React website development in Ghaziabad, Noida, Gurugram & Delhi NCR starting at ₹14,999. Sub-second Core Web Vitals, technical SEO, RERA/B2B catalogs, and 100% code ownership.',
+    h1: 'Website Development & Next.js Web Engineering in Delhi NCR',
+    keywords: [
+      'web development',
+      'website development company ghaziabad',
+      'website development agency delhi ncr',
+      'nextjs web development india',
+      'b2b website development noida gurugram',
+      'real estate website development ghaziabad',
+    ],
+    stackTitle: 'Modern Web Development Standards & Core Web Vitals',
+    stackItems: [
+      'Next.js App Router, TypeScript & Tailwind CSS for sub-second SSR/SSG page loads',
+      'Built-in technical SEO: semantic H1-H3, JSON-LD schema, canonicals & sitemap.xml',
+      'Turnstile-protected WhatsApp + Cal.id conversational lead funnels with UTM tracking',
+      '100% Git repository, domain, cloud hosting & source code ownership from day one',
+    ],
+    relatedLinks: [
+      { label: 'Next.js Web Development & System Design', href: '/blog/nextjs-system-design-website-development-delhi-ncr' },
+      { label: 'Ghaziabad Real Estate Case Study', href: '/case-studies/real-estate-website-ghaziabad' },
+      { label: 'B2B Manufacturing Website & RFQ SEO', href: '/blog/b2b-manufacturing-website-rfq-seo-delhi-ncr' },
+      { label: 'Website Cost Breakdown (2027 Guide)', href: '/blog/website-development-cost-delhi-ncr' },
+    ],
+  },
+  'custom-web-apps': {
+    title: 'Custom Web Apps & System Design Agency India (From ₹45,000+)',
+    description:
+      'Full-stack web application development and scalable system design in Delhi NCR & India: Next.js, PostgreSQL, REST/GraphQL APIs, role-based client portals, billing workflows & milestone architecture.',
+    h1: 'Custom Web Applications & Scalable System Design',
+    keywords: [
+      'system design',
+      'web system design agency india',
+      'custom web application development delhi ncr',
+      'client portal development noida gurugram',
+      'saas mvp development india',
+      'nextjs postgresql system architecture',
+    ],
+    stackTitle: 'Full-Stack System Design & Production Architecture',
+    stackItems: [
+      'Database schema modeling (PostgreSQL / Firestore), indexing & role-based access control (RBAC)',
+      'REST/RPC API design, webhook orchestration, Cal/WhatsApp integrations & audit logging',
+      'Multi-tenant client/dealer portals, approval workflows, quotation engines & PDF billing',
+      'Clean CI/CD deployment, automated backups & 100% cloud/Git ownership handover',
+    ],
+    relatedLinks: [
+      { label: 'Custom Web Apps & Client Portals Guide', href: '/blog/custom-web-app-client-portal-delhi-ncr' },
+      { label: 'Next.js Architecture & System Design', href: '/blog/nextjs-system-design-website-development-delhi-ncr' },
+      { label: 'Custom CRM & WhatsApp Automation', href: '/blog/custom-crm-whatsapp-automation-delhi-ncr' },
+      { label: 'Explore B2B & SaaS Live Demos', href: '/projects/category/business' },
+    ],
+  },
+  'crm-development': {
+    title: 'Custom CRM Development & WhatsApp Automation India (From ₹25,000)',
+    description:
+      'Custom CRM development with Meta WhatsApp Cloud API alerts, role-based lead protection, Meta CAPI feedback, and source-wise ROI tracking across Ghaziabad, Noida, Gurugram & India.',
+    h1: 'Custom CRM Development & WhatsApp Lead Pipelines',
+    keywords: [
+      'custom crm development india',
+      'whatsapp crm integration delhi ncr',
+      'lead management crm agency ghaziabad noida',
+    ],
+    stackTitle: 'CRM Pipeline & Attribution Architecture',
+    stackItems: [
+      'Instant Meta Ads, Google Ads & website form capture with UTM attribution',
+      'Automated 60-second WhatsApp Cloud API routing & status reminders',
+      'Role-isolated executive views to prevent bulk CSV/Excel lead leakage',
+      'Server-side Meta CAPI QualifiedLead & ClosedWon conversion feedback',
+    ],
+    relatedLinks: [
+      { label: 'Custom CRM & WhatsApp Automation Guide', href: '/blog/custom-crm-whatsapp-automation-delhi-ncr' },
+      { label: 'ROI & Lead-Leakage Calculator', href: '/tools/roi-calculator' },
+    ],
+  },
+  seo: {
+    title: 'SEO & AI Search (GEO) Agency Retainers India (From ₹9,999/mo)',
+    description:
+      'Technical SEO, Google AI Overviews (GEO), schema markup, and high-intent organic ranking retainers in Ghaziabad, Noida, Gurugram & New Delhi.',
+    h1: 'Technical SEO & AI Search (GEO) Growth Retainers',
+    keywords: [
+      'seo agency ghaziabad noida gurugram',
+      'technical seo services delhi ncr',
+      'ai search geo optimization agency india',
+    ],
+    stackTitle: 'Technical SEO & Generative Engine Optimization (GEO)',
+    stackItems: [
+      'Core Web Vitals, crawl budget, canonical consolidation & schema graph engineering',
+      'Answer-first (BLUF) commercial content & FAQPage markup for AI Overviews',
+      'Google Search Console Pos 4-20 quick-win optimization & internal linking',
+      'Clean entity alignment across website, llms.txt, Google Maps & citations',
+    ],
+    relatedLinks: [
+      { label: 'GEO & AI Search Playbook (Delhi NCR)', href: '/blog/geo-ai-search-optimization-delhi-ncr' },
+      { label: 'Google Maps Optimization Case Studies', href: '/case-studies/google-maps-optimization' },
+    ],
+  },
+};
+
 export async function generateMetadata({
   params,
 }: {
@@ -31,17 +169,18 @@ export async function generateMetadata({
     });
   }
 
+  const override = SERVICE_SEO_OVERRIDES[slug];
   const seoTitle =
-    slug === 'seo'
-      ? `SEO & AI Search (GEO) Retainers (${service.startingPriceInr}/mo)`
-      : service.name.length > 40
-      ? service.name
-      : `${service.name} (${service.startingPriceInr})`;
+    override?.title ||
+    (service.name.length > 40 ? service.name : `${service.name} (${service.startingPriceInr})`);
 
   return generateSEO({
     title: seoTitle,
-    description: `${service.summary} Billing: ${service.billingModel} · Turnaround: ${service.deliveryTimeline}.`,
+    description:
+      override?.description ||
+      `${service.summary} Billing: ${service.billingModel} · Turnaround: ${service.deliveryTimeline}.`,
     path: `/start/${service.slug}`,
+    keywords: override?.keywords,
   });
 }
 
@@ -57,6 +196,7 @@ export default async function StartServicePage({
     notFound();
   }
 
+  const override = SERVICE_SEO_OVERRIDES[slug];
   const relatedDemos = getShowcaseByService(service.name).slice(0, 4);
   const serviceSchema = {
     '@context': 'https://schema.org',
@@ -133,7 +273,7 @@ export default async function StartServicePage({
             <span className="text-white/60">{service.deliveryTimeline}</span>
           </div>
           <h1 className="text-4xl sm:text-6xl font-bold tracking-tight leading-[1.05]">
-            Start your {service.name} roadmap.
+            {override?.h1 || `Start your ${service.name} roadmap.`}
           </h1>
           <p className="text-base sm:text-xl text-white/70 leading-relaxed max-w-3xl">
             {service.summary} Starting at {service.startingPriceInr} ({service.deliveryTimeline}),{' '}
@@ -202,6 +342,47 @@ export default async function StartServicePage({
             ))}
           </div>
         </section>
+
+        {/* Technical Stack & Related Guides (Topical Authority + Internal Links) */}
+        {override && (
+          <section className="mt-14 border-t border-white/12 pt-12 grid grid-cols-1 lg:grid-cols-12 gap-8">
+            <div className="lg:col-span-7 space-y-4">
+              <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#38BDF8]">
+                Engineering Standards
+              </p>
+              <h2 className="text-2xl font-bold tracking-tight">{override.stackTitle}</h2>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+                {override.stackItems.map((item) => (
+                  <div
+                    key={item}
+                    className="rounded-xl bg-[#0B0E14] border border-white/10 p-4 flex items-start gap-2.5 text-sm text-white/80"
+                  >
+                    <CheckCircle2 className="w-4 h-4 text-[#38BDF8] shrink-0 mt-0.5" />
+                    <span>{item}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div className="lg:col-span-5 space-y-4">
+              <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#38BDF8]">
+                Related Playbooks &amp; Case Studies
+              </p>
+              <h2 className="text-xl font-bold tracking-tight">Deep-Dive Guides</h2>
+              <div className="space-y-2.5">
+                {override.relatedLinks.map((link) => (
+                  <Link
+                    key={link.href}
+                    href={link.href}
+                    className="block rounded-xl bg-[#0B0E14] border border-white/10 hover:border-[#38BDF8]/50 px-4 py-3 text-sm font-medium text-white/85 hover:text-[#38BDF8] transition-colors"
+                  >
+                    {link.label} &rarr;
+                  </Link>
+                ))}
+              </div>
+            </div>
+          </section>
+        )}
       </div>
     </div>
   );
