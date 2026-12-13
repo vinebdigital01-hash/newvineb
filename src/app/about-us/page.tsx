@@ -162,16 +162,16 @@ export default function About() {
                 Agency Org Chart &amp; Hierarchy
               </p>
               <h2 className="text-3xl sm:text-5xl font-bold tracking-tight mb-4">
-                Clear command at the top. Specialist pods in execution.
+                Clear leadership at the top. Specialist teams in execution.
               </h2>
               <p className="text-white/65 text-base sm:text-lg leading-relaxed">
-                Every client engagement runs through a structured three-tier delivery hierarchy:
-                executive strategy, division leads, and dedicated specialists.
+                Every client engagement runs through a structured three-tier agency hierarchy:
+                executive strategy, department heads, and dedicated specialist teams.
               </p>
             </div>
             <div className="inline-flex items-center gap-2.5 self-start lg:self-end rounded-full border border-white/10 bg-[#0B0E14] px-4 py-2 text-xs font-mono text-white/70">
               <span className="w-2 h-2 rounded-full bg-[#22D3EE]" />
-              <span>L1 Leadership -&gt; L2 Division Pods -&gt; L3 Specialists</span>
+              <span>L1 Leadership -&gt; L2 Departments -&gt; L3 Teams</span>
             </div>
           </div>
 
@@ -367,7 +367,7 @@ export default function About() {
                 Level 02 -&gt; 03
               </span>
               <span className="font-mono text-xs uppercase tracking-[0.18em] text-white/55">
-                Division Leads &amp; Execution Specialists
+                Departments &amp; Specialist Teams
               </span>
             </div>
 
@@ -383,7 +383,7 @@ export default function About() {
                           <Icon className="w-4 h-4" />
                         </div>
                         <span className="font-mono text-[11px] text-[#22D3EE]">
-                          L2 · POD {division.code}
+                          L2 · TEAM {division.code}
                         </span>
                       </div>
                       <div>

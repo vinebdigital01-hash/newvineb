@@ -78,7 +78,7 @@ export const TEAM_DIVISIONS: TeamDivisionNode[] = [
   {
     code: '01',
     name: 'Engineering & Systems',
-    leadRole: 'Full-Stack & App Development Pod',
+    leadRole: 'Full-Stack & App Development Team',
     reportsTo: 'Founder & Co-Founder',
     summary:
       'Builds Next.js web applications, MERN backends, mobile apps, and WhatsApp-first CRM pipelines with 100% client code ownership.',
@@ -102,7 +102,7 @@ export const TEAM_DIVISIONS: TeamDivisionNode[] = [
   {
     code: '02',
     name: 'E-Commerce & Marketplaces',
-    leadRole: 'Storefronts & Catalog Pod',
+    leadRole: 'Storefronts & Catalog Team',
     reportsTo: 'Founder & Co-Founder',
     summary:
       'Launches conversion-focused Shopify storefronts alongside Amazon, Flipkart, Meesho, and quick-commerce readiness.',
@@ -126,7 +126,7 @@ export const TEAM_DIVISIONS: TeamDivisionNode[] = [
   {
     code: '03',
     name: 'Search, Maps & Paid Media',
-    leadRole: 'SEO, GBP & Performance Marketing Pod',
+    leadRole: 'SEO, GBP & Performance Marketing Team',
     reportsTo: 'Founder & Co-Founder',
     summary:
       'Drives measurable inbound demand via Google Business Profile 3-Pack, technical SEO/GEO, and ROI-tracked Meta & Google Ads.',
