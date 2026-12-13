@@ -33,6 +33,9 @@ export function AgencyStructuredData() {
           '@type': 'Person',
           name: SITE_CONFIG.founderName,
           jobTitle: 'Founder & Growth Strategist',
+          url: `${SITE_CONFIG.domain}/about-us`,
+          image: `${SITE_CONFIG.domain}${SITE_CONFIG.founderImage}`,
+          sameAs: [SITE_CONFIG.founderLinkedIn],
         },
         knowsAbout: [
           'Website Development',
@@ -174,8 +177,9 @@ export function ArticleStructuredData({ article }: { article: BlogPostEntry }) {
         mainEntityOfPage: articleUrl,
         author: {
           '@type': 'Person',
-          name: 'Neeraj Kumar',
+          name: SITE_CONFIG.founderName,
           url: `${SITE_CONFIG.domain}/about-us`,
+          sameAs: [SITE_CONFIG.founderLinkedIn],
         },
         publisher: { '@id': `${SITE_CONFIG.domain}/#localbusiness` },
         speakable: {

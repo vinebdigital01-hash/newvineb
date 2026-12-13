@@ -8,6 +8,8 @@ export const SITE_CONFIG = {
   legalName: 'Vine B Digital',
   entityType: 'MSME Registered Agency',
   founderName: 'Neeraj Kumar',
+  founderLinkedIn: 'https://in.linkedin.com/in/neeraj791',
+  founderImage: '/images/team/neeraj-kumar.jpg',
   udyamNumber: 'UDYAM-UP-29-0208780',
   domain: 'https://vinebdigital.com',
   email: 'hello@vinebdigital.com',
