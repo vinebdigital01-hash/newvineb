@@ -14,6 +14,18 @@ interface SEOProps {
 }
 
 /**
+ * Clamps meta descriptions at a clean word boundary to satisfy Bing & Google's 160-char snippet limit.
+ */
+function clampMetaDescription(text: string, maxLen = 158): string {
+  const normalized = text.replace(/\s+/g, ' ').trim();
+  if (normalized.length <= maxLen) return normalized;
+  const slice = normalized.slice(0, maxLen - 3);
+  const lastSpace = slice.lastIndexOf(' ');
+  const trimmed = lastSpace > 100 ? slice.slice(0, lastSpace) : slice;
+  return `${trimmed.replace(/[.,;:\-–]+$/, '')}...`;
+}
+
+/**
  * Generates consistent Next.js Metadata across all public routes with canonical URLs,
  * Open Graph tags, and AI-overview friendly snippet directives.
  */
@@ -28,6 +40,7 @@ export function generateSEO({
   keywords = [],
   noIndex = false,
 }: SEOProps): Metadata {
+  const safeDescription = clampMetaDescription(description, 158);
   const cleanPath = path.startsWith('/') || path === '' ? path : `/${path}`;
   const url = `${SITE_CONFIG.domain}${cleanPath}`;
   const fullTitle = title.includes(SITE_CONFIG.brandName)
@@ -41,7 +54,7 @@ export function generateSEO({
   return {
     metadataBase: new URL(SITE_CONFIG.domain),
     title: fullTitle,
-    description,
+    description: safeDescription,
     keywords: [
       'Vine B Digital',
       'website development agency Ghaziabad',
@@ -60,7 +73,7 @@ export function generateSEO({
     },
     openGraph: {
       title: fullTitle,
-      description,
+      description: safeDescription,
       url,
       siteName: SITE_CONFIG.brandName,
       type,
@@ -72,7 +85,7 @@ export function generateSEO({
     twitter: {
       card: 'summary_large_image',
       title: fullTitle,
-      description,
+      description: safeDescription,
       images: [absoluteImage],
     },
     robots: noIndex
