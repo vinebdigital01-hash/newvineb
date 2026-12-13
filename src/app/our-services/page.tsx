@@ -205,7 +205,7 @@ export default function ServicesPage() {
                 href="/projects"
                 className="inline-flex items-center gap-1.5 text-white/75 hover:text-white transition-colors"
               >
-                Browse All 14 Live Demos <ArrowRight className="w-3.5 h-3.5" />
+                Browse All 15 Live Demos <ArrowRight className="w-3.5 h-3.5" />
               </Link>
               <Link
                 href="/tools/roi-calculator"

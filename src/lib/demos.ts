@@ -35,6 +35,28 @@ export const SHOWCASE_CATEGORIES: { id: 'all' | DemoCategory; label: string }[] 
 
 export const SHOWCASE_ITEMS: ShowcaseItem[] = [
   {
+    id: 'makhana',
+    name: 'Ham Makhana',
+    domain: 'makhana-vineb.vercel.app',
+    url: 'https://makhana-vineb.vercel.app',
+    kind: 'Interactive Demo',
+    category: 'ecommerce',
+    categoryLabel: 'E-Commerce & D2C',
+    industry: 'Mithila Makhana & D2C Food Brands',
+    location: 'Bihar · Pan-India D2C',
+    summary:
+      'WhatsApp-first makhana selling website demo featuring Mithila 6-suta harvest storytelling, flavour & pack selector (Classic Salted, Family Pack), sticky order bar, direct WhatsApp checkout, and Pay Online flow.',
+    highlights: [
+      'Flavour & Pack Selector with Instant WhatsApp Order Pre-Fill',
+      'Sticky Conversion Bar with COD, Free Delivery & 7-Day Guarantee',
+      'Online Checkout + Mithila GI-Tag Trust Storytelling',
+    ],
+    recommendedService: 'Website Development',
+    startingPriceInr: '₹14,999',
+    deliveryTimeline: '7–10 Business Days',
+    canEmbed: true,
+  },
+  {
     id: 'skchevron',
     name: 'SK Chevron',
     domain: 'www.skchevron.com',

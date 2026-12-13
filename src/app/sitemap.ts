@@ -62,6 +62,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...projectCategoryEntries,
     ...projectDetailEntries,
     { url: `${base}/start`, lastModified: now, changeFrequency: 'monthly', priority: 0.86 },
+    { url: `${base}/start/makhana-website`, lastModified: now, changeFrequency: 'monthly', priority: 0.86 },
     ...serviceFunnelEntries,
     ...demoFunnelEntries,
     { url: `${base}/about-us`, lastModified: now, changeFrequency: 'monthly', priority: 0.7 },

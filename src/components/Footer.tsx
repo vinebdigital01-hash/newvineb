@@ -322,6 +322,8 @@ export default function Footer() {
                           ["SEO & GEO Retainers", "/start/seo"],
                           ["Google Business Profile", "/start/google-business-profile"],
                           ["Google Maps Case Studies", "/case-studies/google-maps-optimization"],
+                          ["Makhana Website Demo", "/projects/makhana"],
+                          ["Makhana Launch Kit", "/start/makhana-website"],
                           ["Meta & Google Ads", "/start/performance-marketing"],
                           ["ROI Calculator Tool", "/tools/roi-calculator"],
                         ].map(([label, href]) => (

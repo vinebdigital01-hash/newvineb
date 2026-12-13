@@ -29,15 +29,23 @@ export async function generateMetadata({
     });
   }
 
+  const isMakhana = item.id === 'makhana';
   return generateSEO({
-    title: `${item.name} (${item.categoryLabel})`,
-    description: `${item.industry}. ${item.summary}`,
+    title: isMakhana
+      ? 'Makhana Website Demo with WhatsApp Funnel'
+      : `${item.name} (${item.categoryLabel})`,
+    description: isMakhana
+      ? 'Live makhana-selling website demo: flavour selector, WhatsApp order funnel, checkout flow. Built by Vine B Digital for D2C food brands in Bihar & India.'
+      : `${item.industry}. ${item.summary}`,
     path: `/projects/${item.id}`,
     keywords: [
       item.name,
       item.domain,
       item.industry,
       item.recommendedService,
+      ...(isMakhana
+        ? ['makhana business website', 'mithila makhana website', 'website for makhana selling']
+        : []),
       'Vine B Digital portfolio',
     ],
   });
@@ -111,10 +119,13 @@ export default async function ProjectDetailPage({
 
           <div className="flex flex-wrap items-center gap-3 pt-2">
             <Link
-              href={`/start/demo/${item.id}`}
+              href={item.id === 'makhana' ? '/start/makhana-website' : `/start/demo/${item.id}`}
               className="inline-flex items-center gap-2 bg-white hover:bg-slate-200 text-[#06080F] font-semibold text-sm px-6 py-3 rounded-xl transition-colors"
             >
-              Start a Build Like {item.name} <ArrowRight className="w-4 h-4" />
+              {item.id === 'makhana'
+                ? 'Start Your Makhana Website'
+                : `Start a Build Like ${item.name}`}{' '}
+              <ArrowRight className="w-4 h-4" />
             </Link>
             <a
               href={item.url}
