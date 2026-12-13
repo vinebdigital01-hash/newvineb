@@ -395,32 +395,91 @@ export default function About() {
                       <p className="text-xs text-white/65 leading-relaxed">{division.summary}</p>
                     </div>
 
-                    {/* Level 3 Tree Branches (Vertical Stem + Horizontal Tick to each Node) */}
+                    {/* Level 3 Tree Branches: Compact Profile Cards matching L1 style */}
                     <div className="ml-6 pl-5 border-l border-[#22D3EE]/30 pt-4 space-y-3">
                       {division.seats.map((seat) => (
                         <div key={seat.id} className="relative">
-                          {/* Horizontal tree connector tick */}
                           <span
                             aria-hidden="true"
-                            className="absolute -left-5 top-6 w-5 h-px bg-[#22D3EE]/30"
+                            className="absolute -left-5 top-7 w-5 h-px bg-[#22D3EE]/30"
                           />
                           <span
                             aria-hidden="true"
-                            className="absolute -left-[23px] top-[21px] w-1.5 h-1.5 rounded-full bg-[#22D3EE]"
+                            className="absolute -left-[23px] top-[25px] w-1.5 h-1.5 rounded-full bg-[#22D3EE]"
                           />
-                          <div className="rounded-xl bg-[#090D15] border border-white/10 hover:border-[#22D3EE]/35 transition-colors p-4">
-                            <div className="flex items-center justify-between gap-2">
-                              <p className="text-sm font-semibold text-white">{seat.name}</p>
-                              <span className="font-mono text-[10px] text-[#22D3EE]/80 shrink-0">
-                                L3
-                              </span>
+                          <div className="rounded-2xl bg-[#0B0E14] border border-white/12 hover:border-[#22D3EE]/40 transition-colors p-4 flex items-center gap-3.5">
+                            {/* Compact Portrait / Architectural Avatar Frame */}
+                            <div className="relative w-12 h-14 rounded-xl border border-[#22D3EE]/25 bg-[#06080F] overflow-hidden flex items-center justify-center shrink-0">
+                              {seat.image ? (
+                                <Image
+                                  src={seat.image}
+                                  alt={`${seat.name} - ${seat.role}`}
+                                  fill
+                                  sizes="48px"
+                                  className="object-cover object-top"
+                                />
+                              ) : (
+                                <svg
+                                  aria-hidden="true"
+                                  className="w-6 h-6 text-[#22D3EE]/75"
+                                  viewBox="0 0 32 32"
+                                  fill="none"
+                                >
+                                  <rect
+                                    x="3"
+                                    y="3"
+                                    width="26"
+                                    height="26"
+                                    rx="6"
+                                    stroke="currentColor"
+                                    strokeWidth="1.25"
+                                  />
+                                  <circle
+                                    cx="16"
+                                    cy="12"
+                                    r="3.2"
+                                    stroke="currentColor"
+                                    strokeWidth="1.4"
+                                  />
+                                  <path
+                                    d="M10 23.5C11.2 20.5 13.4 19 16 19C18.6 19 20.8 20.5 22 23.5"
+                                    stroke="currentColor"
+                                    strokeWidth="1.4"
+                                    strokeLinecap="round"
+                                  />
+                                </svg>
+                              )}
                             </div>
-                            <p className="font-mono text-[11px] text-white/50 mt-0.5">
-                              {seat.role}
-                            </p>
-                            <p className="text-xs text-white/65 mt-2 leading-relaxed">
-                              {seat.focus}
-                            </p>
+
+                            {/* Compact Member Info */}
+                            <div className="min-w-0 flex-1">
+                              <div className="flex items-center justify-between gap-2">
+                                <span className="font-mono text-[10px] uppercase tracking-wider text-[#22D3EE] truncate">
+                                  {seat.role}
+                                </span>
+                                {seat.linkedin ? (
+                                  <a
+                                    href={seat.linkedin}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    aria-label={`${seat.name} LinkedIn`}
+                                    className="text-white/60 hover:text-[#22D3EE] transition-colors shrink-0"
+                                  >
+                                    <ArrowUpRight className="w-3.5 h-3.5" />
+                                  </a>
+                                ) : (
+                                  <span className="font-mono text-[10px] text-white/35 shrink-0">
+                                    L3
+                                  </span>
+                                )}
+                              </div>
+                              <p className="text-sm font-bold text-white truncate mt-0.5">
+                                {seat.name}
+                              </p>
+                              <p className="text-[11px] text-white/60 line-clamp-2 mt-0.5 leading-snug">
+                                {seat.focus}
+                              </p>
+                            </div>
                           </div>
                         </div>
                       ))}
