@@ -154,37 +154,43 @@ export default function About() {
           </div>
         </div>
 
-        {/* Agency Leadership & Org Hierarchy */}
+        {/* Agency Leadership & Visual Org Hierarchy */}
         <section className="border-t border-white/12 pt-16 sm:pt-24">
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-14">
             <div className="max-w-2xl">
               <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#22D3EE] mb-2">
-                Agency Hierarchy &amp; Team Structure
+                Agency Org Chart &amp; Hierarchy
               </p>
               <h2 className="text-3xl sm:text-5xl font-bold tracking-tight mb-4">
-                Clear leadership at the top. Specialist pods in execution.
+                Clear command at the top. Specialist pods in execution.
               </h2>
               <p className="text-white/65 text-base sm:text-lg leading-relaxed">
-                Every client account has direct founder-level architectural oversight backed by
-                three dedicated execution pods across engineering, e-commerce, and search growth.
+                Every client engagement runs through a structured three-tier delivery hierarchy:
+                executive strategy, division leads, and dedicated specialists.
               </p>
             </div>
             <div className="inline-flex items-center gap-2.5 self-start lg:self-end rounded-full border border-white/10 bg-[#0B0E14] px-4 py-2 text-xs font-mono text-white/70">
               <span className="w-2 h-2 rounded-full bg-[#22D3EE]" />
-              <span>Tier 01 Leadership -&gt; Tier 02 Specialist Pods</span>
+              <span>L1 Leadership -&gt; L2 Division Pods -&gt; L3 Specialists</span>
             </div>
           </div>
 
-          {/* Tier 01: Executive Leadership */}
-          <div className="mb-4">
-            <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-white/45 mb-5">
-              Tier 01 · Executive Leadership
-            </p>
+          {/* LEVEL 1: Executive Leadership */}
+          <div className="relative">
+            <div className="flex items-center gap-2 mb-5">
+              <span className="font-mono text-[10px] uppercase tracking-[0.22em] px-2.5 py-1 rounded bg-[#22D3EE]/10 text-[#22D3EE] border border-[#22D3EE]/25">
+                Level 01
+              </span>
+              <span className="font-mono text-xs uppercase tracking-[0.18em] text-white/55">
+                Executive Leadership
+              </span>
+            </div>
+
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-              {/* Founder Card (7 cols) */}
-              <div className="lg:col-span-7 rounded-3xl bg-[#0B0E14] border border-white/12 p-6 sm:p-8 grid grid-cols-1 sm:grid-cols-12 gap-6 sm:gap-8 items-center">
+              {/* Founder Node (7 cols) */}
+              <div className="lg:col-span-7 rounded-3xl bg-[#0B0E14] border border-[#22D3EE]/30 p-6 sm:p-8 grid grid-cols-1 sm:grid-cols-12 gap-6 sm:gap-8 items-center relative">
                 <div className="sm:col-span-5">
-                  <div className="relative aspect-[4/5] w-full overflow-hidden rounded-2xl border border-white/10 bg-[#06080F]">
+                  <div className="relative aspect-[4/5] w-full overflow-hidden rounded-2xl border border-white/12 bg-[#06080F]">
                     <Image
                       src={founder.image || SITE_CONFIG.founderImage}
                       alt={`${founder.name} - ${founder.role} at ${SITE_CONFIG.brandName}`}
@@ -192,7 +198,6 @@ export default function About() {
                       sizes="(max-width: 640px) 100vw, 260px"
                       className="object-cover object-top"
                     />
-                    {/* Minimalist architectural corner SVG accent */}
                     <svg
                       aria-hidden="true"
                       className="pointer-events-none absolute top-3 left-3 w-5 h-5 text-[#22D3EE]/80"
@@ -218,7 +223,7 @@ export default function About() {
                       <Compass className="w-3.5 h-3.5" />
                       {founder.role}
                     </span>
-                    <span className="font-mono text-[11px] text-white/40">01 / LEAD</span>
+                    <span className="font-mono text-[11px] text-white/40">L1 · FOUNDER</span>
                   </div>
 
                   <div>
@@ -235,13 +240,13 @@ export default function About() {
                       <li key={item} className="py-2 flex items-center justify-between gap-2">
                         <span>{item}</span>
                         <span className="font-mono text-[10px] uppercase tracking-wider text-[#22D3EE]">
-                          Owner
+                          Lead
                         </span>
                       </li>
                     ))}
                   </ul>
 
-                  <div className="flex flex-wrap items-center gap-3 pt-1">
+                  <div className="flex flex-wrap items-center gap-2.5 pt-1">
                     {founder.linkedin && (
                       <a
                         href={founder.linkedin}
@@ -249,7 +254,7 @@ export default function About() {
                         rel="noopener noreferrer"
                         className="inline-flex items-center gap-1.5 rounded-xl bg-white hover:bg-slate-200 text-[#06080F] font-semibold text-xs px-4 py-2.5 transition-colors"
                       >
-                        LinkedIn Profile
+                        LinkedIn
                         <ArrowUpRight className="w-3.5 h-3.5" />
                       </a>
                     )}
@@ -275,24 +280,21 @@ export default function About() {
                 </div>
               </div>
 
-              {/* Co-Founder Blueprint Slot (5 cols) */}
-              <div className="lg:col-span-5 rounded-3xl bg-[#090C12] border border-dashed border-white/20 p-6 sm:p-8 flex flex-col justify-between space-y-6">
+              {/* Co-Founder Node (5 cols) */}
+              <div className="lg:col-span-5 rounded-3xl bg-[#0B0E14] border border-white/12 p-6 sm:p-8 flex flex-col justify-between space-y-6">
                 <div className="space-y-4">
                   <div className="flex items-center justify-between gap-2">
                     <span className="font-mono text-[11px] uppercase tracking-wider text-[#22D3EE]">
                       {coFounder.role}
                     </span>
-                    <span className="rounded-full border border-white/15 bg-white/[0.03] px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-wider text-white/60">
-                      Profile Updating
-                    </span>
+                    <span className="font-mono text-[11px] text-white/40">L1 · CO-FOUNDER</span>
                   </div>
 
-                  {/* Architectural SVG Monogram Placeholder */}
                   <div className="flex items-center gap-4 pt-1">
-                    <div className="w-16 h-16 rounded-2xl border border-white/15 bg-[#06080F] flex items-center justify-center shrink-0">
+                    <div className="w-16 h-16 rounded-2xl border border-[#22D3EE]/25 bg-[#06080F] flex items-center justify-center shrink-0">
                       <svg
                         aria-hidden="true"
-                        className="w-8 h-8 text-[#22D3EE]/70"
+                        className="w-8 h-8 text-[#22D3EE]/80"
                         viewBox="0 0 32 32"
                         fill="none"
                       >
@@ -304,7 +306,6 @@ export default function About() {
                           rx="6"
                           stroke="currentColor"
                           strokeWidth="1.25"
-                          strokeDasharray="3 3"
                         />
                         <circle cx="16" cy="12" r="3.5" stroke="currentColor" strokeWidth="1.4" />
                         <path
@@ -317,18 +318,20 @@ export default function About() {
                     </div>
                     <div>
                       <h3 className="text-xl font-bold text-white">{coFounder.name}</h3>
-                      <p className="text-xs font-mono text-white/50 mt-0.5">{coFounder.title}</p>
+                      <p className="text-xs font-mono text-white/50 mt-0.5">
+                        Operations &amp; Delivery Leadership
+                      </p>
                     </div>
                   </div>
 
                   <p className="text-sm text-white/65 leading-relaxed">{coFounder.bio}</p>
                 </div>
 
-                <ul className="border-t border-white/10 divide-y divide-white/8 text-xs text-white/65">
+                <ul className="border-t border-white/10 divide-y divide-white/8 text-xs text-white/75">
                   {coFounder.owns.map((item) => (
                     <li key={item} className="py-2 flex items-center justify-between gap-2">
                       <span>{item}</span>
-                      <span className="font-mono text-[10px] uppercase tracking-wider text-white/45">
+                      <span className="font-mono text-[10px] uppercase tracking-wider text-[#22D3EE]">
                         Co-Lead
                       </span>
                     </li>
@@ -338,100 +341,90 @@ export default function About() {
             </div>
           </div>
 
-          {/* Architectural SVG Org Connector (Desktop) */}
-          <div className="hidden lg:block w-full h-14 relative" aria-hidden="true">
+          {/* Orthogonal SVG Tree Connector: Level 1 -> Level 2 */}
+          <div className="hidden lg:block w-full h-16 relative" aria-hidden="true">
             <svg
               className="w-full h-full"
-              viewBox="0 0 1200 56"
+              viewBox="0 0 1200 64"
               fill="none"
               preserveAspectRatio="none"
             >
-              {/* Top stem from Leadership row */}
-              <line x1="600" y1="0" x2="600" y2="28" stroke="rgba(34,211,238,0.32)" strokeWidth="1.5" />
-              {/* Horizontal bus */}
-              <line x1="200" y1="28" x2="1000" y2="28" stroke="rgba(34,211,238,0.32)" strokeWidth="1.5" />
-              {/* Three vertical branches to Division Pods */}
-              <line x1="200" y1="28" x2="200" y2="56" stroke="rgba(34,211,238,0.32)" strokeWidth="1.5" />
-              <line x1="600" y1="28" x2="600" y2="56" stroke="rgba(34,211,238,0.32)" strokeWidth="1.5" />
-              <line x1="1000" y1="28" x2="1000" y2="56" stroke="rgba(34,211,238,0.32)" strokeWidth="1.5" />
-              <circle cx="600" cy="28" r="3" fill="#22D3EE" />
-              <circle cx="200" cy="28" r="2.5" fill="#22D3EE" />
-              <circle cx="1000" cy="28" r="2.5" fill="#22D3EE" />
+              <line x1="600" y1="0" x2="600" y2="32" stroke="rgba(34,211,238,0.4)" strokeWidth="1.5" />
+              <line x1="200" y1="32" x2="1000" y2="32" stroke="rgba(34,211,238,0.4)" strokeWidth="1.5" />
+              <line x1="200" y1="32" x2="200" y2="64" stroke="rgba(34,211,238,0.4)" strokeWidth="1.5" />
+              <line x1="600" y1="32" x2="600" y2="64" stroke="rgba(34,211,238,0.4)" strokeWidth="1.5" />
+              <line x1="1000" y1="32" x2="1000" y2="64" stroke="rgba(34,211,238,0.4)" strokeWidth="1.5" />
+              <circle cx="600" cy="32" r="3.5" fill="#22D3EE" />
+              <circle cx="200" cy="32" r="3" fill="#22D3EE" />
+              <circle cx="1000" cy="32" r="3" fill="#22D3EE" />
             </svg>
           </div>
 
-          {/* Tier 02: Specialist Execution Pods */}
+          {/* LEVEL 2 & LEVEL 3: Division Heads + Branching Specialist Nodes */}
           <div className="mt-8 lg:mt-0 mb-16">
-            <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-white/45 mb-5">
-              Tier 02 · Specialist Execution Divisions
-            </p>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div className="flex items-center gap-2 mb-5">
+              <span className="font-mono text-[10px] uppercase tracking-[0.22em] px-2.5 py-1 rounded bg-white/[0.06] text-white/80 border border-white/15">
+                Level 02 -&gt; 03
+              </span>
+              <span className="font-mono text-xs uppercase tracking-[0.18em] text-white/55">
+                Division Leads &amp; Execution Specialists
+              </span>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 items-start">
               {TEAM_DIVISIONS.map((division) => {
                 const Icon = DIVISION_ICONS[division.code as keyof typeof DIVISION_ICONS] ?? Code2;
                 return (
-                  <div
-                    key={division.code}
-                    className="rounded-2xl bg-[#0B0E14] border border-white/10 hover:border-[#22D3EE]/35 transition-colors p-7 flex flex-col justify-between space-y-6"
-                  >
-                    <div className="space-y-4">
+                  <div key={division.code} className="flex flex-col">
+                    {/* Level 2 Division Card */}
+                    <div className="rounded-2xl bg-[#0B0E14] border border-white/15 p-6 space-y-3 relative">
                       <div className="flex items-center justify-between">
-                        <div className="w-10 h-10 rounded-xl bg-white/[0.04] border border-[#22D3EE]/25 flex items-center justify-center text-[#22D3EE]">
+                        <div className="w-10 h-10 rounded-xl bg-[#22D3EE]/10 border border-[#22D3EE]/30 flex items-center justify-center text-[#22D3EE]">
                           <Icon className="w-4 h-4" />
                         </div>
-                        <span className="font-mono text-xs text-white/40">
-                          POD {division.code}
+                        <span className="font-mono text-[11px] text-[#22D3EE]">
+                          L2 · POD {division.code}
                         </span>
                       </div>
-
                       <div>
-                        <p className="font-mono text-[11px] uppercase tracking-wider text-[#22D3EE] mb-1">
+                        <h3 className="text-xl font-bold text-white">{division.name}</h3>
+                        <p className="font-mono text-[11px] text-white/55 mt-0.5">
                           {division.leadRole}
                         </p>
-                        <h3 className="text-2xl font-bold text-white">{division.name}</h3>
-                        <p className="text-xs font-mono text-white/45 mt-1">
-                          Reports to: {division.reportsTo}
-                        </p>
                       </div>
-
-                      <p className="text-sm text-white/65 leading-relaxed">{division.summary}</p>
+                      <p className="text-xs text-white/65 leading-relaxed">{division.summary}</p>
                     </div>
 
-                    <ul className="border-t border-white/10 divide-y divide-white/8">
+                    {/* Level 3 Tree Branches (Vertical Stem + Horizontal Tick to each Node) */}
+                    <div className="ml-6 pl-5 border-l border-[#22D3EE]/30 pt-4 space-y-3">
                       {division.seats.map((seat) => (
-                        <li key={seat.id} className="py-3.5 flex items-start gap-3">
-                          <div className="w-8 h-8 rounded-lg border border-dashed border-white/20 bg-[#06080F] flex items-center justify-center shrink-0 mt-0.5">
-                            <svg
-                              aria-hidden="true"
-                              className="w-4 h-4 text-[#22D3EE]/70"
-                              viewBox="0 0 24 24"
-                              fill="none"
-                            >
-                              <circle cx="12" cy="8.5" r="3" stroke="currentColor" strokeWidth="1.5" />
-                              <path
-                                d="M6.5 19C7.6 16.3 9.6 15 12 15C14.4 15 16.4 16.3 17.5 19"
-                                stroke="currentColor"
-                                strokeWidth="1.5"
-                                strokeLinecap="round"
-                              />
-                            </svg>
-                          </div>
-                          <div className="min-w-0 flex-1">
-                            <div className="flex flex-wrap items-center justify-between gap-2">
-                              <p className="text-xs font-semibold text-white/95">{seat.name}</p>
-                              <span className="font-mono text-[10px] uppercase tracking-wider text-white/45">
-                                {seat.status === 'active' ? 'Active' : 'Profile Updating'}
+                        <div key={seat.id} className="relative">
+                          {/* Horizontal tree connector tick */}
+                          <span
+                            aria-hidden="true"
+                            className="absolute -left-5 top-6 w-5 h-px bg-[#22D3EE]/30"
+                          />
+                          <span
+                            aria-hidden="true"
+                            className="absolute -left-[23px] top-[21px] w-1.5 h-1.5 rounded-full bg-[#22D3EE]"
+                          />
+                          <div className="rounded-xl bg-[#090D15] border border-white/10 hover:border-[#22D3EE]/35 transition-colors p-4">
+                            <div className="flex items-center justify-between gap-2">
+                              <p className="text-sm font-semibold text-white">{seat.name}</p>
+                              <span className="font-mono text-[10px] text-[#22D3EE]/80 shrink-0">
+                                L3
                               </span>
                             </div>
-                            <p className="text-[11px] font-mono text-[#22D3EE]/85 mt-0.5">
+                            <p className="font-mono text-[11px] text-white/50 mt-0.5">
                               {seat.role}
                             </p>
-                            <p className="text-xs text-white/55 mt-1 leading-relaxed">
+                            <p className="text-xs text-white/65 mt-2 leading-relaxed">
                               {seat.focus}
                             </p>
                           </div>
-                        </li>
+                        </div>
                       ))}
-                    </ul>
+                    </div>
                   </div>
                 );
               })}
