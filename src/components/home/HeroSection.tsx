@@ -8,17 +8,19 @@ import { useGSAP } from "@gsap/react";
 import { MaskedAvatars } from "@/components/ui/MaskedAvatars";
 
 const HERO_IMAGES = [
-  { src: "/images/hero/hero-10.webp", alt: "Custom Next.js web engineering and mobile speed UI" },
-  { src: "/images/hero/hero-5.webp", alt: "Full-stack system architecture and portal workflow" },
-  { src: "/images/hero/hero-11.webp", alt: "Custom CRM software and automated lead pipeline" },
-  { src: "/images/hero/hero-1.webp", alt: "WhatsApp COD order confirmation and auto-cancel workflow" },
-  { src: "/images/hero/hero-2.webp", alt: "Revenue attribution and GA4 CAPI analytics portal" },
-  { src: "/images/hero/brand-identity-hero.webp", alt: "Shopify D2C storefront UX and slide-out cart system" },
-  { src: "/images/hero/hero-4.webp", alt: "Prepaid UPI checkout optimization and RTO protection" },
-  { src: "/images/hero/hero-6.webp", alt: "Core Web Vitals 4G mobile speed optimization" },
-  { src: "/images/hero/hero-8.webp", alt: "Google Search and Meta Reels paid acquisition funnel" },
-  { src: "/images/hero/hero-9.webp", alt: "Technical SEO, Google Maps Local 3-Pack, and AI search schema" },
-  { src: "/images/hero/hero-7.webp", alt: "Amazon, Flipkart, and multi-industry growth automation" },
+  { src: "/images/services/website-development-card.jpg", alt: "Website Development - Custom Next.js engineering and Shopify storefronts by Vine B Digital" },
+  { src: "/images/services/system-design.jpg", alt: "System Design - Full-stack architecture and 99.9% uptime portal workflows" },
+  { src: "/images/services/custom-crm-whatsapp-card.jpg", alt: "Custom CRM & WhatsApp - Automated lead pipelines and order workflows" },
+  { src: "/images/services/whatsapp-crm-kanban.jpg", alt: "WhatsApp CRM - Auto-confirmed order pipeline and response automation" },
+  { src: "/images/services/revenue-attribution.jpg", alt: "Revenue Attribution - Conversion rate and GA4 CAPI attribution analytics" },
+  { src: "/images/services/ecommerce-storefront.jpg", alt: "Shopify & E-Commerce Storefront - High-converting product page UX" },
+  { src: "/images/services/instant-upi-checkout.jpg", alt: "Instant UPI Checkout - Prepaid checkout optimization and RTO reduction" },
+  { src: "/images/services/performance-marketing-card.jpg", alt: "Performance Marketing - ROI-focused Meta Reels and Google Search Ads" },
+  { src: "/images/services/local-seo-google-maps-card.jpg", alt: "Local SEO & Google Maps - Delhi NCR Local 3-Pack rankings and map calls" },
+  { src: "/images/services/google-maps-local-rank.jpg", alt: "Google Business Profile - #1 Local Rank and map visibility growth" },
+  { src: "/images/services/marketplace-buybox.jpg", alt: "Amazon & Flipkart Marketplace Growth - Buy Box optimization and ACOS control" },
+  { src: "/images/services/content-engine.jpg", alt: "Content Engine - Multi-channel editorial calendar and organic reach" },
+  { src: "/images/services/brand-identity.jpg", alt: "Brand Identity - Packaging, visual system, and tactile design" },
 ];
 
 export default function HeroSection() {

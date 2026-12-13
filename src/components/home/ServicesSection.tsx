@@ -13,12 +13,15 @@ const CircularGallery = dynamic(() => import("@/components/ui/circular-gallery")
 });
 
 const SERVICE_GALLERY_ITEMS = [
-  { image: "/bento_web_experience_1784821364703.jpg", text: "Website Development", link: "/our-services" },
-  { image: "/bento_product_design_1784821374070.jpg", text: "SEO & Google Maps", link: "/our-services" },
-  { image: "/bento_commerce_1784821385431.jpg", text: "E-Commerce & Shopify", link: "/our-services" },
-  { image: "/images/hero/hero-11.webp", text: "Sales Funnels", link: "/our-services" },
-  { image: "/images/hero/brand-identity-hero.webp", text: "Brand Identity", link: "/projects" },
-  { image: "/images/hero/hero-4.webp", text: "Meta & Google Ads", link: "/our-services" },
+  { image: "/images/services/website-development-card.jpg", text: "Website Development", link: "/start/website-development" },
+  { image: "/images/services/local-seo-google-maps-card.jpg", text: "SEO & Google Maps", link: "/start/google-business-profile" },
+  { image: "/images/services/ecommerce-storefront.jpg", text: "E-Commerce & Shopify", link: "/start/shopify-ecommerce" },
+  { image: "/images/services/custom-crm-whatsapp-card.jpg", text: "Custom CRM & WhatsApp", link: "/start/crm-development" },
+  { image: "/images/services/performance-marketing-card.jpg", text: "Meta & Google Ads", link: "/start/performance-marketing" },
+  { image: "/images/services/system-design.jpg", text: "System Design", link: "/start/custom-web-apps" },
+  { image: "/images/services/marketplace-buybox.jpg", text: "Amazon & Flipkart", link: "/start/marketplace-management" },
+  { image: "/images/services/instant-upi-checkout.jpg", text: "Prepaid UPI & Funnels", link: "/start/sales-funnels" },
+  { image: "/images/services/brand-identity.jpg", text: "Brand Identity", link: "/projects" },
 ];
 
 export default function ServicesSection() {

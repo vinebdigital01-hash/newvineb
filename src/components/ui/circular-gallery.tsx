@@ -555,12 +555,12 @@ class AppCore {
     font: string
   ) {
     const defaultItems = [
-      { image: '/bento_web_experience_1784821364703.jpg', text: 'Web Development', link: '/our-services' },
-      { image: '/bento_product_design_1784821374070.jpg', text: 'UI / UX & SaaS', link: '/our-services' },
-      { image: '/bento_commerce_1784821385431.jpg', text: 'E-Commerce', link: '/our-services' },
-      { image: '/images/hero/hero-11.webp', text: 'Mobile Apps', link: '/projects' },
-      { image: '/images/hero/brand-identity-hero.webp', text: 'Brand Identity', link: '/projects' },
-      { image: '/images/hero/hero-4.webp', text: 'Growth & Ads', link: '/our-services' }
+      { image: '/images/services/website-development-card.jpg', text: 'Website Development', link: '/start/website-development' },
+      { image: '/images/services/local-seo-google-maps-card.jpg', text: 'SEO & Google Maps', link: '/start/google-business-profile' },
+      { image: '/images/services/ecommerce-storefront.jpg', text: 'E-Commerce & Shopify', link: '/start/shopify-ecommerce' },
+      { image: '/images/services/custom-crm-whatsapp-card.jpg', text: 'Custom CRM & WhatsApp', link: '/start/crm-development' },
+      { image: '/images/services/performance-marketing-card.jpg', text: 'Meta & Google Ads', link: '/start/performance-marketing' },
+      { image: '/images/services/system-design.jpg', text: 'System Design', link: '/start/custom-web-apps' },
     ];
     const galleryItems = items && items.length ? items : defaultItems;
     this.mediasImages = galleryItems.concat(galleryItems);
