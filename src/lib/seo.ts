@@ -16,7 +16,7 @@ interface SEOProps {
 /**
  * Clamps meta descriptions at a clean word boundary to satisfy Bing & Google's 160-char snippet limit.
  */
-function clampMetaDescription(text: string, maxLen = 158): string {
+function clampMetaDescription(text: string, maxLen = 150): string {
   const normalized = text.replace(/\s+/g, ' ').trim();
   if (normalized.length <= maxLen) return normalized;
   const slice = normalized.slice(0, maxLen - 3);
@@ -40,7 +40,7 @@ export function generateSEO({
   keywords = [],
   noIndex = false,
 }: SEOProps): Metadata {
-  const safeDescription = clampMetaDescription(description, 158);
+  const safeDescription = clampMetaDescription(description, 150);
   const cleanPath = path.startsWith('/') || path === '' ? path : `/${path}`;
   const url = `${SITE_CONFIG.domain}${cleanPath}`;
   const fullTitle = title.includes(SITE_CONFIG.brandName)
