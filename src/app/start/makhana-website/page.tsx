@@ -1,7 +1,15 @@
 import React from 'react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { ArrowRight, ArrowUpRight, CheckCircle2, MessageCircle, Monitor } from 'lucide-react';
+import {
+  AlertTriangle,
+  ArrowRight,
+  CheckCircle2,
+  MessageCircle,
+  Monitor,
+  ShieldCheck,
+  XCircle,
+} from 'lucide-react';
 import GuidedProjectFunnel from '@/components/GuidedProjectFunnel';
 import ContactDirectColumn from '@/components/ContactDirectColumn';
 import { BreadcrumbStructuredData, FAQStructuredData } from '@/components/StructuredData';
@@ -11,9 +19,9 @@ import { SITE_CONFIG, getWhatsAppUrl } from '@/lib/site-config';
 const PAGE_PATH = '/start/makhana-website';
 
 export const metadata: Metadata = generateSEO({
-  title: 'Makhana Website Development Bihar & India',
+  title: 'Website for Makhana Business: Cost & Demo',
   description:
-    'Launch your makhana brand online in 7 days. Landing page + WhatsApp order funnel + GBP setup at ₹14,999 for sellers in Darbhanga, Madhubani, Patna & India.',
+    'Website, Amazon, Flipkart, Meesho and Blinkit-readiness plus Google Business Profile for makhana brands. Free 5-minute audit on WhatsApp.',
   path: PAGE_PATH,
   keywords: [
     'makhana business website',
@@ -21,66 +29,75 @@ export const metadata: Metadata = generateSEO({
     'mithila makhana website',
     'website for makhana selling',
     'makhana website design',
-    'makhana website development bihar patna darbhanga',
+    'sell makhana online website',
   ],
 });
 
 const MAKHANA_FAQS = [
   {
-    question: 'How much does a makhana selling website cost?',
+    question: 'Do I need FSSAI to sell makhana online?',
     answer:
-      'At Vine B Digital, a Makhana Landing Page with WhatsApp order funnel costs ₹14,999 one-time (7 days). The full Makhana Brand Launch Kit costs ₹24,999 (10 days) and includes domain setup, WhatsApp Business catalog, Google Business Profile optimization, and 3 flavour/product pages.',
+      'Yes, for packed food sold under your brand. Marketplaces ask for your FSSAI number and your label must show it. If you do not have it yet, fix that before spending on a website or ads.',
   },
   {
-    question: 'How long does it take to launch my makhana brand website?',
+    question: 'Can you guarantee my makhana will be listed on Blinkit?',
     answer:
-      'The ₹14,999 Makhana Landing Page + WhatsApp Funnel launches in 7 days. The ₹24,999 Makhana Brand Launch Kit with domain, Google Business Profile, and 3 flavour pages ships in 10 days.',
+      'No. Blinkit approves sellers and products itself. We prepare your documents, listing details and packaging so your application is strong, and we help you apply.',
   },
   {
-    question: 'Why WhatsApp-first ordering instead of only a traditional cart checkout?',
+    question: 'How long does it take?',
     answer:
-      'Buyers in Bihar and wholesale/D2C traders across India prefer confirming pack size, flavour, COD availability, and bulk pricing directly on WhatsApp. Our funnel pre-fills the exact pack, flavour, and price into your WhatsApp chat while also supporting online checkout.',
+      'Your website timeline is fixed in the quote. Marketplace and Blinkit approvals depend on the platforms and on how quickly your documents are ready, so we do not promise a date for those.',
   },
   {
-    question: 'Who owns the website, domain, and source code after launch?',
-    answer:
-      'You keep 100% ownership of your domain, hosting account, source code, Google Business Profile, and customer leads from day one with zero monthly lock-in.',
+    question: 'Who owns the website?',
+    answer: 'You do. Domain, source code and ad accounts stay in your name.',
   },
   {
-    question: 'Do you support Hinglish/Hindi copy and GST billing?',
-    answer:
-      'Yes. We write high-converting Hinglish or English product copy tailored to Mithila 6-suta harvest storytelling and provide formal INR invoicing via our MSME-registered agency (UDYAM-UP-29-0208780).',
+    question: 'Can I sell only on my own website?',
+    answer: 'Yes. The website can be bought alone, starting at ₹14,999.',
   },
   {
-    question: 'Can you also help us list on Blinkit, Amazon, and Flipkart?',
+    question: 'What does the free audit include?',
     answer:
-      'Yes. Alongside your website, we help food brands structure FSSAI/GST readiness, Blinkit/Zepto onboarding, and Amazon/Flipkart catalog setup so wholesale and D2C channels run together.',
+      'A quick check of your website (if you have one), marketplace listings, Google profile, and label and packaging risks. You get the 3 biggest gaps and what to fix first. No charge.',
   },
 ];
+
+const WHATSAPP_AUDIT_URL = getWhatsAppUrl(
+  'MAKHANA - Hi Vine B Digital, I want a free 5-minute audit for my makhana brand.'
+);
 
 export default function MakhanaWebsitePage() {
   const serviceSchema = {
     '@context': 'https://schema.org',
     '@type': 'Service',
-    name: 'Makhana Website Development & Brand Launch Kit',
+    name: 'Makhana Online Launch Pack (Website, Marketplaces & Google Business Profile)',
     description:
-      'WhatsApp-first makhana selling website, flavour/pack selector, online checkout, and Google Business Profile optimization for Mithila and Indian food brands.',
+      'Custom website with WhatsApp ordering, Amazon/Flipkart/Meesho setup, quick-commerce readiness, and Google Business Profile optimization for packed makhana brands.',
     url: `${SITE_CONFIG.domain}${PAGE_PATH}`,
     provider: { '@id': `${SITE_CONFIG.domain}/#localbusiness` },
     areaServed: ['Darbhanga', 'Madhubani', 'Patna', 'Bihar', 'Ghaziabad', 'Delhi NCR', 'India'],
     offers: [
       {
         '@type': 'Offer',
-        name: 'Makhana Landing Page + WhatsApp Funnel',
+        name: 'Website for a makhana brand',
         priceCurrency: 'INR',
         price: 14999,
         availability: 'https://schema.org/InStock',
       },
       {
         '@type': 'Offer',
-        name: 'Makhana Brand Launch Kit',
+        name: 'Makhana Online Launch Pack (website + marketplaces + Google Profile)',
         priceCurrency: 'INR',
         price: 24999,
+        availability: 'https://schema.org/InStock',
+      },
+      {
+        '@type': 'Offer',
+        name: 'Monthly marketplace and Google Profile management',
+        priceCurrency: 'INR',
+        price: 9999,
         availability: 'https://schema.org/InStock',
       },
     ],
@@ -99,7 +116,7 @@ export default function MakhanaWebsitePage() {
         items={[
           { name: 'Home', url: SITE_CONFIG.domain },
           { name: 'Start a Project', url: `${SITE_CONFIG.domain}/start` },
-          { name: 'Makhana Website Development', url: `${SITE_CONFIG.domain}${PAGE_PATH}` },
+          { name: 'Website for Makhana Business', url: `${SITE_CONFIG.domain}${PAGE_PATH}` },
         ]}
       />
 
@@ -116,108 +133,228 @@ export default function MakhanaWebsitePage() {
             Start a Project
           </Link>
           <span>/</span>
-          <span className="text-[#38BDF8]">Makhana Website Development</span>
+          <span className="text-[#38BDF8]">Website for Makhana Business</span>
         </nav>
 
+        {/* Hero */}
         <header className="max-w-4xl space-y-5 mb-14">
           <div className="inline-flex flex-wrap items-center gap-2.5 text-xs font-mono uppercase tracking-[0.18em] text-[#38BDF8]">
-            <span>Makhana Brand Launch Kit · Bihar &amp; Pan-India</span>
+            <span>Makhana Online Launch Pack</span>
             <span className="text-white/30">·</span>
-            <span className="text-white/75">7–10 Days Delivery</span>
+            <span className="text-white/75">MSME registered · UDYAM-UP-29-0208780 · Ghaziabad, Delhi NCR</span>
           </div>
 
-          <h1 className="text-4xl sm:text-6xl font-bold tracking-tight leading-[1.05]">
-            Makhana Website Development - Launch Your Brand in 7 Days
+          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-[1.06]">
+            Sell Your Makhana Online: Website, Marketplaces and Google Profile in One Launch Pack
           </h1>
 
-          {/* GEO Definition Capsule */}
           <p className="text-base sm:text-xl text-white/80 leading-relaxed max-w-3xl">
-            A makhana selling website is a WhatsApp-first landing page where customers browse packs,
-            choose flavours, and place orders directly on chat or online checkout. Built for
-            Darbhanga, Madhubani, Patna, and D2C food brands across India.
+            For makhana brands that already have a packed product, FSSAI and GST, and want orders
+            from their own website, Amazon, Flipkart, Meesho and quick commerce.
           </p>
 
           <div className="flex flex-wrap gap-3 pt-2">
-            <Link
-              href="/projects/makhana"
-              className="inline-flex items-center gap-2 bg-white hover:bg-slate-200 text-[#06080F] font-semibold text-sm px-6 py-3 rounded-xl transition-colors"
-            >
-              <Monitor className="w-4 h-4" />
-              Inspect Live Makhana Demo
-              <ArrowRight className="w-4 h-4" />
-            </Link>
             <a
-              href="https://makhana-vineb.vercel.app"
+              href={WHATSAPP_AUDIT_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 border border-white/20 hover:border-[#38BDF8] text-white text-sm font-medium px-5 py-3 rounded-xl transition-colors"
-            >
-              Open Live Template
-              <ArrowUpRight className="w-4 h-4 text-[#38BDF8]" />
-            </a>
-            <a
-              href={getWhatsAppUrl(
-                'Hi Vine B Digital, I want to launch a Makhana selling website for my brand.'
-              )}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 bg-[#25D366] hover:brightness-105 text-black font-semibold text-sm px-5 py-3 rounded-xl transition-all"
+              className="inline-flex items-center gap-2 bg-[#25D366] hover:brightness-105 text-black font-semibold text-sm px-6 py-3.5 rounded-xl transition-all"
             >
               <MessageCircle className="w-4 h-4" />
-              WhatsApp Us Directly
+              Get my free audit on WhatsApp
             </a>
+            <Link
+              href="/projects/makhana"
+              className="inline-flex items-center gap-2 bg-white hover:bg-slate-200 text-[#06080F] font-semibold text-sm px-6 py-3.5 rounded-xl transition-colors"
+            >
+              <Monitor className="w-4 h-4" />
+              See the demo store
+              <ArrowRight className="w-4 h-4" />
+            </Link>
           </div>
         </header>
 
-        {/* Pricing Tiers vs Custom Agency Anchor */}
-        <section className="mb-16 grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="rounded-2xl bg-[#0B0E14] border border-white/12 p-7 space-y-4">
-            <div className="flex items-center justify-between gap-2">
-              <span className="font-mono text-xs uppercase tracking-wider text-[#38BDF8]">
-                Starter Launch · 7 Days
-              </span>
-              <span className="text-xs line-through text-white/40 font-mono">₹35,000+</span>
-            </div>
-            <h2 className="text-2xl font-bold text-white">
-              Makhana Landing Page + WhatsApp Funnel
+        {/* Is this for you? */}
+        <section className="mb-14 grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div className="rounded-2xl bg-[#0B0E14] border border-emerald-500/25 p-7 space-y-4">
+            <h2 className="text-xl font-bold text-white flex items-center gap-2">
+              <CheckCircle2 className="w-5 h-5 text-emerald-400" />
+              A good fit if:
             </h2>
-            <p className="text-3xl font-bold text-[#38BDF8] font-mono">
-              ₹14,999 <span className="text-xs text-white/55 font-normal">one-time</span>
-            </p>
-            <ul className="space-y-2.5 text-sm text-white/80">
+            <ul className="space-y-3 text-sm text-white/80 leading-relaxed">
               {[
-                'Mithila GI-tag / 6-suta harvest hero & trust storytelling',
-                'Interactive Pack & Flavour selector with sticky order bar',
-                'Pre-filled WhatsApp order messages straight to your number',
-                'Mobile-first speed, COD & 7-day taste guarantee sections',
+                'You sell packed makhana under your own brand (50g to 1kg packs)',
+                'You have an FSSAI registration or licence, and GST',
+                'You can supply stock regularly',
+                'You want repeat customers, not only one-time marketplace orders',
               ].map((item) => (
                 <li key={item} className="flex items-start gap-2.5">
-                  <CheckCircle2 className="w-4 h-4 text-[#38BDF8] shrink-0 mt-0.5" />
+                  <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
                   <span>{item}</span>
                 </li>
               ))}
             </ul>
           </div>
 
-          <div className="rounded-2xl bg-[#0B0E14] border border-[#38BDF8]/40 p-7 space-y-4">
-            <div className="flex items-center justify-between gap-2">
-              <span className="font-mono text-xs uppercase tracking-wider text-[#38BDF8]">
-                Complete Brand Kit · 10 Days
-              </span>
-              <span className="text-xs line-through text-white/40 font-mono">
-                Custom agency ₹60,000+
-              </span>
-            </div>
-            <h2 className="text-2xl font-bold text-white">Makhana Brand Launch Kit</h2>
-            <p className="text-3xl font-bold text-[#38BDF8] font-mono">
-              ₹24,999 <span className="text-xs text-white/55 font-normal">one-time</span>
+          <div className="rounded-2xl bg-[#0B0E14] border border-white/12 p-7 space-y-4">
+            <h2 className="text-xl font-bold text-white flex items-center gap-2">
+              <XCircle className="w-5 h-5 text-amber-400" />
+              Not a fit yet if:
+            </h2>
+            <ul className="space-y-3 text-sm text-white/75 leading-relaxed">
+              <li className="flex items-start gap-2.5">
+                <XCircle className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
+                <span>
+                  You do not have FSSAI. Start with our free checklist:{' '}
+                  <Link
+                    href="/blog/makhana-business-ideas-hindi"
+                    className="text-[#38BDF8] underline underline-offset-4 hover:text-white"
+                  >
+                    FSSAI, GST &amp; packing checklist
+                  </Link>
+                  .
+                </span>
+              </li>
+              <li className="flex items-start gap-2.5">
+                <XCircle className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
+                <span>You sell only loose or bulk makhana and do not plan to build a brand</span>
+              </li>
+              <li className="flex items-start gap-2.5">
+                <XCircle className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
+                <span>
+                  You want a ₹5,000 template website. Ours start at ₹14,999 because you get a
+                  custom-built site that you fully own.
+                </span>
+              </li>
+            </ul>
+          </div>
+        </section>
+
+        {/* Where makhana sellers usually lose sales */}
+        <section className="mb-14 rounded-2xl bg-[#0B0E14] border border-white/10 p-7 sm:p-9 space-y-5">
+          <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-[0.2em] text-[#38BDF8]">
+            <AlertTriangle className="w-4 h-4" />
+            <span>Common Revenue Leaks</span>
+          </div>
+          <h2 className="text-2xl sm:text-3xl font-bold tracking-tight">
+            Where makhana sellers usually lose sales
+          </h2>
+          <ol className="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm text-white/80 leading-relaxed">
+            {[
+              {
+                title: '1. Invisible on Google',
+                desc: 'Every order depends on a marketplace, so you pay their fees and never own the customer.',
+              },
+              {
+                title: '2. Listed in one place only',
+                desc: 'Buyers on other marketplaces never see you.',
+              },
+              {
+                title: '3. Weak packing',
+                desc: 'Makhana is fragile. Marketplace reviews often mention crushed pieces, which hurts ratings and raises returns.',
+              },
+              {
+                title: '4. Label and document gaps',
+                desc: 'Missing FSSAI details or wrong label information can block a listing.',
+              },
+              {
+                title: '5. Quick commerce needs its own setup',
+                desc: 'Platforms like Blinkit have their own approvals, documents and pricing rules.',
+              },
+            ].map((item) => (
+              <li
+                key={item.title}
+                className="rounded-xl border border-white/10 bg-[#06080F] p-5 space-y-1.5"
+              >
+                <p className="font-semibold text-white">{item.title}</p>
+                <p className="text-white/70">{item.desc}</p>
+              </li>
+            ))}
+          </ol>
+        </section>
+
+        {/* What's inside the Makhana Online Launch Pack */}
+        <section className="mb-14 space-y-6">
+          <div className="max-w-3xl">
+            <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#38BDF8] mb-2">
+              Deliverables
             </p>
-            <ul className="space-y-2.5 text-sm text-white/80">
+            <h2 className="text-2xl sm:text-3xl font-bold tracking-tight">
+              What&apos;s inside the Makhana Online Launch Pack
+            </h2>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {[
+              {
+                num: '01',
+                title: 'Brand website with WhatsApp ordering',
+                desc: 'Product pages for each pack size and flavour, FSSAI number and shelf life on every product, a WhatsApp order button, COD and online checkout options, and fast mobile pages. You own the domain and the code.',
+              },
+              {
+                num: '02',
+                title: 'Amazon, Flipkart and Meesho setup',
+                desc: 'Registration support, listing text, an image brief, and a pricing sheet that accounts for platform fees.',
+              },
+              {
+                num: '03',
+                title: 'Quick-commerce readiness (Blinkit, Zepto, Instamart)',
+                desc: 'Document checklist, listing sheet, label and packaging review, and help with your application. The platform decides approval, not us.',
+              },
+              {
+                num: '04',
+                title: 'Google Business Profile',
+                desc: 'Set up or cleaned up so local buyers and B2B customers can find you: right categories, products, photos and a review link.',
+              },
+            ].map((card) => (
+              <div
+                key={card.num}
+                className="rounded-2xl bg-[#0B0E14] border border-white/12 p-7 space-y-3"
+              >
+                <span className="font-mono text-xs text-[#38BDF8]">{card.num}</span>
+                <h3 className="text-xl font-bold text-white">{card.title}</h3>
+                <p className="text-sm text-white/75 leading-relaxed">{card.desc}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* How it works + What we don't promise */}
+        <section className="mb-14 grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <div className="rounded-2xl bg-[#0B0E14] border border-white/12 p-7 space-y-4">
+            <h2 className="text-2xl font-bold text-white">How it works</h2>
+            <ol className="space-y-3.5 text-sm text-white/80 leading-relaxed">
+              <li>
+                <strong className="text-white">1. Free audit (5 minutes).</strong> Send your brand
+                name and any website or marketplace links on WhatsApp. We reply with the 3 biggest
+                gaps we see.
+              </li>
+              <li>
+                <strong className="text-white">2. Plan and quote.</strong> Fixed scope, price and
+                timeline in writing.
+              </li>
+              <li>
+                <strong className="text-white">3. Build and set up.</strong> Website first, then
+                marketplaces and Google Profile.
+              </li>
+              <li>
+                <strong className="text-white">4. Handover.</strong> You get the logins, domain and
+                code. Monthly management is optional.
+              </li>
+            </ol>
+          </div>
+
+          <div className="rounded-2xl bg-[#0B0E14] border border-white/12 p-7 space-y-4">
+            <h2 className="text-2xl font-bold text-white flex items-center gap-2">
+              <ShieldCheck className="w-5 h-5 text-[#38BDF8]" />
+              What we don&apos;t promise
+            </h2>
+            <ul className="space-y-3 text-sm text-white/80 leading-relaxed">
               {[
-                'Everything in the ₹14,999 WhatsApp Funnel + 3 dedicated flavour/product pages',
-                'Custom domain connection, SSL, and Google Search Console + Bing indexing',
-                'WhatsApp Business catalog setup + Online Checkout flow',
-                'Google Business Profile (Maps) optimization + optional ₹999/mo care plan',
+                'We do not guarantee Blinkit or marketplace approval. The platforms decide.',
+                'We do not guarantee sales or a Google ranking.',
+                'We never buy fake reviews.',
+                'You pay ad spend directly to the platforms, and you keep ownership of your domain, source code and ad accounts.',
               ].map((item) => (
                 <li key={item} className="flex items-start gap-2.5">
                   <CheckCircle2 className="w-4 h-4 text-[#38BDF8] shrink-0 mt-0.5" />
@@ -226,6 +363,85 @@ export default function MakhanaWebsitePage() {
               ))}
             </ul>
           </div>
+        </section>
+
+        {/* Pricing Table */}
+        <section className="mb-14 rounded-2xl bg-[#0B0E14] border border-[#38BDF8]/30 p-7 sm:p-9 space-y-5">
+          <div className="max-w-3xl">
+            <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#38BDF8] mb-2">
+              Transparent INR Pricing
+            </p>
+            <h2 className="text-2xl sm:text-3xl font-bold tracking-tight">Pricing</h2>
+          </div>
+
+          <div className="overflow-x-auto">
+            <table className="w-full text-left border-collapse text-sm">
+              <thead>
+                <tr className="border-b border-white/15 text-white/60 font-mono text-xs uppercase">
+                  <th className="py-3 pr-4">What</th>
+                  <th className="py-3">Price</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-white/10 text-white/85">
+                <tr>
+                  <td className="py-4 pr-4 font-medium">Website for a makhana brand</td>
+                  <td className="py-4 font-mono font-bold text-[#38BDF8]">Starts at ₹14,999</td>
+                </tr>
+                <tr>
+                  <td className="py-4 pr-4 font-medium">
+                    Makhana Online Launch Pack (website + marketplaces + Google Profile)
+                  </td>
+                  <td className="py-4 font-mono font-bold text-[#38BDF8]">
+                    ₹24,999 one-time setup
+                  </td>
+                </tr>
+                <tr>
+                  <td className="py-4 pr-4 font-medium">
+                    Monthly marketplace and Google Profile management
+                  </td>
+                  <td className="py-4 font-mono font-bold text-[#38BDF8]">
+                    Starts at ₹9,999 per month
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <p className="text-xs text-white/60">
+            Final quote after the audit. Marketplace fees, ad spend, and FSSAI/GST costs are
+            separate.
+          </p>
+        </section>
+
+        {/* Proof */}
+        <section className="mb-16 rounded-2xl bg-[#0B0E14] border border-white/10 p-7 space-y-3">
+          <h2 className="text-xl font-bold text-white">Proof</h2>
+          <ul className="space-y-2 text-sm text-white/80">
+            <li>
+              Demo store:{' '}
+              <Link href="/projects/makhana" className="text-[#38BDF8] underline underline-offset-4">
+                /projects/makhana
+              </Link>
+            </li>
+            <li>
+              Google Maps optimisation work for Ghaziabad businesses:{' '}
+              <Link
+                href="/case-studies/google-maps-optimization"
+                className="text-[#38BDF8] underline underline-offset-4"
+              >
+                /case-studies/google-maps-optimization
+              </Link>
+            </li>
+            <li>
+              Blinkit onboarding guide:{' '}
+              <Link
+                href="/blog/how-to-sell-makhana-on-blinkit"
+                className="text-[#38BDF8] underline underline-offset-4"
+              >
+                /blog/how-to-sell-makhana-on-blinkit
+              </Link>
+            </li>
+          </ul>
         </section>
 
         {/* Guided Funnel */}
@@ -240,13 +456,13 @@ export default function MakhanaWebsitePage() {
         </div>
 
         {/* FAQs */}
-        <section className="border-t border-white/12 pt-14 space-y-6">
+        <section className="border-t border-white/12 pt-14 space-y-6 mb-14">
           <div className="max-w-3xl">
             <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#38BDF8] mb-2">
               Frequently Asked Questions
             </p>
             <h2 className="text-2xl sm:text-3xl font-bold tracking-tight">
-              Makhana Website Cost, Timeline &amp; Ownership
+              FSSAI, Blinkit Readiness, Timeline &amp; Ownership
             </h2>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
@@ -260,6 +476,26 @@ export default function MakhanaWebsitePage() {
               </div>
             ))}
           </div>
+        </section>
+
+        {/* Final Call to Action */}
+        <section className="rounded-2xl bg-[#0B0E14] border border-[#25D366]/35 p-8 text-center space-y-4">
+          <h2 className="text-2xl sm:text-3xl font-bold text-white">
+            Send &ldquo;MAKHANA&rdquo; on WhatsApp for your free audit.
+          </h2>
+          <p className="text-sm text-white/70 max-w-xl mx-auto">
+            Share your brand name and any website or marketplace links. We reply with the 3 biggest
+            gaps and what to fix first.
+          </p>
+          <a
+            href={WHATSAPP_AUDIT_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 bg-[#25D366] hover:brightness-105 text-black font-semibold text-sm px-7 py-3.5 rounded-xl transition-all"
+          >
+            <MessageCircle className="w-4 h-4" />
+            WhatsApp &ldquo;MAKHANA&rdquo; Now
+          </a>
         </section>
       </div>
     </div>

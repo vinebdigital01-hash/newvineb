@@ -45,123 +45,246 @@ export interface BlogPostEntry {
 export const BLOG_POSTS: BlogPostEntry[] = [
   {
     slug: "how-to-sell-makhana-on-blinkit",
-    title: "How to Sell Makhana on Blinkit, Zepto & Online in India (2026 Guide)",
-    seoTitle: "How to Sell Makhana on Blinkit (2026 Guide)",
+    title: "How to Sell Makhana on Blinkit (2026): Documents, Process and Mistakes",
+    seoTitle: "How to Sell Makhana on Blinkit (2026)",
     description:
-      "Step-by-step 2026 guide for makhana sellers in Bihar and India: FSSAI, GST, EAN barcode, packaging rules for Blinkit, plus how to get direct WhatsApp orders.",
+      "Documents, process and makhana-specific mistakes to avoid before you apply to sell on Blinkit. A practical guide for packed makhana brands.",
     category: "Quick Commerce & D2C",
-    readTime: "9 min read",
+    readTime: "8 min read",
     publishedDate: "2026-12-13",
     market: "Bihar & Pan-India Food Brands",
     image: "/bento_commerce_1784821385431.jpg",
     featured: true,
-    author: "Neeraj Kumar, Founder at Vine B Digital",
-    lead: "To sell makhana on Blinkit in 2026, food brands need an active FSSAI license, GSTIN, GS1 EAN barcodes, shelf-ready nutrition packaging, and dark-store inventory readiness. Pairing Blinkit with your own WhatsApp-first makhana website (from Rs 14,999) protects margins and captures direct repeat buyers.",
+    author:
+      "Neeraj Kumar, Founder & Growth Strategist at Vine B Digital (UDYAM-UP-29-0208780), Ghaziabad, Delhi NCR",
+    lead: "You cannot simply list makhana on Blinkit. You apply as a seller or brand, Blinkit verifies your business and products, a category manager works with you on listing and pricing, and you ship stock against purchase orders. For makhana you also need FSSAI, a compliant label and packing that survives handling. Independent guide, not affiliated with Blinkit.",
     sections: [
       {
-        heading: "1. Why quick commerce (Blinkit & Zepto) is the fastest buyer channel for makhana",
-        body: "Urban buyers in Delhi NCR, Mumbai, Bengaluru, and Patna increasingly search for roasted makhana on Blinkit, Zepto, and Instamart for 10-minute healthy snacking delivery. Getting listed puts your packs in front of impulse snack buyers without waiting months for organic SEO.",
+        heading: "Quick answer",
+        body: "Before applying to Blinkit as a makhana brand or distributor, check these five points:",
         bullets: [
-          "Search demand is shifting toward flavoured 60g-100g retail packs (Classic Salted, Peri Peri, Pudina) alongside 250g/500g family packs.",
-          "Quick commerce acts as paid discovery, while your own website captures high-margin repeat and bulk orders."
+          "Who can apply: packed-makhana brands and distributors with GST and FSSAI.",
+          "What you need: GST, PAN, bank details, FSSAI, a product catalogue, and brand authorisation if you resell.",
+          "How it works: apply, verification, category manager, product listing, then purchase orders and dispatch.",
+          "Biggest risks: weak packing, label gaps, thin margins after fees, and unreliable supply.",
+          "Our view: stabilise your packing and sales on your own website or one marketplace first, then apply."
         ]
       },
       {
-        heading: "2. Mandatory documents & packaging checklist before Blinkit onboarding",
-        body: "Before applying via the Blinkit Seller / Brand onboarding portal, prepare these non-negotiable compliance items so your application is not rejected during dark-store QA:",
-        bullets: [
-          "FSSAI License (State or Central) matching packed dry-fruits / roasted snacks category.",
-          "Active GSTIN and current bank account in the brand or proprietor name.",
-          "GS1 India EAN-13 barcodes printed cleanly on every flavour SKU and pack weight.",
-          "Clean FSSAI-compliant label: net weight, batch number, manufacturing date, shelf life, nutritional table, and Mithila origin details."
-        ]
-      },
-      {
-        heading: "3. Why relying only on Blinkit or Amazon hurts long-term margins",
-        body: "Quick commerce platforms charge commissions, dark-store inwarding fees, and ad-spend deductions to stay visible on category search. If a buyer loves your roasted makhana and scans your pack QR code, sending them to your own WhatsApp-first D2C website keeps 100% of repeat margin.",
+        heading: "Is Blinkit the right first channel for makhana?",
+        body: "Blinkit lists a curated range, and makhana is a brand-heavy shelf where established brands are already present. It suits you if you have a packed, branded product, steady supply, and margins that can handle platform fees.",
         paragraphs: [
-          "Inspect our live WhatsApp-first makhana website demo at /projects/makhana (makhana-vineb.vercel.app), built with Mithila harvest storytelling, flavour & pack selectors, and instant pre-filled WhatsApp ordering."
+          "It may be too early if you sell loose or unbranded makhana, cannot restock reliably, have not tested your packing in transit, or your margin disappears after fees. In that case, start with your own website, Amazon, Flipkart or Meesho, and collect reviews and sales data first."
+        ]
+      },
+      {
+        heading: "Documents you will usually need",
+        body: "Blinkit can change its checklist, so confirm on its current seller portal. Typically:",
+        bullets: [
+          "GST registration",
+          "PAN",
+          "Cancelled cheque and bank details",
+          "FSSAI licence or registration (mandatory for food)",
+          "Product catalogue with SKU details",
+          "Brand authorisation or trademark proof, if you resell someone else's brand",
+          "Trade licence, if it applies to your business"
+        ]
+      },
+      {
+        heading: "The process, step by step",
+        body: "If you supply several states or warehouses, additional place of business (APOB) registration may be needed. Ask your CA before you ship.",
+        bullets: [
+          "1. Apply on Blinkit's seller onboarding portal. Share business details, product category and your supply location.",
+          "2. Verification. Blinkit checks your GST details, business and products. Third-party guides mention a few weeks, but timelines vary.",
+          "3. Category manager. If you are approved, a category manager typically guides you on product selection, pricing and margins.",
+          "4. Listing details. You provide images, barcode details, MRP, pack sizes and shelf-life information. Blinkit reviews every listing.",
+          "5. Purchase orders and dispatch. Blinkit raises purchase orders, you dispatch stock to its warehouses, it is received, and products go live."
+        ]
+      },
+      {
+        heading: "Makhana-specific checklist",
+        body: "Government and APEDA material puts Bihar's share of India's makhana production at roughly 80 to 85%, and Mithila Makhana carries a GI tag (2022). Mention GI origin on your pack only if your product genuinely qualifies.",
+        bullets: [
+          "Label: FSSAI label rules cover items such as the FSSAI logo and licence number, product name, ingredients, net quantity, MRP, batch or lot number, best-before or packed date, veg mark, nutrition information and manufacturer address. Check the current FSSAI Labelling and Display Regulations on fssai.gov.in before you print.",
+          "Packing: Puffed makhana is light, fragile and picks up moisture. Use sealed barrier pouches, enough cushioning to protect the pieces, and a sturdy outer carton. Marketplace reviews regularly mention crushed pieces when packing is thin. Drop-test a sample carton before you scale.",
+          "Shelf life: Makhana listings on marketplaces commonly show 6 to 12 months. Quick commerce wants fresh stock, so ask your category manager what minimum remaining shelf life they need when stock is received.",
+          "Pack sizes: Start with 1 to 3 SKUs, for example 50g, 100g and 250g plain. Add flavours only after the base pack sells."
+        ]
+      },
+      {
+        heading: "What it costs",
+        body: "Blinkit's commission and fees depend on the category and are agreed with your category manager. Third-party guides quote commission in a wide band (roughly 8% to 20%) and mention other charges such as inwarding, storage and returns. Treat these as indicative only.",
+        paragraphs: [
+          "Before you apply, build a margin sheet: cost per pack, packing, GST, logistics to the warehouse, platform margin, a returns allowance and a promotion budget. If the numbers do not work at the MRP you can charge, do not apply yet."
+        ]
+      },
+      {
+        heading: "Common mistakes & a sensible order for a new makhana brand",
+        body: "Most onboarding rejections and early losses come from rushing into quick commerce before fixing product basics:",
+        bullets: [
+          "Applying with loose, unbranded or inconsistent packing",
+          "A label that is missing FSSAI details or MRP",
+          "Pricing far above established brands with no reason, or so low that there is no margin",
+          "Running out of stock after the first purchase order, or replying slowly to purchase orders and category-manager requests",
+          "Product images that do not show pack size or ingredients, or buying stock before approval comes",
+          "Sensible order (our view, not a Blinkit rule): 1) Fix label, packing and costing -> 2) Launch your own website (/start/makhana-website) and one marketplace (Amazon, Flipkart or Meesho) -> 3) Collect early reviews and learn which pack sells -> 4) Apply to Blinkit, Zepto and Instamart with proof of steady supply."
         ]
       }
     ],
     faqs: [
       {
-        question: "Can I sell makhana on Blinkit from Bihar without a warehouse in Delhi?",
+        question: "Do I need FSSAI to sell makhana on Blinkit?",
         answer:
-          "You need GST compliance and an approved supply or distributor arrangement to inward stock into Blinkit feeder warehouses or dark stores in target cities. Many Bihar brands start with Delhi NCR / Patna fulfillment plus their own pan-India website."
+          "Yes. FSSAI details are required for food products, and your label must show them."
       },
       {
-        question: "How much does a makhana D2C website cost alongside Blinkit?",
+        question: "Can I sell loose makhana on Blinkit?",
         answer:
-          "At Vine B Digital, a WhatsApp-first Makhana Landing Page starts at Rs 14,999 (7 days) and the full Makhana Brand Launch Kit with domain, Google Business Profile, and 3 flavour pages is Rs 24,999."
+          "Quick commerce shelves are built around packed, labelled products. Loose, unbranded stock is unlikely to fit, so check with the platform."
+      },
+      {
+        question: "How long does approval take?",
+        answer:
+          "It varies. Third-party guides mention a few weeks. Confirm on Blinkit's portal, and do not plan stock until you are approved."
+      },
+      {
+        question: "Can an agency guarantee my listing?",
+        answer:
+          "No. Only the platform can approve you. An agency can prepare your documents, listing details and packaging, and help you apply."
+      },
+      {
+        question: "Do I need to be in Delhi NCR?",
+        answer:
+          "Blinkit works from warehouses in specific cities. Supplying across states can involve extra registration, so ask your CA and your category manager."
       }
     ],
+    sources: [
+      { label: "PIB Makhana Sector Document", url: "https://static.pib.gov.in/" },
+      { label: "APEDA Makhana Study Report", url: "https://apeda.gov.in/" },
+      { label: "FSSAI Labelling & Display Regulations", url: "https://www.fssai.gov.in/" }
+    ],
     ctaLinks: [
-      { label: "Inspect Live Makhana Website Demo", href: "/projects/makhana" },
-      { label: "Launch Your Makhana Brand (From Rs 14,999)", href: "/start/makhana-website" }
+      { label: "Makhana Online Launch Pack", href: "/start/makhana-website" },
+      { label: "Marketplace Onboarding Support", href: "/start/marketplace-management" },
+      { label: "View Live Makhana Demo Store", href: "/projects/makhana" }
     ],
     takeaway:
-      "Pair Blinkit and Amazon onboarding with your own Rs 14,999 WhatsApp-first makhana website so every pack sold builds direct repeat customers and brand equity."
+      "We prepare makhana brands for Blinkit, Amazon, Flipkart and Meesho: documents, label review, listing sheet and packaging check. Platform approval is always their decision. Send MAKHANA on WhatsApp for a free 5-minute audit."
   },
   {
     slug: "makhana-business-ideas-hindi",
-    title: "Makhana Business Kaise Start Kare (Ghar Se, Investment & Online Selling)",
-    seoTitle: "Makhana Business Kaise Start Kare (Hindi Guide)",
+    title: "Makhana Business Kaise Start Kare: 7 Ideas, Licence aur Online Selling Guide",
+    seoTitle: "Makhana Business Kaise Start Kare (Hindi)",
     description:
-      "Makhana business ideas in Hindi/Hinglish: Mithila GI-tag sourcing, ghar se roasting/packing investment, wholesale vs D2C margins, aur apni website se orders kaise lein.",
+      "Makhana business kaise shuru karein: 7 ideas, FSSAI aur GST, online selling aur woh galtiyan jo naye sellers karte hain. Simple Hinglish guide.",
     category: "D2C & Food Brands",
     readTime: "10 min read",
     publishedDate: "2026-12-13",
     market: "Bihar, UP & Pan-India",
     image: "/images/hero/hero-4.webp",
     featured: true,
-    author: "Neeraj Kumar, Founder at Vine B Digital",
-    lead: "Makhana business ghar se ya chhote setup se start karne ke liye Mithila (Darbhanga/Madhubani) se 5-suta/6-suta raw makhana sourcing, FSSAI registration, airtight pouch packaging, aur online selling ke liye WhatsApp-first makhana website + Blinkit/Amazon listing sabse tez rasta hai.",
+    author:
+      "Neeraj Kumar, Founder & Growth Strategist at Vine B Digital (UDYAM-UP-29-0208780), Ghaziabad, Delhi NCR",
+    lead: "Makhana business shuru karne se pehle ye tay karein ki aap kya bechenge: kachcha makhana, packed brand ya flavoured snack. Phir FSSAI aur GST, packing aur costing sambhaliye, aur chhote batch se test kijiye. Is guide me 7 business ideas, zaroori registrations aur online selling ka sahi order diya hai.",
     sections: [
       {
-        heading: "1. Makhana Business Ideas: Raw Trading vs. Roasted Flavoured D2C Brand",
-        body: "Makhana business me do alag models chalte hain: Wholesale raw trading (50kg boriyan mandi-to-mandi) jisme margin kam par volume high hota hai, aur D2C roasted/flavoured retail packs (Classic Salted, Peri Peri, Pudina, Cheese) jisme profit margin kai guna zyada hota hai.",
+        heading: "Makhana business me mauka kahan hai?",
+        body: "Ek report ke hisaab se Bihar ka zyada tar makhana abhi bhi raw form me bikta hai. Yani packing, branding aur flavour jaisi value addition me jagah hai.",
         bullets: [
-          "Ghar Se Start (Small Batch): 5-suta ya 6-suta graded raw makhana le kar ghee-roasted/dry-roasted flavours pack karein aur WhatsApp + Instagram Reels se local & metro orders lein.",
-          "Brand Model (Mithila GI-Tag): Mithila Makhana ki authenticity aur lab-tested crunch highlight karke Amazon, Flipkart, Blinkit aur apni website par pan-India sell karein."
+          "Sarkari aur APEDA material ke mutabiq Bihar ka share India ke makhana production me lagbhag 80 se 85% hai (alag sources me aankde thode alag hain).",
+          "Mithila Makhana ko 2022 me GI tag mila.",
+          "Union Budget 2025-26 me Makhana Board ki ghoshna hui. Uski current status PIB par check karein."
         ]
       },
       {
-        heading: "2. Shuruat karne ke liye zaroori documents aur setup",
-        body: "Chahe aap Patna, Darbhanga, Madhubani se start karein ya Delhi NCR se packaging unit chalayein, pehle din ye basic setup ready rakhein:",
+        heading: "7 makhana business ideas",
+        body: "Har model me risk aur capital requirement alag hoti hai, isliye pehle ek model choose karein:",
         bullets: [
-          "FSSAI Basic Registration (chhote scale ke liye) ya State License",
-          "Udyam MSME Registration (free online government registration)",
-          "Brand logo, zipper stand-up pouches, aur GST billing readiness (marketplace selling ke liye)",
-          "Apni Makhana Website + Google Business Profile taaki wholesale aur D2C buyers seedha aapse contact karein"
+          "1. Trading ya wholesale: Bihar ke suppliers se kharid kar apne sheher me bechna. Risk: rate ka utaar-chadhav aur paisa stock me phans jaana.",
+          "2. Packing aur apna brand: 50g, 100g, 250g jaise packs me apna label. Risk: FSSAI aur label rules, aur kamzor packing se tootta hua maal.",
+          "3. Roasted ya flavoured makhana snacks: Ready-to-eat snack ki taraf jaana. Risk: recipe aur shelf life, aur bade brands se muqabla.",
+          "4. Online selling: Apni website, WhatsApp catalogue aur marketplaces par bechna. Risk: platform fees aur returns.",
+          "5. Makhana se bane products: Kheer mix, atta ya flour, ready-to-eat items. Risk: alag recipe, testing aur licence requirements.",
+          "6. B2B supply: Mithai ki dukaan, restaurants, gifting aur hampers ko bulk me. Risk: payment cycle aur quality consistency.",
+          "7. Export: GI tag aur APEDA ke zariye bahar ke markets. Risk: documents, standards aur lambi process. Naye sellers ke liye ye aksar baad ka step hota hai."
         ]
       },
       {
-        heading: "3. Online selling ke liye Website + WhatsApp Funnel kyu zaroori hai?",
-        body: "Sirf Instagram page ya Linktree par buyers price puch kar chale jaate hain. Jab aapke paas ek dedicated Makhana website hoti hai (jaise humne /projects/makhana par banayi hai), toh customer khud pack size (250g/500g Family Pack) aur flavour select karke seedha aapke WhatsApp par ready order bhejta hai.",
+        heading: "Licence aur registration checklist",
+        body: "Shuru karne se pehle ye basic registrations aur documents check karein:",
+        bullets: [
+          "FSSAI: turnover ke hisaab se registration ya licence. Details fssai.gov.in par dekhein.",
+          "GST: zyadatar marketplaces aur B2B buyers maangte hain.",
+          "Udyam (MSME) registration: sarkari schemes aur bank se baat karne me madad.",
+          "Current account: business ke paise alag rakhne ke liye.",
+          "Brand naam: trademark optional hai, par brand banana hai to sochiye.",
+          "Label rules: FSSAI ke labelling rules ke hisaab se label banwayein."
+        ]
+      },
+      {
+        heading: "Shuru karne se pehle 5 sawal aur pehle 30 din ka simple plan",
+        body: "Pehle 5 sawal: (1) Aap kya bechenge: raw, packed ya flavoured? (2) Maal kahan se aayega, aur quality kaun check karega? (3) Cost sheet me kharid, processing, packing, GST, delivery aur platform fees daal kar bhi margin bachta hai? (4) Makhana ko nami se kaise bachayenge? (5) Pehle kaunsa ek channel try karenge?",
+        bullets: [
+          "Hafta 1: product tay karein, FSSAI aur GST ke documents ki process shuru karein.",
+          "Hafta 2: sample batch banayein, packing test karein, cost sheet banayein.",
+          "Hafta 3: label, photos aur pehle channel ka setup.",
+          "Hafta 4: 10 se 20 buyers ko bechkar feedback lein."
+        ]
+      },
+      {
+        heading: "Online kaise bechein: sahi order aur naye sellers ki 6 galtiyan",
+        body: "Pehle apni website ya WhatsApp catalogue aur ek marketplace (Meesho, Amazon ya Flipkart). Blinkit jaisi quick commerce baad me, jab aapka brand, packing aur supply stable ho. Detail me padhein: How to Sell Makhana on Blinkit (/blog/how-to-sell-makhana-on-blinkit).",
+        bullets: [
+          "Galti 1: Bina FSSAI ke online bechna",
+          "Galti 2: Saara paisa ek saath maal me laga dena",
+          "Galti 3: Kamzor packing, jis se makhana toot kar pahunchta hai",
+          "Galti 4: Cost sheet ke bina price rakhna",
+          "Galti 5: Ek saath 10 flavour launch karna",
+          "Galti 6: Subsidy ke bharose poora business plan banana (Makhana Board aur Bihar sarkar ki schemes ke details badalte rehte hain, sirf PIB, Bihar sarkar ya APEDA ki official site se confirm karein)."
+        ]
+      },
+      {
+        heading: "Agar aapka brand pehle se chal raha hai",
+        body: "Agar aapke paas FSSAI, GST aur packed product ready hai, aur aap online scale karna chahte hain, to hum aapki website, marketplace listings aur Google profile ka free 5-minute audit karte hain.",
         paragraphs: [
-          "Aap Ham Makhana ka live working demo /projects/makhana par dekh sakte hain. Vine B Digital 7 din me Rs 14,999 me aapke brand ke liye poori website + WhatsApp order funnel launch kar deta hai (ya Rs 24,999 me domain, GBP aur 3 flavour pages ke saath Brand Launch Kit)."
+          "Live makhana demo store /projects/makhana par dekhein aur Launch Pack details /start/makhana-website par padhein."
         ]
       }
     ],
     faqs: [
       {
-        question: "Ghar se makhana business start karne me kitna kharcha aata hai?",
+        question: "Makhana business me kitna investment lagta hai?",
         answer:
-          "Chhote batch roasting, FSSAI registration, packaging pouches aur initial raw stock ke saath log Rs 25,000 se Rs 1,00,000 ke beech start kar sakte hain, aur online orders lene ke liye Rs 14,999 me WhatsApp-first website launch kar sakte hain."
+          "Ye scale par depend karta hai: trading, packing aur processing me alag-alag. Hum yahan koi number nahi likh rahe kyunki rate, packing aur licence ka kharcha badalta rehta hai. Apni cost sheet banakar hi hisaab lagayein."
       },
       {
-        question: "Makhana online kahan-kahan sell kar sakte hain?",
+        question: "Kya ghar se shuru kar sakte hain?",
         answer:
-          "Aap apni khud ki WhatsApp-first website, Google Business Profile (Maps), Blinkit, Amazon India, Flipkart, aur Meesho par sell kar sakte hain."
+          "Packed khane ke saaman ke liye FSSAI ke rules aur hygiene requirements dekhne padte hain. Pehle fssai.gov.in par check karein."
+      },
+      {
+        question: "Kya makhana business me profit pakka hai?",
+        answer:
+          "Nahi. Margin product, pack size, channel aur aapki cost par depend karta hai."
+      },
+      {
+        question: "Online bechne ke liye GST zaroori hai?",
+        answer:
+          "Zyadatar marketplaces GST maangte hain, par exact rule platform ke current page par dekhein. Khane ke saaman ke liye FSSAI alag se chahiye."
       }
     ],
+    sources: [
+      { label: "PIB Makhana Document", url: "https://static.pib.gov.in/" },
+      { label: "APEDA Makhana Report", url: "https://apeda.gov.in/" },
+      { label: "FSSAI Official Portal", url: "https://www.fssai.gov.in/" }
+    ],
     ctaLinks: [
-      { label: "Live Makhana Website Demo Dekhein", href: "/projects/makhana" },
-      { label: "Makhana Website Banwayein (Rs 14,999)", href: "/start/makhana-website" }
+      { label: "Makhana Online Launch Pack", href: "/start/makhana-website" },
+      { label: "How to Sell Makhana on Blinkit", href: "/blog/how-to-sell-makhana-on-blinkit" },
+      { label: "Live Makhana Demo Store", href: "/projects/makhana" }
     ],
     takeaway:
-      "Wholesale trading ke saath apna branded roasted makhana pack launch karein aur Instagram, Blinkit, aur apni WhatsApp-first website se direct high-margin orders capture karein."
+      "Chhote batch se cost sheet, FSSAI/GST aur airtight packing test karein, phir apni website aur ek marketplace se start karke hi Blinkit par apply karein."
   },
   {
     slug: "wordpress-to-nextjs-migration-delhi-ncr",

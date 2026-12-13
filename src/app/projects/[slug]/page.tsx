@@ -2,12 +2,13 @@ import React from 'react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { ArrowLeft, ArrowRight, ArrowUpRight, CheckCircle2 } from 'lucide-react';
+import { ArrowLeft, ArrowRight, ArrowUpRight, CheckCircle2, MessageCircle } from 'lucide-react';
 import DemoShowcaseStage from '@/components/DemoShowcaseStage';
 import { ShowcaseItemStructuredData } from '@/components/StructuredData';
 import { SHOWCASE_ITEMS } from '@/lib/demos';
 import { getServiceSlug } from '@/lib/agency-knowledge';
 import { generateSEO } from '@/lib/seo';
+import { getWhatsAppUrl } from '@/lib/site-config';
 
 export function generateStaticParams() {
   return SHOWCASE_ITEMS.map((item) => ({ slug: item.id }));
@@ -32,10 +33,10 @@ export async function generateMetadata({
   const isMakhana = item.id === 'makhana';
   return generateSEO({
     title: isMakhana
-      ? 'Makhana Website Demo with WhatsApp Funnel'
+      ? 'Makhana Brand Website Demo'
       : `${item.name} (${item.categoryLabel})`,
     description: isMakhana
-      ? 'Live makhana-selling website demo: flavour selector, WhatsApp order funnel, checkout flow. Built by Vine B Digital for D2C food brands in Bihar & India.'
+      ? 'A demo makhana brand store by Vine B Digital: pack and flavour selector, WhatsApp ordering, COD and online checkout flow.'
       : `${item.industry}. ${item.summary}`,
     path: `/projects/${item.id}`,
     keywords: [
@@ -64,6 +65,7 @@ export default async function ProjectDetailPage({
   }
 
   const serviceSlug = getServiceSlug(item.recommendedService);
+  const isMakhana = item.id === 'makhana';
 
   return (
     <div className="bg-[#06080F] text-white min-h-screen pt-28 sm:pt-36 pb-28">
@@ -110,37 +112,76 @@ export default async function ProjectDetailPage({
           </div>
 
           <h1 className="text-4xl sm:text-6xl font-bold tracking-tight leading-[1.06]">
-            {item.name}: {item.industry}
+            {isMakhana
+              ? 'Makhana Brand Website: A Demo Store Built for Online Sellers'
+              : `${item.name}: ${item.industry}`}
           </h1>
 
+          {isMakhana && (
+            <p className="text-sm font-mono text-[#38BDF8]">
+              This is a demo store built to show what a makhana brand website can look like.
+            </p>
+          )}
+
           <p className="text-base sm:text-xl text-white/75 leading-relaxed max-w-3xl">
-            {item.summary}
+            {isMakhana
+              ? 'See how a packed-makhana brand can take orders on its own website, with WhatsApp ordering and the trust details buyers look for.'
+              : item.summary}
           </p>
 
           <div className="flex flex-wrap items-center gap-3 pt-2">
-            <Link
-              href={item.id === 'makhana' ? '/start/makhana-website' : `/start/demo/${item.id}`}
-              className="inline-flex items-center gap-2 bg-white hover:bg-slate-200 text-[#06080F] font-semibold text-sm px-6 py-3 rounded-xl transition-colors"
-            >
-              {item.id === 'makhana'
-                ? 'Start Your Makhana Website'
-                : `Start a Build Like ${item.name}`}{' '}
-              <ArrowRight className="w-4 h-4" />
-            </Link>
-            <a
-              href={item.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 border border-white/15 hover:border-white/35 text-white text-sm font-medium px-5 py-3 rounded-xl transition-colors"
-            >
-              Open {item.domain} Live <ArrowUpRight className="w-4 h-4" />
-            </a>
-            <Link
-              href={`/start/${serviceSlug}`}
-              className="inline-flex items-center gap-1.5 text-xs font-mono text-[#38BDF8] hover:underline px-2 py-2"
-            >
-              Service: {item.recommendedService} ({item.startingPriceInr})
-            </Link>
+            {isMakhana ? (
+              <>
+                <a
+                  href={item.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 bg-white hover:bg-slate-200 text-[#06080F] font-semibold text-sm px-6 py-3 rounded-xl transition-colors"
+                >
+                  View live demo <ArrowUpRight className="w-4 h-4" />
+                </a>
+                <a
+                  href={getWhatsAppUrl(
+                    'MAKHANA - Hi Vine B Digital, I saw the /projects/makhana demo store and want this for my brand.'
+                  )}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 bg-[#25D366] hover:brightness-105 text-black font-semibold text-sm px-6 py-3 rounded-xl transition-all"
+                >
+                  <MessageCircle className="w-4 h-4" />
+                  Get this for my brand
+                </a>
+                <Link
+                  href="/start/makhana-website"
+                  className="inline-flex items-center gap-1.5 border border-white/15 hover:border-white/35 text-white text-sm font-medium px-5 py-3 rounded-xl transition-colors"
+                >
+                  See Launch Pack Pricing <ArrowRight className="w-4 h-4" />
+                </Link>
+              </>
+            ) : (
+              <>
+                <Link
+                  href={`/start/demo/${item.id}`}
+                  className="inline-flex items-center gap-2 bg-white hover:bg-slate-200 text-[#06080F] font-semibold text-sm px-6 py-3 rounded-xl transition-colors"
+                >
+                  {`Start a Build Like ${item.name}`} <ArrowRight className="w-4 h-4" />
+                </Link>
+                <a
+                  href={item.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 border border-white/15 hover:border-white/35 text-white text-sm font-medium px-5 py-3 rounded-xl transition-colors"
+                >
+                  Open {item.domain} Live <ArrowUpRight className="w-4 h-4" />
+                </a>
+                <Link
+                  href={`/start/${serviceSlug}`}
+                  className="inline-flex items-center gap-1.5 text-xs font-mono text-[#38BDF8] hover:underline px-2 py-2"
+                >
+                  Service: {item.recommendedService} ({item.startingPriceInr})
+                </Link>
+              </>
+            )}
           </div>
           <div className="flex flex-wrap items-center gap-4 text-xs font-mono text-white/65 pt-1">
             <Link href="/contact-us/call" className="hover:text-[#38BDF8] underline underline-offset-4">
@@ -155,6 +196,101 @@ export default async function ProjectDetailPage({
 
         {/* Interactive Stage Pre-Loaded to This Clean Canonical Project */}
         <DemoShowcaseStage key={item.id} initialDemoId={item.id} />
+
+        {isMakhana && (
+          <section className="mt-16 border-t border-white/12 pt-12 space-y-10">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+              <div className="rounded-2xl bg-[#0B0E14] border border-white/10 p-7 space-y-3">
+                <h2 className="text-xl font-bold text-white">The brief</h2>
+                <p className="text-sm text-white/75 leading-relaxed">
+                  A makhana brand selling packed makhana needs a place to sell directly, not only on
+                  marketplaces. The site has to build trust fast, load well on a phone, and make
+                  ordering easy for first-time buyers.
+                </p>
+              </div>
+              <div className="rounded-2xl bg-[#0B0E14] border border-white/10 p-7 space-y-3">
+                <h2 className="text-xl font-bold text-white">What&apos;s on the site</h2>
+                <ul className="space-y-2 text-sm text-white/80">
+                  {[
+                    'Pack and flavour selector (Family Pack 500g x 2, Classic Salted, and 3 flavour packs)',
+                    'Harvest origin, Free delivery Rs 899+, COD available, and 7-day taste guarantee strip',
+                    'Sticky order bar with pre-filled WhatsApp order button on every view',
+                    'Online checkout flow (/checkout) alongside WhatsApp ordering',
+                    'Mobile-first semantic layout hosted on Vercel',
+                  ].map((line) => (
+                    <li key={line} className="flex items-start gap-2">
+                      <CheckCircle2 className="w-4 h-4 text-[#38BDF8] shrink-0 mt-0.5" />
+                      <span>{line}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              {[
+                {
+                  title: 'Pack size first',
+                  body: 'People buy makhana by pack size and reorder the same one, so the size picker comes before everything else.',
+                },
+                {
+                  title: 'Trust details up front',
+                  body: 'Food buyers look for origin, delivery terms, COD availability, and a clear guarantee. The site shows them without making anyone hunt.',
+                },
+                {
+                  title: 'WhatsApp as the easy path',
+                  body: 'Many first-time buyers like to ask a question before paying. One tap on WhatsApp removes that friction.',
+                },
+              ].map((card) => (
+                <div
+                  key={card.title}
+                  className="rounded-2xl bg-[#0B0E14] border border-white/10 p-6 space-y-2"
+                >
+                  <h3 className="text-base font-semibold text-white">{card.title}</h3>
+                  <p className="text-sm text-white/70 leading-relaxed">{card.body}</p>
+                </div>
+              ))}
+            </div>
+
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+              <div className="rounded-2xl bg-[#0B0E14] border border-white/10 p-7 space-y-3">
+                <h2 className="text-xl font-bold text-white">Results &amp; measurement</h2>
+                <p className="text-sm text-white/75 leading-relaxed">
+                  This is a demo store, so there are no sales numbers to show. When we launch a real
+                  brand, we will publish its results here.
+                </p>
+                <p className="text-sm text-white/70 leading-relaxed">
+                  <strong className="text-white">What we measure on a real launch:</strong> WhatsApp
+                  clicks, add-to-cart, orders, repeat orders, and the Google Search queries that
+                  bring visitors.
+                </p>
+              </div>
+              <div className="rounded-2xl bg-[#0B0E14] border border-[#38BDF8]/30 p-7 space-y-3">
+                <h2 className="text-xl font-bold text-white">Built and owned by you</h2>
+                <p className="text-sm text-white/75 leading-relaxed">
+                  Built with React / TanStack Start and Tailwind CSS on Vercel. Clients own their
+                  domain, source code and ad accounts.
+                </p>
+                <p className="text-sm text-white/80">
+                  Want this for your brand? Send &ldquo;MAKHANA&rdquo; on WhatsApp for a free
+                  5-minute audit.
+                </p>
+                <div className="flex flex-wrap gap-3 pt-1 text-xs font-mono">
+                  <Link href="/start/makhana-website" className="text-[#38BDF8] underline">
+                    /start/makhana-website
+                  </Link>
+                  <span className="text-white/30">·</span>
+                  <Link
+                    href="/blog/how-to-sell-makhana-on-blinkit"
+                    className="text-[#38BDF8] underline"
+                  >
+                    /blog/how-to-sell-makhana-on-blinkit
+                  </Link>
+                </div>
+              </div>
+            </div>
+          </section>
+        )}
 
         {/* Structured Semantic Breakdown Section for Zero-JS Readers & AI Search */}
         <section className="mt-20 border-t border-white/12 pt-12 grid grid-cols-1 lg:grid-cols-12 gap-10">
