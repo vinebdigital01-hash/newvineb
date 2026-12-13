@@ -83,15 +83,17 @@ export default function About() {
         {/* Visual Editorial Feature */}
         <div className="relative rounded-3xl overflow-hidden border border-white/10 bg-[#0B0E14] mb-20 sm:mb-28">
           <div className="grid grid-cols-1 lg:grid-cols-12 items-center">
-            <div className="relative lg:col-span-7 aspect-[16/10] lg:aspect-auto lg:h-[440px] overflow-hidden">
-              <Image
-                src="/images/image-2747.webp"
-                alt="Vine B Digital Full-Service Engineering & Growth Agency"
-                fill
-                sizes="(max-width: 1024px) 100vw, 58vw"
-                className="object-cover"
-                priority
-              />
+            <div className="relative lg:col-span-7 h-[340px] sm:h-[420px] lg:h-[460px] bg-[#080B12] border-b lg:border-b-0 lg:border-r border-white/10 p-4 sm:p-6">
+              <div className="relative w-full h-full rounded-2xl overflow-hidden bg-white/[0.02]">
+                <Image
+                  src="/images/services/system-design.jpg"
+                  alt="Vine B Digital Full-Stack System Design & Growth Architecture"
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 58vw"
+                  className="object-contain"
+                  priority
+                />
+              </div>
             </div>
             <div className="lg:col-span-5 p-8 sm:p-12 space-y-6">
               <div className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-[#22D3EE]">
