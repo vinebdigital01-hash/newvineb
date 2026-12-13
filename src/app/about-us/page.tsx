@@ -319,7 +319,7 @@ export default function About() {
                     <div>
                       <h3 className="text-xl font-bold text-white">{coFounder.name}</h3>
                       <p className="text-xs font-mono text-white/50 mt-0.5">
-                        Operations &amp; Delivery Leadership
+                        {coFounder.title}
                       </p>
                     </div>
                   </div>
@@ -341,7 +341,7 @@ export default function About() {
             </div>
           </div>
 
-          {/* Orthogonal SVG Tree Connector: Level 1 -> Level 2 */}
+          {/* Separate Orthogonal SVG Tree Connectors: Founder -> Teams 01 & 02 | Co-Founder -> Ad Operations */}
           <div className="hidden lg:block w-full h-16 relative" aria-hidden="true">
             <svg
               className="w-full h-full"
@@ -349,14 +349,21 @@ export default function About() {
               fill="none"
               preserveAspectRatio="none"
             >
-              <line x1="600" y1="0" x2="600" y2="32" stroke="rgba(34,211,238,0.4)" strokeWidth="1.5" />
-              <line x1="200" y1="32" x2="1000" y2="32" stroke="rgba(34,211,238,0.4)" strokeWidth="1.5" />
-              <line x1="200" y1="32" x2="200" y2="64" stroke="rgba(34,211,238,0.4)" strokeWidth="1.5" />
-              <line x1="600" y1="32" x2="600" y2="64" stroke="rgba(34,211,238,0.4)" strokeWidth="1.5" />
-              <line x1="1000" y1="32" x2="1000" y2="64" stroke="rgba(34,211,238,0.4)" strokeWidth="1.5" />
-              <circle cx="600" cy="32" r="3.5" fill="#22D3EE" />
+              {/* Founder Line (Left 7 cols center ~350 -> Team 01 at 200 & Team 02 at 600) */}
+              <line x1="350" y1="0" x2="350" y2="32" stroke="rgba(34,211,238,0.45)" strokeWidth="1.5" />
+              <line x1="200" y1="32" x2="600" y2="32" stroke="rgba(34,211,238,0.45)" strokeWidth="1.5" />
+              <line x1="200" y1="32" x2="200" y2="64" stroke="rgba(34,211,238,0.45)" strokeWidth="1.5" />
+              <line x1="600" y1="32" x2="600" y2="64" stroke="rgba(34,211,238,0.45)" strokeWidth="1.5" />
+              <circle cx="350" cy="32" r="3.5" fill="#22D3EE" />
               <circle cx="200" cy="32" r="3" fill="#22D3EE" />
-              <circle cx="1000" cy="32" r="3" fill="#22D3EE" />
+              <circle cx="600" cy="32" r="3" fill="#22D3EE" />
+
+              {/* Co-Founder Separate Line (Right 5 cols center ~950 -> Ad Operations at 1000) */}
+              <line x1="950" y1="0" x2="950" y2="32" stroke="rgba(56,189,248,0.45)" strokeWidth="1.5" strokeDasharray="4 3" />
+              <line x1="950" y1="32" x2="1000" y2="32" stroke="rgba(56,189,248,0.45)" strokeWidth="1.5" strokeDasharray="4 3" />
+              <line x1="1000" y1="32" x2="1000" y2="64" stroke="rgba(56,189,248,0.45)" strokeWidth="1.5" strokeDasharray="4 3" />
+              <circle cx="950" cy="32" r="3.5" fill="#38BDF8" />
+              <circle cx="1000" cy="32" r="3" fill="#38BDF8" />
             </svg>
           </div>
 
@@ -389,7 +396,7 @@ export default function About() {
                       <div>
                         <h3 className="text-xl font-bold text-white">{division.name}</h3>
                         <p className="font-mono text-[11px] text-white/55 mt-0.5">
-                          {division.leadRole}
+                          {division.leadRole} · Reports to {division.reportsTo}
                         </p>
                       </div>
                       <p className="text-xs text-white/65 leading-relaxed">{division.summary}</p>

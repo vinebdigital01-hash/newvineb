@@ -60,17 +60,17 @@ export const EXECUTIVE_LEADERSHIP: LeadershipMember[] = [
   {
     id: 'co-founder',
     tier: 'cofounder',
-    name: 'Co-Founder & Operations Partner',
-    role: 'Co-Founder · Delivery & Client Operations',
-    title: 'Profile & LinkedIn Updating Soon',
+    name: 'Co-Founder · Ad Operations',
+    role: 'Co-Founder · Paid Media & Ad Operations',
+    title: 'Ad Operations Leadership',
     status: 'updating',
     location: 'Ghaziabad, Delhi NCR',
     owns: [
-      'Sprint Delivery & QA Governance',
-      'Account Operations & Onboarding',
-      'Cross-Division Resource Planning',
+      'Meta & Google Ad Operations',
+      'Creative Testing & Lead Filtering',
+      'Daily CPL & ROAS Optimization',
     ],
-    bio: 'Oversees project delivery timelines, client onboarding workflows, and cross-functional QA across web engineering and growth sprints.',
+    bio: 'Leads paid acquisition execution, ad operations, and daily campaign optimization across Meta and Google Ads.',
   },
 ];
 
@@ -79,7 +79,7 @@ export const TEAM_DIVISIONS: TeamDivisionNode[] = [
     code: '01',
     name: 'Engineering & Systems',
     leadRole: 'Full-Stack & App Development Team',
-    reportsTo: 'Founder & Co-Founder',
+    reportsTo: 'Founder',
     summary:
       'Builds Next.js web applications, MERN backends, mobile apps, and WhatsApp-first CRM pipelines with 100% client code ownership.',
     seats: [
@@ -101,11 +101,11 @@ export const TEAM_DIVISIONS: TeamDivisionNode[] = [
   },
   {
     code: '02',
-    name: 'E-Commerce & Marketplaces',
-    leadRole: 'Storefronts & Catalog Team',
-    reportsTo: 'Founder & Co-Founder',
+    name: 'E-Commerce, SEO & Maps',
+    leadRole: 'Storefronts, Marketplaces & Organic Search Team',
+    reportsTo: 'Founder',
     summary:
-      'Launches conversion-focused Shopify storefronts alongside Amazon, Flipkart, Meesho, and quick-commerce readiness.',
+      'Launches Shopify storefronts, Amazon/Flipkart/Blinkit readiness, technical SEO/GEO, and Google Business Profile 3-Pack rankings.',
     seats: [
       {
         id: 'shopify-storefront-spec',
@@ -121,16 +121,6 @@ export const TEAM_DIVISIONS: TeamDivisionNode[] = [
         focus: 'A+ content, Buy Box optimization & quick-commerce onboarding readiness',
         status: 'updating',
       },
-    ],
-  },
-  {
-    code: '03',
-    name: 'Search, Maps & Paid Media',
-    leadRole: 'SEO, GBP & Performance Marketing Team',
-    reportsTo: 'Founder & Co-Founder',
-    summary:
-      'Drives measurable inbound demand via Google Business Profile 3-Pack, technical SEO/GEO, and ROI-tracked Meta & Google Ads.',
-    seats: [
       {
         id: 'seo-geo-lead',
         name: 'SEO & Google Maps Specialist',
@@ -138,6 +128,16 @@ export const TEAM_DIVISIONS: TeamDivisionNode[] = [
         focus: 'Schema graphs, entity alignment, GBP optimization & Bing/GSC indexing',
         status: 'updating',
       },
+    ],
+  },
+  {
+    code: '03',
+    name: 'Ad Operations',
+    leadRole: 'Performance Marketing Team',
+    reportsTo: 'Co-Founder',
+    summary:
+      'Executes daily Meta Click-to-WhatsApp, Google Search, Reels creative testing, and conversion-tracked ad campaigns.',
+    seats: [
       {
         id: 'perf-intern-1',
         name: 'Performance Marketing Intern 01',
