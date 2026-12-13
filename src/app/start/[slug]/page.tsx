@@ -27,7 +27,7 @@ interface ServiceSeoOverride {
 
 const SERVICE_SEO_OVERRIDES: Record<string, ServiceSeoOverride> = {
   'shopify-ecommerce': {
-    title: 'Shopify Development Agency Delhi NCR & India (From ₹24,999)',
+    title: 'Shopify Development Agency Delhi NCR',
     description:
       'Custom Shopify store development, Shopify Liquid & headless Next.js storefronts, prepaid UPI checkout optimization, COD RTO WhatsApp verification, and Shiprocket/Delhivery setup across Delhi NCR & India.',
     h1: 'Shopify Development & High-Converting E-Commerce Stores',
@@ -54,7 +54,7 @@ const SERVICE_SEO_OVERRIDES: Record<string, ServiceSeoOverride> = {
     ],
   },
   'website-development': {
-    title: 'Website Development Company Ghaziabad & Delhi NCR | Next.js Web Dev',
+    title: 'Website Development Company Delhi NCR',
     description:
       'Custom Next.js & React website development in Ghaziabad, Noida, Gurugram & Delhi NCR starting at ₹14,999. Sub-second Core Web Vitals, technical SEO, RERA/B2B catalogs, and 100% code ownership.',
     h1: 'Website Development & Next.js Web Engineering in Delhi NCR',
@@ -81,7 +81,7 @@ const SERVICE_SEO_OVERRIDES: Record<string, ServiceSeoOverride> = {
     ],
   },
   'custom-web-apps': {
-    title: 'Custom Web Apps & System Design Agency India (From ₹45,000+)',
+    title: 'Custom Web Apps & System Design India',
     description:
       'Full-stack web application development and scalable system design in Delhi NCR & India: Next.js, PostgreSQL, REST/GraphQL APIs, role-based client portals, billing workflows & milestone architecture.',
     h1: 'Custom Web Applications & Scalable System Design',
@@ -108,7 +108,7 @@ const SERVICE_SEO_OVERRIDES: Record<string, ServiceSeoOverride> = {
     ],
   },
   'crm-development': {
-    title: 'Custom CRM Development & WhatsApp Automation India (From ₹25,000)',
+    title: 'Custom CRM & WhatsApp Automation India',
     description:
       'Custom CRM development with Meta WhatsApp Cloud API alerts, role-based lead protection, Meta CAPI feedback, and source-wise ROI tracking across Ghaziabad, Noida, Gurugram & India.',
     h1: 'Custom CRM Development & WhatsApp Lead Pipelines',
@@ -130,7 +130,7 @@ const SERVICE_SEO_OVERRIDES: Record<string, ServiceSeoOverride> = {
     ],
   },
   seo: {
-    title: 'SEO & AI Search (GEO) Agency Retainers India (From ₹9,999/mo)',
+    title: 'SEO & AI Search (GEO) Retainers India',
     description:
       'Technical SEO, Google AI Overviews (GEO), schema markup, and high-intent organic ranking retainers in Ghaziabad, Noida, Gurugram & New Delhi.',
     h1: 'Technical SEO & AI Search (GEO) Growth Retainers',
@@ -152,7 +152,7 @@ const SERVICE_SEO_OVERRIDES: Record<string, ServiceSeoOverride> = {
     ],
   },
   'google-business-profile': {
-    title: 'Google Business Profile & Local 3-Pack Agency Delhi NCR (₹9,999/mo)',
+    title: 'Google Business Profile Agency NCR',
     description:
       'Google Maps Local 3-Pack optimization, suspension-safe category & phone verification, review workflows, and local NAP citations in Ghaziabad, Noida, Gurugram & Delhi.',
     h1: 'Google Business Profile & Local 3-Pack Optimization',
@@ -174,7 +174,7 @@ const SERVICE_SEO_OVERRIDES: Record<string, ServiceSeoOverride> = {
     ],
   },
   'sales-funnels': {
-    title: 'Sales Funnels & WhatsApp Lead Automation Agency India (₹14,999+)',
+    title: 'Sales Funnels & Lead Automation India',
     description:
       'High-converting Next.js landing pages, interactive ROI/qualification steps, Turnstile spam protection, and instant WhatsApp + Cal.id routing across Delhi NCR & India.',
     h1: 'Sales Funnels & Automated Lead Routing Systems',
@@ -196,7 +196,7 @@ const SERVICE_SEO_OVERRIDES: Record<string, ServiceSeoOverride> = {
     ],
   },
   'performance-marketing': {
-    title: 'Performance Marketing: Google & Meta Ads Agency Delhi NCR (₹12,000/mo)',
+    title: 'Google & Meta Ads Agency Delhi NCR',
     description:
       'ROI-focused Google Search, PMax, and Meta Advantage+ / Click-to-WhatsApp ads management with CAPI, Enhanced Conversions & 100% client ad-account ownership.',
     h1: 'Performance Marketing (Google Ads & Meta Ads)',
@@ -218,7 +218,7 @@ const SERVICE_SEO_OVERRIDES: Record<string, ServiceSeoOverride> = {
     ],
   },
   'marketplace-management': {
-    title: 'Amazon & Flipkart Seller Management Agency India (₹9,999/mo)',
+    title: 'Amazon & Flipkart Management India',
     description:
       'End-to-end Amazon India & Flipkart growth: keyword-indexed listings, A+ Brand Story graphics, sponsored ads ACOS optimization & hybrid Shopify D2C expansion.',
     h1: 'Amazon & Flipkart Marketplace Growth Retainers',

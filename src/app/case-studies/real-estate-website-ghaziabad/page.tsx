@@ -20,7 +20,7 @@ const PAGE_PATH = '/case-studies/real-estate-website-ghaziabad';
 const LAST_UPDATED = '2026-12-08';
 
 export const metadata: Metadata = generateSEO({
-  title: 'Real Estate Website Case Study Ghaziabad: Maa Kali Property Solution',
+  title: 'Real Estate Website Case Study Ghaziabad',
   description:
     'How Vine B Digital engineered a responsive Crossings Republik & NH-24 Ghaziabad real estate platform (Maa Kali Property Solution) with 3-unit comparison, UP Stamp Duty calculator, RERA legal checklists, and conversion-focused UI.',
   path: PAGE_PATH,

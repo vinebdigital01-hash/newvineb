@@ -594,7 +594,7 @@ export const BLOG_POSTS: BlogPostEntry[] = [
     slug: "meta-whatsapp-vs-google-ads-capi-delhi-ncr",
     title:
       "Meta Click-to-WhatsApp Ads vs. Google Search Ads in Delhi NCR: CAPI, Enhanced Conversions & Real Cost Per Qualified Lead",
-    seoTitle: "Meta WhatsApp vs Google Ads Delhi NCR: CAPI & CPQL",
+    seoTitle: "Meta WhatsApp vs Google Ads Delhi NCR",
     description:
       "Compare Meta Click-to-WhatsApp ads vs. Google Search landing pages in Delhi NCR using 2026 India CPL benchmarks, Meta CAPI CRM feedback, and Google Enhanced Conversions.",
     category: "Performance Marketing",
