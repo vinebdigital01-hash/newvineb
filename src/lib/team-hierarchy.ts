@@ -17,16 +17,23 @@ export interface LeadershipMember {
   bio: string;
 }
 
+export interface TeamSeat {
+  id: string;
+  name: string;
+  role: string;
+  focus: string;
+  status: 'active' | 'updating';
+  linkedin?: string;
+  image?: string;
+}
+
 export interface TeamDivisionNode {
   code: string;
   name: string;
   leadRole: string;
   reportsTo: string;
   summary: string;
-  roles: {
-    title: string;
-    scope: string;
-  }[];
+  seats: TeamSeat[];
 }
 
 export const EXECUTIVE_LEADERSHIP: LeadershipMember[] = [
@@ -71,66 +78,79 @@ export const TEAM_DIVISIONS: TeamDivisionNode[] = [
   {
     code: '01',
     name: 'Engineering & Systems',
-    leadRole: 'Technical Lead & Full-Stack Pod',
+    leadRole: 'Full-Stack & App Development Pod',
     reportsTo: 'Founder & Co-Founder',
     summary:
-      'Builds Next.js web applications, custom CRM pipelines, and WhatsApp-first lead workflows with clean code ownership.',
-    roles: [
+      'Builds Next.js web applications, MERN backends, mobile apps, and WhatsApp-first CRM pipelines with 100% client code ownership.',
+    seats: [
       {
-        title: 'Next.js & Full-Stack Engineers',
-        scope: 'App Router builds, TypeScript APIs, PostgreSQL / CRM backends',
+        id: 'mern-next-dev',
+        name: 'MERN / Next.js Developer',
+        role: 'Full-Stack Web Engineer',
+        focus: 'Next.js App Router, MongoDB / PostgreSQL, REST APIs & Custom CRM Systems',
+        status: 'updating',
       },
       {
-        title: 'UI / Frontend & Motion Specialists',
-        scope: 'Mobile-first Core Web Vitals, interactive funnels, accessible DOM',
-      },
-      {
-        title: 'QA & Deployment Ops',
-        scope: 'Staging checks, Vercel CI/CD, DNS/SSL & zero-downtime handovers',
+        id: 'app-dev',
+        name: 'App Developer',
+        role: 'Mobile & Cross-Platform Engineer',
+        focus: 'iOS / Android mobile apps, API integrations & production release builds',
+        status: 'updating',
       },
     ],
   },
   {
     code: '02',
     name: 'E-Commerce & Marketplaces',
-    leadRole: 'Commerce & Catalog Pod',
+    leadRole: 'Storefronts & Catalog Pod',
     reportsTo: 'Founder & Co-Founder',
     summary:
-      'Launches high-converting Shopify storefronts alongside Amazon, Flipkart, Meesho, and quick-commerce readiness.',
-    roles: [
+      'Launches conversion-focused Shopify storefronts alongside Amazon, Flipkart, Meesho, and quick-commerce readiness.',
+    seats: [
       {
-        title: 'Shopify & Storefront Builders',
-        scope: 'Prepaid UPI checkout, COD RTO filters, product merchandising UX',
+        id: 'shopify-storefront-spec',
+        name: 'Shopify & Storefront Specialist',
+        role: 'E-Commerce Conversion & Checkout',
+        focus: 'Prepaid UPI flows, COD RTO protection, product merchandising & GA4 tracking',
+        status: 'updating',
       },
       {
-        title: 'Marketplace & Catalog Specialists',
-        scope: 'A+ content, Buy Box optimization, Blinkit/Zepto document readiness',
-      },
-      {
-        title: 'Conversion & Tracking Setup',
-        scope: 'GA4 e-commerce events, Meta CAPI & Google Enhanced Conversions',
+        id: 'marketplace-spec',
+        name: 'Marketplace & Catalog Specialist',
+        role: 'Amazon, Flipkart & Blinkit Ops',
+        focus: 'A+ content, Buy Box optimization & quick-commerce onboarding readiness',
+        status: 'updating',
       },
     ],
   },
   {
     code: '03',
     name: 'Search, Maps & Paid Media',
-    leadRole: 'SEO, Local Pack & Acquisition Pod',
+    leadRole: 'SEO, GBP & Performance Marketing Pod',
     reportsTo: 'Founder & Co-Founder',
     summary:
-      'Drives measurable inbound demand via Google Business Profile 3-Pack, technical SEO/GEO, and ROI-tracked ads.',
-    roles: [
+      'Drives measurable inbound demand via Google Business Profile 3-Pack, technical SEO/GEO, and ROI-tracked Meta & Google Ads.',
+    seats: [
       {
-        title: 'Technical SEO & GEO Strategists',
-        scope: 'Schema graphs, entity alignment, AI search & Bing/GSC indexing',
+        id: 'seo-geo-lead',
+        name: 'SEO & Google Maps Specialist',
+        role: 'Organic Search & Local 3-Pack',
+        focus: 'Schema graphs, entity alignment, GBP optimization & Bing/GSC indexing',
+        status: 'updating',
       },
       {
-        title: 'Local SEO & GBP Specialists',
-        scope: 'Google Maps category/NAP optimization, review velocity & local citations',
+        id: 'perf-intern-1',
+        name: 'Performance Marketing Intern 01',
+        role: 'Paid Social & Creative Ops',
+        focus: 'Meta Ads campaign setup, Reels creative testing & Click-to-WhatsApp funnels',
+        status: 'updating',
       },
       {
-        title: 'Performance Media Buyers',
-        scope: 'Meta Click-to-WhatsApp, Google Search & lead-quality filtering',
+        id: 'perf-intern-2',
+        name: 'Performance Marketing Intern 02',
+        role: 'Search Ads & Attribution Ops',
+        focus: 'Google Ads keyword hygiene, UTM tracking & weekly CPL/ROAS reporting',
+        status: 'updating',
       },
     ],
   },

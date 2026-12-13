@@ -397,12 +397,38 @@ export default function About() {
                     </div>
 
                     <ul className="border-t border-white/10 divide-y divide-white/8">
-                      {division.roles.map((role) => (
-                        <li key={role.title} className="py-3">
-                          <p className="text-xs font-semibold text-white/90">{role.title}</p>
-                          <p className="text-xs text-white/55 mt-0.5 leading-relaxed">
-                            {role.scope}
-                          </p>
+                      {division.seats.map((seat) => (
+                        <li key={seat.id} className="py-3.5 flex items-start gap-3">
+                          <div className="w-8 h-8 rounded-lg border border-dashed border-white/20 bg-[#06080F] flex items-center justify-center shrink-0 mt-0.5">
+                            <svg
+                              aria-hidden="true"
+                              className="w-4 h-4 text-[#22D3EE]/70"
+                              viewBox="0 0 24 24"
+                              fill="none"
+                            >
+                              <circle cx="12" cy="8.5" r="3" stroke="currentColor" strokeWidth="1.5" />
+                              <path
+                                d="M6.5 19C7.6 16.3 9.6 15 12 15C14.4 15 16.4 16.3 17.5 19"
+                                stroke="currentColor"
+                                strokeWidth="1.5"
+                                strokeLinecap="round"
+                              />
+                            </svg>
+                          </div>
+                          <div className="min-w-0 flex-1">
+                            <div className="flex flex-wrap items-center justify-between gap-2">
+                              <p className="text-xs font-semibold text-white/95">{seat.name}</p>
+                              <span className="font-mono text-[10px] uppercase tracking-wider text-white/45">
+                                {seat.status === 'active' ? 'Active' : 'Profile Updating'}
+                              </span>
+                            </div>
+                            <p className="text-[11px] font-mono text-[#22D3EE]/85 mt-0.5">
+                              {seat.role}
+                            </p>
+                            <p className="text-xs text-white/55 mt-1 leading-relaxed">
+                              {seat.focus}
+                            </p>
+                          </div>
                         </li>
                       ))}
                     </ul>
