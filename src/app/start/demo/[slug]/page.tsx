@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import GuidedProjectFunnel from '@/components/GuidedProjectFunnel';
 import ContactDirectColumn from '@/components/ContactDirectColumn';
-import { BreadcrumbStructuredData } from '@/components/StructuredData';
+import { BreadcrumbStructuredData, FAQStructuredData } from '@/components/StructuredData';
 import { SHOWCASE_ITEMS } from '@/lib/demos';
 import { generateSEO } from '@/lib/seo';
 import { SITE_CONFIG } from '@/lib/site-config';
@@ -66,8 +66,24 @@ export default async function StartDemoFunnelPage({
     },
   };
 
+  const demoFaqs = [
+    {
+      question: `How much does a ${demo.name}-style ${demo.recommendedService} build cost?`,
+      answer: `Builds inspired by ${demo.name} (${demo.industry}) start at ${demo.startingPriceInr} with typical delivery in ${demo.deliveryTimeline} and 100% client code and domain ownership.`,
+    },
+    {
+      question: `Can I customize the ${demo.name} layout, features, and CRM integrations?`,
+      answer: `Yes. Every build is tailored to your brand, INR pricing, WhatsApp Cloud API or CRM workflows, and SEO schema requirements before kickoff.`,
+    },
+    {
+      question: `Can I preview the ${demo.name} interactive build before starting?`,
+      answer: `Yes. You can test both Desktop and Mobile views live on our portfolio stage at /projects/${demo.id} or book a 45-minute walkthrough call at /contact-us/call.`,
+    },
+  ];
+
   return (
     <div className="bg-[#06080F] text-white min-h-screen pt-28 sm:pt-36 pb-28">
+      <FAQStructuredData faqs={demoFaqs} />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -163,6 +179,24 @@ export default async function StartDemoFunnelPage({
               Delivery in <strong>{demo.deliveryTimeline}</strong> with 100% client code &amp;
               domain ownership.
             </div>
+          </div>
+        </section>
+
+        {/* 3-Question Demo FAQ (Matches FAQStructuredData) */}
+        <section className="mt-12 border-t border-white/12 pt-10 space-y-6">
+          <h2 className="text-2xl font-bold tracking-tight">
+            {demo.name} Build: Frequently Asked Questions
+          </h2>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+            {demoFaqs.map((faq) => (
+              <div
+                key={faq.question}
+                className="rounded-2xl bg-[#0B0E14] border border-white/10 p-6 space-y-2"
+              >
+                <h3 className="text-base font-semibold text-white">{faq.question}</h3>
+                <p className="text-sm text-white/70 leading-relaxed">{faq.answer}</p>
+              </div>
+            ))}
           </div>
         </section>
       </div>

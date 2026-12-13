@@ -131,6 +131,15 @@ export default async function ProjectDetailPage({
               Service: {item.recommendedService} ({item.startingPriceInr})
             </Link>
           </div>
+          <div className="flex flex-wrap items-center gap-4 text-xs font-mono text-white/65 pt-1">
+            <Link href="/contact-us/call" className="hover:text-[#38BDF8] underline underline-offset-4">
+              Book 45-Min Strategy Call
+            </Link>
+            <span>·</span>
+            <Link href="/tools/roi-calculator" className="hover:text-[#38BDF8] underline underline-offset-4">
+              Estimate Project ROI &amp; Payback
+            </Link>
+          </div>
         </header>
 
         {/* Interactive Stage Pre-Loaded to This Clean Canonical Project */}

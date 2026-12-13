@@ -151,6 +151,94 @@ const SERVICE_SEO_OVERRIDES: Record<string, ServiceSeoOverride> = {
       { label: 'Google Maps Optimization Case Studies', href: '/case-studies/google-maps-optimization' },
     ],
   },
+  'google-business-profile': {
+    title: 'Google Business Profile & Local 3-Pack Agency Delhi NCR (₹9,999/mo)',
+    description:
+      'Google Maps Local 3-Pack optimization, suspension-safe category & phone verification, review workflows, and local NAP citations in Ghaziabad, Noida, Gurugram & Delhi.',
+    h1: 'Google Business Profile & Local 3-Pack Optimization',
+    keywords: [
+      'google business profile optimization ghaziabad noida',
+      'google maps local 3 pack agency delhi ncr',
+      'gmb optimization service india',
+    ],
+    stackTitle: 'Local 3-Pack & AI Map Citation Stack',
+    stackItems: [
+      'Primary & secondary GBP category audit + suspension-safe phone/address verification',
+      'Weekly Google Maps posts, service catalog items & geo-tagged photo updates',
+      'Compliant post-delivery WhatsApp review request workflows & owner responses',
+      'Consistent Name, Address, Phone (NAP) & LocalBusiness JSON-LD across city hubs',
+    ],
+    relatedLinks: [
+      { label: '4 Documented Google Maps Case Studies', href: '/case-studies/google-maps-optimization' },
+      { label: 'GBP Local 3-Pack Greater Noida & Faridabad', href: '/blog/google-business-profile-greater-noida-faridabad' },
+    ],
+  },
+  'sales-funnels': {
+    title: 'Sales Funnels & WhatsApp Lead Automation Agency India (₹14,999+)',
+    description:
+      'High-converting Next.js landing pages, interactive ROI/qualification steps, Turnstile spam protection, and instant WhatsApp + Cal.id routing across Delhi NCR & India.',
+    h1: 'Sales Funnels & Automated Lead Routing Systems',
+    keywords: [
+      'sales funnel development agency india',
+      'landing page conversion optimization delhi ncr',
+      'whatsapp lead automation funnel',
+    ],
+    stackTitle: 'Conversion Funnel & Speed Engineering',
+    stackItems: [
+      'Sub-second Next.js landing pages engineered for 4G mobile ad traffic',
+      'One-question-at-a-time conversational qualification + budget-band filtering',
+      'Instant WhatsApp Cloud API + Cal.id dual conversion handoff with zero popups',
+      'Meta CAPI & Google Enhanced Conversions event instrumentation',
+    ],
+    relatedLinks: [
+      { label: '5-Minute Landing Page CRO Audit', href: '/blog/cro-landing-page-audit-delhi-ncr' },
+      { label: 'ROI & Lead-Leakage Calculator', href: '/tools/roi-calculator' },
+    ],
+  },
+  'performance-marketing': {
+    title: 'Performance Marketing: Google & Meta Ads Agency Delhi NCR (₹12,000/mo)',
+    description:
+      'ROI-focused Google Search, PMax, and Meta Advantage+ / Click-to-WhatsApp ads management with CAPI, Enhanced Conversions & 100% client ad-account ownership.',
+    h1: 'Performance Marketing (Google Ads & Meta Ads)',
+    keywords: [
+      'performance marketing agency delhi ncr',
+      'meta click to whatsapp ads agency',
+      'google ads management ghaziabad noida gurugram',
+    ],
+    stackTitle: 'Paid Media, CAPI & Weekly CPQL Reporting',
+    stackItems: [
+      '100% client ad account, Pixel & GA4 ownership (media spend paid directly to Meta/Google)',
+      'Meta Conversions API (CAPI) + Google Ads Enhanced Conversions (SHA-256) setup',
+      'PMax brand-exclusion guardrails & Meta ASC existing-customer budget caps',
+      'Weekly Cost Per Qualified Lead (CPQL) & Net-Delivered ROAS scorecard',
+    ],
+    relatedLinks: [
+      { label: 'Meta Click-to-WhatsApp vs Google Search Ads', href: '/blog/meta-whatsapp-vs-google-ads-capi-delhi-ncr' },
+      { label: 'Google PMax vs Meta Advantage+ D2C ROAS', href: '/blog/google-pmax-vs-meta-advantage-plus-d2c-roas-india' },
+    ],
+  },
+  'marketplace-management': {
+    title: 'Amazon & Flipkart Seller Management Agency India (₹9,999/mo)',
+    description:
+      'End-to-end Amazon India & Flipkart growth: keyword-indexed listings, A+ Brand Story graphics, sponsored ads ACOS optimization & hybrid Shopify D2C expansion.',
+    h1: 'Amazon & Flipkart Marketplace Growth Retainers',
+    keywords: [
+      'amazon flipkart seller management agency india',
+      'amazon ppc acos optimization delhi ncr',
+      'flipkart catalog a plus content service',
+    ],
+    stackTitle: 'Marketplace Rank, A+ Content & ACOS Control',
+    stackItems: [
+      'Backend search-term & title indexing across Amazon India & Flipkart categories',
+      'A+ Detail Pages & Brand Story visual modules to lift product-page conversion',
+      'Exact/phrase Sponsored Products bidding to cut wasted broad-match ACOS',
+      'Buy Box health, settlement reconciliation & owned Shopify D2C transition',
+    ],
+    relatedLinks: [
+      { label: 'Amazon, Flipkart & Shopify Hybrid Playbook', href: '/blog/amazon-flipkart-shopify-hybrid-delhi-ncr' },
+      { label: 'ROI & Margin Calculator', href: '/tools/roi-calculator' },
+    ],
+  },
 };
 
 export async function generateMetadata({
