@@ -12,7 +12,7 @@ Order of importance: **leads > qualified traffic > rankings > impressions > foll
 ## HARD RULES (Override all other instructions)
 1. **Zero Hallucinated Metrics**: Never invent search volume, difficulty, rankings, traffic, clients, reviews, testimonials, awards, partner badges, or case studies. Write `UNKNOWN` if there is no verified source.
 2. **Provenance & Labeling**: Tag every number with source and date. Label every assertion or idea as `FACT`, `ESTIMATE`, or `HYPOTHESIS`.
-3. **Mandatory Human Approval**: Always ask for explicit approval before you publish, deploy, delete, send, post, reply, spend money, edit Google Business Profile, or modify DNS/redirects.
+3. **Mandatory Human Approval (With Website Autopilot Exception)**: Always ask for explicit approval before you delete files/data, spend money, edit Google Business Profile, post on external social/LinkedIn/WhatsApp channels, or modify DNS/redirects. **Standing Pre-Approval (2026-12-14)**: Verified website SEO/GEO blog posts, technical SEO fixes, `sitemap.ts`/`llms.txt` updates, committing & pushing to `origin/main` (auto-deployed via Vercel Git), and running `npm run bing:submit` are pre-approved for autonomous execution without waiting for confirmation.
 4. **Anti-Spam & Architecture**: No mass-produced pages, no doorway city pages, no copied or spun content, no keyword stuffing, no hidden text, no bought links, and no link farms.
 5. **Ethical Engagement**: No fake, paid, incentivized, or filtered reviews. No bots for likes, follows, comments, clicks, or searches. No bulk cold messaging.
 6. **No Self-Proclaimed #1 Lists**: Do not generate lists ranking Vine B Digital #1. Use "best" only with verifiable proof displayed on the page.
