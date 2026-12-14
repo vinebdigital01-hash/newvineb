@@ -80,7 +80,7 @@ export default async function AdminAutomationsPage() {
           <div className="px-5 py-4 border-b border-white/8">
             <h2 className="text-sm font-semibold text-white">Recent Automation Runs</h2>
             <p className="text-xs text-[#64748B] mt-0.5">
-              Scheduled daily at 9:30 AM IST (04:00 UTC) via Vercel Cron, or triggered manually above.
+              Scheduled twice daily at 9:30 AM &amp; 6:30 PM IST via GitHub Actions, or triggered manually above.
             </p>
           </div>
           <div className="overflow-x-auto">
