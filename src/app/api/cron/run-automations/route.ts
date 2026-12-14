@@ -26,7 +26,8 @@ async function runAutomations(triggeredBy: string) {
     return { ok: false, error: 'Firebase Admin not configured.' };
   }
 
-  const db = getAdminDb();
+  try {
+    const db = getAdminDb();
   const nowMs = Date.now();
   const threeDaysMs = 3 * 24 * 60 * 60 * 1000;
   const twoDaysMs = 2 * 24 * 60 * 60 * 1000;
@@ -145,13 +146,20 @@ async function runAutomations(triggeredBy: string) {
 
   await db.collection('automationLogs').add(summary);
 
-  return {
-    ok: true,
-    overdueMarked,
-    remindersSent,
-    pendingUtrsNotified,
-    errors,
-  };
+    return {
+      ok: true,
+      overdueMarked,
+      remindersSent,
+      pendingUtrsNotified,
+      errors,
+    };
+  } catch (err) {
+    console.error('[api/cron/run-automations] Failed:', err);
+    return {
+      ok: false,
+      error: err instanceof Error ? err.message : 'Automation run failed',
+    };
+  }
 }
 
 function isCronAuthorized(req: NextRequest): boolean {
