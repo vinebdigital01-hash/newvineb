@@ -1,0 +1,72 @@
+import { redirect } from 'next/navigation';
+import { requireAdminSession } from '@/lib/auth';
+import {
+  canAccessAdminSection,
+  getAdminCompanies,
+  getAdminInvoices,
+  getAdminLeads,
+  LEAD_STAGES,
+} from '@/lib/admin-data';
+import { formatInr } from '@/lib/portal-data';
+import { AdminShell } from '@/components/admin/AdminShell';
+import { AdminStatCard } from '@/components/admin/AdminStatCard';
+
+export default async function AdminInsightsPage() {
+  const user = await requireAdminSession();
+  if (!canAccessAdminSection(user.role, 'insights')) {
+    redirect('/admin/dashboard');
+  }
+
+  const [leads, companies, invoices] = await Promise.all([
+    getAdminLeads(),
+    getAdminCompanies(),
+    getAdminInvoices(),
+  ]);
+
+  const paidInr = invoices
+    .filter((i) => i.status === 'paid')
+    .reduce((sum, i) => sum + i.total, 0);
+  const dueInr = invoices
+    .filter((i) => i.status !== 'paid' && i.status !== 'cancelled')
+    .reduce((sum, i) => sum + i.total, 0);
+
+  return (
+    <AdminShell userName={user.name || user.email} userRole={user.role}>
+      <div className="space-y-8">
+        <div>
+          <p className="text-[11px] font-mono uppercase tracking-[0.14em] text-[#22D3EE]">
+            Real Computed Metrics
+          </p>
+          <h1 className="text-2xl font-bold text-white mt-1">Agency Insights</h1>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <AdminStatCard label="Collected Revenue" value={paidInr} isCurrency />
+          <AdminStatCard label="Pending Receivables" value={dueInr} isCurrency />
+          <AdminStatCard label="Active Companies" value={companies.length} />
+        </div>
+
+        <div className="rounded-2xl bg-[#0B0F1A] border border-white/8 p-6 space-y-4">
+          <h2 className="text-sm font-semibold text-white">Lead Funnel Breakdown</h2>
+          <div className="grid grid-cols-2 sm:grid-cols-6 gap-3">
+            {LEAD_STAGES.map((stage) => {
+              const count = leads.filter((l) => l.stage === stage).length;
+              return (
+                <div
+                  key={stage}
+                  className="rounded-xl bg-[#06080F] border border-white/8 p-3 text-center"
+                >
+                  <p className="font-mono text-[10px] uppercase text-[#64748B]">{stage}</p>
+                  <p className="text-xl font-bold font-mono text-white mt-1">{count}</p>
+                </div>
+              );
+            })}
+          </div>
+          <p className="text-xs text-[#64748B]">
+            Total collected across paid invoices: {formatInr(paidInr)}.
+          </p>
+        </div>
+      </div>
+    </AdminShell>
+  );
+}

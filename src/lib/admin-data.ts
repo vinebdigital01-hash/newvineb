@@ -1,0 +1,272 @@
+import type { UserRole } from './auth';
+import { getAdminDb, hasFirebaseAdminConfig } from './firebase-admin';
+
+export const LEAD_STAGES = ['new', 'contacted', 'qualified', 'proposal', 'won', 'lost'] as const;
+export type LeadStage = (typeof LEAD_STAGES)[number];
+
+export interface AdminLead {
+  id: string;
+  name: string;
+  email: string;
+  phone: string;
+  company?: string;
+  service?: string;
+  budgetBand?: string;
+  source?: string;
+  stage: LeadStage;
+  notes?: string;
+  createdAt?: string;
+}
+
+export interface AdminCompany {
+  id: string;
+  name: string;
+  contactPerson: string;
+  email: string;
+  phone: string;
+  whatsapp?: string;
+  city?: string;
+  gstin?: string;
+  source: string;
+  status: string;
+  healthScore?: number;
+  createdAt?: string;
+}
+
+export interface AdminProject {
+  id: string;
+  companyId: string;
+  companyName?: string;
+  name: string;
+  serviceRef: string;
+  stage: 'Discovery' | 'Design' | 'Development' | 'Review' | 'Live';
+  updatedAt?: string;
+}
+
+export interface AdminInvoice {
+  id: string;
+  companyId: string;
+  number: string;
+  title?: string;
+  subtotal: number;
+  gstRate: number;
+  total: number;
+  status: string;
+  dueDate?: string;
+}
+
+export interface AdminProposal {
+  id: string;
+  companyId: string;
+  title: string;
+  totalInr: number;
+  status: string;
+  createdAt?: string;
+}
+
+export interface AdminTicket {
+  id: string;
+  companyId: string;
+  subject: string;
+  priority: string;
+  status: string;
+  updatedAt?: string;
+}
+
+export interface AdminMeeting {
+  id: string;
+  companyId?: string;
+  title: string;
+  attendeeEmail?: string;
+  scheduledAt?: string;
+  status?: string;
+}
+
+export interface AdminTeamMember {
+  uid: string;
+  name: string;
+  email: string;
+  role: UserRole;
+  assignedCompanyIds?: string[];
+}
+
+export interface AdminActivity {
+  id: string;
+  companyId?: string;
+  actorId: string;
+  action: string;
+  entity: string;
+  createdAt?: string;
+}
+
+export {
+  canViewFinancialAmounts,
+  canAccessAdminSection,
+  type AdminSection,
+} from '@/lib/admin-rbac';
+
+function toIso(val: unknown): string | undefined {
+  if (!val) return undefined;
+  if (typeof val === 'string') return val;
+  if (
+    typeof val === 'object' &&
+    val !== null &&
+    'toDate' in val &&
+    typeof (val as { toDate: () => Date }).toDate === 'function'
+  ) {
+    return (val as { toDate: () => Date }).toDate().toISOString();
+  }
+  return undefined;
+}
+
+async function fetchCollection<T>(
+  name: string,
+  mapper: (id: string, d: Record<string, unknown>) => T,
+  max = 100
+): Promise<T[]> {
+  if (!hasFirebaseAdminConfig()) return [];
+  try {
+    const snap = await getAdminDb().collection(name).limit(max).get();
+    return snap.docs.map((doc) => mapper(doc.id, doc.data() as Record<string, unknown>));
+  } catch {
+    return [];
+  }
+}
+
+export async function getAdminLeads(): Promise<AdminLead[]> {
+  return fetchCollection('leads', (id, d) => {
+    const rawStage = String(d.stage || 'new').toLowerCase();
+    const stage = (LEAD_STAGES.includes(rawStage as LeadStage) ? rawStage : 'new') as LeadStage;
+    return {
+      id,
+      name: String(d.name || d.fullName || 'Unnamed Lead'),
+      email: String(d.email || ''),
+      phone: String(d.phone || d.whatsapp || ''),
+      company: typeof d.company === 'string' ? d.company : undefined,
+      service: typeof d.service === 'string' ? d.service : undefined,
+      budgetBand: typeof d.budgetBand === 'string' ? d.budgetBand : typeof d.budget === 'string' ? d.budget : undefined,
+      source: typeof d.source === 'string' ? d.source : 'website',
+      stage,
+      notes: typeof d.notes === 'string' ? d.notes : undefined,
+      createdAt: toIso(d.createdAt),
+    };
+  });
+}
+
+export async function getAdminCompanies(): Promise<AdminCompany[]> {
+  return fetchCollection('companies', (id, d) => ({
+    id,
+    name: String(d.name || 'Client Company'),
+    contactPerson: String(d.contactPerson || ''),
+    email: String(d.email || ''),
+    phone: String(d.phone || ''),
+    whatsapp: typeof d.whatsapp === 'string' ? d.whatsapp : undefined,
+    city: typeof d.city === 'string' ? d.city : undefined,
+    gstin: typeof d.gstin === 'string' ? d.gstin : undefined,
+    source: String(d.source || 'offline'),
+    status: String(d.status || 'active'),
+    healthScore: typeof d.healthScore === 'number' ? d.healthScore : undefined,
+    createdAt: toIso(d.createdAt),
+  }));
+}
+
+export async function getAdminProjects(): Promise<AdminProject[]> {
+  return fetchCollection('projects', (id, d) => ({
+    id,
+    companyId: String(d.companyId || ''),
+    companyName: typeof d.companyName === 'string' ? d.companyName : undefined,
+    name: String(d.name || 'Project'),
+    serviceRef: String(d.serviceRef || 'website-development'),
+    stage: (['Discovery', 'Design', 'Development', 'Review', 'Live'].includes(String(d.stage))
+      ? String(d.stage)
+      : 'Discovery') as AdminProject['stage'],
+    updatedAt: toIso(d.updatedAt),
+  }));
+}
+
+export async function getAdminInvoices(): Promise<AdminInvoice[]> {
+  return fetchCollection('invoices', (id, d) => ({
+    id,
+    companyId: String(d.companyId || ''),
+    number: String(d.number || id),
+    title: typeof d.title === 'string' ? d.title : undefined,
+    subtotal: Number(d.subtotal || d.total || 0),
+    gstRate: Number(d.gstRate || 0),
+    total: Number(d.total || 0),
+    status: String(d.status || 'draft'),
+    dueDate: toIso(d.dueDate),
+  }));
+}
+
+export async function getAdminProposals(): Promise<AdminProposal[]> {
+  return fetchCollection('proposals', (id, d) => ({
+    id,
+    companyId: String(d.companyId || ''),
+    title: String(d.title || 'Proposal'),
+    totalInr: Number(d.totalInr || 0),
+    status: String(d.status || 'draft'),
+    createdAt: toIso(d.createdAt),
+  }));
+}
+
+export async function getAdminTickets(): Promise<AdminTicket[]> {
+  return fetchCollection('support_tickets', (id, d) => ({
+    id,
+    companyId: String(d.companyId || ''),
+    subject: String(d.subject || 'Ticket'),
+    priority: String(d.priority || 'normal'),
+    status: String(d.status || 'open'),
+    updatedAt: toIso(d.updatedAt || d.createdAt),
+  }));
+}
+
+export async function getAdminMeetings(): Promise<AdminMeeting[]> {
+  return fetchCollection('meetings', (id, d) => ({
+    id,
+    companyId: typeof d.companyId === 'string' ? d.companyId : undefined,
+    title: String(d.title || 'Strategy Call'),
+    attendeeEmail: typeof d.attendeeEmail === 'string' ? d.attendeeEmail : undefined,
+    scheduledAt: toIso(d.scheduledAt),
+    status: typeof d.status === 'string' ? d.status : 'scheduled',
+  }));
+}
+
+export async function getAdminTeam(): Promise<AdminTeamMember[]> {
+  if (!hasFirebaseAdminConfig()) return [];
+  try {
+    const snap = await getAdminDb()
+      .collection('users')
+      .where('role', 'in', ['owner', 'sales', 'developer', 'manager'])
+      .limit(50)
+      .get();
+    return snap.docs.map((doc) => {
+      const d = doc.data() as Record<string, unknown>;
+      return {
+        uid: doc.id,
+        name: String(d.name || d.email || 'Team Member'),
+        email: String(d.email || ''),
+        role: (String(d.role || 'developer') as UserRole),
+        assignedCompanyIds: Array.isArray(d.assignedCompanyIds)
+          ? d.assignedCompanyIds.map(String)
+          : undefined,
+      };
+    });
+  } catch {
+    return [];
+  }
+}
+
+export async function getAdminActivities(): Promise<AdminActivity[]> {
+  return fetchCollection(
+    'activities',
+    (id, d) => ({
+      id,
+      companyId: typeof d.companyId === 'string' ? d.companyId : undefined,
+      actorId: String(d.actorId || 'system'),
+      action: String(d.action || ''),
+      entity: String(d.entity || ''),
+      createdAt: toIso(d.createdAt),
+    }),
+    30
+  );
+}
