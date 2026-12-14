@@ -10,6 +10,7 @@ import {
 import { formatInr } from '@/lib/portal-data';
 import { AdminShell } from '@/components/admin/AdminShell';
 import { AdminStatCard } from '@/components/admin/AdminStatCard';
+import { AdminInsightsCharts } from '@/components/admin/AdminInsightsCharts';
 
 export default async function AdminInsightsPage() {
   const user = await requireAdminSession();
@@ -30,6 +31,26 @@ export default async function AdminInsightsPage() {
     .filter((i) => i.status !== 'paid' && i.status !== 'cancelled')
     .reduce((sum, i) => sum + i.total, 0);
 
+  const stageData = LEAD_STAGES.map((stage) => ({
+    stage,
+    count: leads.filter((l) => l.stage === stage).length,
+  }));
+
+  const sourceCounts = new Map<string, number>();
+  for (const lead of leads) {
+    const src = (lead.source || 'website').trim() || 'website';
+    sourceCounts.set(src, (sourceCounts.get(src) || 0) + 1);
+  }
+  const sourceData = Array.from(sourceCounts.entries())
+    .map(([source, count]) => ({ source, count }))
+    .sort((a, b) => b.count - a.count)
+    .slice(0, 6);
+
+  const revenueData = [
+    { name: 'Collected', value: paidInr, color: '#059669' },
+    { name: 'Pending', value: dueInr, color: '#D97706' },
+  ];
+
   return (
     <AdminShell userName={user.name || user.email} userRole={user.role}>
       <div className="space-y-8">
@@ -46,21 +67,24 @@ export default async function AdminInsightsPage() {
           <AdminStatCard label="Active Companies" value={companies.length} />
         </div>
 
+        <AdminInsightsCharts
+          stageData={stageData}
+          sourceData={sourceData}
+          revenueData={revenueData}
+        />
+
         <div className="rounded-2xl bg-[#0B0F1A] border border-white/8 p-6 space-y-4">
           <h2 className="text-sm font-semibold text-white">Lead Funnel Breakdown</h2>
           <div className="grid grid-cols-2 sm:grid-cols-6 gap-3">
-            {LEAD_STAGES.map((stage) => {
-              const count = leads.filter((l) => l.stage === stage).length;
-              return (
-                <div
-                  key={stage}
-                  className="rounded-xl bg-[#06080F] border border-white/8 p-3 text-center"
-                >
-                  <p className="font-mono text-[10px] uppercase text-[#64748B]">{stage}</p>
-                  <p className="text-xl font-bold font-mono text-white mt-1">{count}</p>
-                </div>
-              );
-            })}
+            {stageData.map(({ stage, count }) => (
+              <div
+                key={stage}
+                className="rounded-xl bg-[#06080F] border border-white/8 p-3 text-center"
+              >
+                <p className="font-mono text-[10px] uppercase text-[#64748B]">{stage}</p>
+                <p className="text-xl font-bold font-mono text-white mt-1">{count}</p>
+              </div>
+            ))}
           </div>
           <p className="text-xs text-[#64748B]">
             Total collected across paid invoices: {formatInr(paidInr)}.

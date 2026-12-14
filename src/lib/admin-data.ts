@@ -30,6 +30,7 @@ export interface AdminCompany {
   source: string;
   status: string;
   healthScore?: number;
+  automationsPaused?: boolean;
   createdAt?: string;
 }
 
@@ -166,6 +167,7 @@ export async function getAdminCompanies(): Promise<AdminCompany[]> {
     source: String(d.source || 'offline'),
     status: String(d.status || 'active'),
     healthScore: typeof d.healthScore === 'number' ? d.healthScore : undefined,
+    automationsPaused: Boolean(d.automationsPaused),
     createdAt: toIso(d.createdAt),
   }));
 }
@@ -295,6 +297,7 @@ export interface AdminAutomationLog {
   triggeredBy: string;
   overdueMarked: number;
   remindersSent: number;
+  dripsSent: number;
   pendingUtrsNotified: number;
   errors: string[];
   runAt?: string;
@@ -308,11 +311,38 @@ export async function getAdminAutomationLogs(): Promise<AdminAutomationLog[]> {
       triggeredBy: String(d.triggeredBy || 'system'),
       overdueMarked: Number(d.overdueMarked || 0),
       remindersSent: Number(d.remindersSent || 0),
+      dripsSent: Number(d.dripsSent || 0),
       pendingUtrsNotified: Number(d.pendingUtrsNotified || 0),
       errors: Array.isArray(d.errors) ? d.errors.map(String) : [],
       runAt: toIso(d.runAt),
     }),
     25
+  );
+}
+
+export interface AdminEmailLog {
+  id: string;
+  to: string;
+  subject: string;
+  template: string;
+  status: string;
+  error?: string;
+  createdAt?: string;
+}
+
+export async function getAdminEmailLogs(): Promise<AdminEmailLog[]> {
+  return fetchCollection(
+    'email_log',
+    (id, d) => ({
+      id,
+      to: String(d.to || ''),
+      subject: String(d.subject || ''),
+      template: String(d.template || 'general'),
+      status: String(d.status || 'sent'),
+      error: typeof d.error === 'string' ? d.error : undefined,
+      createdAt: toIso(d.createdAt),
+    }),
+    30
   );
 }
 

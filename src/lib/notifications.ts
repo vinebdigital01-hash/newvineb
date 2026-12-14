@@ -12,9 +12,33 @@ export async function sendResendEmail(params: {
   subject: string;
   html: string;
   replyTo?: string;
+  logMeta?: {
+    template: string;
+    companyId?: string;
+    leadId?: string;
+  };
 }): Promise<DeliveryResult> {
   const apiKey = process.env.RESEND_API_KEY;
+  const logEmail = async (status: 'sent' | 'failed' | 'skipped', error?: string) => {
+    if (!hasFirebaseAdminConfig()) return;
+    try {
+      await getAdminDb().collection('email_log').add({
+        to: params.to,
+        subject: params.subject,
+        template: params.logMeta?.template || 'general',
+        companyId: params.logMeta?.companyId || null,
+        leadId: params.logMeta?.leadId || null,
+        status,
+        error: error || null,
+        createdAt: FieldValue.serverTimestamp(),
+      });
+    } catch {
+      // Non-blocking log
+    }
+  };
+
   if (!apiKey) {
+    await logEmail('skipped', 'RESEND_API_KEY not configured');
     return { ok: false, skipped: true, reason: 'RESEND_API_KEY not configured' };
   }
   const from = process.env.RESEND_FROM_EMAIL || 'Vine B Digital <hello@vinebdigital.com>';
@@ -35,11 +59,16 @@ export async function sendResendEmail(params: {
     });
     if (!res.ok) {
       const txt = await res.text();
-      return { ok: false, reason: `Resend HTTP ${res.status}: ${txt.slice(0, 120)}` };
+      const reason = `Resend HTTP ${res.status}: ${txt.slice(0, 120)}`;
+      await logEmail('failed', reason);
+      return { ok: false, reason };
     }
+    await logEmail('sent');
     return { ok: true };
   } catch (err) {
-    return { ok: false, reason: err instanceof Error ? err.message : 'Resend fetch failed' };
+    const reason = err instanceof Error ? err.message : 'Resend fetch failed';
+    await logEmail('failed', reason);
+    return { ok: false, reason };
   }
 }
 

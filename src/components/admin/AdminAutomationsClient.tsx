@@ -19,7 +19,7 @@ export function RunAutomationsButton() {
         return;
       }
       toast.success(
-        `Done: ${data.overdueMarked} marked overdue, ${data.remindersSent} reminder(s) sent.`
+        `Done: ${data.overdueMarked} overdue, ${data.remindersSent} reminder(s), ${data.dripsSent || 0} lead drip(s).`
       );
       router.refresh();
     } catch {
@@ -172,5 +172,78 @@ export function SendClientUpdateForm({
         </button>
       </div>
     </form>
+  );
+}
+
+export function CompanyAutomationToggles({
+  companies,
+}: {
+  companies: { id: string; name: string; email?: string; automationsPaused?: boolean }[];
+}) {
+  const router = useRouter();
+  const [busyId, setBusyId] = useState<string | null>(null);
+
+  async function toggle(companyId: string, nextPaused: boolean) {
+    setBusyId(companyId);
+    try {
+      const res = await fetch('/api/admin/automations/toggle', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ companyId, automationsPaused: nextPaused }),
+      });
+      if (!res.ok) {
+        toast.error('Failed to update toggle.');
+        return;
+      }
+      toast.success(nextPaused ? 'Automations paused for client.' : 'Automations resumed.');
+      router.refresh();
+    } catch {
+      toast.error('Network error.');
+    } finally {
+      setBusyId(null);
+    }
+  }
+
+  return (
+    <div className="rounded-2xl bg-[#0B0F1A] border border-white/8 overflow-hidden">
+      <div className="px-5 py-4 border-b border-white/8">
+        <h2 className="text-sm font-semibold text-white">Per-Client Reminder Toggles</h2>
+        <p className="text-xs text-[#64748B] mt-0.5">
+          Pause automated invoice email reminders for specific clients when needed.
+        </p>
+      </div>
+      <div className="divide-y divide-white/8">
+        {companies.length === 0 ? (
+          <p className="py-6 text-center text-xs text-[#64748B]">No client companies yet.</p>
+        ) : (
+          companies.map((c) => {
+            const paused = Boolean(c.automationsPaused);
+            return (
+              <div
+                key={c.id}
+                className="px-5 py-3 flex items-center justify-between gap-4 text-xs"
+              >
+                <div className="min-w-0">
+                  <p className="font-semibold text-white truncate">{c.name}</p>
+                  {c.email && <p className="text-[11px] text-[#64748B] truncate">{c.email}</p>}
+                </div>
+                <button
+                  type="button"
+                  disabled={busyId === c.id}
+                  onClick={() => toggle(c.id, !paused)}
+                  className={`shrink-0 rounded-lg px-3 py-1.5 text-[11px] font-mono uppercase transition ${
+                    paused
+                      ? 'bg-amber-500/15 text-amber-300 border border-amber-500/30 hover:bg-amber-500/25'
+                      : 'bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 hover:bg-emerald-500/25'
+                  }`}
+                >
+                  {busyId === c.id ? 'Saving...' : paused ? 'Paused' : 'Active'}
+                </button>
+              </div>
+            );
+          })
+        )}
+      </div>
+    </div>
   );
 }
