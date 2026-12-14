@@ -1,0 +1,141 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function role() {
+      return request.auth.token.role;
+    }
+
+    function isOwner() {
+      return isSignedIn() && role() == 'owner';
+    }
+
+    function isAgencyStaff() {
+      return isSignedIn() && role() in ['owner', 'sales', 'developer', 'manager'];
+    }
+
+    function isCompanyMember(companyId) {
+      return isSignedIn() && request.auth.token.companyId == companyId;
+    }
+
+    // Public marketing lead submission remains intact
+    match /leads/{leadId} {
+      allow create: if true;
+      allow read: if isSignedIn() && role() in ['owner', 'sales', 'manager'];
+      allow update, delete: if isSignedIn() && role() in ['owner', 'sales'];
+    }
+
+    // Users & role metadata: only Admin SDK writes; user can read own profile
+    match /users/{uid} {
+      allow read: if isSignedIn() && (request.auth.uid == uid || isOwner());
+      allow write: if false;
+    }
+
+    match /companies/{companyId} {
+      allow read: if isCompanyMember(companyId) || isAgencyStaff();
+      allow write: if false;
+    }
+
+    match /services/{docId} {
+      allow read: if isAgencyStaff() || (isSignedIn() && resource.data.companyId == request.auth.token.companyId);
+      allow write: if false;
+    }
+
+    match /projects/{projectId} {
+      allow read: if isAgencyStaff() || (isSignedIn() && resource.data.companyId == request.auth.token.companyId);
+      allow write: if false;
+    }
+
+    match /tasks/{taskId} {
+      allow read: if isAgencyStaff();
+      allow write: if false;
+    }
+
+    match /proposals/{proposalId} {
+      allow read: if isSignedIn() && (role() in ['owner', 'sales', 'manager'] || resource.data.companyId == request.auth.token.companyId);
+      allow write: if false;
+    }
+
+    // Sensitive financial & credential collections: owner + owning client read (credentials masked on client via API), server-only write
+    match /invoices/{invoiceId} {
+      allow read: if isOwner() || (isSignedIn() && resource.data.companyId == request.auth.token.companyId);
+      allow write: if false;
+    }
+
+    match /payments/{paymentId} {
+      allow read: if isOwner() || (isSignedIn() && resource.data.companyId == request.auth.token.companyId);
+      allow write: if false;
+    }
+
+    match /expenses/{expenseId} {
+      allow read: if isOwner();
+      allow write: if false;
+    }
+
+    match /credentials/{credId} {
+      allow read: if isOwner();
+      allow write: if false;
+    }
+
+    match /documents/{docId} {
+      allow read: if isAgencyStaff() || (isSignedIn() && resource.data.companyId == request.auth.token.companyId);
+      allow write: if false;
+    }
+
+    match /support_tickets/{ticketId} {
+      allow read: if isAgencyStaff() || (isSignedIn() && resource.data.companyId == request.auth.token.companyId);
+      allow write: if false;
+    }
+
+    match /ticket_messages/{msgId} {
+      allow read: if isAgencyStaff() || (isSignedIn() && resource.data.companyId == request.auth.token.companyId);
+      allow write: if false;
+    }
+
+    match /meetings/{meetingId} {
+      allow read: if isAgencyStaff() || (isSignedIn() && resource.data.companyId == request.auth.token.companyId);
+      allow write: if false;
+    }
+
+    match /reports/{reportId} {
+      allow read: if isAgencyStaff() || (isSignedIn() && resource.data.companyId == request.auth.token.companyId);
+      allow write: if false;
+    }
+
+    match /notifications/{notifId} {
+      allow read: if isSignedIn() && (resource.data.userId == request.auth.uid || isOwner());
+      allow write: if false;
+    }
+
+    // Immutable audit trail
+    match /activities/{activityId} {
+      allow read: if isOwner() || (isSignedIn() && resource.data.companyId == request.auth.token.companyId);
+      allow update, delete: if false;
+      allow create: if false;
+    }
+
+    match /automations/{docId} {
+      allow read: if isOwner();
+      allow write: if false;
+    }
+
+    match /email_log/{logId} {
+      allow read: if isOwner();
+      allow write: if false;
+    }
+
+    match /whatsapp_log/{logId} {
+      allow read: if isOwner();
+      allow write: if false;
+    }
+
+    // Default deny everything else
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

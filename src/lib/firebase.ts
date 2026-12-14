@@ -1,5 +1,7 @@
 import { initializeApp, getApps, getApp, type FirebaseApp } from 'firebase/app';
+import { getAuth, type Auth } from 'firebase/auth';
 import { getFirestore, collection, addDoc, serverTimestamp, type Firestore } from 'firebase/firestore';
+import { getStorage, type FirebaseStorage } from 'firebase/storage';
 import { getAnalytics, isSupported, logEvent, type Analytics } from 'firebase/analytics';
 
 const firebaseConfig = {
@@ -15,7 +17,9 @@ const firebaseConfig = {
 const hasFirebaseConfig = Boolean(firebaseConfig.apiKey && firebaseConfig.projectId);
 
 let appInstance: FirebaseApp | null = null;
+let authInstance: Auth | null = null;
 let dbInstance: Firestore | null = null;
+let storageInstance: FirebaseStorage | null = null;
 let analyticsPromise: Promise<Analytics | null> | null = null;
 
 /**
@@ -27,6 +31,30 @@ export function getFirebaseApp(): FirebaseApp | null {
     appInstance = getApps().length > 0 ? getApp() : initializeApp(firebaseConfig);
   }
   return appInstance;
+}
+
+/**
+ * Returns the Firebase Auth client instance.
+ */
+export function getFirebaseAuth(): Auth | null {
+  const app = getFirebaseApp();
+  if (!app) return null;
+  if (!authInstance) {
+    authInstance = getAuth(app);
+  }
+  return authInstance;
+}
+
+/**
+ * Returns the Firebase Storage client instance.
+ */
+export function getFirebaseStorage(): FirebaseStorage | null {
+  const app = getFirebaseApp();
+  if (!app) return null;
+  if (!storageInstance) {
+    storageInstance = getStorage(app);
+  }
+  return storageInstance;
 }
 
 /**

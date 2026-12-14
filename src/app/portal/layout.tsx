@@ -1,3 +1,4 @@
+import { Toaster } from 'sonner';
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
@@ -18,6 +19,7 @@ export default function PortalLayout({
   return (
     <div className="min-h-screen bg-[#F8FAFC] text-[#0F172A]">
       {children}
+      <Toaster position="bottom-right" />
     </div>
   );
 }
