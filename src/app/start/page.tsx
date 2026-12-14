@@ -11,7 +11,7 @@ import { PUBLIC_SERVICES } from '@/lib/agency-knowledge';
 export const metadata: Metadata = generateSEO({
   title: 'Start a Project (INR Pricing)',
   description:
-    'Configure your Website (from ₹14,999), Custom CRM (from ₹25,000), Web App (from ₹45,000+), or SEO retainer (from ₹9,999/mo) in 30 seconds. Preview 14 live demos & get a written INR scope.',
+    'Configure your Website (from ₹14,999), Custom CRM (from ₹25,000), Web App (from ₹45,000+), or SEO retainer (from ₹9,999/mo) in 30 seconds. Preview 15 live demos & get a written INR scope.',
   path: '/start',
 });
 

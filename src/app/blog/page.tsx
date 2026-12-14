@@ -56,7 +56,7 @@ export default function Blog() {
               Test Before You Commit
             </p>
             <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-white">
-              Inspect 12 live client storefronts &amp; industry demos first.
+              Inspect 15 live client storefronts &amp; industry demos first.
             </h2>
             <p className="text-sm sm:text-base text-white/65">
               Compare live Desktop &amp; Mobile builds, review transparent INR packages starting

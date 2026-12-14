@@ -21,7 +21,7 @@ import { EXECUTIVE_LEADERSHIP, TEAM_DIVISIONS } from '@/lib/team-hierarchy';
 export const metadata: Metadata = generateSEO({
   title: 'About Vine B Digital | Leadership & Team Hierarchy',
   description:
-    'Meet Founder Neeraj Kumar and the specialist engineering, e-commerce, and SEO/GEO pods at Vine B Digital (UDYAM-UP-29-0208780) in Ghaziabad, Delhi NCR.',
+    'Meet Founder Neeraj Kumar and the specialist engineering, e-commerce, and SEO/GEO teams at Vine B Digital (UDYAM-UP-29-0208780) in Ghaziabad, Delhi NCR.',
   path: '/about-us',
 });
 

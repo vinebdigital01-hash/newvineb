@@ -171,7 +171,7 @@ export function BlogTableOfContents({ items }: { items: TocItem[] }) {
               Need an exact INR project breakdown?
             </h3>
             <p className="text-xs text-white/60 leading-relaxed">
-              Test 12 live websites first, then scope your Year-1 roadmap or book a call.
+              Test 15 live websites first, then scope your Year-1 roadmap or book a call.
             </p>
           </div>
           <div className="space-y-2">
