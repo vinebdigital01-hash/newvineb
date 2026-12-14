@@ -378,6 +378,26 @@ export interface AdminVaultAccessLog {
   accessedAt?: string;
 }
 
+export interface AdminDocument {
+  id: string;
+  companyId: string;
+  type: string;
+  title: string;
+  storageUrl?: string;
+  sentAt?: string;
+}
+
+export async function getAdminDocuments(): Promise<AdminDocument[]> {
+  return fetchCollection('documents', (id, d) => ({
+    id,
+    companyId: String(d.companyId || ''),
+    type: String(d.type || 'agreement'),
+    title: String(d.title || 'Document'),
+    storageUrl: typeof d.storageUrl === 'string' ? d.storageUrl : undefined,
+    sentAt: toIso(d.sentAt || d.createdAt),
+  }));
+}
+
 export async function getAdminVaultAccessLogs(): Promise<AdminVaultAccessLog[]> {
   return fetchCollection(
     'vault_access_log',
