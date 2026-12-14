@@ -119,7 +119,11 @@ export interface PortalReport {
   source: string;
   clicks?: number;
   impressions?: number;
+  sessions?: number;
+  summary?: string;
+  topQueries?: { query: string; clicks: number; position: number }[];
   reportUrl?: string;
+  createdAt?: string;
 }
 
 export interface PortalNotification {
@@ -387,7 +391,13 @@ export async function getPortalReports(companyId?: string): Promise<PortalReport
     source: String(d.source || 'GSC + GA4'),
     clicks: typeof d.clicks === 'number' ? d.clicks : undefined,
     impressions: typeof d.impressions === 'number' ? d.impressions : undefined,
+    sessions: typeof d.sessions === 'number' ? d.sessions : undefined,
+    summary: typeof d.summary === 'string' ? d.summary : undefined,
+    topQueries: Array.isArray(d.topQueries)
+      ? (d.topQueries as { query: string; clicks: number; position: number }[])
+      : undefined,
     reportUrl: typeof d.reportUrl === 'string' ? d.reportUrl : undefined,
+    createdAt: toIso(d.createdAt),
   }));
 }
 

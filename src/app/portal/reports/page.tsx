@@ -1,6 +1,6 @@
 import { LineChart } from 'lucide-react';
 import { requirePortalSession } from '@/lib/auth';
-import { getPortalCompany, getPortalReports } from '@/lib/portal-data';
+import { formatIstDate, getPortalCompany, getPortalReports } from '@/lib/portal-data';
 import { PortalShell } from '@/components/portal/PortalShell';
 import { EmptyState } from '@/components/ui/EmptyState';
 
@@ -30,17 +30,79 @@ export default async function PortalReportsPage() {
             description="Once your Google Search Console and GA4 properties are linked, monthly traffic and click reports appear here."
           />
         ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div className="space-y-5">
             {reports.map((r) => (
-              <div key={r.id} className="rounded-2xl bg-white border border-[#E2E8F0] p-5 space-y-2">
-                <p className="text-[11px] font-mono uppercase tracking-[0.08em] text-[#0891B2]">
-                  {r.source}
-                </p>
-                <h2 className="text-base font-semibold text-[#0F172A]">{r.month}</h2>
-                <div className="flex items-center gap-6 text-xs font-mono text-[#475569] pt-1">
-                  <span>Clicks: {r.clicks ?? 0}</span>
-                  <span>Impressions: {r.impressions ?? 0}</span>
+              <div key={r.id} className="rounded-2xl bg-white border border-[#E2E8F0] p-6 space-y-4">
+                <div className="flex flex-wrap items-center justify-between gap-3">
+                  <div>
+                    <p className="text-[11px] font-mono uppercase tracking-[0.08em] text-[#0891B2]">
+                      {r.source}
+                    </p>
+                    <h2 className="text-lg font-bold text-[#0F172A] mt-0.5">{r.month}</h2>
+                  </div>
+                  {r.createdAt && (
+                    <span className="text-xs font-mono text-[#64748B]">
+                      Published {formatIstDate(r.createdAt)}
+                    </span>
+                  )}
                 </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                  <div className="rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] p-3.5">
+                    <p className="text-[10px] font-mono uppercase text-[#64748B]">Organic Clicks</p>
+                    <p className="text-xl font-bold font-mono text-[#0F172A] mt-1 tabular-nums">
+                      {(r.clicks ?? 0).toLocaleString('en-IN')}
+                    </p>
+                  </div>
+                  <div className="rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] p-3.5">
+                    <p className="text-[10px] font-mono uppercase text-[#64748B]">Impressions</p>
+                    <p className="text-xl font-bold font-mono text-[#0F172A] mt-1 tabular-nums">
+                      {(r.impressions ?? 0).toLocaleString('en-IN')}
+                    </p>
+                  </div>
+                  <div className="rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] p-3.5">
+                    <p className="text-[10px] font-mono uppercase text-[#64748B]">GA4 Sessions</p>
+                    <p className="text-xl font-bold font-mono text-[#0F172A] mt-1 tabular-nums">
+                      {typeof r.sessions === 'number'
+                        ? r.sessions.toLocaleString('en-IN')
+                        : 'Pending GA4'}
+                    </p>
+                  </div>
+                </div>
+
+                {r.summary && (
+                  <div className="rounded-xl border border-cyan-100 bg-cyan-50/50 p-4 text-xs leading-relaxed text-[#334155]">
+                    <p className="font-mono uppercase text-[10px] text-[#0891B2] font-semibold mb-1">
+                      Executive Summary
+                    </p>
+                    {r.summary}
+                  </div>
+                )}
+
+                {r.topQueries && r.topQueries.length > 0 && (
+                  <div className="overflow-x-auto">
+                    <table className="w-full text-left border-collapse text-xs">
+                      <thead>
+                        <tr className="border-b border-[#E2E8F0] font-mono uppercase text-[10px] text-[#64748B]">
+                          <th className="py-2">Top Search Query</th>
+                          <th className="py-2 text-right">Clicks</th>
+                          <th className="py-2 text-right">Avg Position</th>
+                        </tr>
+                      </thead>
+                      <tbody className="divide-y divide-[#E2E8F0]">
+                        {r.topQueries.map((q, idx) => (
+                          <tr key={idx}>
+                            <td className="py-2 font-medium text-[#0F172A]">{q.query}</td>
+                            <td className="py-2 text-right font-mono tabular-nums">{q.clicks}</td>
+                            <td className="py-2 text-right font-mono tabular-nums">
+                              {q.position.toFixed(1)}
+                            </td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                )}
               </div>
             ))}
           </div>

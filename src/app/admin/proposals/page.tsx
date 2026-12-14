@@ -1,8 +1,14 @@
 import { redirect } from 'next/navigation';
 import { requireAdminSession } from '@/lib/auth';
-import { canAccessAdminSection, canViewFinancialAmounts, getAdminProposals } from '@/lib/admin-data';
+import {
+  canAccessAdminSection,
+  canViewFinancialAmounts,
+  getAdminCompanies,
+  getAdminProposals,
+} from '@/lib/admin-data';
 import { formatInr } from '@/lib/portal-data';
 import { AdminShell } from '@/components/admin/AdminShell';
+import { AdminProposalAiPanel } from '@/components/admin/AdminProposalAiPanel';
 
 export default async function AdminProposalsPage() {
   const user = await requireAdminSession();
@@ -10,7 +16,10 @@ export default async function AdminProposalsPage() {
     redirect('/admin/dashboard');
   }
 
-  const proposals = await getAdminProposals();
+  const [proposals, companies] = await Promise.all([
+    getAdminProposals(),
+    getAdminCompanies(),
+  ]);
   const showMoney = canViewFinancialAmounts(user.role);
 
   return (
@@ -22,6 +31,10 @@ export default async function AdminProposalsPage() {
           </p>
           <h1 className="text-2xl font-bold text-white mt-1">Proposals</h1>
         </div>
+
+        <AdminProposalAiPanel
+          companies={companies.map((c) => ({ id: c.id, name: c.name }))}
+        />
 
         <div className="rounded-2xl bg-[#0B0F1A] border border-white/8 divide-y divide-white/8">
           {proposals.length === 0 ? (

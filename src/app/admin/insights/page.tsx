@@ -11,6 +11,7 @@ import { formatInr } from '@/lib/portal-data';
 import { AdminShell } from '@/components/admin/AdminShell';
 import { AdminStatCard } from '@/components/admin/AdminStatCard';
 import { AdminInsightsCharts } from '@/components/admin/AdminInsightsCharts';
+import { AdminInsightsAiPanel } from '@/components/admin/AdminInsightsAiPanel';
 
 export default async function AdminInsightsPage() {
   const user = await requireAdminSession();
@@ -71,6 +72,18 @@ export default async function AdminInsightsPage() {
           stageData={stageData}
           sourceData={sourceData}
           revenueData={revenueData}
+        />
+
+        <AdminInsightsAiPanel
+          metrics={{
+            totalLeads: leads.length,
+            newLeads: leads.filter((l) => l.stage === 'new').length,
+            activeCompanies: companies.length,
+            paidInr,
+            dueInr,
+            overdueCount: invoices.filter((i) => i.status === 'overdue').length,
+          }}
+          companies={companies.map((c) => ({ id: c.id, name: c.name }))}
         />
 
         <div className="rounded-2xl bg-[#0B0F1A] border border-white/8 p-6 space-y-4">
