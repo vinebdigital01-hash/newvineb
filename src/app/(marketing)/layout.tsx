@@ -1,4 +1,3 @@
-import "../original.css";
 import MobileBottomNav from "@/components/MobileBottomNav";
 import SmoothScroll from "@/components/SmoothScroll";
 import Header from "@/components/Header";
@@ -15,7 +14,7 @@ export default function MarketingLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <div className="bg-[var(--brand-dark)] text-white preloader-complete min-h-screen">
+    <>
       <AgencyStructuredData />
       <AnalyticsScripts />
       <BookingModalProvider>
@@ -30,6 +29,6 @@ export default function MarketingLayout({
         <ConsentBanner />
         <MobileBottomNav />
       </BookingModalProvider>
-    </div>
+    </>
   );
 }
