@@ -1,0 +1,255 @@
+'use client';
+
+import React, { useState } from 'react';
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
+import * as DropdownMenu from '@radix-ui/react-dropdown-menu';
+import { Drawer } from 'vaul';
+import {
+  Bell,
+  Briefcase,
+  Calendar,
+  CheckSquare,
+  ChevronDown,
+  FileCheck,
+  FileText,
+  FolderKanban,
+  KeyRound,
+  LayoutDashboard,
+  LifeBuoy,
+  LineChart,
+  MoreHorizontal,
+  Receipt,
+  Settings,
+} from 'lucide-react';
+import LogoutButton from '@/components/auth/LogoutButton';
+import { cn } from '@/lib/utils';
+
+const PRIMARY_NAV = [
+  { href: '/portal/dashboard', label: 'Dashboard', icon: LayoutDashboard },
+  { href: '/portal/services', label: 'Services', icon: Briefcase },
+  { href: '/portal/projects', label: 'Projects', icon: FolderKanban },
+  { href: '/portal/invoices', label: 'Invoices', icon: Receipt },
+];
+
+const MORE_NAV = [
+  { href: '/portal/proposals', label: 'Proposals', icon: FileCheck },
+  { href: '/portal/tasks', label: 'Tasks & Approvals', icon: CheckSquare },
+  { href: '/portal/documents', label: 'Documents', icon: FileText },
+  { href: '/portal/meetings', label: 'Meetings', icon: Calendar },
+  { href: '/portal/support', label: 'Support', icon: LifeBuoy },
+  { href: '/portal/vault', label: 'Credential Vault', icon: KeyRound },
+  { href: '/portal/reports', label: 'SEO & GA4 Reports', icon: LineChart },
+  { href: '/portal/settings', label: 'Settings', icon: Settings },
+];
+
+interface PortalShellProps {
+  userName: string;
+  companyName?: string;
+  unreadCount?: number;
+  children: React.ReactNode;
+}
+
+export function PortalShell({
+  userName,
+  companyName,
+  unreadCount = 0,
+  children,
+}: PortalShellProps) {
+  const pathname = usePathname();
+  const [mobileMoreOpen, setMobileMoreOpen] = useState(false);
+
+  return (
+    <div className="min-h-screen flex flex-col bg-[#F8FAFC] text-[#0F172A] pb-20 md:pb-0">
+      {/* Topbar */}
+      <header className="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-[#E2E8F0]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+          {/* Brand */}
+          <Link href="/portal/dashboard" className="flex items-center gap-2.5 shrink-0">
+            <span className="w-8 h-8 rounded-lg bg-gradient-to-br from-[#2563EB] to-[#0891B2] text-white font-bold text-xs flex items-center justify-center">
+              VB
+            </span>
+            <div className="leading-tight">
+              <span className="block text-sm font-bold tracking-tight text-[#0F172A]">
+                Vine B Digital
+              </span>
+              <span className="block text-[11px] font-mono text-[#64748B] truncate max-w-[140px]">
+                {companyName || 'Client Portal'}
+              </span>
+            </div>
+          </Link>
+
+          {/* Desktop Center Nav */}
+          <nav className="hidden md:flex items-center gap-1" aria-label="Portal navigation">
+            {PRIMARY_NAV.map((item) => {
+              const active = pathname === item.href;
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  className={cn(
+                    'px-3.5 py-2 rounded-xl text-sm font-medium transition-colors',
+                    active
+                      ? 'bg-cyan-50 text-[#0891B2]'
+                      : 'text-[#475569] hover:text-[#0F172A] hover:bg-slate-100'
+                  )}
+                >
+                  {item.label}
+                </Link>
+              );
+            })}
+
+            <DropdownMenu.Root>
+              <DropdownMenu.Trigger asChild>
+                <button
+                  type="button"
+                  className="inline-flex items-center gap-1 px-3.5 py-2 rounded-xl text-sm font-medium text-[#475569] hover:text-[#0F172A] hover:bg-slate-100 transition-colors"
+                >
+                  More <ChevronDown className="w-4 h-4" />
+                </button>
+              </DropdownMenu.Trigger>
+              <DropdownMenu.Portal>
+                <DropdownMenu.Content
+                  sideOffset={8}
+                  align="center"
+                  className="z-50 w-56 rounded-2xl bg-white border border-[#E2E8F0] shadow-[0_12px_32px_rgba(2,6,23,0.1)] p-1.5"
+                >
+                  {MORE_NAV.map((item) => {
+                    const Icon = item.icon;
+                    return (
+                      <DropdownMenu.Item key={item.href} asChild>
+                        <Link
+                          href={item.href}
+                          className={cn(
+                            'flex items-center gap-2.5 px-3 py-2 rounded-xl text-sm outline-none transition-colors',
+                            pathname === item.href
+                              ? 'bg-cyan-50 text-[#0891B2] font-medium'
+                              : 'text-[#334155] hover:bg-slate-100'
+                          )}
+                        >
+                          <Icon className="w-4 h-4 text-[#64748B]" strokeWidth={1.5} />
+                          <span>{item.label}</span>
+                        </Link>
+                      </DropdownMenu.Item>
+                    );
+                  })}
+                </DropdownMenu.Content>
+              </DropdownMenu.Portal>
+            </DropdownMenu.Root>
+          </nav>
+
+          {/* Right Actions */}
+          <div className="flex items-center gap-2.5">
+            <Link
+              href="/portal/notifications"
+              aria-label="Notifications"
+              className="relative w-10 h-10 rounded-xl border border-[#E2E8F0] hover:border-[#0891B2] flex items-center justify-center text-[#475569] transition-colors"
+            >
+              <Bell className="w-4 h-4" strokeWidth={1.5} />
+              {unreadCount > 0 && (
+                <span className="absolute top-2 right-2 w-2 h-2 rounded-full bg-[#0891B2]" />
+              )}
+            </Link>
+            <div className="hidden sm:flex items-center gap-2.5">
+              <span className="text-xs font-medium text-[#475569] max-w-[140px] truncate">
+                {userName}
+              </span>
+              <LogoutButton redirectTo="/portal/login" />
+            </div>
+          </div>
+        </div>
+      </header>
+
+      {/* Main Content */}
+      <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        {children}
+      </main>
+
+      {/* Portal Footer */}
+      <footer className="border-t border-[#E2E8F0] bg-white py-5 px-4 sm:px-6 lg:px-8 text-xs text-[#64748B]">
+        <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
+          <span>Vine B Digital · MSME UDYAM-UP-29-0208780</span>
+          <div className="flex flex-wrap items-center gap-4">
+            <Link href="/privacy-policy" className="hover:text-[#0F172A]">
+              Privacy Policy
+            </Link>
+            <Link href="/terms-and-conditions" className="hover:text-[#0F172A]">
+              Terms
+            </Link>
+            <Link href="/refund-and-cancellation" className="hover:text-[#0F172A]">
+              Refund Policy
+            </Link>
+            <Link href="/service-delivery-policy" className="hover:text-[#0F172A]">
+              Delivery Policy
+            </Link>
+          </div>
+        </div>
+      </footer>
+
+      {/* Mobile Bottom Tab Bar */}
+      <nav
+        aria-label="Mobile portal navigation"
+        className="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white border-t border-[#E2E8F0] px-2 py-1.5 grid grid-cols-5 gap-1"
+      >
+        {PRIMARY_NAV.map((item) => {
+          const Icon = item.icon;
+          const active = pathname === item.href;
+          return (
+            <Link
+              key={item.href}
+              href={item.href}
+              className={cn(
+                'flex flex-col items-center justify-center min-h-[44px] rounded-xl text-[11px] font-medium gap-0.5',
+                active ? 'text-[#0891B2] bg-cyan-50/70' : 'text-[#64748B]'
+              )}
+            >
+              <Icon className="w-4 h-4" strokeWidth={1.5} />
+              <span>{item.label}</span>
+            </Link>
+          );
+        })}
+
+        <Drawer.Root open={mobileMoreOpen} onOpenChange={setMobileMoreOpen}>
+          <Drawer.Trigger asChild>
+            <button
+              type="button"
+              className="flex flex-col items-center justify-center min-h-[44px] rounded-xl text-[11px] font-medium text-[#64748B] gap-0.5"
+            >
+              <MoreHorizontal className="w-4 h-4" strokeWidth={1.5} />
+              <span>More</span>
+            </button>
+          </Drawer.Trigger>
+          <Drawer.Portal>
+            <Drawer.Overlay className="fixed inset-0 z-50 bg-slate-950/40 backdrop-blur-[2px]" />
+            <Drawer.Content className="fixed bottom-0 inset-x-0 z-50 rounded-t-3xl bg-white border-t border-[#E2E8F0] p-5 space-y-4">
+              <div className="mx-auto w-10 h-1 rounded-full bg-slate-200" />
+              <Drawer.Title className="text-sm font-semibold text-[#0F172A]">
+                All Portal Sections
+              </Drawer.Title>
+              <div className="grid grid-cols-2 gap-2">
+                {MORE_NAV.map((item) => {
+                  const Icon = item.icon;
+                  return (
+                    <Link
+                      key={item.href}
+                      href={item.href}
+                      onClick={() => setMobileMoreOpen(false)}
+                      className="flex items-center gap-2.5 rounded-xl border border-[#E2E8F0] px-3.5 py-3 text-xs font-medium text-[#0F172A]"
+                    >
+                      <Icon className="w-4 h-4 text-[#0891B2]" strokeWidth={1.5} />
+                      <span>{item.label}</span>
+                    </Link>
+                  );
+                })}
+              </div>
+              <div className="pt-2 border-t border-[#E2E8F0] flex items-center justify-between">
+                <span className="text-xs text-[#64748B] truncate">{userName}</span>
+                <LogoutButton redirectTo="/portal/login" />
+              </div>
+            </Drawer.Content>
+          </Drawer.Portal>
+        </Drawer.Root>
+      </nav>
+    </div>
+  );
+}
