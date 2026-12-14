@@ -290,6 +290,32 @@ export async function getAdminPayments(): Promise<AdminPayment[]> {
   }));
 }
 
+export interface AdminAutomationLog {
+  id: string;
+  triggeredBy: string;
+  overdueMarked: number;
+  remindersSent: number;
+  pendingUtrsNotified: number;
+  errors: string[];
+  runAt?: string;
+}
+
+export async function getAdminAutomationLogs(): Promise<AdminAutomationLog[]> {
+  return fetchCollection(
+    'automationLogs',
+    (id, d) => ({
+      id,
+      triggeredBy: String(d.triggeredBy || 'system'),
+      overdueMarked: Number(d.overdueMarked || 0),
+      remindersSent: Number(d.remindersSent || 0),
+      pendingUtrsNotified: Number(d.pendingUtrsNotified || 0),
+      errors: Array.isArray(d.errors) ? d.errors.map(String) : [],
+      runAt: toIso(d.runAt),
+    }),
+    25
+  );
+}
+
 export async function getAdminActivities(): Promise<AdminActivity[]> {
   return fetchCollection(
     'activities',

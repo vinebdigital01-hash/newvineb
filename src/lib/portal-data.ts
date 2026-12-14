@@ -124,9 +124,11 @@ export interface PortalReport {
 
 export interface PortalNotification {
   id: string;
-  userId: string;
+  userId?: string;
+  companyId?: string;
   title: string;
   body: string;
+  href?: string;
   read: boolean;
   createdAt?: string;
 }
@@ -389,25 +391,45 @@ export async function getPortalReports(companyId?: string): Promise<PortalReport
   }));
 }
 
-export async function getPortalNotifications(userId: string): Promise<PortalNotification[]> {
-  if (!userId || !hasFirebaseAdminConfig()) return [];
+export async function getPortalNotifications(
+  userId: string,
+  companyId?: string
+): Promise<PortalNotification[]> {
+  if ((!userId && !companyId) || !hasFirebaseAdminConfig()) return [];
   try {
-    const snap = await getAdminDb()
-      .collection('notifications')
-      .where('userId', '==', userId)
-      .limit(30)
-      .get();
-    return snap.docs.map((doc) => {
-      const d = doc.data() as Record<string, unknown>;
-      return {
-        id: doc.id,
-        userId: String(d.userId || ''),
-        title: String(d.title || 'Update'),
-        body: String(d.body || ''),
-        read: Boolean(d.read),
-        createdAt: toIso(d.createdAt),
-      };
-    });
+    const db = getAdminDb();
+    const queries = [];
+    if (userId) {
+      queries.push(db.collection('notifications').where('userId', '==', userId).limit(25).get());
+    }
+    if (companyId) {
+      queries.push(
+        db.collection('notifications').where('companyId', '==', companyId).limit(25).get()
+      );
+    }
+    const snaps = await Promise.all(queries);
+    const seen = new Set<string>();
+    const items: PortalNotification[] = [];
+
+    for (const snap of snaps) {
+      for (const doc of snap.docs) {
+        if (seen.has(doc.id)) continue;
+        seen.add(doc.id);
+        const d = doc.data() as Record<string, unknown>;
+        items.push({
+          id: doc.id,
+          userId: typeof d.userId === 'string' ? d.userId : undefined,
+          companyId: typeof d.companyId === 'string' ? d.companyId : undefined,
+          title: String(d.title || 'Update'),
+          body: String(d.body || ''),
+          href: typeof d.href === 'string' ? d.href : undefined,
+          read: Boolean(d.read),
+          createdAt: toIso(d.createdAt),
+        });
+      }
+    }
+
+    return items.sort((a, b) => (b.createdAt || '').localeCompare(a.createdAt || ''));
   } catch {
     return [];
   }
