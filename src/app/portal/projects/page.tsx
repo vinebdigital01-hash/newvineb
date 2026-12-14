@@ -2,6 +2,7 @@ import { FolderKanban } from 'lucide-react';
 import { requirePortalSession } from '@/lib/auth';
 import { formatIstDate, getPortalCompany, getPortalProjects } from '@/lib/portal-data';
 import { PortalShell } from '@/components/portal/PortalShell';
+import { ProofingCanvas } from '@/components/portal/ProofingCanvas';
 import { StatusTimeline } from '@/components/portal/StatusTimeline';
 import { EmptyState } from '@/components/ui/EmptyState';
 
@@ -63,6 +64,8 @@ export default async function PortalProjectsPage() {
                     </ul>
                   </div>
                 )}
+
+                <ProofingCanvas projectId={proj.id} projectName={proj.name} />
               </div>
             ))}
           </div>

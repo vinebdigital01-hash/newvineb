@@ -14,6 +14,7 @@ import {
   FileText,
   FolderKanban,
   Kanban,
+  KeyRound,
   LayoutDashboard,
   LifeBuoy,
   Menu,
@@ -49,6 +50,7 @@ const ADMIN_NAV: NavItem[] = [
   { section: 'payments', href: '/admin/payments', label: 'Payments', group: 'Finance', icon: CreditCard },
   { section: 'support', href: '/admin/support', label: 'Support Inbox', group: 'Support', icon: LifeBuoy },
   { section: 'automations', href: '/admin/automations', label: 'Automations', group: 'System', icon: Bot },
+  { section: 'vault', href: '/admin/vault', label: 'Vault', group: 'System', icon: KeyRound },
   { section: 'team', href: '/admin/team', label: 'Team & RBAC', group: 'System', icon: Users },
 ];
 

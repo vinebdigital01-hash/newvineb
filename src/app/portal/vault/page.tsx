@@ -2,6 +2,7 @@ import { KeyRound } from 'lucide-react';
 import { requirePortalSession } from '@/lib/auth';
 import { getPortalCompany, getPortalCredentials } from '@/lib/portal-data';
 import { PortalShell } from '@/components/portal/PortalShell';
+import { AddCredentialForm } from '@/components/portal/PortalVaultClient';
 import { EmptyState } from '@/components/ui/EmptyState';
 
 export default async function PortalVaultPage() {
@@ -14,20 +15,23 @@ export default async function PortalVaultPage() {
   return (
     <PortalShell userName={user.name || user.email} companyName={company?.name}>
       <div className="space-y-6">
-        <div>
-          <p className="text-[11px] font-mono uppercase tracking-[0.12em] text-[#0891B2]">
-            Encrypted Asset Records
-          </p>
-          <h1 className="text-2xl font-bold tracking-tight text-[#0F172A] mt-1">
-            Credential Vault
-          </h1>
+        <div className="flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <p className="text-[11px] font-mono uppercase tracking-[0.12em] text-[#0891B2]">
+              AES-256-GCM Encrypted Assets
+            </p>
+            <h1 className="text-2xl font-bold tracking-tight text-[#0F172A] mt-1">
+              Credential Vault
+            </h1>
+          </div>
+          <AddCredentialForm companyId={user.companyId} />
         </div>
 
         {credentials.length === 0 ? (
           <EmptyState
             icon={KeyRound}
             title="No shared credentials stored"
-            description="Domain, hosting, and ad-account entries linked to your project appear here in masked form."
+            description="Share domain, hosting, Shopify, or ad-account logins safely above. Entries are encrypted with AES-256-GCM."
           />
         ) : (
           <div className="rounded-2xl bg-white border border-[#E2E8F0] divide-y divide-[#E2E8F0]">

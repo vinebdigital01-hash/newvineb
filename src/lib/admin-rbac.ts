@@ -13,7 +13,8 @@ export type AdminSection =
   | 'meetings'
   | 'automations'
   | 'team'
-  | 'insights';
+  | 'insights'
+  | 'vault';
 
 export function canViewFinancialAmounts(role: UserRole): boolean {
   return role === 'owner';
@@ -34,6 +35,7 @@ const ROLE_SECTIONS: Record<UserRole, Set<AdminSection>> = {
     'automations',
     'team',
     'insights',
+    'vault',
   ]),
   sales: new Set(['dashboard', 'leads', 'clients', 'proposals', 'invoices', 'meetings']),
   developer: new Set(['dashboard', 'projects', 'support']),

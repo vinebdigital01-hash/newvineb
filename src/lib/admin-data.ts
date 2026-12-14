@@ -346,6 +346,52 @@ export async function getAdminEmailLogs(): Promise<AdminEmailLog[]> {
   );
 }
 
+export interface AdminCredential {
+  id: string;
+  companyId: string;
+  label: string;
+  url?: string;
+  username: string;
+  maskedSecret: string;
+  addedBy?: string;
+  createdAt?: string;
+}
+
+export async function getAdminCredentials(): Promise<AdminCredential[]> {
+  return fetchCollection('credentials', (id, d) => ({
+    id,
+    companyId: String(d.companyId || ''),
+    label: String(d.label || 'Credential'),
+    url: typeof d.url === 'string' ? d.url : undefined,
+    username: String(d.username || ''),
+    maskedSecret: String(d.maskedSecret || '••••••'),
+    addedBy: typeof d.addedBy === 'string' ? d.addedBy : undefined,
+    createdAt: toIso(d.createdAt),
+  }));
+}
+
+export interface AdminVaultAccessLog {
+  id: string;
+  label: string;
+  companyId: string;
+  actorEmail: string;
+  accessedAt?: string;
+}
+
+export async function getAdminVaultAccessLogs(): Promise<AdminVaultAccessLog[]> {
+  return fetchCollection(
+    'vault_access_log',
+    (id, d) => ({
+      id,
+      label: String(d.label || ''),
+      companyId: String(d.companyId || ''),
+      actorEmail: String(d.actorEmail || ''),
+      accessedAt: toIso(d.accessedAt),
+    }),
+    20
+  );
+}
+
 export async function getAdminActivities(): Promise<AdminActivity[]> {
   return fetchCollection(
     'activities',

@@ -1,5 +1,8 @@
 import { NextResponse } from 'next/server';
 import crypto from 'crypto';
+import { FieldValue } from 'firebase-admin/firestore';
+import { getAdminDb, hasFirebaseAdminConfig } from '@/lib/firebase-admin';
+import { createPortalNotification } from '@/lib/notifications';
 
 interface CalWebhookBody {
   triggerEvent?: string;
@@ -68,6 +71,55 @@ async function storeBookingInFirestore(event: CalWebhookBody): Promise<void> {
       },
     }),
   });
+
+  if (hasFirebaseAdminConfig()) {
+    try {
+      const db = getAdminDb();
+      let companyId = '';
+      if (attendee?.email) {
+        const compSnap = await db
+          .collection('companies')
+          .where('email', '==', attendee.email)
+          .limit(1)
+          .get();
+        if (!compSnap.empty) {
+          companyId = compSnap.docs[0].id;
+        }
+      }
+
+      const meetingDocId = p.uid ? `cal_${p.uid}` : `cal_${Date.now()}`;
+      await db
+        .collection('meetings')
+        .doc(meetingDocId)
+        .set(
+          {
+            companyId,
+            title: p.title || 'Strategy Call (45m)',
+            scheduledAt: p.startTime || new Date().toISOString(),
+            endTime: p.endTime || null,
+            status: event.triggerEvent === 'BOOKING_CANCELLED' ? 'cancelled' : 'scheduled',
+            attendeeName: attendee?.name || '',
+            attendeeEmail: attendee?.email || '',
+            notes: p.additionalNotes || '',
+            source: 'cal.id',
+            updatedAt: FieldValue.serverTimestamp(),
+          },
+          { merge: true }
+        );
+
+      if (companyId) {
+        await createPortalNotification({
+          companyId,
+          type: 'meeting_synced',
+          title: `Meeting ${event.triggerEvent === 'BOOKING_CANCELLED' ? 'Cancelled' : 'Scheduled'}: ${p.title || 'Strategy Call'}`,
+          body: p.startTime ? `Scheduled for ${p.startTime}` : 'Cal.id booking updated.',
+          href: '/portal/meetings',
+        });
+      }
+    } catch {
+      // Non-blocking meetings sync
+    }
+  }
 }
 
 /**
