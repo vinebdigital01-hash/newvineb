@@ -1,16 +1,6 @@
 import type { Metadata } from "next";
 import { Inter, Plus_Jakarta_Sans, JetBrains_Mono } from "next/font/google";
-import "./original.css";
 import "./globals.css";
-import MobileBottomNav from "@/components/MobileBottomNav";
-import SmoothScroll from "@/components/SmoothScroll";
-import Header from "@/components/Header";
-import Footer from "@/components/Footer";
-import { BookingModalProvider } from "@/components/BookingModalContext";
-import WhatsAppButton from "@/components/WhatsAppButton";
-import AnalyticsScripts from "@/components/AnalyticsScripts";
-import ConsentBanner from "@/components/ConsentBanner";
-import { AgencyStructuredData } from "@/components/StructuredData";
 import { generateSEO } from "@/lib/seo";
 
 const inter = Inter({
@@ -53,22 +43,9 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${inter.variable} ${jakarta.variable} ${jetbrainsMono.variable} font-sans antialiased bg-[var(--brand-dark)] text-white preloader-complete`}
+        className={`${inter.variable} ${jakarta.variable} ${jetbrainsMono.variable} font-sans antialiased`}
       >
-        <AgencyStructuredData />
-        <AnalyticsScripts />
-        <BookingModalProvider>
-          <Header />
-          <SmoothScroll>
-            <main className="main-wrappers relative content-visible" id="main-content" tabIndex={-1}>
-              {children}
-            </main>
-            <Footer />
-          </SmoothScroll>
-          <WhatsAppButton />
-          <ConsentBanner />
-          <MobileBottomNav />
-        </BookingModalProvider>
+        {children}
       </body>
     </html>
   );

@@ -39,6 +39,7 @@ const INTERNAL_DISALLOWED_PATHS = [
   '/AGENTS.md',
   '/CLAUDE.md',
   '/admin/',
+  '/portal/',
   '/private/',
 ];
 
