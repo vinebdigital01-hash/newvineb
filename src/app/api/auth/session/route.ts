@@ -12,7 +12,8 @@ import { getClientIp, sessionCreateSchema, verifySameOrigin } from '@/lib/valida
 
 async function verifyTurnstileIfConfigured(token: string | undefined, ip: string): Promise<boolean> {
   const secret = process.env.TURNSTILE_SECRET_KEY;
-  if (!secret) return true;
+  const siteKey = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY;
+  if (!secret || !siteKey) return true;
   if (!token) return false;
   try {
     const res = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', {
@@ -28,11 +29,16 @@ async function verifyTurnstileIfConfigured(token: string | undefined, ip: string
 }
 
 export async function GET() {
-  const user = await verifySessionUser();
-  if (!user) {
-    return NextResponse.json({ authenticated: false }, { status: 401 });
+  try {
+    const user = await verifySessionUser();
+    if (!user) {
+      return NextResponse.json({ authenticated: false }, { status: 401 });
+    }
+    return NextResponse.json({ authenticated: true, user });
+  } catch (err) {
+    console.error('[auth/session GET]', err);
+    return NextResponse.json({ authenticated: false, error: 'SERVER_ERROR' }, { status: 500 });
   }
-  return NextResponse.json({ authenticated: true, user });
 }
 
 export async function POST(request: NextRequest) {
@@ -63,12 +69,12 @@ export async function POST(request: NextRequest) {
   }
 
   const { idToken, turnstileToken, scope } = parsed.data;
-  const turnstileOk = await verifyTurnstileIfConfigured(turnstileToken, ip);
-  if (!turnstileOk) {
-    return NextResponse.json({ error: 'CAPTCHA_FAILED' }, { status: 400 });
-  }
-
   try {
+    const turnstileOk = await verifyTurnstileIfConfigured(turnstileToken, ip);
+    if (!turnstileOk) {
+      return NextResponse.json({ error: 'CAPTCHA_FAILED' }, { status: 400 });
+    }
+
     const auth = getAdminAuth();
     const decoded = await auth.verifyIdToken(idToken, true);
     const role = (typeof decoded.role === 'string' ? decoded.role : 'client') as string;
@@ -95,7 +101,8 @@ export async function POST(request: NextRequest) {
     });
 
     return response;
-  } catch {
+  } catch (err) {
+    console.error('[auth/session POST]', err);
     return NextResponse.json({ error: 'INVALID_CREDENTIALS' }, { status: 401 });
   }
 }
