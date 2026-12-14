@@ -14,6 +14,9 @@
 }
 
 :root {
+  --font-inter: "Inter";
+  --font-display: "Plus Jakarta Sans";
+  --font-mono-code: "JetBrains Mono";
   --background: #06080f;
   --foreground: #f8fafc;
   --brand-dark: #06080f;
