@@ -57,3 +57,15 @@ jobs:
           else
             echo "BING_WEBMASTER_API_KEY secret not set yet; skipping cloud Bing submission."
           fi
+
+      - name: Send daily status email via Resend
+        if: always()
+        env:
+          RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+          RESEND_ALERT_TO: ${{ secrets.RESEND_ALERT_TO }}
+          RESEND_FROM_EMAIL: ${{ secrets.RESEND_FROM_EMAIL }}
+          RESEND_DOMAIN_VERIFIED: ${{ secrets.RESEND_DOMAIN_VERIFIED }}
+          JOB_STATUS: ${{ job.status }}
+          GITHUB_EVENT_NAME: ${{ github.event_name }}
+          GITHUB_RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: node scripts/notify-daily.mjs
