@@ -9,6 +9,9 @@ on:
     - cron: '30 3 * * *'
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   verify-and-submit-bing:
     runs-on: ubuntu-latest
@@ -21,15 +24,47 @@ jobs:
         with:
           node-version: '20'
 
-      - name: Wait for Vercel deployment on push
-        if: github.event_name == 'push'
+      - name: Install dependencies when running scheduled or manual cloud blog generation
+        if: github.event_name != 'push'
+        run: npm ci
+
+      - name: Generate and publish daily SEO/GEO blog in cloud (if not published today)
+        id: daily_blog
+        if: github.event_name != 'push'
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: node scripts/cloud-daily-blog.mjs
+
+      - name: Type-check and push generated blog to main (triggers Vercel auto-deploy)
+        id: git_push
+        if: github.event_name != 'push'
+        run: |
+          if [ -n "$(git status --porcelain src/lib/blog-posts.ts state/content_calendar.csv)" ]; then
+            if ! npx tsc --noEmit; then
+              echo "TypeScript check failed for generated blog; reverting."
+              git checkout -- src/lib/blog-posts.ts state/content_calendar.csv
+              exit 1
+            fi
+            git config user.name "Vine B Digital Autopilot"
+            git config user.email "hello@vinebdigital.com"
+            git add src/lib/blog-posts.ts state/content_calendar.csv
+            git commit -m "feat(cloud-autopilot): publish daily SEO blog (${{ steps.daily_blog.outputs.new_blog_path }})"
+            git push origin main
+            echo "pushed=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "pushed=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Wait for Vercel deployment
+        if: github.event_name == 'push' || steps.git_push.outputs.pushed == 'true'
         run: sleep 75
 
       - name: Verify live core & new routes return 200 (with retry)
         run: |
+          extra_path="${{ steps.daily_blog.outputs.new_blog_path }}"
           for attempt in 1 2 3 4 5 6; do
             all_ok=true
-            for path in "/" "/our-services" "/about-us" "/start/makhana-website" "/projects/makhana" "/blog/healthcare-clinic-website-local-seo-delhi-ncr" "/sitemap.xml"; do
+            for path in "/" "/our-services" "/about-us" "/start/makhana-website" "/projects/makhana" "/sitemap.xml" $extra_path; do
               code=$(curl -s -o /dev/null -w "%{http_code}" "https://vinebdigital.com${path}")
               echo "Attempt ${attempt}: GET https://vinebdigital.com${path} -> ${code}"
               if [ "$code" != "200" ]; then
