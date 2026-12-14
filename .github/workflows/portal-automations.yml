@@ -11,13 +11,47 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Trigger Vine B Digital Automations Runner
+        id: trigger
         env:
           CRON_SECRET: ${{ secrets.CRON_SECRET }}
         run: |
           if [ -z "$CRON_SECRET" ]; then
-            echo "CRON_SECRET secret is missing in GitHub Repository Secrets."
+            echo "CRON_SECRET secret is missing in GitHub Repository Secrets." > /tmp/cron-result.txt
             exit 1
           fi
-          curl --fail-with-body -sS -X POST "https://vinebdigital.com/api/cron/run-automations" \
+          HTTP_CODE=$(curl -sS -o /tmp/cron-body.txt -w "%{http_code}" -X POST "https://vinebdigital.com/api/cron/run-automations" \
             -H "Authorization: Bearer $CRON_SECRET" \
-            -H "Content-Type: application/json"
+            -H "Content-Type: application/json")
+          echo "HTTP ${HTTP_CODE}: $(cat /tmp/cron-body.txt)" | tee /tmp/cron-result.txt
+          if [ "$HTTP_CODE" -ge 400 ]; then
+            exit 1
+          fi
+
+      - name: Send CRM Cron Summary Email on Failure or Manual Run
+        if: always() && (failure() || github.event_name == 'workflow_dispatch')
+        env:
+          RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+          RESEND_ALERT_TO: ${{ secrets.RESEND_ALERT_TO }}
+          JOB_STATUS: ${{ job.status }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          if [ -z "$RESEND_API_KEY" ]; then
+            exit 0
+          fi
+          export RESULT=$(cat /tmp/cron-result.txt 2>/dev/null || echo "No output recorded")
+          export TO_ADDR="${RESEND_ALERT_TO:-vinebdigital01@gmail.com}"
+          node -e '
+            fetch("https://api.resend.com/emails", {
+              method: "POST",
+              headers: {
+                Authorization: "Bearer " + process.env.RESEND_API_KEY,
+                "Content-Type": "application/json"
+              },
+              body: JSON.stringify({
+                from: "Vine B Digital <hello@vinebdigital.com>",
+                to: [process.env.TO_ADDR],
+                subject: "[CRM Cron] " + process.env.JOB_STATUS.toUpperCase(),
+                html: "<h3>CRM &amp; Invoice Automations Run</h3><p>Status: <b>" + process.env.JOB_STATUS + "</b></p><pre>" + process.env.RESULT + "</pre><p><a href=\"" + process.env.RUN_URL + "\">View GitHub Action</a></p>"
+              })
+            }).then(r => console.log("Email status:", r.status));
+          '

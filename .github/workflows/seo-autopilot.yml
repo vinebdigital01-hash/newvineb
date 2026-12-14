@@ -33,15 +33,21 @@ jobs:
         if: github.event_name != 'push'
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-        run: node scripts/cloud-daily-blog.mjs
+        run: |
+          if node scripts/cloud-daily-blog.mjs 2>&1 | tee /tmp/blog-log.txt; then
+            echo "Blog step completed." >> /tmp/autopilot-notes.txt
+          else
+            echo "Blog generation failed: $(tail -n 5 /tmp/blog-log.txt)" >> /tmp/autopilot-notes.txt
+            exit 1
+          fi
 
       - name: Type-check and push generated blog to main (triggers Vercel auto-deploy)
         id: git_push
         if: github.event_name != 'push'
         run: |
           if [ -n "$(git status --porcelain src/lib/blog-posts.ts state/content_calendar.csv)" ]; then
-            if ! npx tsc --noEmit; then
-              echo "TypeScript check failed for generated blog; reverting."
+            if ! npx tsc --noEmit 2>&1 | tee /tmp/tsc-log.txt; then
+              echo "TypeScript check failed for generated blog: $(tail -n 5 /tmp/tsc-log.txt)" >> /tmp/autopilot-notes.txt
               git checkout -- src/lib/blog-posts.ts state/content_calendar.csv
               exit 1
             fi
@@ -51,8 +57,10 @@ jobs:
             git commit -m "feat(cloud-autopilot): publish daily SEO blog (${{ steps.daily_blog.outputs.new_blog_path }})"
             git push origin main
             echo "pushed=true" >> "$GITHUB_OUTPUT"
+            echo "Pushed new blog ${{ steps.daily_blog.outputs.new_blog_path }} to main." >> /tmp/autopilot-notes.txt
           else
             echo "pushed=false" >> "$GITHUB_OUTPUT"
+            echo "No new blog file changes to commit (already published today or skipped)." >> /tmp/autopilot-notes.txt
           fi
 
       - name: Wait for Vercel deployment
@@ -60,19 +68,22 @@ jobs:
         run: sleep 75
 
       - name: Verify live core & new routes return 200 (with retry)
+        id: verify_routes
         run: |
           extra_path="${{ steps.daily_blog.outputs.new_blog_path }}"
           for attempt in 1 2 3 4 5 6; do
             all_ok=true
+            failed_routes=""
             for path in "/" "/our-services" "/about-us" "/start/makhana-website" "/projects/makhana" "/sitemap.xml" $extra_path; do
               code=$(curl -s -o /dev/null -w "%{http_code}" "https://vinebdigital.com${path}")
               echo "Attempt ${attempt}: GET https://vinebdigital.com${path} -> ${code}"
               if [ "$code" != "200" ]; then
                 all_ok=false
+                failed_routes="${failed_routes} ${path}(${code})"
               fi
             done
             if [ "$all_ok" = true ]; then
-              echo "All routes returned 200 OK."
+              echo "All live routes returned 200 OK on attempt ${attempt}." >> /tmp/autopilot-notes.txt
               exit 0
             fi
             if [ "$attempt" -lt 6 ]; then
@@ -80,17 +91,23 @@ jobs:
               sleep 20
             fi
           done
-          echo "One or more routes did not return 200 after retries."
+          echo "Route check failed after 6 attempts:${failed_routes}" >> /tmp/autopilot-notes.txt
           exit 1
 
       - name: Submit priority & sitemap URLs to Bing Webmaster API
+        id: bing_submit
         env:
           BING_WEBMASTER_API_KEY: ${{ secrets.BING_WEBMASTER_API_KEY }}
         run: |
           if [ -n "$BING_WEBMASTER_API_KEY" ]; then
-            node scripts/submit-bing.mjs
+            if node scripts/submit-bing.mjs 2>&1 | tee /tmp/bing-log.txt; then
+              echo "Bing submission succeeded: $(tail -n 2 /tmp/bing-log.txt)" >> /tmp/autopilot-notes.txt
+            else
+              echo "Bing submission failed: $(tail -n 3 /tmp/bing-log.txt)" >> /tmp/autopilot-notes.txt
+              exit 1
+            fi
           else
-            echo "BING_WEBMASTER_API_KEY secret not set yet; skipping cloud Bing submission."
+            echo "BING_WEBMASTER_API_KEY secret not set; skipped Bing submission." >> /tmp/autopilot-notes.txt
           fi
 
       - name: Send daily status email via Resend
@@ -103,4 +120,11 @@ jobs:
           JOB_STATUS: ${{ job.status }}
           GITHUB_EVENT_NAME: ${{ github.event_name }}
           GITHUB_RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          BLOG_OUTCOME: ${{ steps.daily_blog.outcome }}
+          BLOG_PATH: ${{ steps.daily_blog.outputs.new_blog_path }}
+          PUSH_OUTCOME: ${{ steps.git_push.outcome }}
+          PUSHED_FLAG: ${{ steps.git_push.outputs.pushed }}
+          ROUTES_OUTCOME: ${{ steps.verify_routes.outcome }}
+          BING_OUTCOME: ${{ steps.bing_submit.outcome }}
+          NOTES_FILE: /tmp/autopilot-notes.txt
         run: node scripts/notify-daily.mjs
