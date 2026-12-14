@@ -140,18 +140,40 @@ Return ONLY valid JSON matching this shape:
   "takeaway": "Concise 1-sentence takeaway."
 }`;
 
-  const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`;
-  const res = await fetch(endpoint, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({
-      contents: [{ parts: [{ text: prompt }] }],
-      generationConfig: {
-        responseMimeType: 'application/json',
-        temperature: 0.4,
-      },
-    }),
-  });
+  const callModel = async (model) => {
+    const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`;
+    return fetch(endpoint, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        contents: [{ parts: [{ text: prompt }] }],
+        generationConfig: {
+          responseMimeType: 'application/json',
+          temperature: 0.4,
+        },
+      }),
+    });
+  };
+
+  let res = await callModel(process.env.GEMINI_MODEL || 'gemini-3.5-flash-lite');
+  if (res.status === 404) {
+    const listRes = await fetch(
+      `https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(apiKey)}`
+    );
+    if (listRes.ok) {
+      const listData = await listRes.json();
+      const found = (listData.models || []).find(
+        (m) =>
+          m.name &&
+          m.name.includes('flash') &&
+          Array.isArray(m.supportedGenerationMethods) &&
+          m.supportedGenerationMethods.includes('generateContent')
+      );
+      if (found?.name) {
+        res = await callModel(found.name.replace(/^models\//, ''));
+      }
+    }
+  }
 
   if (!res.ok) {
     const errText = await res.text();

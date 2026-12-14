@@ -4,6 +4,28 @@ interface GeminiResult {
   error?: string;
 }
 
+async function discoverFlashModel(apiKey: string): Promise<string | null> {
+  try {
+    const res = await fetch(
+      `https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(apiKey)}`
+    );
+    if (!res.ok) return null;
+    const data = (await res.json()) as {
+      models?: Array<{ name?: string; supportedGenerationMethods?: string[] }>;
+    };
+    const match = (data.models || []).find(
+      (m) =>
+        m.name &&
+        m.name.includes('flash') &&
+        Array.isArray(m.supportedGenerationMethods) &&
+        m.supportedGenerationMethods.includes('generateContent')
+    );
+    return match?.name ? match.name.replace(/^models\//, '') : null;
+  } catch {
+    return null;
+  }
+}
+
 async function callGemini(prompt: string): Promise<GeminiResult> {
   const apiKey = process.env.GEMINI_API_KEY;
   if (!apiKey) {
@@ -13,11 +35,11 @@ async function callGemini(prompt: string): Promise<GeminiResult> {
     };
   }
 
-  try {
-    const res = await fetch(
-      `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(
-        apiKey
-      )}`,
+  const runWithModel = async (model: string) =>
+    fetch(
+      `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(
+        model
+      )}:generateContent?key=${encodeURIComponent(apiKey)}`,
       {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -30,6 +52,17 @@ async function callGemini(prompt: string): Promise<GeminiResult> {
         }),
       }
     );
+
+  try {
+    const primaryModel = process.env.GEMINI_MODEL || 'gemini-3.5-flash-lite';
+    let res = await runWithModel(primaryModel);
+
+    if (res.status === 404) {
+      const discovered = await discoverFlashModel(apiKey);
+      if (discovered && discovered !== primaryModel) {
+        res = await runWithModel(discovered);
+      }
+    }
 
     if (!res.ok) {
       const txt = await res.text();
