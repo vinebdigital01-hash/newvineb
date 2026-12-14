@@ -39,10 +39,179 @@ export interface BlogPostEntry {
   faqs?: BlogFaqItem[];
   sources?: BlogSourceLink[];
   ctaLinks?: { label: string; href: string }[];
+  interactiveWidget?: 'meesho-calculator';
   takeaway: string;
 }
 
 export const BLOG_POSTS: BlogPostEntry[] = [
+  {
+    slug: "meesho-selling-price-kaise-nikale",
+    title:
+      "Meesho Pe Selling Price Kaise Nikalein? Sahi Formula, Live Calculator aur Complete Guide (2026)",
+    seoTitle: "Meesho Selling Price Calculator & Formula (2026) | Vine B Digital",
+    description:
+      "Meesho par sahi selling price nikalne ka exact formula, live interactive profit calculator, return cost estimator, 2026 seller charges aur 100-order simulator.",
+    category: "Meesho Seller Guide",
+    readTime: "7 min read",
+    publishedDate: "2026-12-14",
+    market: "India / Delhi NCR",
+    image: "/bento_product_design_1784821374070.jpg",
+    featured: true,
+    author: "Vine B Digital (Neeraj Kumar)",
+    interactiveWidget: "meesho-calculator",
+    lead:
+      "Meesho par sahi selling price nikalne ka formula hai: Selling Price (GST se pehle) = (Product Cost + Packing + Misc Kharche + Return Cost + Ad Cost + Shipping + Target Profit) / (1 - Commission %). Phir is par product ke HSN code ke hisaab se GST (jaise 5% ya 18%) joda jata hai. Example: ₹300 ke product par ₹20 packing/misc, ₹120 return cost, ₹10 ads, ₹50 indicative shipping aur 25% cost-based profit (₹75) ke saath GST se pehle price ₹575 aur 5% GST ke baad final selling price lagbhag ₹604 aata hai.",
+    sections: [
+      {
+        heading: "Meesho Selling Price Nikalne Ke 7 Steps (Visual Flow)",
+        body:
+          "Har ek cost component ko sahi order me jodna zaroori hai taaki payout aate waqt aapka profit safe rahe.",
+        bullets: [
+          "01 Base Product Cost: GST-registered sellers jo ITC claim karte hain wo pre-GST purchase cost lein. Non-GST ya Composition sellers ko GST-inclusive invoice cost lena chahiye.",
+          "02 Packing & Misc Overheads: Polybag, corrugated box, tape, thermal shipping label, barcode aur manpower/electricity ka per-order average kharcha jodein.",
+          "03 Return Cost Buffer per Order: Formula: Customer Return Rate % x Per-Return Loss (reverse shipping + repacking + damaged/unsellable stock allowance).",
+          "04 Meesho Ads Cost per Order: Total Monthly Ad Spend / Total Orders. Agar aap sirf organic orders par kaam kar rahe hain, toh ise ₹0 rakhein.",
+          "05 Shipping & Logistics Charge: Weight slab aur zone ke hisaab se Meesho Supplier Panel me actual aur volumetric weight check karein. Shipping par 18% GST lagta hai (eligible GST sellers ITC le sakte hain).",
+          "06 Target Profit Margin: Markup aur Margin ka fark samjhein: ₹300 cost par ₹75 profit 25% markup hai, lekin ₹575 pre-GST selling price par ye 13.0% true margin hai.",
+          "07 Applicable Product GST: Pre-GST Selling Price ke upar apne product ke HSN code ke hisaab se 5%, 12%, ya 18% GST jodein. Apne exact SKU ka HSN slab hamesha apne CA se verify karein.",
+        ],
+      },
+      {
+        heading: "₹300 Product Ke 3 Realistic Pricing Scenarios",
+        body:
+          "Neeche ₹50 shipping sirf ek illustrative planning assumption hai; actual shipping weight aur zone ke hisaab se badalti hai.",
+        table: {
+          headers: [
+            "Component",
+            "Low-Return (Home/Kitchen) ₹40 · 5% GST",
+            "Fashion / High-Return ₹120 · 5% GST",
+            "High-Return + 18% GST ₹120 · 18% GST",
+          ],
+          rows: [
+            ["Product Cost Price", "₹300", "₹300", "₹300"],
+            ["Packing + Misc Kharche", "₹20", "₹20", "₹20"],
+            ["Return Cost Buffer", "₹40", "₹120", "₹120"],
+            ["Ad Cost per Order", "₹10", "₹10", "₹10"],
+            ["Indicative Shipping", "₹50", "₹50", "₹50"],
+            ["Target Profit (25% on Cost)", "₹75", "₹75", "₹75"],
+            ["Pre-GST Selling Price", "₹495", "₹575", "₹575"],
+            ["Applicable GST", "5% = ₹25", "5% = ₹29", "18% = ₹104"],
+            ["Final Selling Price", "₹520", "₹604", "₹679"],
+          ],
+        },
+        note:
+          "Return cost ₹40 se ₹120 hote hi same ₹75 profit bachane ke liye selling price ₹84 badhana padta hai (₹520 se ₹604). GST 5% se 18% slab me jaate hi customer-facing price ₹75 aur badh jata hai (₹604 se ₹679), jabki seller ka profit wahi ₹75 rehta hai.",
+      },
+      {
+        heading: "Meesho Seller Charges Breakdown (2026)",
+        body:
+          "Fees aur shipping slabs samay ke saath badalte rehte hain; final deductions hamesha apne Meesho Supplier Panel settlement report me verify karein.",
+        table: {
+          headers: ["Charge Type", "Meesho Policy (2026)", "Seller Impact & Tip"],
+          rows: [
+            [
+              "Commission",
+              "0% across all categories",
+              "Koi registration, listing, ya COD collection fee nahi lagti.",
+            ],
+            [
+              "Forward Shipping",
+              "Weight slab & zone based (~₹27-₹90 indicative sub-500g)",
+              "Local/regional/national zone par depend karta hai; Supplier Panel me verify karein.",
+            ],
+            [
+              "GST on Shipping & Ads",
+              "18% GST on platform services",
+              "Eligible GST-registered sellers GSTR-2B se ITC claim kar sakte hain; non-GST/Enrolment ID sellers ise cost me jodein.",
+            ],
+            [
+              "RTO (Undelivered)",
+              "₹0 return shipping fee",
+              "3 courier attempts ke baad parcel wapas aata hai; packing & blocked inventory time ka dhyan rakhein.",
+            ],
+            [
+              "Customer Return",
+              "Weight-based reverse shipping",
+              "Payout se deduct hota hai + damaged/unsellable stock ka risk return buffer me jodein.",
+            ],
+            [
+              "GST TCS & Income-Tax TDS",
+              "0.5% GST TCS + 0.1% TDS (GST sellers)",
+              "Ye cash-flow deductions hain, permanent cost nahi; GST cash ledger & ITR me recover ho jate hain.",
+            ],
+            [
+              "Payment Settlement",
+              "~7 days from delivery (incl. COD)",
+              "Return deductions baad ke cycles me adjust hote hain, isliye hamesha Sub-Order ID se reconcile karein.",
+            ],
+          ],
+        },
+      },
+      {
+        heading: "5 Common Pricing Galtiyan Jo Profit Khaa Jaati Hain",
+        body:
+          "Zyadatar naye Meesho sellers catalog launch karte waqt in 5 chhoti galtiyon ki wajah se high order volume ke bawajood nuksaan me rehte hain.",
+        bullets: [
+          "01 Return Cost Ko Andaaze Se ₹15-₹20 Maan Lena: Fashion aur high-return categories me asli return cost ₹80-₹150+ hoti hai. Kam buffer rakhne se har order par silent loss hota hai.",
+          "02 Shipping aur Us Par 18% GST Ignore Karna: Non-ITC sellers ke liye shipping par lagne wala 18% GST seedha cost hai. Ise chhodne se margin shrink ho jata hai.",
+          "03 Cost Markup Ko Selling-Price Margin Samajhna: Cost par 25% markup lagane ka matlab 25% margin nahi hota. Asli margin hamesha Pre-GST Selling Price par check karein.",
+          "04 Ads & Volumetric Weight Mismatch Bhoolna: Bade box ki wajah se volumetric weight agle slab me chala jata hai aur Meesho Ads ka kharcha profit ko offset kar deta hai.",
+          "05 Weekly Payout Dekh Kar Profit Maan Lena: Customer returns ke deductions agle hafton ke payout me adjust hote hain. Sahi profit janne ke liye hamesha Sub-Order ID level reconciliation karein.",
+        ],
+      },
+      {
+        heading: "Agar Calculated Price Market Se Zyada Aaye, Toh Kya Karein?",
+        body:
+          "Agar aapka safe selling price competitors se zyada aa raha hai, toh margin kaatne ke bajay in 4 levers par kaam karein:",
+        bullets: [
+          "1. Return Rate Kam Karo: Accurate size chart, real unedited product photos, clear fabric/material specs aur dispatch se pehle strict QC karein.",
+          "2. Packaging Optimize Karo: Compact aur lightweight packaging use karein taaki aapka parcel 500g volumetric slab ke andar rahe aur shipping bache.",
+          "3. Combo / Pack-of-2 Banao: 2 ya 3 units ka combo launch karne se fixed shipping aur packing cost divide ho jati hai, jisse competitive price par bhi healthy margin milta hai.",
+          "4. Ads & Organic Catalog SEO: High-converting keywords, clean thumbnails aur winning SKUs par focused ads chalane se per-order ad cost kam hoti hai.",
+        ],
+        note:
+          "Disclaimer: Ye blog aur calculator sirf general educational aur business planning ke liye hai. Exact shipping slabs apne Meesho Supplier Panel me verify karein, aur HSN / GST / TCS / TDS compliance ke final decision ke liye apne qualified Chartered Accountant se salah lein.",
+      },
+    ],
+    faqs: [
+      {
+        question: "Meesho par selling price kaise nikalte hain?",
+        answer:
+          "Meesho par selling price nikalne ka formula hai: Selling Price (GST se pehle) = (Product Cost + Packing + Misc Kharche + Return Cost + Ad Cost + Shipping + Target Profit) / (1 - Commission %), aur uske upar HSN code ke hisaab se GST (5%, 12% ya 18%) joda jata hai. Udaharan: ₹300 cost, ₹20 packing/misc, ₹120 return cost, ₹10 ads, ₹50 shipping aur ₹75 profit par 5% GST ke saath selling price lagbhag ₹604 banta hai.",
+      },
+      {
+        question: "Kya Meesho 2026 me 0% commission leta hai?",
+        answer:
+          "Haan, Meesho 2026 me bhi sabhi categories par 0% commission policy follow karta hai aur koi registration, listing ya COD collection fee nahi leta. Lekin forward shipping, customer return shipping, ads aur TCS/TDS payout se adjust hote hain, isliye inhe pricing me shamil karna zaroori hai.",
+      },
+      {
+        question: "Meesho par return cost per order kaise calculate karein?",
+        answer:
+          "Return Cost per Order = Customer Return Rate (%) x Ek Return par Kul Nuksaan (reverse shipping charge + repacking + damaged/unsellable stock ka risk). Jaise 30% customer return rate aur ₹400 per-return nuksaan par aapka return buffer ₹120 per order banta hai.",
+      },
+      {
+        question: "RTO aur Customer Return me kya fark hai?",
+        answer:
+          "RTO (Return to Origin) tab hota hai jab parcel customer ko deliver hi nahi hota (3 courier attempts ke baad wapas aa jata hai). Meesho policy ke tahat RTO par ₹0 return shipping fee lagti hai, par packing aur inventory time ka kharcha hota hai. Customer Return tab hota hai jab customer delivery ke baad product wapas karta hai; isme weight-based reverse shipping charge seller ke payout se kat-ta hai.",
+      },
+      {
+        question: "Profit cost price par calculate karein ya selling price par?",
+        answer:
+          "Cost price par markup % calculate karna aasan hai, lekin business ki asli profitability Pre-GST Selling Price par margin % dekhkar samajh aati hai. Jaise ₹300 cost par ₹75 profit 25% markup hai, lekin ₹575 pre-GST selling price par ye sirf 13.0% asli margin hai.",
+      },
+      {
+        question: "Meesho par 5% GST lagta hai ya 18%, aur TCS/TDS ka kya rule hai?",
+        answer:
+          "Product par GST rate (5%, 12% ya 18%) uske HSN code aur category par depend karta hai, jabki Meesho shipping aur ads service charges par 18% GST lagta hai (eligible GST sellers ITC claim kar sakte hain). GST-registered sellers ke payout se 0.5% GST TCS aur 0.1% Income-Tax TDS deduct hota hai, jo cash-flow deductions hain aur GST cash ledger aur income tax return me credit/recover ho jate hain.",
+      },
+    ],
+    ctaLinks: [
+      { label: "Marketplace Management Services", href: "/start/marketplace-management" },
+      { label: "Book Free Store Audit", href: "/contact-us/call" },
+    ],
+    takeaway:
+      "Bina selling price badhaye, sirf return rate ko 30% se 20% par laane se 100 orders par aapka profit lagbhag ₹5,950 extra badh jata hai.",
+  },
   {
     slug: "healthcare-clinic-website-local-seo-delhi-ncr",
     title:

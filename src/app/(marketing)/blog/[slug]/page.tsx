@@ -5,6 +5,7 @@ import { ArrowLeft, ArrowRight, ArrowUpRight, Calendar, ExternalLink } from 'luc
 import { generateSEO } from '@/lib/seo';
 import { BLOG_POSTS, getBlogPostBySlug } from '@/lib/blog-posts';
 import { ArticleStructuredData, FAQStructuredData } from '@/components/StructuredData';
+import { MeeshoCalculatorClient } from '@/components/MeeshoCalculatorClient';
 import {
   BlogFaqAccordion,
   BlogReadingProgress,
@@ -152,6 +153,10 @@ export default async function BlogPost({ params }: { params: Promise<{ slug: str
 
             {/* Article Body */}
             <div className="space-y-12 w-full max-w-full lg:max-w-[74ch] min-w-0">
+              {article.interactiveWidget === 'meesho-calculator' && (
+                <MeeshoCalculatorClient />
+              )}
+
               {article.sections.map((section, idx) => (
                 <section
                   key={section.heading}
