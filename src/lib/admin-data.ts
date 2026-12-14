@@ -256,6 +256,40 @@ export async function getAdminTeam(): Promise<AdminTeamMember[]> {
   }
 }
 
+export interface AdminPayment {
+  id: string;
+  companyId: string;
+  invoiceId: string;
+  invoiceNumber: string;
+  method: string;
+  utrNumber: string;
+  amount: number;
+  status: string;
+  notes?: string;
+  submittedBy?: string;
+  submittedAt?: string;
+  verifiedBy?: string;
+  verifiedAt?: string;
+}
+
+export async function getAdminPayments(): Promise<AdminPayment[]> {
+  return fetchCollection('payments', (id, d) => ({
+    id,
+    companyId: String(d.companyId || ''),
+    invoiceId: String(d.invoiceId || ''),
+    invoiceNumber: String(d.invoiceNumber || ''),
+    method: String(d.method || 'upi'),
+    utrNumber: String(d.utrNumber || ''),
+    amount: Number(d.amount || 0),
+    status: String(d.status || 'submitted'),
+    notes: typeof d.notes === 'string' ? d.notes : undefined,
+    submittedBy: typeof d.submittedBy === 'string' ? d.submittedBy : undefined,
+    submittedAt: toIso(d.submittedAt || d.createdAt),
+    verifiedBy: typeof d.verifiedBy === 'string' ? d.verifiedBy : undefined,
+    verifiedAt: toIso(d.verifiedAt),
+  }));
+}
+
 export async function getAdminActivities(): Promise<AdminActivity[]> {
   return fetchCollection(
     'activities',

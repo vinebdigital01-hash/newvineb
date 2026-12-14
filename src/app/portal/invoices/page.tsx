@@ -8,6 +8,7 @@ import {
   getPortalInvoices,
 } from '@/lib/portal-data';
 import { PortalShell } from '@/components/portal/PortalShell';
+import { PayInvoiceButton } from '@/components/portal/PayInvoiceModal';
 import { StatusPill } from '@/components/ui/StatusPill';
 import { EmptyState } from '@/components/ui/EmptyState';
 
@@ -51,7 +52,11 @@ export default async function PortalInvoicesPage() {
               <tbody className="divide-y divide-[#E2E8F0]">
                 {invoices.map((inv) => (
                   <tr key={inv.id} className="hover:bg-slate-50/70">
-                    <td className="py-4 px-5 font-mono font-semibold text-[#0F172A]">{inv.number}</td>
+                    <td className="py-4 px-5 font-mono font-semibold text-[#0F172A]">
+                      <Link href={`/portal/invoices/${inv.id}`} className="hover:text-[#0891B2] underline-offset-2 hover:underline">
+                        {inv.number}
+                      </Link>
+                    </td>
                     <td className="py-4 px-5 text-xs text-[#64748B]">
                       {formatIstDate(inv.dueDate)}
                     </td>
@@ -59,19 +64,29 @@ export default async function PortalInvoicesPage() {
                       {formatInr(inv.total)}
                     </td>
                     <td className="py-4 px-5">
-                      <StatusPill status={inv.status} />
+                      <div className="flex flex-wrap items-center gap-1.5">
+                        <StatusPill status={inv.status} />
+                        {inv.paymentVerificationStatus === 'pending_verification' && inv.status !== 'paid' && (
+                          <span className="inline-flex items-center rounded-full bg-amber-100 px-2 py-0.5 text-[10px] font-mono font-medium text-amber-800">
+                            UTR Pending
+                          </span>
+                        )}
+                      </div>
                     </td>
                     <td className="py-4 px-5 text-right">
-                      {inv.status !== 'paid' && inv.status !== 'cancelled' ? (
+                      <div className="inline-flex items-center gap-2">
                         <Link
-                          href="/portal/support"
-                          className="inline-flex items-center justify-center rounded-lg bg-gradient-to-r from-[#2563EB] to-[#0891B2] px-3 py-1.5 text-xs font-semibold text-white"
+                          href={`/portal/invoices/${inv.id}`}
+                          className="rounded-lg border border-[#E2E8F0] px-2.5 py-1.5 text-xs font-medium text-[#0F172A] hover:bg-slate-50"
                         >
-                          Pay (Phase 4)
+                          View
                         </Link>
-                      ) : (
-                        <span className="text-xs text-[#64748B]">Settled</span>
-                      )}
+                        {inv.status !== 'paid' && inv.status !== 'cancelled' ? (
+                          <PayInvoiceButton invoice={inv} />
+                        ) : (
+                          <span className="text-xs text-[#059669] font-medium">Settled</span>
+                        )}
+                      </div>
                     </td>
                   </tr>
                 ))}

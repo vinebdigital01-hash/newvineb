@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import { redirect } from 'next/navigation';
 import { requireAdminSession } from '@/lib/auth';
 import { canAccessAdminSection, canViewFinancialAmounts, getAdminInvoices } from '@/lib/admin-data';
@@ -44,7 +45,14 @@ export default async function AdminInvoicesPage() {
               ) : (
                 invoices.map((inv) => (
                   <tr key={inv.id} className="hover:bg-white/[0.02]">
-                    <td className="py-3 px-4 font-mono font-semibold text-white">{inv.number}</td>
+                    <td className="py-3 px-4 font-mono font-semibold text-white">
+                      <Link
+                        href={`/portal/invoices/${inv.id}`}
+                        className="hover:text-[#22D3EE] underline-offset-2 hover:underline"
+                      >
+                        {inv.number}
+                      </Link>
+                    </td>
                     <td className="py-3 px-4 text-[#94A3B8]">{inv.companyId}</td>
                     <td className="py-3 px-4 text-[#94A3B8]">{formatIstDate(inv.dueDate)}</td>
                     {showMoney && (

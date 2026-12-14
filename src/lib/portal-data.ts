@@ -64,8 +64,14 @@ export interface PortalInvoice {
   subtotal: number;
   gstRate: number;
   total: number;
+  paidAmount: number;
   status: string;
+  paymentVerificationStatus?: 'none' | 'pending_verification' | 'rejected';
+  lastPaymentUtr?: string;
+  lastPaymentRejectReason?: string;
   dueDate?: string;
+  paidAt?: string;
+  createdAt?: string;
   lineItems?: { label: string; amount: number }[];
 }
 
@@ -263,12 +269,67 @@ export async function getPortalInvoices(companyId?: string): Promise<PortalInvoi
     subtotal: Number(d.subtotal || d.total || 0),
     gstRate: Number(d.gstRate || 0),
     total: Number(d.total || 0),
+    paidAmount: Number(d.paidAmount || 0),
     status: String(d.status || 'sent'),
+    paymentVerificationStatus:
+      d.paymentVerificationStatus === 'pending_verification' ||
+      d.paymentVerificationStatus === 'rejected'
+        ? d.paymentVerificationStatus
+        : 'none',
+    lastPaymentUtr: typeof d.lastPaymentUtr === 'string' ? d.lastPaymentUtr : undefined,
+    lastPaymentRejectReason:
+      typeof d.lastPaymentRejectReason === 'string' ? d.lastPaymentRejectReason : undefined,
     dueDate: toIso(d.dueDate),
+    paidAt: toIso(d.paidAt),
+    createdAt: toIso(d.createdAt),
     lineItems: Array.isArray(d.lineItems)
       ? (d.lineItems as { label: string; amount: number }[])
       : undefined,
   }));
+}
+
+export async function getPortalInvoiceById(
+  companyId: string | undefined,
+  invoiceId: string,
+  allowAll = false
+): Promise<PortalInvoice | null> {
+  if (!invoiceId) return null;
+  try {
+    const snap = await getAdminDb().collection('invoices').doc(invoiceId).get();
+    if (!snap.exists) return null;
+    const d = snap.data() as Record<string, unknown>;
+    if (!allowAll && companyId && String(d.companyId || '') !== companyId) {
+      return null;
+    }
+    return {
+      id: snap.id,
+      companyId: String(d.companyId || ''),
+      number: String(d.number || snap.id),
+      title: typeof d.title === 'string' ? d.title : undefined,
+      subtotal: Number(d.subtotal || d.total || 0),
+      gstRate: Number(d.gstRate || 0),
+      total: Number(d.total || 0),
+      paidAmount: Number(d.paidAmount || 0),
+      status: String(d.status || 'sent'),
+      paymentVerificationStatus:
+        d.paymentVerificationStatus === 'pending_verification' ||
+        d.paymentVerificationStatus === 'rejected'
+          ? d.paymentVerificationStatus
+          : 'none',
+      lastPaymentUtr: typeof d.lastPaymentUtr === 'string' ? d.lastPaymentUtr : undefined,
+      lastPaymentRejectReason:
+        typeof d.lastPaymentRejectReason === 'string' ? d.lastPaymentRejectReason : undefined,
+      dueDate: toIso(d.dueDate),
+      paidAt: toIso(d.paidAt),
+      createdAt: toIso(d.createdAt),
+      lineItems: Array.isArray(d.lineItems)
+        ? (d.lineItems as { label: string; amount: number }[])
+        : undefined,
+    };
+  } catch (err) {
+    console.error('[portal-data] Failed to read invoice:', err);
+    return null;
+  }
 }
 
 export async function getPortalDocuments(companyId?: string): Promise<PortalDocument[]> {
