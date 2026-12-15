@@ -45,6 +45,165 @@ export interface BlogPostEntry {
 
 export const BLOG_POSTS: BlogPostEntry[] = [
   {
+    slug: "b2b-saas-website-redesign-nextjs-gurugram-noida",
+    title:
+      "B2B SaaS Website Redesign & Next.js Core Web Vitals Architecture for Gurugram & Noida Tech Teams",
+    seoTitle: "B2B SaaS Next.js Website Redesign Gurugram & Noida",
+    description:
+      "How Gurugram and Noida B2B SaaS teams hit LCP <= 2.5s, INP <= 200ms, and CLS <= 0.1 with Next.js App Router, instant demo booking, and server-side attribution.",
+    category: "Web Engineering & SaaS Growth",
+    readTime: "11 min read",
+    publishedDate: "2026-12-15",
+    market: "Gurugram, Noida, Delhi NCR & Remote Pan-India",
+    image: "/images/services/system-design.jpg",
+    featured: true,
+    author:
+      "Neeraj Kumar, Founder & Growth Strategist at Vine B Digital (UDYAM-UP-29-0208780), Ghaziabad, Delhi NCR",
+    lead:
+      "Gurugram and Noida B2B SaaS teams improve demo bookings and Core Web Vitals by migrating bloated marketing sites to Next.js App Router with React Server Components, targeting LCP at or under 2.5s, INP at or under 200ms, and CLS at or under 0.1, paired with instant post-form calendar scheduling and server-side conversion tracking.",
+    sections: [
+      {
+        heading: "1. Why Gurugram & Noida B2B SaaS marketing sites leak demo pipeline",
+        body:
+          "Across Cyber City in Gurugram and Sector 62 and 125 in Noida, many B2B SaaS teams ship fast, reliable cloud products while their public marketing website runs on sluggish page builders or script-heavy templates. When paid Google Search or LinkedIn clicks land on pages weighed down by render-blocking chat widgets, unoptimized hero media, and generic contact forms, qualified buyers leave before booking a call.",
+        paragraphs: [
+          "Industry SaaS funnel benchmarks show why separating funnel stages matters (ESTIMATE, retrieved 15 December 2026): Visitor-to-Demo Request sits around 1.5% to 4% at the median while intent-matched landing pages reach 8% to 15% in the top quartile. Even more pipeline leaks between submission and scheduling, where manual email back-and-forth leaves the Qualified-to-Booked median at 62% compared to 78% to 88%+ with instant post-form calendar booking.",
+          "Our Engineering & E-Commerce and Search, Local & Paid Media divisions structure B2B conversion layouts around clear above-the-fold positioning and immediate booking paths, demonstrated in interactive demos at /projects/neoxagency and /projects/leadgenius."
+        ],
+        bullets: [
+          "Unsegmented homepage traffic: Sending paid search clicks for specific workflows or competitor comparisons to a generic homepage drags conversion into the 1% to 2% band.",
+          "Main-thread script bloat: Stacking tag managers, heatmaps, popups, and chat SDKs on initial load degrades mobile responsiveness and slows first interaction.",
+          "Delayed manual SDR follow-up: Making a qualified buyer wait 24 hours for a scheduling email drops demo show rates compared to instant calendar routing and timely confirmations (70% to 80% average vs. 85% to 93% top-quartile held rate, ESTIMATE, retrieved 15 December 2026)."
+        ]
+      },
+      {
+        heading: "2. Next.js App Router, React Server Components & Core Web Vitals targets",
+        body:
+          "According to official web.dev documentation (FACT, verified 15 December 2026), Google evaluates Core Web Vitals at the 75th percentile of real-user page views across mobile and desktop: Good requires Largest Contentful Paint (LCP) at 2.5 seconds or less, Interaction to Next Paint (INP) at 200 milliseconds or less, and Cumulative Layout Shift (CLS) at 0.1 or less.",
+        table: {
+          headers: [
+            "Architecture Layer",
+            "Legacy Marketing Stack Bottleneck",
+            "Next.js App Router + RSC Pattern"
+          ],
+          rows: [
+            [
+              "Rendering & Crawlability",
+              "Client-side SPAs or plugin-heavy themes force bots and browsers to execute large JS bundles first",
+              "React Server Components stream complete HTML immediately with zero client JS for static sections"
+            ],
+            [
+              "Interactivity & INP",
+              "Global hydration and unthrottled third-party widgets freeze main-thread clicks above 200ms",
+              "Tight 'use client' boundaries isolate forms, pricing toggles, and calculators from static copy"
+            ],
+            [
+              "Hero Media & Fonts",
+              "Unsized banners and external font stylesheets trigger CLS > 0.1 and slow mobile LCP",
+              "next/image (WebP/AVIF + priority hero) and next/font self-hosting eliminate layout shift"
+            ],
+            [
+              "Metadata & Schema",
+              "Plugin conflicts create duplicate canonicals or strip JSON-LD across dynamic solution routes",
+              "Server-side generateMetadata + metadataBase resolves canonicals and OG tags in initial HTML"
+            ],
+            [
+              "Analytics & Tagging",
+              "Heavy client GTM containers firing 10+ pixels degrade mobile responsiveness",
+              "next/script scheduling (afterInteractive / lazyOnload) paired with server-side GTM and CAPI"
+            ]
+          ]
+        },
+        paragraphs: [
+          "In Next.js App Router (FACT, nextjs.org verified 15 December 2026), Server Components are the default. Keeping product architecture breakdowns, comparison tables, and customer proof on the server cuts client JavaScript weight and protects INP under 200ms while giving search and AI crawlers immediate HTML."
+        ]
+      },
+      {
+        heading: "3. Technical SEO, Metadata API & GEO (AI Search) readiness for SaaS",
+        body:
+          "Ranking for high-intent software categories and earning citations inside ChatGPT, Perplexity, Claude, and Google AI Overviews requires clean server-rendered semantics alongside verifiable product documentation (FACT, nextjs.org verified 15 December 2026).",
+        bullets: [
+          "Server-First Metadata API: Configure metadataBase in the root layout and use generateMetadata on dynamic solution, integration, and comparison routes so canonical URLs and Open Graph images resolve before UI streaming completes.",
+          "Programmatic sitemap.ts & robots.ts: Generate XML sitemaps straight from your route registry and explicitly permit search and AI retrieval crawlers across public product pages, docs, blogs, /llms.txt, and /llms-full.txt.",
+          "High-Intent Page Taxonomy: Build focused pages for integration workflows, competitor alternatives, and DPDP/security architecture instead of forcing every ad group onto one homepage.",
+          "Structured JSON-LD & Answer-First Copy: Pair SoftwareApplication or ProfessionalService, FAQPage, BreadcrumbList, and SpeakableSpecification schema with 40 to 60 word BLUF openings and crisp specification tables."
+        ]
+      },
+      {
+        heading: "4. Fixing the Qualified-to-Booked drop-off & server-side attribution",
+        body:
+          "Sub-second speed cannot recover lost pipeline if qualified prospects wait a day for a scheduling reply. Our Strategy Leadership, Engineering & E-Commerce, and Search, Local & Paid Media divisions connect website performance directly to booked revenue.",
+        paragraphs: [
+          "You can inspect how our interactive landing and prospecting templates structure sharp value propositions, lead capture, and diagnostic flows at /projects/neoxagency, /projects/leadgenius, and /projects/leadfind.",
+          "Estimate how raising qualified-to-booked conversion and cutting lead response time impacts pipeline value using /tools/roi-calculator."
+        ],
+        bullets: [
+          "Instant Qualification + Live Calendar Handoff: Capture company size, primary use case, and budget band in a Turnstile-protected form, then open a live calendar picker (such as Cal.id) immediately on confirmation.",
+          "Automated WhatsApp & Email Reminders: Trigger instant official WhatsApp Business API and email confirmations with calendar links and pre-call checklists to safeguard demo show rates.",
+          "Server-Side GTM, Meta CAPI & Google Enhanced Conversions: Shift tracking logic off heavy browser scripts into server-side GTM and CRM webhooks so paid campaigns optimize toward qualified demos rather than raw form fills."
+        ],
+        note:
+          "Avoid pushing all tracking pixels onto the browser main thread; route conversion events through server-side endpoints so INP stays under 200ms while attribution accuracy improves."
+      },
+      {
+        heading: "5. Transparent INR scopes, 4-week migration plan & 100% repo ownership",
+        body:
+          "At Vine B Digital, our Strategy Leadership, Engineering & E-Commerce, and Search, Local & Paid Media divisions deliver SaaS websites, conversion funnels, custom CRMs, and Next.js web applications under written INR scopes where your team retains 100% ownership of every asset.",
+        paragraphs: [
+          "Owning your Git repository, Vercel or cloud hosting account, PostgreSQL database, GTM container, and domain ensures zero agency lock-in when your internal engineering team scales."
+        ],
+        bullets: [
+          "Focused SaaS Marketing Website & Demo Funnel (From Rs 14,999 one-time, 7 to 14 business days): Sub-second Next.js App Router website with Metadata API, JSON-LD schema, Turnstile qualification forms, and calendar routing (/start/website-development).",
+          "Sales Funnels & Lead Automation (From Rs 14,999 one-time, 7 to 10 business days): Dedicated paid-search and LinkedIn landing pages wired to instant calendar booking, WhatsApp alerts, and CRM sync (/start/sales-funnels).",
+          "Custom SaaS Lead Routing & WhatsApp CRM (From Rs 25,000 milestone, 2 to 4 weeks): Role-based lead pipeline capturing website, ad, and WhatsApp inquiries with automated follow-up reminders and source ROI reporting (/start/crm-development).",
+          "Custom Next.js Web Apps, Portals & Full Migrations (From Rs 45,000+ milestone, 4 to 8 weeks): Multi-route Next.js + PostgreSQL system design, interactive pricing/ROI tools, client portals, and 301-mapped WordPress or Webflow migrations (/start/custom-web-apps).",
+          "Technical SEO & GEO Retainer (From Rs 9,999/month): Ongoing Core Web Vitals monitoring, schema governance, comparison and integration content sprints, and AI Search citation tracking (/start/seo)."
+        ]
+      }
+    ],
+    faqs: [
+      {
+        question: "What Core Web Vitals targets should a B2B SaaS website hit in 2026?",
+        answer:
+          "According to official web.dev documentation, at least 75% of real-user page views across mobile and desktop should achieve LCP at or below 2.5 seconds, INP at or below 200 milliseconds, and CLS at or below 0.1."
+      },
+      {
+        question: "Why use Next.js App Router with React Server Components instead of WordPress or a client-side React SPA?",
+        answer:
+          "React Server Components deliver complete, crawlable HTML on initial load while keeping static sections out of the client JavaScript bundle. This improves both search/AI crawler indexing and INP responsiveness compared to plugin-heavy WordPress themes or client-only SPAs."
+      },
+      {
+        question: "How do we reduce drop-offs between a demo request form and an actual booked call?",
+        answer:
+          "Industry SaaS benchmarks show a 62% median qualified-to-booked rate with manual email follow-up versus 78% to 88%+ when teams embed instant calendar scheduling right after form submission and send automated confirmation reminders (ESTIMATE, retrieved 15 December 2026)."
+      },
+      {
+        question: "What does a B2B SaaS Next.js website redesign or custom web app cost in Gurugram and Noida?",
+        answer:
+          "At Vine B Digital, focused Next.js websites and dedicated landing funnels start from Rs 14,999 one-time, custom lead and WhatsApp CRMs start from Rs 25,000, custom multi-route Next.js web applications and full migrations start from Rs 45,000+, and monthly Technical SEO and GEO retainers start from Rs 9,999/month."
+      },
+      {
+        question: "Does our internal team retain full ownership of the code, cloud hosting, and analytics?",
+        answer:
+          "Yes, 100%. Your company retains complete administrative ownership of the Git repository, Vercel or cloud hosting account, PostgreSQL database, Google Tag Manager, GA4 property, and domain from day one."
+      }
+    ],
+    sources: [
+      { label: "web.dev Core Web Vitals Documentation", url: "https://web.dev/articles/vitals" },
+      { label: "Next.js App Router & Performance Docs", url: "https://nextjs.org/docs/app" },
+      { label: "Vine B Digital Custom Web Apps & System Design", url: "https://vinebdigital.com/start/custom-web-apps" },
+      { label: "Vine B Digital Interactive Demos Portfolio", url: "https://vinebdigital.com/projects" }
+    ],
+    ctaLinks: [
+      { label: "Scope Custom Next.js Architecture", href: "/start/custom-web-apps" },
+      { label: "Build SaaS Marketing Website", href: "/start/website-development" },
+      { label: "Start Technical SEO & GEO Retainer", href: "/start/seo" },
+      { label: "Book 45-Min SaaS Architecture Call", href: "/contact-us/call" }
+    ],
+    takeaway:
+      "Replace script-heavy templates and manual SDR scheduling delays with a Next.js App Router marketing system hitting LCP <= 2.5s, INP <= 200ms, and CLS <= 0.1, paired with instant post-form calendar booking and server-side conversion tracking."
+  },
+  {
     slug: "meesho-selling-price-kaise-nikale",
     title:
       "Meesho Pe Selling Price Kaise Nikalein? Sahi Formula, Live Calculator aur Complete Guide (2026)",
