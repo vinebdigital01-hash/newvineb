@@ -2476,7 +2476,7 @@ export const BLOG_POSTS: BlogPostEntry[] = [
       { label: "Configure SEO & GEO Brief", href: "/start/seo" },
       { label: "Book 45-Min GEO Audit Call", href: "/contact-us/call" },
       { label: "Compare INR Packages", href: "/our-services" },
-      { label: "Inspect 12 Live Builds", href: "/projects" },
+      { label: "Inspect 15 Live Builds", href: "/projects" },
     ],
     takeaway:
       "AI search does not reward gimmicks-it rewards clarity, speed, verifiable client proof, and external consensus. Ship clean static URLs, answer-first INR scope pages, complete schema, and consistent Google Business Profile + directory citations to convert search and AI discovery into real strategy calls.",
@@ -2686,7 +2686,7 @@ export const BLOG_POSTS: BlogPostEntry[] = [
     ],
     ctaLinks: [
       { label: "Compare INR Packages", href: "/our-services" },
-      { label: "Test 12 Live Builds", href: "/projects" },
+      { label: "Test 15 Live Builds", href: "/projects" },
       { label: "Scope a Business Website", href: "/start/website-development" },
       { label: "Scope a Shopify Store", href: "/start/shopify-ecommerce" },
     ],

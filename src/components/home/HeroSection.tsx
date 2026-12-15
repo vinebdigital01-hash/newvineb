@@ -204,7 +204,7 @@ export default function HeroSection() {
                   className="hero-card-gap lg:col-start-2 lg:row-start-1 lg:row-span-2 flex items-center justify-center my-4 sm:my-6 lg:my-0 lg:w-0 lg:overflow-visible z-10 pointer-events-none"
                 >
                   <div className="homeHeader__mediaCards relative shrink-0 pointer-events-none" ref={cardsRef}>
-                    {cardItems.map((img) => (
+                    {cardItems.map((img, idx) => (
                       <div
                         key={img.src}
                         className={`homeHeader__mediaCard ${droppingSrc === img.src ? "drop" : ""}`}
@@ -216,7 +216,7 @@ export default function HeroSection() {
                           height={232}
                           sizes="(max-width: 640px) 128px, (max-width: 1279px) 150px, 180px"
                           src={img.src}
-                          priority
+                          priority={idx < 2}
                         />
                       </div>
                     ))}
