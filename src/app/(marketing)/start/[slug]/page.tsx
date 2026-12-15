@@ -202,15 +202,17 @@ const SERVICE_SEO_OVERRIDES: Record<string, ServiceSeoOverride> = {
     h1: 'Performance Marketing (Google Ads & Meta Ads)',
     keywords: [
       'performance marketing agency delhi ncr',
+      'gtm server side setup india',
+      'server side gtm meta capi agency',
       'meta click to whatsapp ads agency',
       'google ads management ghaziabad noida gurugram',
     ],
-    stackTitle: 'Paid Media, CAPI & Weekly CPQL Reporting',
+    stackTitle: 'Paid Media, Server-Side GTM (sGTM) & CAPI',
     stackItems: [
+      'First-party Server-Side GTM (sGTM) + UPI webhook event_id deduplication to recover dropped conversions',
       '100% client ad account, Pixel & GA4 ownership (media spend paid directly to Meta/Google)',
       'Meta Conversions API (CAPI) + Google Ads Enhanced Conversions (SHA-256) setup',
-      'PMax brand-exclusion guardrails & Meta ASC existing-customer budget caps',
-      'Weekly Cost Per Qualified Lead (CPQL) & Net-Delivered ROAS scorecard',
+      'PMax brand-exclusion guardrails, Meta ASC caps & weekly CPQL scorecard',
     ],
     relatedLinks: [
       { label: 'Meta Click-to-WhatsApp vs Google Search Ads', href: '/blog/meta-whatsapp-vs-google-ads-capi-delhi-ncr' },
@@ -235,6 +237,7 @@ const SERVICE_SEO_OVERRIDES: Record<string, ServiceSeoOverride> = {
       'Buy Box health, settlement reconciliation & owned Shopify D2C transition',
     ],
     relatedLinks: [
+      { label: 'Meesho Selling Price Calculator & Guide', href: '/blog/meesho-selling-price-kaise-nikale' },
       { label: 'Amazon, Flipkart & Shopify Hybrid Playbook', href: '/blog/amazon-flipkart-shopify-hybrid-delhi-ncr' },
       { label: 'ROI & Margin Calculator', href: '/tools/roi-calculator' },
     ],
