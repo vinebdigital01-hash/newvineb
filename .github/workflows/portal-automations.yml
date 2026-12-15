@@ -2,8 +2,10 @@ name: Portal & CRM Automations Cron
 
 on:
   schedule:
-    # 04:00 UTC = 09:30 AM IST, 13:00 UTC = 06:30 PM IST
-    - cron: '0 4,13 * * *'
+    # Off-peak minutes avoid GitHub Actions :00/:30 scheduler drops
+    # 04:19 UTC = 09:49 AM IST, 12:41 UTC = 06:11 PM IST
+    - cron: '19 4 * * *'
+    - cron: '41 12 * * *'
   workflow_dispatch:
 
 jobs:

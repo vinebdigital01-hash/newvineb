@@ -5,8 +5,10 @@ on:
     branches:
       - main
   schedule:
-    # Runs daily at 09:00 IST (03:30 UTC) even when local laptop is off
-    - cron: '30 3 * * *'
+    # Off-peak minutes avoid GitHub Actions :00/:30 scheduler drops
+    # 03:17 UTC = 08:47 AM IST, 08:23 UTC = 01:53 PM IST (backup if morning skipped)
+    - cron: '17 3 * * *'
+    - cron: '23 8 * * *'
   workflow_dispatch:
 
 permissions:
