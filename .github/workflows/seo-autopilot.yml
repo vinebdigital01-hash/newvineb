@@ -24,11 +24,11 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          node-version: '22'
 
       - name: Install dependencies when running scheduled or manual cloud blog generation
         if: github.event_name != 'push'
-        run: npm ci
+        run: npm install --no-audit --no-fund
 
       - name: Generate and publish daily SEO/GEO blog in cloud (if not published today)
         id: daily_blog
