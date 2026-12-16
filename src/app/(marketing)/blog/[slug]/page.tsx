@@ -6,6 +6,7 @@ import { generateSEO } from '@/lib/seo';
 import { BLOG_POSTS, getBlogPostBySlug } from '@/lib/blog-posts';
 import { ArticleStructuredData, FAQStructuredData } from '@/components/StructuredData';
 import { MeeshoCalculatorClient } from '@/components/MeeshoCalculatorClient';
+import { RichBlogText } from '@/components/RichBlogText';
 import {
   BlogFaqAccordion,
   BlogReadingProgress,
@@ -147,7 +148,7 @@ export default async function BlogPost({ params }: { params: Promise<{ slug: str
                 Executive Summary · Quick Answer
               </span>
               <p className="text-base sm:text-xl leading-relaxed text-[#E2E8F0] font-normal">
-                {article.lead}
+                <RichBlogText text={article.lead} />
               </p>
             </div>
 
@@ -173,7 +174,7 @@ export default async function BlogPost({ params }: { params: Promise<{ slug: str
                   </div>
 
                   <p className="text-[16px] sm:text-[17px] text-[#CBD5E1] leading-[1.8]">
-                    {section.body}
+                    <RichBlogText text={section.body} />
                   </p>
 
                   {section.paragraphs &&
@@ -182,7 +183,7 @@ export default async function BlogPost({ params }: { params: Promise<{ slug: str
                         key={pIdx}
                         className="text-[16px] sm:text-[17px] text-[#CBD5E1] leading-[1.8]"
                       >
-                        {para}
+                        <RichBlogText text={para} />
                       </p>
                     ))}
 
@@ -193,7 +194,7 @@ export default async function BlogPost({ params }: { params: Promise<{ slug: str
                           key={bIdx}
                           className="text-[15px] sm:text-[16px] text-[#E2E8F0] leading-relaxed"
                         >
-                          {bullet}
+                          <RichBlogText text={bullet} />
                         </li>
                       ))}
                     </ul>
@@ -263,7 +264,7 @@ export default async function BlogPost({ params }: { params: Promise<{ slug: str
 
                   {section.note && (
                     <p className="text-xs sm:text-sm text-white/60 border-l-2 border-white/20 pl-3.5 leading-relaxed">
-                      {section.note}
+                      <RichBlogText text={section.note} />
                     </p>
                   )}
                 </section>
