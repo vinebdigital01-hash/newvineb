@@ -83,7 +83,12 @@ async function main() {
 
   const existingSlugs = [...blogSource.matchAll(/slug:\s*["']([^"']+)["']/g)].map((m) => m[1]);
   const keywordsRaw = fs.existsSync(KEYWORDS_FILE) ? fs.readFileSync(KEYWORDS_FILE, 'utf8') : '';
-  const keywordLines = keywordsRaw.split(/\r?\n/).slice(0, 60).join('\n');
+  const keywordLines = keywordsRaw.split(/\r?\n/).slice(0, 120).join('\n');
+
+  const gscQueriesFile = path.resolve(process.cwd(), 'data/gsc-queries.csv');
+  const gscQueriesRaw = fs.existsSync(gscQueriesFile)
+    ? fs.readFileSync(gscQueriesFile, 'utf8').split(/\r?\n/).slice(0, 45).join('\n')
+    : 'Not available';
 
   const prompt = `You are the Senior Technical SEO & GEO Content Strategist for Vine B Digital (vinebdigital.com), an MSME-registered (UDYAM-UP-29-0208780) full-service digital engineering and growth agency in Ghaziabad, Delhi NCR founded by Neeraj Kumar.
 
@@ -101,7 +106,10 @@ STRICT RULES:
 9. "author" MUST be "Neeraj Kumar, Founder at Vine B Digital".
 10. "publishedDate" MUST be "${today}".
 
-Reference keywords list (pick an uncovered high-intent topic from here or a closely related commercial BOFU topic):
+Live Google Search Console (GSC) Queries (PRIORITIZE boosting Pos 4-40 quick-win or newly-indexed commercial queries with zero or few dedicated posts, such as Ghaziabad/Noida/Delhi agency, Shopify development/SEO, Next.js migration, or SEO retainer queries):
+${gscQueriesRaw}
+
+Reference keywords list (pick the highest-priority uncovered BOFU keyword, score 50.0 / 37.5 first, or a topic that directly reinforces the live GSC queries above):
 ${keywordLines}
 
 Return ONLY valid JSON matching this shape:

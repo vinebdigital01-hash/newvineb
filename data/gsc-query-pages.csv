@@ -1,69 +1,83 @@
 query,page,clicks,impressions,ctr,position,start_date,end_date,source_date
-near digital marketing agency,https://www.vinebdigital.com/,1,1,100,10,2026-11-14,2026-12-12,2026-12-14
-"""gtm server side""",https://vinebdigital.com/blog/google-pmax-vs-meta-advantage-plus-d2c-roas-india,0,2,0,10,2026-11-14,2026-12-12,2026-12-14
-149 w 28th st,https://vinebdigital.com/projects/maakaliproperties,0,1,0,71,2026-11-14,2026-12-12,2026-12-14
-best digital marketing agency,https://www.vinebdigital.com/,0,1,0,39,2026-11-14,2026-12-12,2026-12-14
-check deeply,https://vinebdigital.com/about-us,0,1,0,10,2026-11-14,2026-12-12,2026-12-14
-cuberro,https://www.vinebdigital.com/start/demo/cuberro,0,1,0,6,2026-11-14,2026-12-12,2026-12-14
-digital marketing agency,https://www.vinebdigital.com/,0,2,0,9,2026-11-14,2026-12-12,2026-12-14
-digital marketing agency ghaziabad,https://www.vinebdigital.com/,0,1,0,21,2026-11-14,2026-12-12,2026-12-14
-digital marketing agency in ghaziabad,https://www.vinebdigital.com/,0,5,0,38.2,2026-11-14,2026-12-12,2026-12-14
-digital marketing agency shopify in india,https://vinebdigital.com/start/shopify-ecommerce,0,1,0,91,2026-11-14,2026-12-12,2026-12-14
-digital marketing company in ghaziabad,https://vinebdigital.com/locations/ghaziabad,0,1,0,96,2026-11-14,2026-12-12,2026-12-14
-digital marketing ghaziabad,https://www.vinebdigital.com/,0,1,0,30,2026-11-14,2026-12-12,2026-12-14
-digital marketing in ghaziabad,https://vinebdigital.com/,0,1,0,81,2026-11-14,2026-12-12,2026-12-14
-digital marketing in ghaziabad,https://vinebdigital.com/locations/ghaziabad,0,1,0,81,2026-11-14,2026-12-12,2026-12-14
-digital marketing in ghaziabad,https://www.vinebdigital.com/,0,1,0,81,2026-11-14,2026-12-12,2026-12-14
-digital services marketing,https://www.vinebdigital.com/,0,1,0,106,2026-11-14,2026-12-12,2026-12-14
-lead generation company in noida,https://vinebdigital.com/locations/noida,0,1,0,146,2026-11-14,2026-12-12,2026-12-14
-marketing agency in ghaziabad,https://www.vinebdigital.com/,0,1,0,101,2026-11-14,2026-12-12,2026-12-14
-marketing services,https://www.vinebdigital.com/,0,1,0,40,2026-11-14,2026-12-12,2026-12-14
-seo company in ghaziabad,https://vinebdigital.com/locations/ghaziabad,0,1,0,97,2026-11-14,2026-12-12,2026-12-14
-shopify development agency in delhi,https://vinebdigital.com/start/shopify-ecommerce,0,2,0,100,2026-11-14,2026-12-12,2026-12-14
-shopify expert in noida,https://vinebdigital.com/locations/noida,0,1,0,89,2026-11-14,2026-12-12,2026-12-14
-shopify seo delhi,https://vinebdigital.com/locations/delhi,0,2,0,86,2026-11-14,2026-12-12,2026-12-14
-vineb,https://vinebdigital.com/projects,0,2,0,4.5,2026-11-14,2026-12-12,2026-12-14
-vineb,https://www.vinebdigital.com/our-services,0,1,0,1,2026-11-14,2026-12-12,2026-12-14
-vineb,https://www.vinebdigital.com/projects,0,2,0,4.5,2026-11-14,2026-12-12,2026-12-14
-vineb,https://www.vinebdigital.com/projects/category/growth-tools,0,1,0,3,2026-11-14,2026-12-12,2026-12-14
-vineb,https://www.vinebdigital.com/projects/neoxagency,0,3,0,3.67,2026-11-14,2026-12-12,2026-12-14
-vinebdigital.com,https://vinebdigital.com/,0,3,0,34.33,2026-11-14,2026-12-12,2026-12-14
-vinebdigital.com,https://vinebdigital.com/about-us,0,5,0,27,2026-11-14,2026-12-12,2026-12-14
-vinebdigital.com,https://vinebdigital.com/blog,0,2,0,2.5,2026-11-14,2026-12-12,2026-12-14
-vinebdigital.com,https://vinebdigital.com/blog/b2b-manufacturing-website-rfq-seo-delhi-ncr,0,2,0,51.5,2026-11-14,2026-12-12,2026-12-14
-vinebdigital.com,https://vinebdigital.com/blog/geo-ai-search-optimization-delhi-ncr,0,2,0,89,2026-11-14,2026-12-12,2026-12-14
-vinebdigital.com,https://vinebdigital.com/blog/google-pmax-vs-meta-advantage-plus-d2c-roas-india,0,1,0,70,2026-11-14,2026-12-12,2026-12-14
-vinebdigital.com,https://vinebdigital.com/blog/meta-whatsapp-vs-google-ads-capi-delhi-ncr,0,1,0,85,2026-11-14,2026-12-12,2026-12-14
-vinebdigital.com,https://vinebdigital.com/blog/real-estate-website-rera-lead-funnel-delhi-ncr,0,2,0,77,2026-11-14,2026-12-12,2026-12-14
-vinebdigital.com,https://vinebdigital.com/case-studies/google-maps-optimization,0,1,0,68,2026-11-14,2026-12-12,2026-12-14
-vinebdigital.com,https://vinebdigital.com/case-studies/google-maps-optimization/bhumika-kitchen-center,0,1,0,66,2026-11-14,2026-12-12,2026-12-14
-vinebdigital.com,https://vinebdigital.com/case-studies/google-maps-optimization/fashion4rock,0,2,0,79,2026-11-14,2026-12-12,2026-12-14
-vinebdigital.com,https://vinebdigital.com/case-studies/google-maps-optimization/skchevron,0,2,0,74,2026-11-14,2026-12-12,2026-12-14
-vinebdigital.com,https://vinebdigital.com/case-studies/real-estate-website-ghaziabad,0,2,0,91.5,2026-11-14,2026-12-12,2026-12-14
-vinebdigital.com,https://vinebdigital.com/contact-us/call,0,3,0,18.67,2026-11-14,2026-12-12,2026-12-14
-vinebdigital.com,https://vinebdigital.com/locations/ghaziabad,0,3,0,41.33,2026-11-14,2026-12-12,2026-12-14
-vinebdigital.com,https://vinebdigital.com/locations/gurugram,0,2,0,51.5,2026-11-14,2026-12-12,2026-12-14
-vinebdigital.com,https://vinebdigital.com/our-services,0,2,0,2.5,2026-11-14,2026-12-12,2026-12-14
-vinebdigital.com,https://vinebdigital.com/projects,0,3,0,12.33,2026-11-14,2026-12-12,2026-12-14
-vinebdigital.com,https://vinebdigital.com/projects/category/business,0,2,0,14,2026-11-14,2026-12-12,2026-12-14
-vinebdigital.com,https://vinebdigital.com/projects/fashion4rock,0,1,0,58,2026-11-14,2026-12-12,2026-12-14
-vinebdigital.com,https://vinebdigital.com/projects/greenhomes,0,2,0,69.5,2026-11-14,2026-12-12,2026-12-14
-vinebdigital.com,https://vinebdigital.com/projects/tourtravel,0,1,0,93,2026-11-14,2026-12-12,2026-12-14
-vinebdigital.com,https://vinebdigital.com/service-delivery-policy,0,3,0,14.67,2026-11-14,2026-12-12,2026-12-14
-vinebdigital.com,https://vinebdigital.com/start/crm-development,0,3,0,17,2026-11-14,2026-12-12,2026-12-14
-vinebdigital.com,https://vinebdigital.com/start/demo/dutiheritage,0,1,0,15,2026-11-14,2026-12-12,2026-12-14
-vinebdigital.com,https://vinebdigital.com/start/demo/maakaliproperties,0,1,0,27,2026-11-14,2026-12-12,2026-12-14
-vinebdigital.com,https://vinebdigital.com/start/demo/school,0,1,0,20,2026-11-14,2026-12-12,2026-12-14
-vinebdigital.com,https://vinebdigital.com/start/marketplace-management,0,2,0,28,2026-11-14,2026-12-12,2026-12-14
-vinebdigital.com,https://vinebdigital.com/start/performance-marketing,0,2,0,8,2026-11-14,2026-12-12,2026-12-14
-vinebdigital.com,https://vinebdigital.com/start/seo,0,1,0,17,2026-11-14,2026-12-12,2026-12-14
-vinebdigital.com,https://vinebdigital.com/start/shopify-ecommerce,0,2,0,32,2026-11-14,2026-12-12,2026-12-14
-vinebdigital.com,https://www.vinebdigital.com/blog,0,3,0,8.33,2026-11-14,2026-12-12,2026-12-14
-vinebdigital.com,https://www.vinebdigital.com/blog/ecommerce-optimization,0,1,0,64,2026-11-14,2026-12-12,2026-12-14
-vinebdigital.com,https://www.vinebdigital.com/llms.txt,0,1,0,5,2026-11-14,2026-12-12,2026-12-14
-vinebdigital.com,https://www.vinebdigital.com/projects/category/growth-tools,0,2,0,31,2026-11-14,2026-12-12,2026-12-14
-vinebdigital.com,https://www.vinebdigital.com/projects/neoxagency,0,2,0,71,2026-11-14,2026-12-12,2026-12-14
-vinebdigital.com,https://www.vinebdigital.com/start/demo/leadfind,0,1,0,35,2026-11-14,2026-12-12,2026-12-14
-vinebdigital.com,https://www.vinebdigital.com/start/seo,0,1,0,98,2026-11-14,2026-12-12,2026-12-14
-vinebdigital.com,https://www.vinebdigital.com/terms-and-conditions,0,4,0,13.5,2026-11-14,2026-12-12,2026-12-14
-zero cost lead funnel india,https://www.vinebdigital.com/start/sales-funnels,0,1,0,46,2026-11-14,2026-12-12,2026-12-14
+near digital marketing agency,https://www.vinebdigital.com/,1,1,100,10,2026-11-16,2026-12-14,2026-12-16
+"""gtm server side""",https://vinebdigital.com/blog/google-pmax-vs-meta-advantage-plus-d2c-roas-india,0,2,0,10,2026-11-16,2026-12-14,2026-12-16
+149 w 28th st,https://vinebdigital.com/projects/maakaliproperties,0,1,0,71,2026-11-16,2026-12-14,2026-12-16
+best digital marketing agency,https://www.vinebdigital.com/,0,1,0,39,2026-11-16,2026-12-14,2026-12-16
+best digital marketing agency in ghaziabad,https://www.vinebdigital.com/,0,1,0,81,2026-11-16,2026-12-14,2026-12-16
+check deeply,https://vinebdigital.com/about-us,0,1,0,10,2026-11-16,2026-12-14,2026-12-16
+cuberro,https://www.vinebdigital.com/start/demo/cuberro,0,1,0,6,2026-11-16,2026-12-14,2026-12-16
+digital marketing agency,https://www.vinebdigital.com/,0,2,0,9,2026-11-16,2026-12-14,2026-12-16
+digital marketing agency ghaziabad,https://www.vinebdigital.com/,0,1,0,21,2026-11-16,2026-12-14,2026-12-16
+digital marketing agency in ghaziabad,https://vinebdigital.com/locations/ghaziabad,0,3,0,84,2026-11-16,2026-12-14,2026-12-16
+digital marketing agency in ghaziabad,https://www.vinebdigital.com/,0,5,0,38.2,2026-11-16,2026-12-14,2026-12-16
+digital marketing agency shopify in india,https://vinebdigital.com/start/shopify-ecommerce,0,1,0,91,2026-11-16,2026-12-14,2026-12-16
+digital marketing company in ghaziabad,https://vinebdigital.com/locations/ghaziabad,0,1,0,96,2026-11-16,2026-12-14,2026-12-16
+digital marketing ghaziabad,https://www.vinebdigital.com/,0,1,0,30,2026-11-16,2026-12-14,2026-12-16
+digital marketing in ghaziabad,https://vinebdigital.com/,0,1,0,81,2026-11-16,2026-12-14,2026-12-16
+digital marketing in ghaziabad,https://vinebdigital.com/locations/ghaziabad,0,1,0,81,2026-11-16,2026-12-14,2026-12-16
+digital marketing in ghaziabad,https://www.vinebdigital.com/,0,1,0,81,2026-11-16,2026-12-14,2026-12-16
+digital services marketing,https://www.vinebdigital.com/,0,1,0,106,2026-11-16,2026-12-14,2026-12-16
+how to sell makhana online,https://vinebdigital.com/blog/how-to-sell-makhana-on-blinkit,0,1,0,7,2026-11-16,2026-12-14,2026-12-16
+in patel nagar,https://www.vinebdigital.com/,0,1,0,1,2026-11-16,2026-12-14,2026-12-16
+landing page optimisation service for d2c brands india,https://vinebdigital.com/blog,0,1,0,81,2026-11-16,2026-12-14,2026-12-16
+lead generation company in noida,https://vinebdigital.com/locations/noida,0,1,0,146,2026-11-16,2026-12-14,2026-12-16
+makhana ka business kaise kare,https://vinebdigital.com/blog/makhana-business-ideas-hindi,0,1,0,1,2026-11-16,2026-12-14,2026-12-16
+marketing agency in ghaziabad,https://www.vinebdigital.com/,0,1,0,101,2026-11-16,2026-12-14,2026-12-16
+marketing services,https://www.vinebdigital.com/,0,1,0,40,2026-11-16,2026-12-14,2026-12-16
+seo company in ghaziabad,https://vinebdigital.com/locations/ghaziabad,0,1,0,97,2026-11-16,2026-12-14,2026-12-16
+seo retainer services,https://vinebdigital.com/start/seo,0,2,0,99.5,2026-11-16,2026-12-14,2026-12-16
+shopify company in delhi,https://vinebdigital.com/start/shopify-ecommerce,0,1,0,94,2026-11-16,2026-12-14,2026-12-16
+shopify development agency in delhi,https://vinebdigital.com/start/shopify-ecommerce,0,3,0,99.67,2026-11-16,2026-12-14,2026-12-16
+shopify expert in noida,https://vinebdigital.com/locations/noida,0,1,0,89,2026-11-16,2026-12-14,2026-12-16
+shopify seo delhi,https://vinebdigital.com/locations/delhi,0,2,0,86,2026-11-16,2026-12-14,2026-12-16
+vineb,https://vinebdigital.com/,0,1,0,1,2026-11-16,2026-12-14,2026-12-16
+vineb,https://vinebdigital.com/projects,0,5,0,4.8,2026-11-16,2026-12-14,2026-12-16
+vineb,https://www.vinebdigital.com/our-services,0,1,0,1,2026-11-16,2026-12-14,2026-12-16
+vineb,https://www.vinebdigital.com/projects,0,2,0,4.5,2026-11-16,2026-12-14,2026-12-16
+vineb,https://www.vinebdigital.com/projects/category/growth-tools,0,1,0,3,2026-11-16,2026-12-14,2026-12-16
+vineb,https://www.vinebdigital.com/projects/neoxagency,0,3,0,3.67,2026-11-16,2026-12-14,2026-12-16
+vinebdigital.com,https://vinebdigital.com/,0,4,0,26,2026-11-16,2026-12-14,2026-12-16
+vinebdigital.com,https://vinebdigital.com/about-us,0,7,0,22.14,2026-11-16,2026-12-14,2026-12-16
+vinebdigital.com,https://vinebdigital.com/blog,0,3,0,2,2026-11-16,2026-12-14,2026-12-16
+vinebdigital.com,https://vinebdigital.com/blog/b2b-manufacturing-website-rfq-seo-delhi-ncr,0,2,0,51.5,2026-11-16,2026-12-14,2026-12-16
+vinebdigital.com,https://vinebdigital.com/blog/geo-ai-search-optimization-delhi-ncr,0,2,0,89,2026-11-16,2026-12-14,2026-12-16
+vinebdigital.com,https://vinebdigital.com/blog/google-pmax-vs-meta-advantage-plus-d2c-roas-india,0,1,0,70,2026-11-16,2026-12-14,2026-12-16
+vinebdigital.com,https://vinebdigital.com/blog/meta-whatsapp-vs-google-ads-capi-delhi-ncr,0,1,0,85,2026-11-16,2026-12-14,2026-12-16
+vinebdigital.com,https://vinebdigital.com/blog/real-estate-website-rera-lead-funnel-delhi-ncr,0,2,0,77,2026-11-16,2026-12-14,2026-12-16
+vinebdigital.com,https://vinebdigital.com/case-studies/google-maps-optimization,0,1,0,68,2026-11-16,2026-12-14,2026-12-16
+vinebdigital.com,https://vinebdigital.com/case-studies/google-maps-optimization/bhumika-kitchen-center,0,1,0,66,2026-11-16,2026-12-14,2026-12-16
+vinebdigital.com,https://vinebdigital.com/case-studies/google-maps-optimization/fashion4rock,0,2,0,79,2026-11-16,2026-12-14,2026-12-16
+vinebdigital.com,https://vinebdigital.com/case-studies/google-maps-optimization/skchevron,0,2,0,74,2026-11-16,2026-12-14,2026-12-16
+vinebdigital.com,https://vinebdigital.com/case-studies/real-estate-website-ghaziabad,0,2,0,91.5,2026-11-16,2026-12-14,2026-12-16
+vinebdigital.com,https://vinebdigital.com/contact-us/call,0,3,0,18.67,2026-11-16,2026-12-14,2026-12-16
+vinebdigital.com,https://vinebdigital.com/locations/ghaziabad,0,3,0,41.33,2026-11-16,2026-12-14,2026-12-16
+vinebdigital.com,https://vinebdigital.com/locations/gurugram,0,2,0,51.5,2026-11-16,2026-12-14,2026-12-16
+vinebdigital.com,https://vinebdigital.com/our-services,0,3,0,2,2026-11-16,2026-12-14,2026-12-16
+vinebdigital.com,https://vinebdigital.com/projects,0,4,0,9.5,2026-11-16,2026-12-14,2026-12-16
+vinebdigital.com,https://vinebdigital.com/projects/category/business,0,2,0,14,2026-11-16,2026-12-14,2026-12-16
+vinebdigital.com,https://vinebdigital.com/projects/fashion4rock,0,1,0,58,2026-11-16,2026-12-14,2026-12-16
+vinebdigital.com,https://vinebdigital.com/projects/greenhomes,0,2,0,69.5,2026-11-16,2026-12-14,2026-12-16
+vinebdigital.com,https://vinebdigital.com/projects/tourtravel,0,1,0,93,2026-11-16,2026-12-14,2026-12-16
+vinebdigital.com,https://vinebdigital.com/service-delivery-policy,0,4,0,12.75,2026-11-16,2026-12-14,2026-12-16
+vinebdigital.com,https://vinebdigital.com/start,0,1,0,9,2026-11-16,2026-12-14,2026-12-16
+vinebdigital.com,https://vinebdigital.com/start/crm-development,0,4,0,17.75,2026-11-16,2026-12-14,2026-12-16
+vinebdigital.com,https://vinebdigital.com/start/demo/dutiheritage,0,1,0,15,2026-11-16,2026-12-14,2026-12-16
+vinebdigital.com,https://vinebdigital.com/start/demo/maakaliproperties,0,1,0,27,2026-11-16,2026-12-14,2026-12-16
+vinebdigital.com,https://vinebdigital.com/start/demo/school,0,1,0,20,2026-11-16,2026-12-14,2026-12-16
+vinebdigital.com,https://vinebdigital.com/start/demo/skchevron,0,1,0,18,2026-11-16,2026-12-14,2026-12-16
+vinebdigital.com,https://vinebdigital.com/start/marketplace-management,0,2,0,28,2026-11-16,2026-12-14,2026-12-16
+vinebdigital.com,https://vinebdigital.com/start/performance-marketing,0,3,0,7.33,2026-11-16,2026-12-14,2026-12-16
+vinebdigital.com,https://vinebdigital.com/start/seo,0,2,0,16,2026-11-16,2026-12-14,2026-12-16
+vinebdigital.com,https://vinebdigital.com/start/shopify-ecommerce,0,2,0,32,2026-11-16,2026-12-14,2026-12-16
+vinebdigital.com,https://www.vinebdigital.com/blog,0,5,0,9.8,2026-11-16,2026-12-14,2026-12-16
+vinebdigital.com,https://www.vinebdigital.com/blog/ecommerce-optimization,0,1,0,64,2026-11-16,2026-12-14,2026-12-16
+vinebdigital.com,https://www.vinebdigital.com/llms.txt,0,2,0,4.5,2026-11-16,2026-12-14,2026-12-16
+vinebdigital.com,https://www.vinebdigital.com/projects/category/growth-tools,0,2,0,31,2026-11-16,2026-12-14,2026-12-16
+vinebdigital.com,https://www.vinebdigital.com/projects/neoxagency,0,2,0,71,2026-11-16,2026-12-14,2026-12-16
+vinebdigital.com,https://www.vinebdigital.com/start/demo/leadfind,0,1,0,35,2026-11-16,2026-12-14,2026-12-16
+vinebdigital.com,https://www.vinebdigital.com/start/demo/realestate,0,1,0,11,2026-11-16,2026-12-14,2026-12-16
+vinebdigital.com,https://www.vinebdigital.com/start/seo,0,1,0,98,2026-11-16,2026-12-14,2026-12-16
+vinebdigital.com,https://www.vinebdigital.com/terms-and-conditions,0,5,0,11.8,2026-11-16,2026-12-14,2026-12-16
+wordpress to next.js migration agency,https://vinebdigital.com/blog/wordpress-to-nextjs-migration-delhi-ncr,0,1,0,92,2026-11-16,2026-12-14,2026-12-16
+wordpress to next.js migration services,https://vinebdigital.com/blog/wordpress-to-nextjs-migration-delhi-ncr,0,2,0,97,2026-11-16,2026-12-14,2026-12-16
+zero cost lead funnel india,https://www.vinebdigital.com/start/sales-funnels,0,1,0,46,2026-11-16,2026-12-14,2026-12-16
