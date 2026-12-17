@@ -11,51 +11,59 @@ function safeJsonLd(data: unknown): string {
  * connecting Vine B Digital's physical Ghaziabad office, services, and AI citation entities.
  */
 export function AgencyStructuredData() {
+  const contactPoint = {
+    '@type': 'ContactPoint',
+    telephone: '+91 97174 66626',
+    email: 'hello@vinebdigital.com',
+    contactType: 'customer support',
+    areaServed: 'IN',
+    availableLanguage: ['English', 'Hindi'],
+  };
+
   const schema = {
     '@context': 'https://schema.org',
     '@graph': [
       {
-        '@type': 'ProfessionalService',
+        '@type': 'Organization',
+        '@id': `${SITE_CONFIG.domain}/#organization`,
+        name: SITE_CONFIG.brandName,
+        url: SITE_CONFIG.domain,
+        logo: `${SITE_CONFIG.domain}/vineb-logo.png`,
+        email: 'hello@vinebdigital.com',
+        identifier: SITE_CONFIG.udyamNumber,
+        founder: {
+          '@type': 'Person',
+          name: SITE_CONFIG.founderName,
+          jobTitle: 'Founder',
+          url: `${SITE_CONFIG.domain}/about-us`,
+          sameAs: [SITE_CONFIG.founderLinkedIn],
+        },
+        sameAs: [...SITE_CONFIG.sameAs],
+        contactPoint,
+      },
+      {
+        '@type': 'LocalBusiness',
         '@id': `${SITE_CONFIG.domain}/#localbusiness`,
+        parentOrganization: { '@id': `${SITE_CONFIG.domain}/#organization` },
         name: SITE_CONFIG.brandName,
         url: SITE_CONFIG.domain,
         logo: `${SITE_CONFIG.domain}/vineb-logo.png`,
         image: `${SITE_CONFIG.domain}/images/hero/hero-2.webp`,
         description:
           'Website development company in Ghaziabad building business websites, Shopify stores, custom CRM systems and custom web apps, with SEO, Google Business Profile optimisation, Google Ads, Meta Ads and marketplace seller management for businesses in Ghaziabad, Noida, Gurugram and Delhi NCR.',
-        telephone: SITE_CONFIG.phoneE164,
-        email: SITE_CONFIG.email,
+        telephone: '+91 97174 66626',
+        email: 'hello@vinebdigital.com',
         hasMap: SITE_CONFIG.googleMapsUrl,
         sameAs: [...SITE_CONFIG.sameAs],
         identifier: SITE_CONFIG.udyamNumber,
-        priceRange: '₹9,999 – ₹45,000+',
-        founder: {
-          '@type': 'Person',
-          name: SITE_CONFIG.founderName,
-          jobTitle: 'Founder & Growth Strategist',
-          url: `${SITE_CONFIG.domain}/about-us`,
-          image: `${SITE_CONFIG.domain}${SITE_CONFIG.founderImage}`,
-          sameAs: [SITE_CONFIG.founderLinkedIn],
-        },
-        knowsAbout: [
-          'Website Development',
-          'Custom CRM Development',
-          'Custom Web Apps & System Design',
-          'Shopify & E-Commerce Development',
-          'Search Engine Optimization (SEO)',
-          'Google Business Profile Local SEO',
-          'Performance Marketing (Meta & Google Ads)',
-          'Amazon & Flipkart Seller Management',
-          'Sales Funnels & Lead Automation',
-          'Conversion Rate Optimization',
-        ],
+        priceRange: '₹14,999 to ₹45,000',
         address: {
           '@type': 'PostalAddress',
-          streetAddress: SITE_CONFIG.address.street,
-          addressLocality: SITE_CONFIG.address.city,
-          addressRegion: SITE_CONFIG.address.state,
-          postalCode: SITE_CONFIG.address.postalCode,
-          addressCountry: SITE_CONFIG.address.country,
+          streetAddress: 'G, Ravidas Nagar, Patel Nagar 2nd',
+          addressLocality: 'Ghaziabad',
+          addressRegion: 'Uttar Pradesh',
+          postalCode: '201001',
+          addressCountry: 'IN',
         },
         geo: {
           '@type': 'GeoCoordinates',
@@ -77,38 +85,88 @@ export function AgencyStructuredData() {
         hasOfferCatalog: {
           '@type': 'OfferCatalog',
           name: 'Website Development, SEO, Ads and Marketplace Services (INR)',
-          itemListElement: PUBLIC_SERVICES.map((srv) => ({
-            '@type': 'Offer',
-            priceCurrency: 'INR',
-            priceSpecification: {
-              '@type': 'PriceSpecification',
+          itemListElement: [
+            {
+              '@type': 'Offer',
+              price: 14999,
               priceCurrency: 'INR',
-              minPrice: srv.startingPriceNumeric,
+              itemOffered: {
+                '@type': 'Service',
+                name: 'Website Development',
+                provider: { '@id': `${SITE_CONFIG.domain}/#localbusiness` },
+              },
             },
-            itemOffered: {
+            {
+              '@type': 'Offer',
+              price: 24999,
+              priceCurrency: 'INR',
+              itemOffered: {
+                '@type': 'Service',
+                name: 'Shopify Store Development',
+                provider: { '@id': `${SITE_CONFIG.domain}/#localbusiness` },
+              },
+            },
+            {
+              '@type': 'Offer',
+              price: 25000,
+              priceCurrency: 'INR',
+              itemOffered: {
+                '@type': 'Service',
+                name: 'Custom CRM Development',
+                provider: { '@id': `${SITE_CONFIG.domain}/#localbusiness` },
+              },
+            },
+            {
+              '@type': 'Offer',
+              price: 45000,
+              priceCurrency: 'INR',
+              itemOffered: {
+                '@type': 'Service',
+                name: 'Custom Web App Development',
+                provider: { '@id': `${SITE_CONFIG.domain}/#localbusiness` },
+              },
+            },
+            {
+              '@type': 'Offer',
+              price: 9999,
+              priceCurrency: 'INR',
+              priceSpecification: {
+                '@type': 'UnitPriceSpecification',
+                price: 9999,
+                priceCurrency: 'INR',
+                unitCode: 'MON',
+              },
+              itemOffered: {
+                '@type': 'Service',
+                name: 'SEO and Google Business Profile Optimisation',
+                provider: { '@id': `${SITE_CONFIG.domain}/#localbusiness` },
+              },
+            },
+            {
               '@type': 'Service',
-              name: srv.name,
-              description: srv.summary,
-              areaServed: 'Delhi NCR & India',
+              name: 'Google Ads Management',
               provider: { '@id': `${SITE_CONFIG.domain}/#localbusiness` },
             },
-          })),
+            {
+              '@type': 'Service',
+              name: 'Meta Ads Management',
+              provider: { '@id': `${SITE_CONFIG.domain}/#localbusiness` },
+            },
+            {
+              '@type': 'Service',
+              name: 'Marketplace Seller Management (Amazon, Flipkart, Myntra and Meesho)',
+              provider: { '@id': `${SITE_CONFIG.domain}/#localbusiness` },
+            },
+          ],
         },
-        contactPoint: {
-          '@type': 'ContactPoint',
-          telephone: SITE_CONFIG.phoneE164,
-          email: SITE_CONFIG.email,
-          contactType: 'sales',
-          areaServed: 'IN',
-          availableLanguage: ['English', 'Hindi'],
-        },
+        contactPoint,
       },
       {
         '@type': 'WebSite',
         '@id': `${SITE_CONFIG.domain}/#website`,
         url: SITE_CONFIG.domain,
         name: SITE_CONFIG.brandName,
-        publisher: { '@id': `${SITE_CONFIG.domain}/#localbusiness` },
+        publisher: { '@id': `${SITE_CONFIG.domain}/#organization` },
         inLanguage: 'en-IN',
       },
     ],

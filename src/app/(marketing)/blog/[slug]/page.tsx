@@ -4,7 +4,7 @@ import { notFound } from 'next/navigation';
 import { ArrowLeft, ArrowRight, ArrowUpRight, Calendar, ExternalLink } from 'lucide-react';
 import { generateSEO } from '@/lib/seo';
 import { BLOG_POSTS, getBlogPostBySlug } from '@/lib/blog-posts';
-import { ArticleStructuredData, FAQStructuredData } from '@/components/StructuredData';
+import { SITE_CONFIG } from '@/lib/site-config';
 import { MeeshoCalculatorClient } from '@/components/MeeshoCalculatorClient';
 import { RichBlogText } from '@/components/RichBlogText';
 import {
@@ -68,11 +68,80 @@ export default async function BlogPost({ params }: { params: Promise<{ slug: str
       : []),
   ];
 
+  const pageUrl = `${SITE_CONFIG.domain}/blog/${article.slug}`;
+  const articleGraph = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'BlogPosting',
+        '@id': `${pageUrl}#article`,
+        headline: article.title,
+        description: article.description,
+        datePublished: article.publishedDate,
+        dateModified: article.publishedDate,
+        author: {
+          '@type': 'Person',
+          name: SITE_CONFIG.founderName,
+          url: `${SITE_CONFIG.domain}/about-us`,
+        },
+        publisher: { '@id': `${SITE_CONFIG.domain}/#organization` },
+        mainEntityOfPage: {
+          '@type': 'WebPage',
+          '@id': pageUrl,
+        },
+      },
+      {
+        '@type': 'BreadcrumbList',
+        '@id': `${pageUrl}#breadcrumb`,
+        itemListElement: [
+          {
+            '@type': 'ListItem',
+            position: 1,
+            name: 'Home',
+            item: SITE_CONFIG.domain,
+          },
+          {
+            '@type': 'ListItem',
+            position: 2,
+            name: 'Blog',
+            item: `${SITE_CONFIG.domain}/blog`,
+          },
+          {
+            '@type': 'ListItem',
+            position: 3,
+            name: article.title,
+            item: pageUrl,
+          },
+        ],
+      },
+      ...(article.faqs && article.faqs.length > 0
+        ? [
+            {
+              '@type': 'FAQPage',
+              '@id': `${pageUrl}#faq`,
+              mainEntity: article.faqs.map((faq) => ({
+                '@type': 'Question',
+                name: faq.question,
+                acceptedAnswer: {
+                  '@type': 'Answer',
+                  text: faq.answer,
+                },
+              })),
+            },
+          ]
+        : []),
+    ],
+  };
+
   return (
     <article className="bg-[#06080F] text-white min-h-screen pt-28 sm:pt-36 pb-28 overflow-x-clip lg:overflow-x-visible">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(articleGraph).replace(/</g, '\\u003c'),
+        }}
+      />
       <BlogReadingProgress />
-      <ArticleStructuredData article={article} />
-      {article.faqs && article.faqs.length > 0 && <FAQStructuredData faqs={article.faqs} />}
 
       <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
         {/* Clean Top Breadcrumb + Navigation */}

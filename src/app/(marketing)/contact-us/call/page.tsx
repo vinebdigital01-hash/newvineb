@@ -4,7 +4,6 @@ import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import GuidedProjectFunnel from '@/components/GuidedProjectFunnel';
 import ContactDirectColumn from '@/components/ContactDirectColumn';
-import { BreadcrumbStructuredData, FAQStructuredData } from '@/components/StructuredData';
 import { generateSEO } from '@/lib/seo';
 import { SITE_CONFIG } from '@/lib/site-config';
 
@@ -34,15 +33,75 @@ const CALL_FAQS = [
 ];
 
 export default function StrategyCallPage() {
+  const pageUrl = `${SITE_CONFIG.domain}/contact-us/call`;
+  const callGraph = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'ContactPage',
+        '@id': `${pageUrl}#webpage`,
+        url: pageUrl,
+        name: 'Book a 45-Min Strategy Call | Vine B Digital',
+        description:
+          'Reserve a dedicated 45-minute live audit, demo walkthrough, and itemized INR architecture call directly with Vine B Digital via Cal.id.',
+        isPartOf: { '@id': `${SITE_CONFIG.domain}/#website` },
+        breadcrumb: { '@id': `${pageUrl}#breadcrumb` },
+        about: { '@id': `${SITE_CONFIG.domain}/#localbusiness` },
+        mainEntity: {
+          '@type': 'ContactPoint',
+          telephone: SITE_CONFIG.phoneE164,
+          email: SITE_CONFIG.email,
+          contactType: 'customer support',
+          areaServed: 'IN',
+          availableLanguage: ['English', 'Hindi'],
+        },
+      },
+      {
+        '@type': 'BreadcrumbList',
+        '@id': `${pageUrl}#breadcrumb`,
+        itemListElement: [
+          {
+            '@type': 'ListItem',
+            position: 1,
+            name: 'Home',
+            item: SITE_CONFIG.domain,
+          },
+          {
+            '@type': 'ListItem',
+            position: 2,
+            name: 'Contact',
+            item: `${SITE_CONFIG.domain}/contact-us`,
+          },
+          {
+            '@type': 'ListItem',
+            position: 3,
+            name: '45-Min Strategy Call',
+            item: pageUrl,
+          },
+        ],
+      },
+      {
+        '@type': 'FAQPage',
+        '@id': `${pageUrl}#faq`,
+        mainEntity: CALL_FAQS.map((faq) => ({
+          '@type': 'Question',
+          name: faq.question,
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: faq.answer,
+          },
+        })),
+      },
+    ],
+  };
+
   return (
     <div className="bg-[#06080F] text-white min-h-screen pt-28 sm:pt-36 pb-28">
-      <FAQStructuredData faqs={CALL_FAQS} />
-      <BreadcrumbStructuredData
-        items={[
-          { name: 'Home', url: SITE_CONFIG.domain },
-          { name: 'Contact Us', url: `${SITE_CONFIG.domain}/contact-us` },
-          { name: '45-Min Strategy Call', url: `${SITE_CONFIG.domain}/contact-us/call` },
-        ]}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(callGraph).replace(/</g, '\\u003c'),
+        }}
       />
       <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
         <nav

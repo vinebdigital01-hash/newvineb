@@ -2,7 +2,6 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { generateSEO } from '@/lib/seo';
 import { SITE_CONFIG } from '@/lib/site-config';
-import { BreadcrumbStructuredData, FAQStructuredData } from '@/components/StructuredData';
 import RoiCalculatorClient from '@/components/RoiCalculatorClient';
 
 export const metadata: Metadata = generateSEO({
@@ -41,15 +40,65 @@ const ROI_FAQS = [
 ] as const;
 
 export default function RoiCalculatorPage() {
+  const pageUrl = `${SITE_CONFIG.domain}/tools/roi-calculator`;
+  const roiGraph = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'WebApplication',
+        '@id': `${pageUrl}#webapp`,
+        name: 'CRM, Website & Shopify COD ROI Calculator',
+        url: pageUrl,
+        applicationCategory: 'BusinessApplication',
+        operatingSystem: 'All',
+        offers: {
+          '@type': 'Offer',
+          price: '0',
+          priceCurrency: 'INR',
+        },
+        provider: { '@id': `${SITE_CONFIG.domain}/#organization` },
+      },
+      {
+        '@type': 'BreadcrumbList',
+        '@id': `${pageUrl}#breadcrumb`,
+        itemListElement: [
+          {
+            '@type': 'ListItem',
+            position: 1,
+            name: 'Home',
+            item: SITE_CONFIG.domain,
+          },
+          {
+            '@type': 'ListItem',
+            position: 2,
+            name: 'ROI Calculator',
+            item: pageUrl,
+          },
+        ],
+      },
+      {
+        '@type': 'FAQPage',
+        '@id': `${pageUrl}#faq`,
+        mainEntity: ROI_FAQS.map((faq) => ({
+          '@type': 'Question',
+          name: faq.question,
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: faq.answer,
+          },
+        })),
+      },
+    ],
+  };
+
   return (
     <div className="bg-[#06080F] text-white min-h-screen pt-28 sm:pt-36 pb-28">
-      <BreadcrumbStructuredData
-        items={[
-          { name: 'Home', url: SITE_CONFIG.domain },
-          { name: 'ROI Calculator', url: `${SITE_CONFIG.domain}/tools/roi-calculator` },
-        ]}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(roiGraph).replace(/</g, '\\u003c'),
+        }}
       />
-      <FAQStructuredData faqs={[...ROI_FAQS]} />
 
       <div className="max-w-5xl mx-auto px-6 sm:px-8 lg:px-12 space-y-12">
         <nav

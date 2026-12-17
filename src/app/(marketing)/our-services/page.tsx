@@ -6,7 +6,6 @@ import { SITE_CONFIG } from '@/lib/site-config';
 import { getShowcaseByService } from '@/lib/demos';
 import { generateSEO } from '@/lib/seo';
 import { ServiceOrderButton } from '@/components/ServiceOrderButton';
-import { BreadcrumbStructuredData, FAQStructuredData } from '@/components/StructuredData';
 
 export const metadata: Metadata = generateSEO({
   title: 'Services, Live Demos & INR Pricing',
@@ -16,15 +15,65 @@ export const metadata: Metadata = generateSEO({
 });
 
 export default function ServicesPage() {
+  const pageUrl = `${SITE_CONFIG.domain}/our-services`;
+  const servicesGraph = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'WebPage',
+        '@id': `${pageUrl}#webpage`,
+        url: pageUrl,
+        name: 'Services, Live Demos & INR Pricing | Vine B Digital',
+        isPartOf: { '@id': `${SITE_CONFIG.domain}/#website` },
+        breadcrumb: { '@id': `${pageUrl}#breadcrumb` },
+      },
+      {
+        '@type': 'BreadcrumbList',
+        '@id': `${pageUrl}#breadcrumb`,
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Home', item: SITE_CONFIG.domain },
+          { '@type': 'ListItem', position: 2, name: 'Services', item: pageUrl },
+        ],
+      },
+      {
+        '@type': 'OfferCatalog',
+        '@id': `${pageUrl}#catalog`,
+        name: 'Services, Live Demos & INR Pricing',
+        itemListElement: PUBLIC_SERVICES.map((srv) => ({
+          '@type': 'Offer',
+          price: srv.startingPriceNumeric,
+          priceCurrency: 'INR',
+          itemOffered: {
+            '@type': 'Service',
+            name: srv.name,
+            serviceType: srv.name,
+            description: srv.summary,
+            url: `${SITE_CONFIG.domain}/start/${srv.slug}`,
+            areaServed: [...SITE_CONFIG.serviceCities.slice(0, 4), 'Delhi NCR', 'India'],
+            provider: { '@id': `${SITE_CONFIG.domain}/#localbusiness` },
+          },
+        })),
+      },
+      {
+        '@type': 'FAQPage',
+        '@id': `${pageUrl}#faq`,
+        mainEntity: PUBLIC_FAQS.map((item) => ({
+          '@type': 'Question',
+          name: item.question,
+          acceptedAnswer: { '@type': 'Answer', text: item.answer },
+        })),
+      },
+    ],
+  };
+
   return (
     <div className="bg-[#06080F] text-white min-h-screen pt-28 sm:pt-36 pb-28">
-      <BreadcrumbStructuredData
-        items={[
-          { name: 'Home', url: SITE_CONFIG.domain },
-          { name: 'Services & INR Pricing', url: `${SITE_CONFIG.domain}/our-services` },
-        ]}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(servicesGraph).replace(/</g, '\\u003c'),
+        }}
       />
-      <FAQStructuredData faqs={PUBLIC_FAQS} />
       <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
         <div className="max-w-4xl mb-14 sm:mb-20">
           <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#38BDF8] mb-4">

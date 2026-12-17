@@ -14,7 +14,6 @@ import {
 import { generateSEO } from '@/lib/seo';
 import { SHOWCASE_ITEMS } from '@/lib/demos';
 import { SITE_CONFIG, getWhatsAppUrl } from '@/lib/site-config';
-import { BreadcrumbStructuredData, FAQStructuredData } from '@/components/StructuredData';
 import DemoShowcaseStage from '@/components/DemoShowcaseStage';
 
 export const metadata: Metadata = generateSEO({
@@ -116,60 +115,100 @@ const GURUGRAM_DEMO_IDS = ['realestate', 'ethnicstore', 'fashion4rock', 'leadgen
 export default function GurugramLocationPage() {
   const gurugramDemos = SHOWCASE_ITEMS.filter((item) => GURUGRAM_DEMO_IDS.includes(item.id));
 
-  const localSchema = {
+  const pageUrl = `${SITE_CONFIG.domain}/locations/gurugram`;
+
+  const gurugramGraph = {
     '@context': 'https://schema.org',
-    '@type': 'ProfessionalService',
-    '@id': `${SITE_CONFIG.domain}/locations/gurugram#localservice`,
-    parentOrganization: { '@id': `${SITE_CONFIG.domain}/#localbusiness` },
-    name: `${SITE_CONFIG.brandName} - Gurugram`,
-    url: `${SITE_CONFIG.domain}/locations/gurugram`,
-    telephone: SITE_CONFIG.phoneE164,
-    email: SITE_CONFIG.email,
-    sameAs: [...SITE_CONFIG.sameAs],
-    address: {
-      '@type': 'PostalAddress',
-      streetAddress: SITE_CONFIG.address.street,
-      addressLocality: SITE_CONFIG.address.city,
-      addressRegion: SITE_CONFIG.address.state,
-      postalCode: SITE_CONFIG.address.postalCode,
-      addressCountry: SITE_CONFIG.address.country,
-    },
-    identifier: {
-      '@type': 'PropertyValue',
-      name: 'Udyam Registration Number',
-      value: SITE_CONFIG.udyamNumber,
-    },
-    areaServed: [
-      'Gurugram',
-      'DLF Cyber City',
-      'Golf Course Road',
-      'Golf Course Extension Road',
-      'Udyog Vihar',
-      'Sohna Road',
-      'Sushant Lok',
-      'Manesar',
-      'Delhi NCR',
-    ],
-    makesOffer: [
+    '@graph': [
       {
-        '@type': 'Offer',
-        itemOffered: { '@type': 'Service', name: 'Custom Web Apps & System Design' },
-        priceSpecification: { '@type': 'PriceSpecification', minPrice: 45000, priceCurrency: 'INR' },
+        '@type': 'WebPage',
+        '@id': `${pageUrl}#webpage`,
+        url: pageUrl,
+        name: 'Website, Web App & CRM Agency in Gurugram',
+        description:
+          'Custom Next.js web apps from ₹45,000+, Custom CRM from ₹25,000, Shopify stores from ₹24,999, and SEO retainers for teams in DLF Cyber City, Golf Course Rd & Udyog Vihar, Gurugram.',
+        isPartOf: { '@id': `${SITE_CONFIG.domain}/#website` },
+        breadcrumb: { '@id': `${pageUrl}#breadcrumb` },
+        about: { '@id': `${pageUrl}#service` },
       },
       {
-        '@type': 'Offer',
-        itemOffered: { '@type': 'Service', name: 'Custom CRM Development' },
-        priceSpecification: { '@type': 'PriceSpecification', minPrice: 25000, priceCurrency: 'INR' },
+        '@type': 'BreadcrumbList',
+        '@id': `${pageUrl}#breadcrumb`,
+        itemListElement: [
+          {
+            '@type': 'ListItem',
+            position: 1,
+            name: 'Home',
+            item: SITE_CONFIG.domain,
+          },
+          {
+            '@type': 'ListItem',
+            position: 2,
+            name: 'Gurugram',
+            item: pageUrl,
+          },
+        ],
       },
       {
-        '@type': 'Offer',
-        itemOffered: { '@type': 'Service', name: 'Shopify & E-Commerce Development' },
-        priceSpecification: { '@type': 'PriceSpecification', minPrice: 24999, priceCurrency: 'INR' },
+        '@type': 'Service',
+        '@id': `${pageUrl}#service`,
+        name: 'Website, Web App & CRM Development in Gurugram',
+        serviceType: 'Website Development, Custom Web Apps, Custom CRM, and Shopify Development',
+        url: pageUrl,
+        provider: { '@id': `${SITE_CONFIG.domain}/#localbusiness` },
+        areaServed: [
+          'Gurugram',
+          'DLF Cyber City',
+          'Golf Course Road',
+          'Golf Course Extension Road',
+          'Udyog Vihar',
+          'Sohna Road',
+          'Sushant Lok',
+          'Manesar',
+          'Delhi NCR',
+        ],
+        offers: [
+          {
+            '@type': 'Offer',
+            name: 'Website Development in Gurugram',
+            price: '14999',
+            priceCurrency: 'INR',
+            url: pageUrl,
+          },
+          {
+            '@type': 'Offer',
+            name: 'Shopify & E-Commerce Development in Gurugram',
+            price: '24999',
+            priceCurrency: 'INR',
+            url: pageUrl,
+          },
+          {
+            '@type': 'Offer',
+            name: 'Custom CRM Development in Gurugram',
+            price: '25000',
+            priceCurrency: 'INR',
+            url: pageUrl,
+          },
+          {
+            '@type': 'Offer',
+            name: 'Custom Web Apps & System Design in Gurugram',
+            price: '45000',
+            priceCurrency: 'INR',
+            url: pageUrl,
+          },
+        ],
       },
       {
-        '@type': 'Offer',
-        itemOffered: { '@type': 'Service', name: 'Website Development' },
-        priceSpecification: { '@type': 'PriceSpecification', minPrice: 14999, priceCurrency: 'INR' },
+        '@type': 'FAQPage',
+        '@id': `${pageUrl}#faq`,
+        mainEntity: GURUGRAM_FAQS.map((faq) => ({
+          '@type': 'Question',
+          name: faq.question,
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: faq.answer,
+          },
+        })),
       },
     ],
   };
@@ -179,17 +218,9 @@ export default function GurugramLocationPage() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify(localSchema).replace(/</g, '\\u003c'),
+          __html: JSON.stringify(gurugramGraph).replace(/</g, '\\u003c'),
         }}
       />
-      <BreadcrumbStructuredData
-        items={[
-          { name: 'Home', url: SITE_CONFIG.domain },
-          { name: 'Noida Hub', url: `${SITE_CONFIG.domain}/locations/noida` },
-          { name: 'Gurugram', url: `${SITE_CONFIG.domain}/locations/gurugram` },
-        ]}
-      />
-      <FAQStructuredData faqs={[...GURUGRAM_FAQS]} />
 
       <div className="max-w-6xl mx-auto px-6 sm:px-8 lg:px-12">
         <nav

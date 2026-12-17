@@ -69,55 +69,80 @@ const WHATSAPP_AUDIT_URL = getWhatsAppUrl(
 );
 
 export default function MakhanaWebsitePage() {
-  const serviceSchema = {
+  const pageUrl = `${SITE_CONFIG.domain}${PAGE_PATH}`;
+  const makhanaGraph = {
     '@context': 'https://schema.org',
-    '@type': 'Service',
-    name: 'Makhana Online Launch Pack (Website, Marketplaces & Google Business Profile)',
-    description:
-      'Custom website with WhatsApp ordering, Amazon/Flipkart/Meesho setup, quick-commerce readiness, and Google Business Profile optimization for packed makhana brands.',
-    url: `${SITE_CONFIG.domain}${PAGE_PATH}`,
-    provider: { '@id': `${SITE_CONFIG.domain}/#localbusiness` },
-    areaServed: ['Darbhanga', 'Madhubani', 'Patna', 'Bihar', 'Ghaziabad', 'Delhi NCR', 'India'],
-    offers: [
+    '@graph': [
       {
-        '@type': 'Offer',
-        name: 'Website for a makhana brand',
-        priceCurrency: 'INR',
-        price: 14999,
-        availability: 'https://schema.org/InStock',
+        '@type': 'WebPage',
+        '@id': `${pageUrl}#webpage`,
+        url: pageUrl,
+        name: 'Website for Makhana Business: Cost & Demo | Vine B Digital',
+        isPartOf: { '@id': `${SITE_CONFIG.domain}/#website` },
+        breadcrumb: { '@id': `${pageUrl}#breadcrumb` },
       },
       {
-        '@type': 'Offer',
-        name: 'Makhana Online Launch Pack (website + marketplaces + Google Profile)',
-        priceCurrency: 'INR',
-        price: 24999,
-        availability: 'https://schema.org/InStock',
+        '@type': 'BreadcrumbList',
+        '@id': `${pageUrl}#breadcrumb`,
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Home', item: SITE_CONFIG.domain },
+          { '@type': 'ListItem', position: 2, name: 'Start', item: `${SITE_CONFIG.domain}/start` },
+          { '@type': 'ListItem', position: 3, name: 'Website for Makhana Business', item: pageUrl },
+        ],
       },
       {
-        '@type': 'Offer',
-        name: 'Monthly marketplace and Google Profile management',
-        priceCurrency: 'INR',
-        price: 9999,
-        availability: 'https://schema.org/InStock',
+        '@type': 'Service',
+        '@id': `${pageUrl}#service`,
+        name: 'Makhana Online Launch Pack (Website, Marketplaces & Google Business Profile)',
+        serviceType: 'Makhana Website Development & Marketplace Onboarding',
+        description:
+          'Custom website with WhatsApp ordering, Amazon/Flipkart/Meesho setup, quick-commerce readiness, and Google Business Profile optimization for packed makhana brands.',
+        url: pageUrl,
+        provider: { '@id': `${SITE_CONFIG.domain}/#localbusiness` },
+        areaServed: ['Ghaziabad', 'Noida', 'Gurugram', 'Delhi NCR', 'India'],
+        offers: [
+          {
+            '@type': 'Offer',
+            name: 'Website for a makhana brand',
+            priceCurrency: 'INR',
+            price: 14999,
+            availability: 'https://schema.org/InStock',
+          },
+          {
+            '@type': 'Offer',
+            name: 'Makhana Online Launch Pack (website + marketplaces + Google Profile)',
+            priceCurrency: 'INR',
+            price: 24999,
+            availability: 'https://schema.org/InStock',
+          },
+          {
+            '@type': 'Offer',
+            name: 'Monthly marketplace and Google Profile management',
+            priceCurrency: 'INR',
+            price: 9999,
+            availability: 'https://schema.org/InStock',
+          },
+        ],
+      },
+      {
+        '@type': 'FAQPage',
+        '@id': `${pageUrl}#faq`,
+        mainEntity: MAKHANA_FAQS.map((item) => ({
+          '@type': 'Question',
+          name: item.question,
+          acceptedAnswer: { '@type': 'Answer', text: item.answer },
+        })),
       },
     ],
   };
 
   return (
     <div className="bg-[#06080F] text-white min-h-screen pt-28 sm:pt-36 pb-28">
-      <FAQStructuredData faqs={MAKHANA_FAQS} />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify(serviceSchema).replace(/</g, '\\u003c'),
+          __html: JSON.stringify(makhanaGraph).replace(/</g, '\\u003c'),
         }}
-      />
-      <BreadcrumbStructuredData
-        items={[
-          { name: 'Home', url: SITE_CONFIG.domain },
-          { name: 'Start a Project', url: `${SITE_CONFIG.domain}/start` },
-          { name: 'Website for Makhana Business', url: `${SITE_CONFIG.domain}${PAGE_PATH}` },
-        ]}
       />
 
       <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">

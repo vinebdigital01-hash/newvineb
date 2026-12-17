@@ -1,7 +1,6 @@
 import type { Metadata } from 'next';
 import { SITE_CONFIG } from '@/lib/site-config';
 import { generateSEO } from '@/lib/seo';
-import { BreadcrumbStructuredData } from '@/components/StructuredData';
 import GuidedProjectFunnel from '@/components/GuidedProjectFunnel';
 import ContactDirectColumn from '@/components/ContactDirectColumn';
 
@@ -13,13 +12,57 @@ export const metadata: Metadata = generateSEO({
 });
 
 export default function Contact() {
+  const pageUrl = `${SITE_CONFIG.domain}/contact-us`;
+  const contactGraph = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'ContactPage',
+        '@id': `${pageUrl}#webpage`,
+        url: pageUrl,
+        name: 'Contact Us & Guided Project Funnel',
+        description:
+          'Configure your website, e-commerce, SEO, Google Business Profile, or ad growth brief and book a 45-minute strategy call with Vine B Digital in Delhi NCR.',
+        isPartOf: { '@id': `${SITE_CONFIG.domain}/#website` },
+        breadcrumb: { '@id': `${pageUrl}#breadcrumb` },
+        about: { '@id': `${SITE_CONFIG.domain}/#localbusiness` },
+        mainEntity: {
+          '@type': 'ContactPoint',
+          telephone: SITE_CONFIG.phoneE164,
+          email: SITE_CONFIG.email,
+          contactType: 'customer support',
+          areaServed: 'IN',
+          availableLanguage: ['English', 'Hindi'],
+        },
+      },
+      {
+        '@type': 'BreadcrumbList',
+        '@id': `${pageUrl}#breadcrumb`,
+        itemListElement: [
+          {
+            '@type': 'ListItem',
+            position: 1,
+            name: 'Home',
+            item: SITE_CONFIG.domain,
+          },
+          {
+            '@type': 'ListItem',
+            position: 2,
+            name: 'Contact',
+            item: pageUrl,
+          },
+        ],
+      },
+    ],
+  };
+
   return (
     <div className="bg-[#06080F] text-white min-h-screen pt-28 sm:pt-36 pb-28">
-      <BreadcrumbStructuredData
-        items={[
-          { name: 'Home', url: SITE_CONFIG.domain },
-          { name: 'Contact Us', url: `${SITE_CONFIG.domain}/contact-us` },
-        ]}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(contactGraph).replace(/</g, '\\u003c'),
+        }}
       />
       <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
         {/* Top Heading */}

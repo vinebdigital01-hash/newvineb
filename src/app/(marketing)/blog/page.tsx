@@ -4,7 +4,6 @@ import type { Metadata } from 'next';
 import { generateSEO } from '@/lib/seo';
 import { SITE_CONFIG } from '@/lib/site-config';
 import { BLOG_POSTS } from '@/lib/blog-posts';
-import { BreadcrumbStructuredData } from '@/components/StructuredData';
 import BlogIndexView from '@/components/BlogIndexView';
 
 export const metadata: Metadata = generateSEO({
@@ -15,13 +14,64 @@ export const metadata: Metadata = generateSEO({
 });
 
 export default function Blog() {
+  const pageUrl = `${SITE_CONFIG.domain}/blog`;
+  const blogIndexGraph = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'WebPage',
+        '@id': `${pageUrl}#webpage`,
+        url: pageUrl,
+        name: 'Insights & Growth Playbooks',
+        description:
+          'Practical engineering architectures, 2027 website & Shopify cost breakdowns, AI search (GEO) tactics, and Local SEO playbooks for Delhi NCR brands by Vine B Digital.',
+        isPartOf: { '@id': `${SITE_CONFIG.domain}/#website` },
+        breadcrumb: { '@id': `${pageUrl}#breadcrumb` },
+      },
+      {
+        '@type': 'BreadcrumbList',
+        '@id': `${pageUrl}#breadcrumb`,
+        itemListElement: [
+          {
+            '@type': 'ListItem',
+            position: 1,
+            name: 'Home',
+            item: SITE_CONFIG.domain,
+          },
+          {
+            '@type': 'ListItem',
+            position: 2,
+            name: 'Blog',
+            item: pageUrl,
+          },
+        ],
+      },
+      {
+        '@type': 'ItemList',
+        '@id': `${pageUrl}#posts`,
+        name: 'Vine B Digital Insights & Playbooks',
+        numberOfItems: BLOG_POSTS.length,
+        itemListElement: BLOG_POSTS.map((post, idx) => ({
+          '@type': 'ListItem',
+          position: idx + 1,
+          item: {
+            '@type': 'BlogPosting',
+            headline: post.title,
+            url: `${SITE_CONFIG.domain}/blog/${post.slug}`,
+            datePublished: post.publishedDate,
+          },
+        })),
+      },
+    ],
+  };
+
   return (
     <div className="bg-[#06080F] text-white min-h-screen pt-28 sm:pt-36 pb-28">
-      <BreadcrumbStructuredData
-        items={[
-          { name: 'Home', url: SITE_CONFIG.domain },
-          { name: 'Insights & Playbooks', url: `${SITE_CONFIG.domain}/blog` },
-        ]}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(blogIndexGraph).replace(/</g, '\\u003c'),
+        }}
       />
 
       <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">

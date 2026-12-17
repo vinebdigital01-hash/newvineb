@@ -14,7 +14,6 @@ import {
 import { generateSEO } from '@/lib/seo';
 import { SHOWCASE_ITEMS } from '@/lib/demos';
 import { SITE_CONFIG, getWhatsAppUrl } from '@/lib/site-config';
-import { BreadcrumbStructuredData, FAQStructuredData } from '@/components/StructuredData';
 import DemoShowcaseStage from '@/components/DemoShowcaseStage';
 
 export const metadata: Metadata = generateSEO({
@@ -116,60 +115,100 @@ const DELHI_DEMO_IDS = ['ethnicstore', 'school', 'leadfind', 'realestate', 'fash
 export default function DelhiLocationPage() {
   const delhiDemos = SHOWCASE_ITEMS.filter((item) => DELHI_DEMO_IDS.includes(item.id));
 
-  const localSchema = {
+  const pageUrl = `${SITE_CONFIG.domain}/locations/delhi`;
+
+  const delhiGraph = {
     '@context': 'https://schema.org',
-    '@type': 'ProfessionalService',
-    '@id': `${SITE_CONFIG.domain}/locations/delhi#localservice`,
-    parentOrganization: { '@id': `${SITE_CONFIG.domain}/#localbusiness` },
-    name: `${SITE_CONFIG.brandName} - New Delhi`,
-    url: `${SITE_CONFIG.domain}/locations/delhi`,
-    telephone: SITE_CONFIG.phoneE164,
-    email: SITE_CONFIG.email,
-    sameAs: [...SITE_CONFIG.sameAs],
-    address: {
-      '@type': 'PostalAddress',
-      streetAddress: SITE_CONFIG.address.street,
-      addressLocality: SITE_CONFIG.address.city,
-      addressRegion: SITE_CONFIG.address.state,
-      postalCode: SITE_CONFIG.address.postalCode,
-      addressCountry: SITE_CONFIG.address.country,
-    },
-    identifier: {
-      '@type': 'PropertyValue',
-      name: 'Udyam Registration Number',
-      value: SITE_CONFIG.udyamNumber,
-    },
-    areaServed: [
-      'New Delhi',
-      'South Delhi',
-      'Connaught Place',
-      'Okhla Industrial Area',
-      'Nehru Place',
-      'Preet Vihar',
-      'Laxmi Nagar',
-      'East Delhi',
-      'Delhi NCR',
-    ],
-    makesOffer: [
+    '@graph': [
       {
-        '@type': 'Offer',
-        itemOffered: { '@type': 'Service', name: 'Shopify & E-Commerce Development' },
-        priceSpecification: { '@type': 'PriceSpecification', minPrice: 24999, priceCurrency: 'INR' },
+        '@type': 'WebPage',
+        '@id': `${pageUrl}#webpage`,
+        url: pageUrl,
+        name: 'Website, Shopify & SEO Agency in New Delhi',
+        description:
+          'Full-service digital agency serving South Delhi, Connaught Place, Okhla & East Delhi. Websites from ₹14,999, Shopify from ₹24,999, Custom CRM from ₹25,000, Web Apps from ₹45,000+.',
+        isPartOf: { '@id': `${SITE_CONFIG.domain}/#website` },
+        breadcrumb: { '@id': `${pageUrl}#breadcrumb` },
+        about: { '@id': `${pageUrl}#service` },
       },
       {
-        '@type': 'Offer',
-        itemOffered: { '@type': 'Service', name: 'Website Development' },
-        priceSpecification: { '@type': 'PriceSpecification', minPrice: 14999, priceCurrency: 'INR' },
+        '@type': 'BreadcrumbList',
+        '@id': `${pageUrl}#breadcrumb`,
+        itemListElement: [
+          {
+            '@type': 'ListItem',
+            position: 1,
+            name: 'Home',
+            item: SITE_CONFIG.domain,
+          },
+          {
+            '@type': 'ListItem',
+            position: 2,
+            name: 'New Delhi',
+            item: pageUrl,
+          },
+        ],
       },
       {
-        '@type': 'Offer',
-        itemOffered: { '@type': 'Service', name: 'Custom CRM Development' },
-        priceSpecification: { '@type': 'PriceSpecification', minPrice: 25000, priceCurrency: 'INR' },
+        '@type': 'Service',
+        '@id': `${pageUrl}#service`,
+        name: 'Website, Shopify & SEO Development in New Delhi',
+        serviceType: 'Website Development, Shopify & E-Commerce, Custom CRM, and Custom Web Apps',
+        url: pageUrl,
+        provider: { '@id': `${SITE_CONFIG.domain}/#localbusiness` },
+        areaServed: [
+          'New Delhi',
+          'South Delhi',
+          'Connaught Place',
+          'Okhla Industrial Area',
+          'Nehru Place',
+          'Preet Vihar',
+          'Laxmi Nagar',
+          'East Delhi',
+          'Delhi NCR',
+        ],
+        offers: [
+          {
+            '@type': 'Offer',
+            name: 'Website Development in New Delhi',
+            price: '14999',
+            priceCurrency: 'INR',
+            url: pageUrl,
+          },
+          {
+            '@type': 'Offer',
+            name: 'Shopify & E-Commerce Development in New Delhi',
+            price: '24999',
+            priceCurrency: 'INR',
+            url: pageUrl,
+          },
+          {
+            '@type': 'Offer',
+            name: 'Custom CRM Development in New Delhi',
+            price: '25000',
+            priceCurrency: 'INR',
+            url: pageUrl,
+          },
+          {
+            '@type': 'Offer',
+            name: 'Custom Web Apps & System Design in New Delhi',
+            price: '45000',
+            priceCurrency: 'INR',
+            url: pageUrl,
+          },
+        ],
       },
       {
-        '@type': 'Offer',
-        itemOffered: { '@type': 'Service', name: 'Custom Web Apps & System Design' },
-        priceSpecification: { '@type': 'PriceSpecification', minPrice: 45000, priceCurrency: 'INR' },
+        '@type': 'FAQPage',
+        '@id': `${pageUrl}#faq`,
+        mainEntity: DELHI_FAQS.map((faq) => ({
+          '@type': 'Question',
+          name: faq.question,
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: faq.answer,
+          },
+        })),
       },
     ],
   };
@@ -179,17 +218,9 @@ export default function DelhiLocationPage() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify(localSchema).replace(/</g, '\\u003c'),
+          __html: JSON.stringify(delhiGraph).replace(/</g, '\\u003c'),
         }}
       />
-      <BreadcrumbStructuredData
-        items={[
-          { name: 'Home', url: SITE_CONFIG.domain },
-          { name: 'Ghaziabad HQ', url: `${SITE_CONFIG.domain}/locations/ghaziabad` },
-          { name: 'New Delhi', url: `${SITE_CONFIG.domain}/locations/delhi` },
-        ]}
-      />
-      <FAQStructuredData faqs={[...DELHI_FAQS]} />
 
       <div className="max-w-6xl mx-auto px-6 sm:px-8 lg:px-12">
         <nav

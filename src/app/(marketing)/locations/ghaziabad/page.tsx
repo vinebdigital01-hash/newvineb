@@ -3,7 +3,6 @@ import Link from 'next/link';
 import { ArrowRight, CheckCircle2, MapPin, MessageCircle, Calculator } from 'lucide-react';
 import { generateSEO } from '@/lib/seo';
 import { SITE_CONFIG, getWhatsAppUrl } from '@/lib/site-config';
-import { BreadcrumbStructuredData, FAQStructuredData } from '@/components/StructuredData';
 
 const GHAZIABAD_DESCRIPTION =
   'Vine B Digital is an MSME registered website development company in Patel Nagar, Ghaziabad. Business websites from ₹14,999, Shopify stores from ₹24,999, custom web apps from ₹45,000. Live in 7 to 14 days, 100% ownership.';
@@ -81,96 +80,110 @@ const NEIGHBOURHOODS = [
 ] as const;
 
 export default function GhaziabadLocationPage() {
-  const localSchema = {
+  const pageUrl = `${SITE_CONFIG.domain}/locations/ghaziabad`;
+
+  const ghaziabadGraph = {
     '@context': 'https://schema.org',
-    '@type': 'LocalBusiness',
-    '@id': `${SITE_CONFIG.domain}/locations/ghaziabad#localservice`,
-    parentOrganization: { '@id': `${SITE_CONFIG.domain}/#localbusiness` },
-    name: SITE_CONFIG.brandName,
-    description:
-      'Website development company in Ghaziabad building business websites, Shopify stores, custom CRM systems and custom web apps for businesses in Ghaziabad, Noida, Gurugram and Delhi NCR.',
-    url: `${SITE_CONFIG.domain}/locations/ghaziabad`,
-    telephone: '+91 97174 66626',
-    email: 'hello@vinebdigital.com',
-    priceRange: '₹14,999 to ₹45,000',
-    sameAs: [...SITE_CONFIG.sameAs],
-    address: {
-      '@type': 'PostalAddress',
-      streetAddress: 'G, Ravidas Nagar, Patel Nagar 2nd',
-      addressLocality: 'Ghaziabad',
-      addressRegion: 'UP',
-      postalCode: '201001',
-      addressCountry: 'IN',
-    },
-    openingHoursSpecification: [
+    '@graph': [
       {
-        '@type': 'OpeningHoursSpecification',
-        dayOfWeek: [
-          'Monday',
-          'Tuesday',
-          'Wednesday',
-          'Thursday',
-          'Friday',
-          'Saturday',
+        '@type': 'WebPage',
+        '@id': `${pageUrl}#webpage`,
+        url: pageUrl,
+        name: 'Website Development Company in Ghaziabad | Websites from ₹14,999 | Vine B Digital',
+        isPartOf: { '@id': `${SITE_CONFIG.domain}/#website` },
+        breadcrumb: { '@id': `${pageUrl}#breadcrumb` },
+      },
+      {
+        '@type': 'BreadcrumbList',
+        '@id': `${pageUrl}#breadcrumb`,
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Home', item: SITE_CONFIG.domain },
+          { '@type': 'ListItem', position: 2, name: 'Ghaziabad', item: pageUrl },
         ],
-        opens: '10:00',
-        closes: '19:30',
-      },
-    ],
-    geo: {
-      '@type': 'GeoCoordinates',
-      latitude: SITE_CONFIG.address.coordinates.lat,
-      longitude: SITE_CONFIG.address.coordinates.lng,
-    },
-    identifier: {
-      '@type': 'PropertyValue',
-      name: 'Udyam Registration Number',
-      value: SITE_CONFIG.udyamNumber,
-    },
-    areaServed: [
-      'Ghaziabad',
-      'Indirapuram',
-      'Vaishali',
-      'Vasundhara',
-      'Raj Nagar Extension',
-      'Kaushambi',
-      'Sahibabad',
-      'Noida',
-      'Greater Noida',
-      'New Delhi',
-      'Gurugram',
-      'Faridabad',
-    ],
-    makesOffer: [
-      {
-        '@type': 'Offer',
-        itemOffered: { '@type': 'Service', name: 'Website Development' },
-        priceSpecification: { '@type': 'PriceSpecification', minPrice: 14999, priceCurrency: 'INR' },
       },
       {
-        '@type': 'Offer',
-        itemOffered: { '@type': 'Service', name: 'Shopify Store Development' },
-        priceSpecification: { '@type': 'PriceSpecification', minPrice: 24999, priceCurrency: 'INR' },
-      },
-      {
-        '@type': 'Offer',
-        itemOffered: { '@type': 'Service', name: 'Custom CRM Development' },
-        priceSpecification: { '@type': 'PriceSpecification', minPrice: 25000, priceCurrency: 'INR' },
-      },
-      {
-        '@type': 'Offer',
-        itemOffered: { '@type': 'Service', name: 'Web App Development' },
-        priceSpecification: { '@type': 'PriceSpecification', minPrice: 45000, priceCurrency: 'INR' },
-      },
-      {
-        '@type': 'Offer',
-        itemOffered: { '@type': 'Service', name: 'SEO and Google Business Profile Management' },
-        priceSpecification: {
-          '@type': 'UnitPriceSpecification',
-          price: 9999,
-          priceCurrency: 'INR',
-          unitCode: 'MON',
+        '@type': 'LocalBusiness',
+        '@id': `${pageUrl}#localservice`,
+        parentOrganization: { '@id': `${SITE_CONFIG.domain}/#localbusiness` },
+        name: SITE_CONFIG.brandName,
+        description:
+          'Website development company in Ghaziabad building business websites, Shopify stores, custom CRM systems and custom web apps for businesses in Ghaziabad, Noida, Gurugram and Delhi NCR.',
+        url: pageUrl,
+        telephone: '+91 97174 66626',
+        email: 'hello@vinebdigital.com',
+        priceRange: '₹14,999 to ₹45,000',
+        sameAs: [...SITE_CONFIG.sameAs],
+        address: {
+          '@type': 'PostalAddress',
+          streetAddress: 'G, Ravidas Nagar, Patel Nagar 2nd',
+          addressLocality: 'Ghaziabad',
+          addressRegion: 'UP',
+          postalCode: '201001',
+          addressCountry: 'IN',
         },
+        openingHoursSpecification: [
+          {
+            '@type': 'OpeningHoursSpecification',
+            dayOfWeek: [
+              'Monday',
+              'Tuesday',
+              'Wednesday',
+              'Thursday',
+              'Friday',
+              'Saturday',
+            ],
+            opens: '10:00',
+            closes: '19:30',
+          },
+        ],
+        geo: {
+          '@type': 'GeoCoordinates',
+          latitude: SITE_CONFIG.address.coordinates.lat,
+          longitude: SITE_CONFIG.address.coordinates.lng,
+        },
+        identifier: {
+          '@type': 'PropertyValue',
+          name: 'Udyam Registration Number',
+          value: SITE_CONFIG.udyamNumber,
+        },
+        areaServed: [
+          'Ghaziabad',
+          'Indirapuram',
+          'Vaishali',
+          'Vasundhara',
+          'Raj Nagar Extension',
+          'Kaushambi',
+          'Sahibabad',
+          'Noida',
+          'Greater Noida',
+          'New Delhi',
+          'Gurugram',
+          'Faridabad',
+        ],
+      },
+      {
+        '@type': 'Service',
+        '@id': `${pageUrl}#service`,
+        name: 'Website Development in Ghaziabad',
+        serviceType: 'Website Development',
+        provider: { '@id': `${SITE_CONFIG.domain}/#localbusiness` },
+        areaServed: 'Ghaziabad',
+        url: pageUrl,
+        offers: {
+          '@type': 'Offer',
+          price: 14999,
+          priceCurrency: 'INR',
+          url: pageUrl,
+        },
+      },
+      {
+        '@type': 'FAQPage',
+        '@id': `${pageUrl}#faq`,
+        mainEntity: GHAZIABAD_FAQS.map((item) => ({
+          '@type': 'Question',
+          name: item.question,
+          acceptedAnswer: { '@type': 'Answer', text: item.answer },
+        })),
       },
     ],
   };
@@ -180,16 +193,9 @@ export default function GhaziabadLocationPage() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify(localSchema).replace(/</g, '\\u003c'),
+          __html: JSON.stringify(ghaziabadGraph).replace(/</g, '\\u003c'),
         }}
       />
-      <BreadcrumbStructuredData
-        items={[
-          { name: 'Home', url: SITE_CONFIG.domain },
-          { name: 'Ghaziabad', url: `${SITE_CONFIG.domain}/locations/ghaziabad` },
-        ]}
-      />
-      <FAQStructuredData faqs={[...GHAZIABAD_FAQS]} />
 
       <div className="max-w-6xl mx-auto px-6 sm:px-8 lg:px-12">
         <nav

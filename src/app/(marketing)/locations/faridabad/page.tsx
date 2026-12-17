@@ -14,7 +14,6 @@ import {
 import { generateSEO } from '@/lib/seo';
 import { SHOWCASE_ITEMS } from '@/lib/demos';
 import { SITE_CONFIG, getWhatsAppUrl } from '@/lib/site-config';
-import { BreadcrumbStructuredData, FAQStructuredData } from '@/components/StructuredData';
 import DemoShowcaseStage from '@/components/DemoShowcaseStage';
 
 export const metadata: Metadata = generateSEO({
@@ -116,60 +115,100 @@ const FARIDABAD_DEMO_IDS = ['leadfind', 'school', 'mall', 'realestate', 'leadgen
 export default function FaridabadLocationPage() {
   const faridabadDemos = SHOWCASE_ITEMS.filter((item) => FARIDABAD_DEMO_IDS.includes(item.id));
 
-  const localSchema = {
+  const pageUrl = `${SITE_CONFIG.domain}/locations/faridabad`;
+
+  const faridabadGraph = {
     '@context': 'https://schema.org',
-    '@type': 'ProfessionalService',
-    '@id': `${SITE_CONFIG.domain}/locations/faridabad#localservice`,
-    parentOrganization: { '@id': `${SITE_CONFIG.domain}/#localbusiness` },
-    name: `${SITE_CONFIG.brandName} - Faridabad`,
-    url: `${SITE_CONFIG.domain}/locations/faridabad`,
-    telephone: SITE_CONFIG.phoneE164,
-    email: SITE_CONFIG.email,
-    sameAs: [...SITE_CONFIG.sameAs],
-    address: {
-      '@type': 'PostalAddress',
-      streetAddress: SITE_CONFIG.address.street,
-      addressLocality: SITE_CONFIG.address.city,
-      addressRegion: SITE_CONFIG.address.state,
-      postalCode: SITE_CONFIG.address.postalCode,
-      addressCountry: SITE_CONFIG.address.country,
-    },
-    identifier: {
-      '@type': 'PropertyValue',
-      name: 'Udyam Registration Number',
-      value: SITE_CONFIG.udyamNumber,
-    },
-    areaServed: [
-      'Faridabad',
-      'Mathura Road Faridabad',
-      'NIT Faridabad',
-      'Sector 15 Faridabad',
-      'Sector 16 Faridabad',
-      'Greater Faridabad',
-      'Neharpar',
-      'Ballabhgarh',
-      'Delhi NCR',
-    ],
-    makesOffer: [
+    '@graph': [
       {
-        '@type': 'Offer',
-        itemOffered: { '@type': 'Service', name: 'Website Development' },
-        priceSpecification: { '@type': 'PriceSpecification', minPrice: 14999, priceCurrency: 'INR' },
+        '@type': 'WebPage',
+        '@id': `${pageUrl}#webpage`,
+        url: pageUrl,
+        name: 'Website, CRM & Marketplace Agency in Faridabad',
+        description:
+          'B2B websites from ₹14,999, Custom CRM from ₹25,000, Shopify stores from ₹24,999, and Amazon/Flipkart + Local 3-Pack retainers from ₹9,999/mo across NIT, Sector 15, Mathura Rd & Greater Faridabad.',
+        isPartOf: { '@id': `${SITE_CONFIG.domain}/#website` },
+        breadcrumb: { '@id': `${pageUrl}#breadcrumb` },
+        about: { '@id': `${pageUrl}#service` },
       },
       {
-        '@type': 'Offer',
-        itemOffered: { '@type': 'Service', name: 'Custom CRM Development' },
-        priceSpecification: { '@type': 'PriceSpecification', minPrice: 25000, priceCurrency: 'INR' },
+        '@type': 'BreadcrumbList',
+        '@id': `${pageUrl}#breadcrumb`,
+        itemListElement: [
+          {
+            '@type': 'ListItem',
+            position: 1,
+            name: 'Home',
+            item: SITE_CONFIG.domain,
+          },
+          {
+            '@type': 'ListItem',
+            position: 2,
+            name: 'Faridabad',
+            item: pageUrl,
+          },
+        ],
       },
       {
-        '@type': 'Offer',
-        itemOffered: { '@type': 'Service', name: 'Amazon & Flipkart Seller Management' },
-        priceSpecification: { '@type': 'PriceSpecification', minPrice: 9999, priceCurrency: 'INR' },
+        '@type': 'Service',
+        '@id': `${pageUrl}#service`,
+        name: 'Website, CRM & Marketplace Development in Faridabad',
+        serviceType: 'Website Development, Custom CRM, Shopify & E-Commerce, and Marketplace Seller Management',
+        url: pageUrl,
+        provider: { '@id': `${SITE_CONFIG.domain}/#localbusiness` },
+        areaServed: [
+          'Faridabad',
+          'Mathura Road Faridabad',
+          'NIT Faridabad',
+          'Sector 15 Faridabad',
+          'Sector 16 Faridabad',
+          'Greater Faridabad',
+          'Neharpar',
+          'Ballabhgarh',
+          'Delhi NCR',
+        ],
+        offers: [
+          {
+            '@type': 'Offer',
+            name: 'Website Development in Faridabad',
+            price: '14999',
+            priceCurrency: 'INR',
+            url: pageUrl,
+          },
+          {
+            '@type': 'Offer',
+            name: 'Shopify & E-Commerce Development in Faridabad',
+            price: '24999',
+            priceCurrency: 'INR',
+            url: pageUrl,
+          },
+          {
+            '@type': 'Offer',
+            name: 'Custom CRM Development in Faridabad',
+            price: '25000',
+            priceCurrency: 'INR',
+            url: pageUrl,
+          },
+          {
+            '@type': 'Offer',
+            name: 'Amazon & Flipkart Seller Management in Faridabad',
+            price: '9999',
+            priceCurrency: 'INR',
+            url: pageUrl,
+          },
+        ],
       },
       {
-        '@type': 'Offer',
-        itemOffered: { '@type': 'Service', name: 'Shopify & E-Commerce Development' },
-        priceSpecification: { '@type': 'PriceSpecification', minPrice: 24999, priceCurrency: 'INR' },
+        '@type': 'FAQPage',
+        '@id': `${pageUrl}#faq`,
+        mainEntity: FARIDABAD_FAQS.map((faq) => ({
+          '@type': 'Question',
+          name: faq.question,
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: faq.answer,
+          },
+        })),
       },
     ],
   };
@@ -179,17 +218,9 @@ export default function FaridabadLocationPage() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify(localSchema).replace(/</g, '\\u003c'),
+          __html: JSON.stringify(faridabadGraph).replace(/</g, '\\u003c'),
         }}
       />
-      <BreadcrumbStructuredData
-        items={[
-          { name: 'Home', url: SITE_CONFIG.domain },
-          { name: 'Ghaziabad HQ', url: `${SITE_CONFIG.domain}/locations/ghaziabad` },
-          { name: 'Faridabad', url: `${SITE_CONFIG.domain}/locations/faridabad` },
-        ]}
-      />
-      <FAQStructuredData faqs={[...FARIDABAD_FAQS]} />
 
       <div className="max-w-6xl mx-auto px-6 sm:px-8 lg:px-12">
         <nav

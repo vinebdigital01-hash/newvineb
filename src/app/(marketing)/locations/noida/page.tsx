@@ -14,7 +14,6 @@ import {
 import { generateSEO } from '@/lib/seo';
 import { SHOWCASE_ITEMS } from '@/lib/demos';
 import { SITE_CONFIG, getWhatsAppUrl } from '@/lib/site-config';
-import { BreadcrumbStructuredData, FAQStructuredData } from '@/components/StructuredData';
 import DemoShowcaseStage from '@/components/DemoShowcaseStage';
 
 export const metadata: Metadata = generateSEO({
@@ -116,59 +115,99 @@ const NOIDA_DEMO_IDS = ['leadgenius', 'realestate', 'neoxagency', 'school', 'eth
 export default function NoidaLocationPage() {
   const noidaDemos = SHOWCASE_ITEMS.filter((item) => NOIDA_DEMO_IDS.includes(item.id));
 
-  const localSchema = {
+  const pageUrl = `${SITE_CONFIG.domain}/locations/noida`;
+
+  const noidaGraph = {
     '@context': 'https://schema.org',
-    '@type': 'ProfessionalService',
-    '@id': `${SITE_CONFIG.domain}/locations/noida#localservice`,
-    parentOrganization: { '@id': `${SITE_CONFIG.domain}/#localbusiness` },
-    name: `${SITE_CONFIG.brandName} - Noida`,
-    url: `${SITE_CONFIG.domain}/locations/noida`,
-    telephone: SITE_CONFIG.phoneE164,
-    email: SITE_CONFIG.email,
-    sameAs: [...SITE_CONFIG.sameAs],
-    address: {
-      '@type': 'PostalAddress',
-      streetAddress: SITE_CONFIG.address.street,
-      addressLocality: SITE_CONFIG.address.city,
-      addressRegion: SITE_CONFIG.address.state,
-      postalCode: SITE_CONFIG.address.postalCode,
-      addressCountry: SITE_CONFIG.address.country,
-    },
-    identifier: {
-      '@type': 'PropertyValue',
-      name: 'Udyam Registration Number',
-      value: SITE_CONFIG.udyamNumber,
-    },
-    areaServed: [
-      'Noida',
-      'Noida Sector 62',
-      'Noida Sector 63',
-      'Noida Sector 18',
-      'Noida Expressway',
-      'Greater Noida',
-      'Ghaziabad',
-      'Delhi NCR',
-    ],
-    makesOffer: [
+    '@graph': [
       {
-        '@type': 'Offer',
-        itemOffered: { '@type': 'Service', name: 'Custom CRM Development' },
-        priceSpecification: { '@type': 'PriceSpecification', minPrice: 25000, priceCurrency: 'INR' },
+        '@type': 'WebPage',
+        '@id': `${pageUrl}#webpage`,
+        url: pageUrl,
+        name: 'Website, CRM & Web App Agency in Noida',
+        description:
+          'Custom CRM from ₹25,000, Next.js web apps from ₹45,000+, websites from ₹14,999, and Shopify stores from ₹24,999 for businesses in Noida Sector 62, 63, 18, and Expressway.',
+        isPartOf: { '@id': `${SITE_CONFIG.domain}/#website` },
+        breadcrumb: { '@id': `${pageUrl}#breadcrumb` },
+        about: { '@id': `${pageUrl}#service` },
       },
       {
-        '@type': 'Offer',
-        itemOffered: { '@type': 'Service', name: 'Custom Web Apps & System Design' },
-        priceSpecification: { '@type': 'PriceSpecification', minPrice: 45000, priceCurrency: 'INR' },
+        '@type': 'BreadcrumbList',
+        '@id': `${pageUrl}#breadcrumb`,
+        itemListElement: [
+          {
+            '@type': 'ListItem',
+            position: 1,
+            name: 'Home',
+            item: SITE_CONFIG.domain,
+          },
+          {
+            '@type': 'ListItem',
+            position: 2,
+            name: 'Noida',
+            item: pageUrl,
+          },
+        ],
       },
       {
-        '@type': 'Offer',
-        itemOffered: { '@type': 'Service', name: 'Website Development' },
-        priceSpecification: { '@type': 'PriceSpecification', minPrice: 14999, priceCurrency: 'INR' },
+        '@type': 'Service',
+        '@id': `${pageUrl}#service`,
+        name: 'Website, CRM & Web App Development in Noida',
+        serviceType: 'Website Development, Custom CRM, Custom Web Apps, and Shopify Development',
+        url: pageUrl,
+        provider: { '@id': `${SITE_CONFIG.domain}/#localbusiness` },
+        areaServed: [
+          'Noida',
+          'Noida Sector 62',
+          'Noida Sector 63',
+          'Noida Sector 18',
+          'Noida Expressway',
+          'Greater Noida',
+          'Ghaziabad',
+          'Delhi NCR',
+        ],
+        offers: [
+          {
+            '@type': 'Offer',
+            name: 'Website Development in Noida',
+            price: '14999',
+            priceCurrency: 'INR',
+            url: pageUrl,
+          },
+          {
+            '@type': 'Offer',
+            name: 'Shopify & E-Commerce Development in Noida',
+            price: '24999',
+            priceCurrency: 'INR',
+            url: pageUrl,
+          },
+          {
+            '@type': 'Offer',
+            name: 'Custom CRM Development in Noida',
+            price: '25000',
+            priceCurrency: 'INR',
+            url: pageUrl,
+          },
+          {
+            '@type': 'Offer',
+            name: 'Custom Web Apps & System Design in Noida',
+            price: '45000',
+            priceCurrency: 'INR',
+            url: pageUrl,
+          },
+        ],
       },
       {
-        '@type': 'Offer',
-        itemOffered: { '@type': 'Service', name: 'Shopify & E-Commerce Development' },
-        priceSpecification: { '@type': 'PriceSpecification', minPrice: 24999, priceCurrency: 'INR' },
+        '@type': 'FAQPage',
+        '@id': `${pageUrl}#faq`,
+        mainEntity: NOIDA_FAQS.map((faq) => ({
+          '@type': 'Question',
+          name: faq.question,
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: faq.answer,
+          },
+        })),
       },
     ],
   };
@@ -178,16 +217,9 @@ export default function NoidaLocationPage() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify(localSchema).replace(/</g, '\\u003c'),
+          __html: JSON.stringify(noidaGraph).replace(/</g, '\\u003c'),
         }}
       />
-      <BreadcrumbStructuredData
-        items={[
-          { name: 'Home', url: SITE_CONFIG.domain },
-          { name: 'Noida', url: `${SITE_CONFIG.domain}/locations/noida` },
-        ]}
-      />
-      <FAQStructuredData faqs={[...NOIDA_FAQS]} />
 
       <div className="max-w-6xl mx-auto px-6 sm:px-8 lg:px-12">
         <nav

@@ -15,7 +15,6 @@ import {
 } from 'lucide-react';
 import { SITE_CONFIG } from '@/lib/site-config';
 import { generateSEO } from '@/lib/seo';
-import { BreadcrumbStructuredData } from '@/components/StructuredData';
 import { EXECUTIVE_LEADERSHIP, TEAM_DIVISIONS } from '@/lib/team-hierarchy';
 
 export const metadata: Metadata = generateSEO({
@@ -52,14 +51,60 @@ const DIVISION_ICONS = {
 export default function About() {
   const founder = EXECUTIVE_LEADERSHIP[0];
   const coFounder = EXECUTIVE_LEADERSHIP[1];
+  const pageUrl = `${SITE_CONFIG.domain}/about-us`;
+
+  const aboutGraph = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'AboutPage',
+        '@id': `${pageUrl}#webpage`,
+        url: pageUrl,
+        name: 'About Vine B Digital | Leadership & Team Hierarchy',
+        description:
+          'Meet Founder Neeraj Kumar and the specialist engineering, e-commerce, and SEO/GEO teams at Vine B Digital (UDYAM-UP-29-0208780) in Ghaziabad, Delhi NCR.',
+        isPartOf: { '@id': `${SITE_CONFIG.domain}/#website` },
+        breadcrumb: { '@id': `${pageUrl}#breadcrumb` },
+        about: { '@id': `${SITE_CONFIG.domain}/#organization` },
+        mainEntity: { '@id': `${pageUrl}#founder` },
+      },
+      {
+        '@type': 'BreadcrumbList',
+        '@id': `${pageUrl}#breadcrumb`,
+        itemListElement: [
+          {
+            '@type': 'ListItem',
+            position: 1,
+            name: 'Home',
+            item: SITE_CONFIG.domain,
+          },
+          {
+            '@type': 'ListItem',
+            position: 2,
+            name: 'About Us',
+            item: pageUrl,
+          },
+        ],
+      },
+      {
+        '@type': 'Person',
+        '@id': `${pageUrl}#founder`,
+        name: SITE_CONFIG.founderName,
+        jobTitle: 'Founder',
+        worksFor: { '@id': `${SITE_CONFIG.domain}/#organization` },
+        url: pageUrl,
+        sameAs: [SITE_CONFIG.founderLinkedIn],
+      },
+    ],
+  };
 
   return (
     <div className="bg-[#06080F] text-white min-h-screen pt-32 pb-28">
-      <BreadcrumbStructuredData
-        items={[
-          { name: 'Home', url: SITE_CONFIG.domain },
-          { name: 'About Us', url: `${SITE_CONFIG.domain}/about-us` },
-        ]}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(aboutGraph).replace(/</g, '\\u003c'),
+        }}
       />
       <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
         {/* Hero */}

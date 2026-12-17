@@ -1,7 +1,7 @@
 import React from 'react';
 import type { Metadata } from 'next';
 import DemoShowcaseStage from '@/components/DemoShowcaseStage';
-import { BreadcrumbStructuredData } from '@/components/StructuredData';
+import { SHOWCASE_ITEMS } from '@/lib/demos';
 import { generateSEO } from '@/lib/seo';
 import { SITE_CONFIG } from '@/lib/site-config';
 
@@ -13,13 +13,60 @@ export const metadata: Metadata = generateSEO({
 });
 
 export default function ProjectsPage() {
+  const pageUrl = `${SITE_CONFIG.domain}/projects`;
+  const projectsGraph = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'WebPage',
+        '@id': `${pageUrl}#webpage`,
+        url: pageUrl,
+        name: 'Live Websites, CRM & Shopify Demos (Test Online)',
+        description:
+          'Preview 15 interactive Desktop & Mobile demos built by Vine B Digital, covering Real Estate, Makhana D2C, Schools, Lead Funnels, B2B Portals, and Shopify Stores.',
+        isPartOf: { '@id': `${SITE_CONFIG.domain}/#website` },
+        breadcrumb: { '@id': `${pageUrl}#breadcrumb` },
+      },
+      {
+        '@type': 'BreadcrumbList',
+        '@id': `${pageUrl}#breadcrumb`,
+        itemListElement: [
+          {
+            '@type': 'ListItem',
+            position: 1,
+            name: 'Home',
+            item: SITE_CONFIG.domain,
+          },
+          {
+            '@type': 'ListItem',
+            position: 2,
+            name: 'Projects',
+            item: pageUrl,
+          },
+        ],
+      },
+      {
+        '@type': 'ItemList',
+        '@id': `${pageUrl}#projects`,
+        name: 'Vine B Digital Live Websites & Interactive Demos',
+        numberOfItems: SHOWCASE_ITEMS.length,
+        itemListElement: SHOWCASE_ITEMS.map((item, idx) => ({
+          '@type': 'ListItem',
+          position: idx + 1,
+          name: item.name,
+          url: `${SITE_CONFIG.domain}/projects/${item.id}`,
+        })),
+      },
+    ],
+  };
+
   return (
     <div className="bg-[#06080F] text-white min-h-screen pt-28 sm:pt-36 pb-28">
-      <BreadcrumbStructuredData
-        items={[
-          { name: 'Home', url: SITE_CONFIG.domain },
-          { name: 'Selected Work & Live Demos', url: `${SITE_CONFIG.domain}/projects` },
-        ]}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(projectsGraph).replace(/</g, '\\u003c'),
+        }}
       />
       <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
         <header className="max-w-4xl mb-12 sm:mb-16">

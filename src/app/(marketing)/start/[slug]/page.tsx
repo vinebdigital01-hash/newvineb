@@ -5,7 +5,6 @@ import { notFound } from 'next/navigation';
 import { CheckCircle2 } from 'lucide-react';
 import GuidedProjectFunnel from '@/components/GuidedProjectFunnel';
 import ContactDirectColumn from '@/components/ContactDirectColumn';
-import { BreadcrumbStructuredData, FAQStructuredData } from '@/components/StructuredData';
 import { PUBLIC_SERVICES, getServiceBySlug } from '@/lib/agency-knowledge';
 import { getShowcaseByService } from '@/lib/demos';
 import { generateSEO } from '@/lib/seo';
@@ -289,28 +288,8 @@ export default async function StartServicePage({
 
   const override = SERVICE_SEO_OVERRIDES[slug];
   const relatedDemos = getShowcaseByService(service.name).slice(0, 4);
-  const serviceSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'Service',
-    name: service.name,
-    description: service.summary,
-    url: `${SITE_CONFIG.domain}/start/${service.slug}`,
-    areaServed: SITE_CONFIG.serviceCities.map((city) => ({
-      '@type': 'City',
-      name: city,
-    })),
-    provider: { '@id': `${SITE_CONFIG.domain}/#localbusiness` },
-    offers: {
-      '@type': 'Offer',
-      priceCurrency: 'INR',
-      priceSpecification: {
-        '@type': 'PriceSpecification',
-        priceCurrency: 'INR',
-        minPrice: service.startingPriceNumeric,
-      },
-      url: `${SITE_CONFIG.domain}/start/${service.slug}`,
-    },
-  };
+  const pageUrl = `${SITE_CONFIG.domain}/start/${service.slug}`;
+  const pageTitle = override?.title || service.name;
 
   const serviceFaqs = [
     {
@@ -327,21 +306,66 @@ export default async function StartServicePage({
     },
   ];
 
+  const serviceGraph = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'WebPage',
+        '@id': `${pageUrl}#webpage`,
+        url: pageUrl,
+        name: `${pageTitle} | Vine B Digital`,
+        isPartOf: { '@id': `${SITE_CONFIG.domain}/#website` },
+        breadcrumb: { '@id': `${pageUrl}#breadcrumb` },
+      },
+      {
+        '@type': 'BreadcrumbList',
+        '@id': `${pageUrl}#breadcrumb`,
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Home', item: SITE_CONFIG.domain },
+          { '@type': 'ListItem', position: 2, name: 'Start', item: `${SITE_CONFIG.domain}/start` },
+          { '@type': 'ListItem', position: 3, name: service.name, item: pageUrl },
+        ],
+      },
+      {
+        '@type': 'Service',
+        '@id': `${pageUrl}#service`,
+        name: service.name,
+        serviceType: service.name,
+        description: service.summary,
+        url: pageUrl,
+        areaServed: ['Ghaziabad', 'Noida', 'Gurugram', 'Delhi NCR', 'India'],
+        provider: { '@id': `${SITE_CONFIG.domain}/#localbusiness` },
+        offers: {
+          '@type': 'Offer',
+          price: service.startingPriceNumeric,
+          priceCurrency: 'INR',
+          priceSpecification: {
+            '@type': 'PriceSpecification',
+            priceCurrency: 'INR',
+            minPrice: service.startingPriceNumeric,
+          },
+          url: pageUrl,
+        },
+      },
+      {
+        '@type': 'FAQPage',
+        '@id': `${pageUrl}#faq`,
+        mainEntity: serviceFaqs.map((item) => ({
+          '@type': 'Question',
+          name: item.question,
+          acceptedAnswer: { '@type': 'Answer', text: item.answer },
+        })),
+      },
+    ],
+  };
+
   return (
     <div className="bg-[#06080F] text-white min-h-screen pt-28 sm:pt-36 pb-28">
-      <FAQStructuredData faqs={serviceFaqs} />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify(serviceSchema).replace(/</g, '\\u003c'),
+          __html: JSON.stringify(serviceGraph).replace(/</g, '\\u003c'),
         }}
-      />
-      <BreadcrumbStructuredData
-        items={[
-          { name: 'Home', url: SITE_CONFIG.domain },
-          { name: 'Services', url: `${SITE_CONFIG.domain}/our-services` },
-          { name: service.name, url: `${SITE_CONFIG.domain}/start/${service.slug}` },
-        ]}
       />
       <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
         <nav
