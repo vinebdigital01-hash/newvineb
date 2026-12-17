@@ -22,7 +22,7 @@ export function AgencyStructuredData() {
         logo: `${SITE_CONFIG.domain}/vineb-logo.png`,
         image: `${SITE_CONFIG.domain}/images/hero/hero-2.webp`,
         description:
-          'Custom Website Development, Shopify & E-Commerce Stores, Local SEO, Google Business Profile management, Meta & Google Ads, and Marketplace Growth agency serving Ghaziabad, Noida, Gurugram, and Delhi NCR.',
+          'Website development company in Ghaziabad building business websites, Shopify stores, custom CRM systems and custom web apps, with SEO, Google Business Profile optimisation, Google Ads, Meta Ads and marketplace seller management for businesses in Ghaziabad, Noida, Gurugram and Delhi NCR.',
         telephone: SITE_CONFIG.phoneE164,
         email: SITE_CONFIG.email,
         hasMap: SITE_CONFIG.googleMapsUrl,
@@ -76,7 +76,7 @@ export function AgencyStructuredData() {
         })),
         hasOfferCatalog: {
           '@type': 'OfferCatalog',
-          name: 'Website Development & Digital Marketing Services (INR)',
+          name: 'Website Development, SEO, Ads and Marketplace Services (INR)',
           itemListElement: PUBLIC_SERVICES.map((srv) => ({
             '@type': 'Offer',
             priceCurrency: 'INR',

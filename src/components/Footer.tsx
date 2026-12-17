@@ -243,7 +243,7 @@ export default function Footer() {
             <div className="grid grid-cols-12 lg:pb-[60px] gap-x-[20px] gap-y-[40px]">
               <div className="col-span-12 lg:col-span-5">
                 <p className="text-white text-[17px] leading-[28px] description max-w-md">
-                  Vine B Digital is a Delhi NCR website development, e-commerce, SEO, Google Business Profile &amp; digital marketing agency helping ambitious brands convert online attention into measurable revenue.
+                  Vine B Digital is a Delhi NCR website development company building business websites, Shopify stores, custom CRM systems and SEO setups that convert online attention into measurable revenue.
                 </p>
 
                 <div className="mt-6 space-y-2 text-sm text-slate-400">
@@ -313,18 +313,19 @@ export default function Footer() {
                     <nav aria-label="Core Services menu">
                       <ul className="main-navigation flex flex-col gap-[4px] sm:gap-[8px]">
                         {[
-                          ["Services & Pricing (INR)", "/our-services"],
-                          ["Custom CRM (₹25,000+)", "/start/crm-development"],
-                          ["Web Apps & System Design", "/start/custom-web-apps"],
                           ["Website Development", "/start/website-development"],
                           ["Shopify & E-Commerce", "/start/shopify-ecommerce"],
-                          ["Sales Funnels & Automation", "/start/sales-funnels"],
+                          ["Custom CRM (₹25,000+)", "/start/crm-development"],
+                          ["Web Apps & System Design", "/start/custom-web-apps"],
                           ["SEO & GEO Retainers", "/start/seo"],
                           ["Google Business Profile", "/start/google-business-profile"],
+                          ["Meta & Google Ads", "/start/performance-marketing"],
+                          ["Amazon, Flipkart & Meesho", "/start/marketplace-management"],
+                          ["Services & Pricing (INR)", "/our-services"],
+                          ["Sales Funnels & Automation", "/start/sales-funnels"],
                           ["Google Maps Case Studies", "/case-studies/google-maps-optimization"],
                           ["Makhana Website Demo", "/projects/makhana"],
                           ["Makhana Launch Kit", "/start/makhana-website"],
-                          ["Meta & Google Ads", "/start/performance-marketing"],
                           ["ROI Calculator Tool", "/tools/roi-calculator"],
                         ].map(([label, href]) => (
                           <li key={href} className="nav-item">
