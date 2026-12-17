@@ -45,6 +45,202 @@ export interface BlogPostEntry {
 
 export const BLOG_POSTS: BlogPostEntry[] = [
   {
+    slug: "local-citations-digital-pr-google-maps-ai-search-delhi-ncr",
+    title:
+      "Local Citations, Digital PR & Google Maps 3-Pack Authority in Delhi NCR: Getting Cited by Google, ChatGPT & Perplexity",
+    seoTitle: "Local Citations, Digital PR & Maps SEO Delhi NCR",
+    description:
+      "How Delhi NCR businesses pair NAP citations, Digital PR, Bing Places, and Google Business Profiles to win Maps 3-Pack calls and AI search citations.",
+    category: "Local SEO, Citations & GEO",
+    readTime: "10 min read",
+    publishedDate: "2026-12-17",
+    market: "Delhi NCR (Ghaziabad, Noida, Gurugram, New Delhi, Faridabad)",
+    image: "/images/services/local-seo-google-maps-card.jpg",
+    featured: true,
+    author:
+      "Neeraj Kumar, Founder & Growth Strategist at Vine B Digital (UDYAM-UP-29-0208780), Ghaziabad, Delhi NCR",
+    lead:
+      "Delhi NCR businesses win Google Maps 3-Pack calls and ChatGPT or Perplexity citations by aligning exact Name, Address, and Phone (NAP) parity across Google Business Profile, Bing Places, LocalBusiness schema, and high-trust directories like Clutch and GoodFirms, then pairing those citations with regional Digital PR and fast Next.js city landing hubs.",
+    sections: [
+      {
+        heading: "1. Why Google Business Profile alone stalls without external entity consensus",
+        body:
+          "Completing your Google Business Profile (GBP) categories and weekly updates is the entry ticket for Local SEO in Ghaziabad, Noida, Gurugram, New Delhi, and Faridabad. Yet in competitive verticals such as clinics, real estate advisories, B2B suppliers, coaching institutes, and digital agencies, Google Maps 3-Pack visibility and AI answer engine recommendations stall when third-party proof outside your own website is thin.",
+        paragraphs: [
+          "According to Google's official local ranking documentation, Google Maps prominence evaluates information Google gathers across the entire web, including links, articles, directories, and review counts alongside physical distance and relevance (FACT, Google Business Profile Help). When your brand name, street address, phone number, and primary category appear inconsistently across directories, or barely appear on third-party sites at all, both traditional local algorithms and generative search engines hesitate to recommend you.",
+          "Across Search, Local & Paid Media audits at Vine B Digital, we see the same pattern repeatedly: a business has a clean GBP pin, yet ChatGPT Search, Perplexity, and Google AI Overviews still cite older competitors because those competitors hold indexed profiles on Bing Places, Clutch, GoodFirms, industry portals, and regional news or PR mentions (ESTIMATE, 17 December 2026)."
+        ],
+        bullets: [
+          "Bing index dependency for AI Search: ChatGPT Search draws heavily on Bing's web index and Bing Places data, so skipping Bing Webmaster Tools or Bing Places leaves a blind spot for AI discovery.",
+          "Broken NAP strings across NCR corridors: Mixing abbreviations like 'Plot 42, Sec-18' on one portal and '42B, Sector 18' on another fragments entity confidence.",
+          "Zero off-site review text: Having reviews only on one closed portal gives Perplexity and Google AI Overviews less third-party corroboration than verified text reviews across Google Maps, Clutch, or GoodFirms."
+        ]
+      },
+      {
+        heading: "2. Structured NAP citations vs. unstructured Digital PR in Delhi NCR",
+        body:
+          "Local authority comes from two complementary layers: structured citations that lock down exact Name, Address, Phone, and canonical URL parity, and unstructured Digital PR mentions that build topical credibility in regional publications and curated buyer guides.",
+        table: {
+          headers: [
+            "Authority Layer",
+            "What It Feeds (Google + AI Engines)",
+            "Delhi NCR Execution Standard"
+          ],
+          rows: [
+            [
+              "Core Maps & Search Engines (Google Business Profile, Bing Places, Apple Business Connect)",
+              "Maps 3-Pack prominence, ChatGPT local web retrieval, Siri/Apple Maps entity verification",
+              "Exact legal business title, identical apex HTTPS URL, verified primary category, and active owner photos"
+            ],
+            [
+              "High-Trust B2B & Service Directories (Clutch, GoodFirms, LinkedIn, IndiaMART/Tradeindia)",
+              "AI recommendation shortlists, B2B vendor vetting, schema sameAs entity linking",
+              "Claim free verified profiles first, mirror exact NAP and service catalog, and collect authentic text reviews"
+            ],
+            [
+              "Regional Indian Directories (Free-Only Claims)",
+              "Foundational local NAP validation across Indian consumer directories",
+              "Lock accurate free NAP details cleanly without purchasing aggressive paid lead packages you cannot track"
+            ],
+            [
+              "Unstructured Digital PR & Regional Editorial Mentions",
+              "Editorial link equity, entity sentiment, and zero-click AI Overview citations",
+              "Publish original NCR data checklists, local case studies, chamber/association listings, and founder commentary"
+            ]
+          ]
+        },
+        paragraphs: [
+          "Notice the distinction for Indian service businesses and B2B teams: claiming free-only directory listings with identical NAP details strengthens entity trust without locking you into shared paid BuyLead auctions. Reserve paid outreach budgets for verifiable assets you control.",
+          "You can preview how our /projects/leadfind interactive audit tool surfaces missing GBP fields, directory inconsistencies, and website speed gaps, alongside verified local map workflows inside /case-studies/google-maps-optimization."
+        ],
+        note:
+          "Always link every directory and social profile to one canonical HTTPS domain (for example, https://vinebdigital.com rather than mixing http://, www., and non-www URLs) so authority consolidates instead of splitting."
+      },
+      {
+        heading: "3. Wiring LocalBusiness JSON-LD, sameAs & /llms.txt for AI extraction",
+        body:
+          "Off-site citations only reach full strength when your website explicitly connects those external profiles back to one machine-readable entity graph. Our Engineering & E-Commerce and Search, Local & Paid Media divisions wire schema and AI discovery files directly into Next.js builds rather than relying on bloated plugins.",
+        bullets: [
+          "LocalBusiness and ProfessionalService JSON-LD: Declare your exact street address, postal code, geo coordinates, telephone, serviceArea cities (Ghaziabad, Noida, Gurugram, New Delhi, Faridabad), and OfferCatalog pricing.",
+          "Verified sameAs array: Explicitly link your canonical website entity to your live LinkedIn, Clutch, GoodFirms, Instagram, and official directory URLs so crawlers resolve the exact same brand across platforms.",
+          "Clean /llms.txt and Speakable signals: Provide a structured plain-text summary of verified services, transparent INR pricing, location hubs, and interactive work so AI crawlers parse accurate facts without guessing.",
+          "Crawlable city hubs without doorway spam: Pair your GBP and citations with genuinely distinct regional pages like /locations/ghaziabad, /locations/noida, /locations/gurugram, /locations/delhi, and /locations/faridabad."
+        ],
+        paragraphs: [
+          "When we review multi-location NCR websites, we also check how fast those linked location and demo pages load on mobile 4G networks. Fast Next.js pages (such as our /projects/mall, /projects/school, and /projects/neoxagency builds) reinforce conversion after a buyer clicks from Maps or an AI citation."
+        ]
+      },
+      {
+        heading: "4. Compliant review velocity and Digital PR workflows that avoid penalties",
+        body:
+          "Buying backlinks, running link farms, or incentivizing Google reviews with cashbacks and discounts risks immediate GBP suspension and manual search penalties. Sustainable authority in Delhi NCR comes from repeatable, policy-compliant operational habits.",
+        bullets: [
+          "Post-delivery review links without gating: Send your official direct Google Maps review URL (or Clutch/GoodFirms verification link for B2B clients) to every completed client via WhatsApp or email, never filtering out constructive feedback or offering rewards.",
+          "24-hour contextual owner replies: Respond to every review promptly while naturally referencing the completed service and NCR city context.",
+          "Original regional assets for Digital PR: Publish local pricing guides, RERA or DoE compliance checklists, or transparent engineering benchmarks that local journalists, trade blogs, and industry newsletters can cite natively.",
+          "Bing Webmaster & IndexNow discipline: Submit updated sitemap.xml URLs through Bing Webmaster Tools so new city hubs, case studies, and playbooks enter Bing and ChatGPT Search indexes quickly."
+        ],
+        paragraphs: [
+          "Before launching a Local SEO or Digital PR sprint, leadership teams can estimate payback across map calls and organic inquiries using /tools/roi-calculator."
+        ]
+      },
+      {
+        heading: "5. Transparent INR Local SEO, Citation & Engineering scopes with 100% ownership",
+        body:
+          "At Vine B Digital, our Engineering & E-Commerce, Search, Local & Paid Media, and Strategy Leadership divisions execute Local SEO, citation cleanup, schema engineering, and conversion-ready city websites with written deliverables and full client ownership.",
+        table: {
+          headers: [
+            "Vine B Digital Service Scope",
+            "Starting INR Investment",
+            "Included Local Authority & GEO Deliverables"
+          ],
+          rows: [
+            [
+              "Google Business Profile (GMB) & Local Pack Retainer",
+              "From Rs 9,999/month (7-day setup)",
+              "Primary/secondary category fixes, NAP & citation cleanup, weekly Map posts, compliant WhatsApp review workflow, and GBP call tracking (/start/google-business-profile)"
+            ],
+            [
+              "Search Engine Optimization (SEO & GEO) Retainer",
+              "From Rs 9,999/month",
+              "Technical crawl fixes, LocalBusiness + FAQ schema, city/service hubs, AI Search content, Bing Webmaster submission, and monthly GSC reporting (/start/seo)"
+            ],
+            [
+              "High-Speed Next.js Website & City Landing Architecture",
+              "From Rs 14,999 (one-time, 7 to 14 business days)",
+              "Sub-second mobile website with WhatsApp + calendar booking, structured schema, and 100% GitHub/domain ownership (/start/website-development)"
+            ],
+            [
+              "Custom CRM & Call/WhatsApp Attribution Pipeline",
+              "From Rs 25,000 (milestone, 2 to 4 weeks)",
+              "Centralized lead capture from website, Maps, and WhatsApp with role-based access and source-wise ROI tracking (/start/crm-development)"
+            ]
+          ]
+        },
+        paragraphs: [
+          "Every Google Business Profile, Bing Places account, analytics property, website codebase, and CRM database remains 100% registered in your business email and accounts from day one. Ready to audit your NCR citations and Maps visibility? Book a 45-minute strategy call at /contact-us/call."
+        ]
+      }
+    ],
+    faqs: [
+      {
+        question: "Why do local businesses need citations and Digital PR if their Google Business Profile is already verified?",
+        answer:
+          "Google's local algorithm and AI search tools like ChatGPT Search and Perplexity cross-check third-party websites, directories, Bing Places, and editorial mentions to verify prominence. Without consistent external citations and authentic reviews across trusted platforms, Map rankings and AI citations plateau in competitive Delhi NCR markets."
+      },
+      {
+        question: "What is NAP consistency and why does it matter in Delhi NCR?",
+        answer:
+          "NAP stands for Name, Address, and Phone Number. Because Delhi NCR addresses often use sector numbers, block letters, and highway landmarks, inconsistent abbreviations across directories confuse search engines. Keeping one identical legal name, formatted address, phone number, and canonical HTTPS URL across your site schema and directories builds strong entity trust."
+      },
+      {
+        question: "How does Bing Places affect ChatGPT Search and AI visibility?",
+        answer:
+          "ChatGPT Search relies heavily on Bing's web index and local entity data. Claiming Bing Places with matching NAP details and submitting updated sitemaps to Bing Webmaster Tools helps ensure your business pages and local profile appear in Bing and AI-assisted discovery."
+      },
+      {
+        question: "Can Vine B Digital guarantee #1 Google Maps rankings or buy backlinks?",
+        answer:
+          "No. Buying link-farm backlinks or gating/incentivizing reviews violates Google policies and risks manual penalties or profile suspension. We build durable rankings through compliant NAP parity, clean LocalBusiness schema, fast city landing pages, authentic review workflows, and verifiable Digital PR."
+      },
+      {
+        question: "What does Local SEO and GBP citation management cost at Vine B Digital?",
+        answer:
+          "Both Google Business Profile (GMB) & Local Pack management and SEO & GEO retainers start from Rs 9,999/month. Fast Next.js websites start from Rs 14,999 (one-time), and custom lead tracking CRMs start from Rs 25,000, with 100% client ownership of all profiles and code."
+      }
+    ],
+    sources: [
+      {
+        label: "Google Business Profile Help - Tips to Improve Your Local Ranking",
+        url: "https://support.google.com/business/answer/7091"
+      },
+      {
+        label: "Google Search Central - LocalBusiness Structured Data",
+        url: "https://developers.google.com/search/docs/appearance/structured-data/local-business"
+      },
+      {
+        label: "Bing Places for Business - Official Portal",
+        url: "https://www.bingplaces.com/"
+      },
+      {
+        label: "Vine B Digital - Google Maps Optimization Case Studies",
+        url: "https://vinebdigital.com/case-studies/google-maps-optimization"
+      },
+      {
+        label: "Vine B Digital - Google Business Profile & Local Pack Service",
+        url: "https://vinebdigital.com/start/google-business-profile"
+      }
+    ],
+    ctaLinks: [
+      { label: "Start GBP & Local Pack Sprint (Rs 9,999/mo)", href: "/start/google-business-profile" },
+      { label: "Explore SEO & GEO Retainer (Rs 9,999/mo)", href: "/start/seo" },
+      { label: "Inspect Local Audit Demo (/projects/leadfind)", href: "/projects/leadfind" },
+      { label: "Book 45-Min Local SEO Audit Call", href: "/contact-us/call" }
+    ],
+    takeaway:
+      "Turn local visibility across Delhi NCR into consistent calls and AI search citations by locking exact NAP parity across Google Business Profile, Bing Places, Clutch, and GoodFirms, wiring LocalBusiness schema with verified sameAs links, and pairing fast Next.js city hubs with compliant review velocity and original Digital PR."
+  },
+  {
     slug: "server-side-gtm-ga4-meta-capi-india",
     title:
       "Server-Side GTM, GA4 Attribution & Meta CAPI Setup in India: Recover Lost ROAS & Stay DPDP-Compliant",
