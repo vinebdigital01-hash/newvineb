@@ -177,6 +177,9 @@ export default function HeroSection() {
           >
             {/* Hero Content */}
             <div className="homeHeader__content relative z-20">
+              <p className="text-center font-mono text-[11px] sm:text-xs uppercase tracking-[0.18em] text-[#38BDF8] mb-3 sm:mb-4">
+                Website Development · Shopify · Local SEO · Delhi NCR
+              </p>
               <div className="grid grid-cols-1 lg:grid-cols-[1fr_auto_1fr] items-center justify-items-center lg:justify-items-stretch lg:gap-x-3 xl:gap-x-5 w-full">
                 <h1 className="hero-title-main contents">
                   <div className="flex flex-wrap justify-center gap-x-2.5 sm:gap-x-4 lg:contents text-[34px] sm:text-[48px] md:text-[60px] lg:text-[clamp(38px,4.4vw,76px)] leading-[1.12] font-bold tracking-tight">

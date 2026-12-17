@@ -303,7 +303,11 @@ export default async function StartServicePage({
     offers: {
       '@type': 'Offer',
       priceCurrency: 'INR',
-      price: service.startingPriceNumeric,
+      priceSpecification: {
+        '@type': 'PriceSpecification',
+        priceCurrency: 'INR',
+        minPrice: service.startingPriceNumeric,
+      },
       url: `${SITE_CONFIG.domain}/start/${service.slug}`,
     },
   };

@@ -166,14 +166,12 @@ export default async function ProjectDetailPage({
                 >
                   {`Start a Build Like ${item.name}`} <ArrowRight className="w-4 h-4" />
                 </Link>
-                <a
-                  href={item.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                <Link
+                  href="/contact-us/call"
                   className="inline-flex items-center gap-1.5 border border-white/15 hover:border-white/35 text-white text-sm font-medium px-5 py-3 rounded-xl transition-colors"
                 >
-                  Open {item.domain} Live <ArrowUpRight className="w-4 h-4" />
-                </a>
+                  Book 45-Min Strategy Call <ArrowRight className="w-4 h-4" />
+                </Link>
                 <Link
                   href={`/start/${serviceSlug}`}
                   className="inline-flex items-center gap-1.5 text-xs font-mono text-[#38BDF8] hover:underline px-2 py-2"
@@ -196,6 +194,19 @@ export default async function ProjectDetailPage({
 
         {/* Interactive Stage Pre-Loaded to This Clean Canonical Project */}
         <DemoShowcaseStage key={item.id} initialDemoId={item.id} />
+
+        {!isMakhana && (
+          <div className="mt-6 flex justify-center">
+            <a
+              href={item.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 border border-white/15 hover:border-white/35 text-white/80 hover:text-white text-xs font-mono px-4 py-2 rounded-xl transition-colors"
+            >
+              Open {item.domain} Live <ArrowUpRight className="w-3.5 h-3.5" />
+            </a>
+          </div>
+        )}
 
         {isMakhana && (
           <section className="mt-16 border-t border-white/12 pt-12 space-y-10">
