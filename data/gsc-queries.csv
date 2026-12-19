@@ -1,36 +1,44 @@
 query,clicks,impressions,ctr,position,start_date,end_date,source_date
-makhana ka business kaise kare,1,2,50,10,2026-11-17,2026-12-15,2026-12-17
-near digital marketing agency,1,1,100,10,2026-11-17,2026-12-15,2026-12-17
-"""gtm server side""",0,2,0,10,2026-11-17,2026-12-15,2026-12-17
-149 w 28th st,0,1,0,71,2026-11-17,2026-12-15,2026-12-17
-best digital marketing agency,0,1,0,39,2026-11-17,2026-12-15,2026-12-17
-best digital marketing agency in ghaziabad,0,1,0,81,2026-11-17,2026-12-15,2026-12-17
-check deeply,0,1,0,10,2026-11-17,2026-12-15,2026-12-17
-cuberro,0,1,0,6,2026-11-17,2026-12-15,2026-12-17
-digital marketing agency,0,4,0,5,2026-11-17,2026-12-15,2026-12-17
-digital marketing agency ghaziabad,0,1,0,21,2026-11-17,2026-12-15,2026-12-17
-digital marketing agency in ghaziabad,0,9,0,50.44,2026-11-17,2026-12-15,2026-12-17
-digital marketing agency shopify in india,0,1,0,91,2026-11-17,2026-12-15,2026-12-17
-digital marketing company in ghaziabad,0,1,0,96,2026-11-17,2026-12-15,2026-12-17
-digital marketing ghaziabad,0,1,0,30,2026-11-17,2026-12-15,2026-12-17
-digital marketing in ghaziabad,0,1,0,81,2026-11-17,2026-12-15,2026-12-17
-digital services marketing,0,1,0,106,2026-11-17,2026-12-15,2026-12-17
-farziengineer,0,1,0,68,2026-11-17,2026-12-15,2026-12-17
-how to sell makhana online,0,1,0,7,2026-11-17,2026-12-15,2026-12-17
-in patel nagar,0,1,0,1,2026-11-17,2026-12-15,2026-12-17
-landing page optimisation service for d2c brands india,0,1,0,81,2026-11-17,2026-12-15,2026-12-17
-lead generation company in noida,0,1,0,146,2026-11-17,2026-12-15,2026-12-17
-marketing agency in ghaziabad,0,1,0,101,2026-11-17,2026-12-15,2026-12-17
-marketing services,0,1,0,40,2026-11-17,2026-12-15,2026-12-17
-seo company in ghaziabad,0,4,0,90.25,2026-11-17,2026-12-15,2026-12-17
-seo retainer services,0,3,0,98.33,2026-11-17,2026-12-15,2026-12-17
-seo services ghaziabad,0,2,0,92,2026-11-17,2026-12-15,2026-12-17
-shopify company in delhi,0,1,0,94,2026-11-17,2026-12-15,2026-12-17
-shopify development agency in delhi,0,3,0,99.67,2026-11-17,2026-12-15,2026-12-17
-shopify expert in noida,0,1,0,89,2026-11-17,2026-12-15,2026-12-17
-shopify seo delhi,0,2,0,86,2026-11-17,2026-12-15,2026-12-17
-vineb,0,15,0,3.8,2026-11-17,2026-12-15,2026-12-17
-vinebdigital.com,0,16,0,36.13,2026-11-17,2026-12-15,2026-12-17
-wordpress to next.js migration agency,0,1,0,92,2026-11-17,2026-12-15,2026-12-17
-wordpress to next.js migration services,0,3,0,98,2026-11-17,2026-12-15,2026-12-17
-zero cost lead funnel india,0,1,0,46,2026-11-17,2026-12-15,2026-12-17
+makhana ka business kaise kare,1,3,33.33,9.67,2026-11-18,2026-12-16,2026-12-18
+near digital marketing agency,1,1,100,10,2026-11-18,2026-12-16,2026-12-18
+"""digital marketing agency""",0,1,0,21,2026-11-18,2026-12-16,2026-12-18
+"""gtm server side""",0,2,0,10,2026-11-18,2026-12-16,2026-12-18
+149 w 28th st,0,1,0,71,2026-11-18,2026-12-16,2026-12-18
+ad agency,0,1,0,30,2026-11-18,2026-12-16,2026-12-18
+amazon account management agency in noida,0,1,0,87,2026-11-18,2026-12-16,2026-12-18
+best amazon account management services in noida,0,1,0,85,2026-11-18,2026-12-16,2026-12-18
+best digital marketing agency,0,1,0,39,2026-11-18,2026-12-16,2026-12-18
+best digital marketing agency in ghaziabad,0,1,0,81,2026-11-18,2026-12-16,2026-12-18
+check deeply,0,1,0,10,2026-11-18,2026-12-16,2026-12-18
+cuberro,0,1,0,6,2026-11-18,2026-12-16,2026-12-18
+digital market agency,0,1,0,3,2026-11-18,2026-12-16,2026-12-18
+digital marketing agency,0,11,0,4.27,2026-11-18,2026-12-16,2026-12-18
+digital marketing agency ghaziabad,0,2,0,11,2026-11-18,2026-12-16,2026-12-18
+digital marketing agency in ghaziabad,0,11,0,43.82,2026-11-18,2026-12-16,2026-12-18
+digital marketing agency shopify in india,0,1,0,91,2026-11-18,2026-12-16,2026-12-18
+digital marketing company in ghaziabad,0,1,0,96,2026-11-18,2026-12-16,2026-12-18
+digital marketing ghaziabad,0,1,0,30,2026-11-18,2026-12-16,2026-12-18
+digital marketing in ghaziabad,0,1,0,81,2026-11-18,2026-12-16,2026-12-18
+digital services marketing,0,1,0,106,2026-11-18,2026-12-16,2026-12-18
+farziengineer,0,1,0,68,2026-11-18,2026-12-16,2026-12-18
+how to sell makhana online,0,1,0,7,2026-11-18,2026-12-16,2026-12-18
+in patel nagar,0,1,0,1,2026-11-18,2026-12-16,2026-12-18
+landing page optimisation service for d2c brands india,0,1,0,81,2026-11-18,2026-12-16,2026-12-18
+lead generation company in noida,0,1,0,146,2026-11-18,2026-12-16,2026-12-18
+marketing agency in ghaziabad,0,1,0,101,2026-11-18,2026-12-16,2026-12-18
+marketing services,0,1,0,40,2026-11-18,2026-12-16,2026-12-18
+seo company in ghaziabad,0,4,0,90.25,2026-11-18,2026-12-16,2026-12-18
+seo expert in ghaziabad,0,1,0,97,2026-11-18,2026-12-16,2026-12-18
+seo retainer services,0,3,0,98.33,2026-11-18,2026-12-16,2026-12-18
+seo services ghaziabad,0,2,0,92,2026-11-18,2026-12-16,2026-12-18
+shopify company in delhi,0,1,0,94,2026-11-18,2026-12-16,2026-12-18
+shopify development agency in delhi,0,3,0,99.67,2026-11-18,2026-12-16,2026-12-18
+shopify expert in noida,0,1,0,89,2026-11-18,2026-12-16,2026-12-18
+shopify marketing agency delhi,0,1,0,91,2026-11-18,2026-12-16,2026-12-18
+shopify seo delhi,0,2,0,86,2026-11-18,2026-12-16,2026-12-18
+vineb,0,16,0,3.88,2026-11-18,2026-12-16,2026-12-18
+vinebdigital.com,0,16,0,36.13,2026-11-18,2026-12-16,2026-12-18
+website agency,0,1,0,10,2026-11-18,2026-12-16,2026-12-18
+wordpress to next.js migration agency,0,1,0,92,2026-11-18,2026-12-16,2026-12-18
+wordpress to next.js migration services,0,3,0,98,2026-11-18,2026-12-16,2026-12-18
+zero cost lead funnel india,0,1,0,46,2026-11-18,2026-12-16,2026-12-18
