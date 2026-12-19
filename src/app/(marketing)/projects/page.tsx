@@ -6,9 +6,9 @@ import { generateSEO } from '@/lib/seo';
 import { SITE_CONFIG } from '@/lib/site-config';
 
 export const metadata: Metadata = generateSEO({
-  title: 'Live Websites, CRM & Shopify Demos (Test Online)',
+  title: '15 Website & Shopify Demos to Test Free (2027) | Vine B Digital',
   description:
-    'Preview 15 interactive Desktop & Mobile demos built by Vine B Digital, covering Real Estate, Makhana D2C, Schools, Lead Funnels, B2B Portals, and Shopify Stores.',
+    'Test 15 live website, Shopify and CRM demos before you hire. Real estate, D2C, makhana stores, schools and custom CRMs. Built by Vine B Digital, Patel Nagar, Ghaziabad. Websites from ₹14,999.',
   path: '/projects',
 });
 

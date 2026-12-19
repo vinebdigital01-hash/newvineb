@@ -9,9 +9,9 @@ import { SITE_CONFIG } from '@/lib/site-config';
 import { PUBLIC_SERVICES } from '@/lib/agency-knowledge';
 
 export const metadata: Metadata = generateSEO({
-  title: 'Start a Project (INR Pricing)',
+  title: 'Start a Website, Shopify or CRM Project (From ₹14,999) | Vine B Digital',
   description:
-    'Configure your Website (from ₹14,999), Custom CRM (from ₹25,000), Web App (from ₹45,000+), or SEO retainer (from ₹9,999/mo) in 30 seconds. Preview 15 live demos & get a written INR scope.',
+    '2027 INR pricing: Website ₹14,999, Shopify ₹24,999, CRM ₹25,000, Web App ₹45,000+. Fill our project brief, test 15 demos & get a written quote.',
   path: '/start',
 });
 

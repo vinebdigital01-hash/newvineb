@@ -1247,9 +1247,9 @@ export const BLOG_POSTS: BlogPostEntry[] = [
   {
     slug: "how-to-sell-makhana-on-blinkit",
     title: "How to Sell Makhana on Blinkit (2026): Documents, Process and Mistakes",
-    seoTitle: "How to Sell Makhana on Blinkit (2026)",
+    seoTitle: "How to Sell Makhana on Blinkit (2027): Documents, Fees & Checklist",
     description:
-      "Documents, process and makhana-specific mistakes to avoid before you apply to sell on Blinkit. A practical guide for packed makhana brands.",
+      "Selling makhana on Blinkit in 2027? FSSAI and GST documents, Seller Hub steps, commission, fees and margin mistakes that cost brands money. Full checklist inside.",
     category: "Quick Commerce & D2C",
     readTime: "8 min read",
     publishedDate: "2026-12-13",
