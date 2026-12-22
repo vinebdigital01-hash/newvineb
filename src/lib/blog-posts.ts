@@ -45,6 +45,213 @@ export interface BlogPostEntry {
 
 export const BLOG_POSTS: BlogPostEntry[] = [
   {
+    slug: "meesho-seller-account-kaise-banaye",
+    title:
+      "Meesho Par Seller Account Kaise Banaye? Bina GST, 0% Commission Aur Asli Kharcha (2027)",
+    seoTitle:
+      "Meesho Seller Account Kaise Banaye Bina GST? 0% Commission, Asli Kharcha (2027)",
+    description:
+      "Meesho par seller account banana free hai. Bina GST Enrolment ID se shuru karo, 0% commission ka asli matlab, shipping aur return kharcha, payment kab milta hai, sab Hinglish me samjho.",
+    category: "Marketplace & E-Commerce",
+    readTime: "8 min read",
+    publishedDate: "2026-12-22",
+    market: "India (Small Businesses, Home Sellers & Brands)",
+    image: "/images/services/marketplace-buybox.jpg",
+    featured: true,
+    author: "Neeraj Kumar, Founder - Vine B Digital",
+    lead: "Meesho par seller account banana free hai. Aapko mobile number, email, bank account, pickup address aur GSTIN chahiye. Agar GST nahi hai, to GST portal se free Enrolment ID lekar bhi shuru kar sakte ho, lekin bina regular GSTIN ke sirf apne state ke andar bech sakte ho. Meesho commission 0% leta hai, registration fee bhi nahi hai, lekin shipping charge par 18% GST lagta hai aur customer return ka kharcha seller ko uthana padta hai. Payment delivery ke 7th day bank account me aata hai, cash on delivery order par bhi.",
+    sections: [
+      {
+        heading: "Ek nazar me: Meesho seller account ki sachai",
+        body: "Seedhi baat ye hai: Meesho shuru karna asaan hai, lekin profit tabhi bachega jab aap price nikalte time shipping, return aur packing ka kharcha pehle se jodoge. Is guide me account banane ke steps, bina GST wala rule, asli kharcha table, payment timing aur pehla product list karne se pehle ki taiyaari, sab Hinglish me samjhaya gaya hai.",
+        table: {
+          headers: ["Sawal", "Seedha jawab"],
+          rows: [
+            ["Account banane ki fees", "Free, koi registration fee nahi"],
+            ["Commission", "0% sab categories par"],
+            ["Bina GST bech sakte hain", "Haan, Enrolment ID se, lekin sirf apne state me"],
+            ["Shipping ka kharcha", "Seller deta hai, weight ke hisaab se, uspar 18% GST"],
+            ["Return ka kharcha", "Seller ko padta hai"],
+            ["Payment kab milta hai", "Delivery ke 7th day bank me"],
+            ["Product list karne ki fees", "Free"],
+            ["Pehle kya ready rakhein", "Bank account, pickup address, GSTIN ya Enrolment ID, product photos"],
+          ],
+        },
+      },
+      {
+        heading: "Meesho seller account ke liye documents kya chahiye",
+        body: "Meesho apne sellers ko supplier bolta hai. Account banane ke liye zyada kagaz nahi chahiye, lekin ye cheezein pehle ready rakho, warna beech me atak jaoge.",
+        paragraphs: [
+          "GST wale seller ke liye: 15 digit GSTIN, bank account number aur IFSC (payment isi me aayega), mobile number aur email (OTP ke liye), pickup address (jahan se courier parcel uthayega), aur store name (yehi naam buyer ko dikhega).",
+          "Bina GST wale seller ke liye: GST portal se liya gaya Enrolment ID (jise UIN bhi kehte hain), PAN card ki detail (Enrolment ID ke liye), aur bank account, mobile, email aur pickup address upar wale hi.",
+          "Ek baat saaf samajh lo. Bina GST wala seller customer se GST charge nahi kar sakta aur kharid par input tax credit bhi nahi le sakta. Aur sabse badi limit: bina regular GSTIN ke aap sirf apne state ke buyer ko bech sakte ho. Poore India me bechna hai to GSTIN lena padega.",
+          "Agar aapki saal bhar ki total sales, Meesho aur baaki sab milakar, 40 lakh rupaye cross kar jati hai, to Meesho aage ki sales rok deta hai jab tak GSTIN nahi le lete. North east states me ye limit 20 lakh hai.",
+        ],
+      },
+      {
+        heading: "Enrolment ID kaise banaye, bina GST walo ke liye",
+        body: "Enrolment ID free banta hai aur online banta hai. Kisi agent ko paisa dene ki zarurat nahi hai.",
+        bullets: [
+          "gst.gov.in par jao.",
+          "Services me User Services kholo.",
+          "Generate User ID for Unregistered Applicant wala option chuno.",
+          "PAN aur mobile detail bharo, OTP verify karo.",
+          "Supplier to e-commerce operators wala option tick karo. Yehi step sabse important hai, galat option chuna to ID Meesho par kaam nahi karega.",
+          "Submit karne par Enrolment ID mil jayega. Ise sambhal kar rakho, Meesho account me yehi dalna hai.",
+        ],
+      },
+      {
+        heading: "Meesho seller account banane ke 7 steps",
+        body: "Account setup poora online hota hai. Ye 7 steps follow karo:",
+        bullets: [
+          "supplier.meesho.com kholo aur Start Selling par click karo.",
+          "Mobile number dalo, OTP se verify karo. Email bhi verify karo.",
+          "GSTIN dalo, ya bina GST hai to Enrolment ID dalo. Meesho aapki business detail wahi se utha lega.",
+          "Pickup address dalo. Ye wohi address hona chahiye jahan se roz parcel uth sakta hai. Ghar ka address bhi chalega agar wahan se pickup ho sakta hai.",
+          "Bank account detail dalo. Naam bank record se match hona chahiye, warna payment atak sakta hai.",
+          "Store name chuno. Chhota, saaf naam rakho jo buyer ko yaad rahe. Apne business ke naam se milta julta rakho.",
+          "Terms accept karo. Account ban jayega aur aap Supplier Panel par pahunch jaoge. Yahi dashboard hai jahan order, payment aur product sab dikhega.",
+        ],
+        paragraphs: [
+          "Account banne ke baad pehla product list kar sakte ho. Catalog approve hone me kuch samay lag sakta hai, isliye pehle din hi 20 product daalne ki jaldi mat karo. Pehle 5 product sahi photo, sahi weight aur sahi price ke saath dalo.",
+        ],
+      },
+      {
+        heading: "0% commission ka asli matlab: kharcha kahan lagta hai",
+        body: "Yahi woh hissa hai jahan naya seller fas jata hai. 0% commission sun kar lagta hai bechna bilkul free hai. Aisa nahi hai.",
+        table: {
+          headers: ["Kharcha", "Kitna lagta hai", "Kaun deta hai"],
+          rows: [
+            ["Commission", "0%", "Koi nahi"],
+            ["Registration aur listing fees", "0 rupaye", "Koi nahi"],
+            ["Collection fee, prepaid ya COD", "0 rupaye", "Koi nahi"],
+            ["Forward shipping", "Weight aur zone ke hisaab se, panel me dikhta hai", "Seller"],
+            ["Shipping par GST", "Shipping charge ka 18%", "Seller, GST seller ITC le sakta hai"],
+            ["Customer return shipping", "Return par lagta hai", "Seller"],
+            ["Packing, label, tape", "Product ke hisaab se", "Seller"],
+            ["GST TCS", "Taxable sales ka 0.5%, sirf GST seller se", "Credit milta hai, kharcha nahi"],
+            ["Income tax TDS", "0.1%, sirf GST seller se", "Credit milta hai, kharcha nahi"],
+          ],
+        },
+        paragraphs: [
+          "Matlab profit ka formula simple hai. Selling price me product cost, packing, shipping, shipping par GST, return ka buffer aur apna profit, sab jodna padega. Sirf product cost par 50 rupaye jod kar price rakh diya, to pehle return par hi ghata ho jayega.",
+          "Price nikalne ka poora formula aur live calculator humne alag guide me diya hai: Meesho pe selling price kaise nikalein (/blog/meesho-selling-price-kaise-nikale). Product list karne se pehle use ek baar zarur padho, warna pehla order khushi dega aur payment dekh kar dukh hoga.",
+        ],
+      },
+      {
+        heading: "Payment kab milta hai",
+        body: "Meesho har order ka payment delivery ke 7th day bank account me bhejta hai. Cash on delivery wala order ho tab bhi yahi rule hai, paisa aapko Meesho se milega, customer se cash aapko nahi lena hai.",
+        paragraphs: [
+          "Iska matlab cash flow plan karna padega. Product pehle kharidna hai, packing pehle karni hai, paisa delivery ke ek hafte baad aayega. Shuru me utna hi stock rakho jitna paisa ghum sakta hai. Zyada stock bhar lene se account to bada dikhega, lekin jeb khali ho jayegi.",
+        ],
+      },
+      {
+        heading: "Pehla product list karne se pehle ye 5 cheezein theek karo",
+        body: "Shuruaat me chhoti galtiyan rating aur margin dono kharab kar deti hain. Ye 5 points pehle check karo:",
+        bullets: [
+          "1. Photo saaf rakho: Buyer product haath me lekar nahi dekh sakta. Safed ya saaf background, din ki roshni aur product ka asli rang rakho. Dhundli photo par order kam aata hai aur return zyada.",
+          "2. Weight sahi dalo: Shipping charge weight se banta hai. Kam weight dala to baad me extra charge kat sakta hai. Zyada weight dala to price badh jayegi aur order nahi aayega. Packing ke saath tol kar weight dalo.",
+          "3. Price me return buffer rakho: Har category me kuch return aata hi hai. Fashion me zyada, home aur kitchen me kam. Price me return ka hissa pehle se rakho, taaki ek return poore hafte ka profit na kha jaye.",
+          "4. Title me wohi likho jo buyer search karta hai: Buyer fancy English nahi search karta. Wo likhta hai kurti for women, bedsheet double bed, kitchen organizer. Title me product, use aur size saaf likho.",
+          "5. Stock utna hi dikhao jitna hai: Order aane ke baad cancel karne se account ki rating girti hai. Jo stock sach me hai, utna hi dalo. Pehle hafte me rating bachana order se zyada important hai.",
+        ],
+      },
+      {
+        heading: "Naye seller ki 5 aam galtiyan",
+        body: "Account banate waqt zyada tar log yehi galtiyan doharte hain:",
+        bullets: [
+          "Bina GST account bana kar samajhna ki poore India me bikega. Bina regular GSTIN ke sirf apna state milega.",
+          "0% commission sun kar shipping aur return bhool jana.",
+          "Dusre seller ki photo aur description copy karna. Account par action ho sakta hai aur buyer ka bharosa bhi jata hai.",
+          "Pehle din hi ads par paisa lagana. Pehle product, photo aur price theek karo, phir ads socho.",
+          "Payment ka hisaab nahi rakhna. Har order ka shipping, return aur katauti panel me milti hai. Hafte me ek baar hisaab milao, warna pata hi nahi chalega profit kahan gaya.",
+        ],
+      },
+      {
+        heading: "Sachai jo koi nahi batata: Meesho par paisa kab banta hai aur kab doobta hai",
+        body: "Meesho par account banana sabse asaan hissa hai. Paisa banana uske baad shuru hota hai, aur zyada tar naye seller wahi haar jate hain.",
+        paragraphs: [
+          "Return hi asli dushman hai: Fashion, kurti, saree, shoes jaise product me return bahut aata hai. Customer size dekh kar mana kar deta hai, rang pasand nahi aata, ya cash on delivery par parcel lene se hi mana kar deta hai. Ise RTO kehte hain, return to origin. Parcel gaya bhi, wapas bhi aaya, beech me shipping ka kharcha aapka gaya aur product bhi kuch din bandha raha. Agar aapne price me return buffer nahi rakha, to 10 order ka profit 3 return kha jayenge.",
+          "Price war me chhota seller pis jata hai: Meesho par ek hi product sau seller bech rahe hote hain. Koi 199 me de raha hai, koi 179 me. Copy product par sirf sasta bechne wala jeet-ta hai, aur woh aksar bada seller hota hai. Isliye wohi product chuno jisme aapki kharid sasti hai, ya packing aur photo se alag dikh sakte ho.",
+          "Customer aapka nahi hai: Order aaya, paisa mila, baat khatam. Customer ka number, uski pasand, dobara bechne ka mauka, ye sab Meesho ke paas hai. Isliye Meesho ko shuruaat samjho, poora business nahi.",
+          "Account band hone ka dar hamesha rehta hai: Galat weight, dusre ki photo, zyada cancel, kharab rating, nakli order, in sab par account par action ho sakta hai. Isliye ek hi platform par poora paisa mat lagao.",
+          "Ads bina order mushkil, ads ke saath profit mushkil: Product sasta hai aur margin patla hai, to ads ka kharcha profit se zyada ho jayega. Pehle bina ads ke photo, title aur price se order lao. Ads tab chalao jab pata ho ki ek order par kitna bachta hai.",
+          "Payment turant nahi milta: Delivery ke 7th day paisa aata hai. Kam se kam ek mahine ka ghumne wala paisa alag rakho.",
+          "To paisa kab banta hai: Paisa tab banta hai jab teen cheezein ek saath sahi hon. Ek, product aisa ho jisme return kam aaye, jaise home, kitchen, daily use ki cheezein. Do, kharid itni sasti ho ki shipping aur return ke baad bhi kuch bache. Teen, price sahi formula se nikala ho, andaz se nahi.",
+        ],
+      },
+      {
+        heading: "Meesho ke baad apni website kab chahiye",
+        body: "Meesho shuru karne ke liye sahi jagah hai, kyunki buyer pehle se wahan hai. Lekin ek limit hai: customer Meesho ka hai, aapka nahi. Kal ko account band ho jaye, ya Meesho apna rule badal de, to aapke paas customer ki list nahi bachegi.",
+        paragraphs: [
+          "Jab order regular aane lagein, tab apni website ka matlab banta hai. Apni website par commission nahi hai, customer ka number aur data aapka hai, aur WhatsApp par dobara bech sakte ho. Ghaziabad ke business ke liye website banwane ka asli kharcha humne alag guide me table ke saath samjhaya hai: website banwane me kitna kharcha aata hai (/blog/website-banwane-me-kitna-kharcha-aata-hai-ghaziabad). Business website 14,999 rupaye se shuru hoti hai, domain, website aur source code ki ownership aapke paas rehti hai.",
+          "Agar aap Meesho, Amazon, Flipkart ya Myntra par bechna shuru karna chahte ho aur account setup, catalog, price aur order sambhalne me madad chahiye, to Vine B Digital marketplace seller management ki founding client service de raha hai. Hum Ghaziabad ke Patel Nagar (/locations/ghaziabad) se kaam karte hain. Services aur prices /our-services par dekho, ya project shuru karne ke liye /start par jao. Baat karne ke liye WhatsApp par message karo, pehle aapka product aur category samjhenge, phir saaf batayenge ki hum kya kar sakte hain aur kya nahi. Koi jhootha order ya sales ka vaada nahi hoga.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: "Meesho seller account banane me kitna paisa lagta hai",
+        answer:
+          "Account banana bilkul free hai. Registration fee, listing fee aur collection fee nahi hai. Kharcha shipping, shipping par 18% GST, packing aur return par lagta hai.",
+      },
+      {
+        question: "Kya bina GST ke Meesho par bech sakte hain",
+        answer:
+          "Haan. GST portal se free Enrolment ID lekar bech sakte ho, lekin bina regular GSTIN ke sirf apne state ke buyer ko bech sakte ho. Poore India me bechne ke liye GSTIN chahiye.",
+      },
+      {
+        question: "Meesho commission kitna leta hai",
+        answer:
+          "Meesho sab categories par 0% commission leta hai. Lekin shipping charge seller deta hai aur uspar 18% GST lagta hai, isliye bechna bilkul free nahi hai.",
+      },
+      {
+        question: "Meesho ka payment kab milta hai",
+        answer:
+          "Payment delivery ke 7th day bank account me aata hai. Cash on delivery order par bhi paisa Meesho hi bhejta hai.",
+      },
+      {
+        question: "Meesho seller account ke liye kya documents chahiye",
+        answer:
+          "Mobile number, email, bank account, pickup address, store name aur GSTIN ya Enrolment ID. Iske alawa koi bada kagaz nahi chahiye.",
+      },
+      {
+        question: "Enrolment ID kahan se milega",
+        answer:
+          "gst.gov.in par Services, phir User Services, phir Generate User ID for Unregistered Applicant se free banta hai. Supplier to e-commerce operators wala option tick karna zaruri hai.",
+      },
+      {
+        question: "Meesho par pehla order kaise milega",
+        answer:
+          "Saaf photo, sahi weight, return buffer wala price aur buyer ki bhasha wala title rakho. Pehle 5 product sahi tareeke se dalo, rating bachao, phir catalog badhao. Koi bhi pehle order ki guarantee nahi de sakta.",
+      },
+      {
+        question: "Meesho ke saath apni website bhi chahiye kya",
+        answer:
+          "Shuru me nahi. Jab order regular ho jayein, tab apni website faydemand hai kyunki customer ka data aapka hota hai aur commission nahi lagta. Business website 14,999 rupaye se shuru hoti hai.",
+      },
+    ],
+    sources: [
+      {
+        label: "Meesho Supplier Panel (Commission, Payments & Policies)",
+        url: "https://supplier.meesho.com/",
+      },
+      {
+        label: "GST Portal (Enrolment ID for Unregistered Applicants)",
+        url: "https://www.gst.gov.in/",
+      },
+    ],
+    ctaLinks: [
+      { label: "Meesho Selling Price Calculator", href: "/blog/meesho-selling-price-kaise-nikale" },
+      { label: "Website Banwane Ka Kharcha (Ghaziabad)", href: "/blog/website-banwane-me-kitna-kharcha-aata-hai-ghaziabad" },
+      { label: "Saari Services & INR Prices", href: "/our-services" },
+      { label: "Start a Project", href: "/start" },
+      { label: "Ghaziabad Office Page", href: "/locations/ghaziabad" },
+    ],
+    takeaway:
+      "Meesho seller account banana free hai, commission 0% hai aur payment delivery ke 7th day aata hai. Bina GST sirf apne state me Enrolment ID se bech sakte ho, aur asli profit bachane ke liye selling price me shipping, 18% GST on shipping, packing aur return buffer pehle din se jodna zaroori hai.",
+  },
+  {
     slug: "school-coaching-admissions-website-seo-delhi-ncr",
     title:
       "K-12 School & Coaching Institute Admissions Websites, Local SEO & WhatsApp Campus Tour Funnels in Delhi NCR",
