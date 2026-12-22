@@ -74,6 +74,7 @@ const SERVICE_SEO_OVERRIDES: Record<string, ServiceSeoOverride> = {
     ],
     relatedLinks: [
       { label: 'Next.js Web Development & System Design', href: '/blog/nextjs-system-design-website-development-delhi-ncr' },
+      { label: 'K-12 School & Coaching Admissions Playbook', href: '/blog/school-coaching-admissions-website-seo-delhi-ncr' },
       { label: 'Ghaziabad Real Estate Case Study', href: '/case-studies/real-estate-website-ghaziabad' },
       { label: 'B2B Manufacturing Website & RFQ SEO', href: '/blog/b2b-manufacturing-website-rfq-seo-delhi-ncr' },
       { label: 'Website Cost Breakdown (2027 Guide)', href: '/blog/website-development-cost-delhi-ncr' },
@@ -214,8 +215,11 @@ const SERVICE_SEO_OVERRIDES: Record<string, ServiceSeoOverride> = {
       'PMax brand-exclusion guardrails, Meta ASC caps & weekly CPQL scorecard',
     ],
     relatedLinks: [
+      { label: 'Server-Side GTM, GA4 & Meta CAPI India', href: '/blog/server-side-gtm-ga4-meta-capi-india' },
+      { label: 'B2B Google OCI, Meta CAPI & WhatsApp Lead Filter', href: '/blog/b2b-google-ads-meta-oci-capi-whatsapp-delhi-ncr' },
       { label: 'Meta Click-to-WhatsApp vs Google Search Ads', href: '/blog/meta-whatsapp-vs-google-ads-capi-delhi-ncr' },
       { label: 'Google PMax vs Meta Advantage+ D2C ROAS', href: '/blog/google-pmax-vs-meta-advantage-plus-d2c-roas-india' },
+      { label: 'ROI & Ad Attribution Calculator', href: '/tools/roi-calculator' },
     ],
   },
   'marketplace-management': {
@@ -236,6 +240,7 @@ const SERVICE_SEO_OVERRIDES: Record<string, ServiceSeoOverride> = {
       'Buy Box health, settlement reconciliation & owned Shopify D2C transition',
     ],
     relatedLinks: [
+      { label: 'Amazon, Flipkart, Blinkit & ONDC Seller Margins', href: '/blog/amazon-flipkart-blinkit-ondc-seller-margins-noida-delhi-ncr' },
       { label: 'Meesho Selling Price Calculator & Guide', href: '/blog/meesho-selling-price-kaise-nikale' },
       { label: 'Amazon, Flipkart & Shopify Hybrid Playbook', href: '/blog/amazon-flipkart-shopify-hybrid-delhi-ncr' },
       { label: 'ROI & Margin Calculator', href: '/tools/roi-calculator' },

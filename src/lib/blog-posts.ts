@@ -45,6 +45,222 @@ export interface BlogPostEntry {
 
 export const BLOG_POSTS: BlogPostEntry[] = [
   {
+    slug: "school-coaching-admissions-website-seo-delhi-ncr",
+    title:
+      "K-12 School & Coaching Institute Admissions Websites, Local SEO & WhatsApp Campus Tour Funnels in Delhi NCR",
+    seoTitle: "School & Coaching Admissions Website & SEO Delhi NCR",
+    description:
+      "How Delhi NCR CBSE schools and coaching institutes build Appendix-IX compliant websites, rank in Google Maps, and book campus tours via WhatsApp.",
+    category: "Education Web & Local SEO",
+    readTime: "10 min read",
+    publishedDate: "2026-12-22",
+    market: "Delhi NCR (New Delhi, Noida, Greater Noida, Ghaziabad, Gurugram & Faridabad)",
+    image: "/images/services/website-development-card.jpg",
+    featured: true,
+    author:
+      "Neeraj Kumar, Founder & Growth Strategist at Vine B Digital (UDYAM-UP-29-0208780), Ghaziabad, Delhi NCR",
+    lead:
+      "Delhi NCR schools and coaching institutes convert winter parent searches into confirmed admissions by combining sub-second Next.js admissions pages, visible CBSE Appendix-IX and Delhi DoE disclosures, branch-accurate Google Business Profiles, and instant WhatsApp campus-tour scheduling backed by a role-based admissions CRM rather than static PDF brochures.",
+    sections: [
+      {
+        heading:
+          "1. Why Delhi NCR schools and coaching centers lose high-intent parent inquiries during peak admissions",
+        body: "Between late November and March, parents across New Delhi, Noida, Greater Noida, Indirapuram, Raj Nagar Extension, Gurugram, and Faridabad compare schools and coaching batches primarily on mobile phones. Yet many institutional websites still rely on heavy template sliders, multi-megabyte prospectus PDFs, and generic Contact Us forms that go unanswered over weekends.",
+        paragraphs: [
+          "When a parent researching Nursery, KG, Class 1, Class 11, or JEE/NEET foundation admissions lands on a slow mobile site without fee clarity, transport sectors, or an instant campus-visit slot, they return to Google Maps and call the next campus in the Local 3-Pack.",
+          "Our Engineering & E-Commerce and Search, Local & Paid Media divisions structure institutional websites around parent decision checkpoints while keeping statutory disclosures clean and crawlable."
+        ],
+        bullets: [
+          "Slow mobile PDF traps: Forcing parents on 4G to download 15 MB fee or prospectus PDFs instead of structured mobile tables stalls form starts.",
+          "Hidden statutory disclosures: Burying CBSE Appendix-IX documents or Delhi DoE point criteria hurts both regulatory readiness and parent trust.",
+          "Delayed front-desk callbacks: Unrouted inquiries sitting in shared email inboxes lose momentum before an admissions counsellor responds.",
+          "Portal and listing dependency: Relying exclusively on third-party school directories puts competitor ads right next to your campus profile."
+        ]
+      },
+      {
+        heading:
+          "2. Delhi DoE 2027-28 schedule and CBSE Appendix-IX website compliance checklist",
+        body: "For private unaided recognized schools in Delhi and CBSE-affiliated campuses across NCR, website information architecture is both a conversion asset and a compliance requirement. Missing disclosures or unmirrored admission criteria invite regulatory friction during peak enrollment weeks.",
+        table: {
+          headers: [
+            "Compliance Framework",
+            "Verified Requirement (Official Rules, Dec 2026)",
+            "Recommended Website Implementation"
+          ],
+          rows: [
+            [
+              "Delhi DoE Entry-Level Schedule (2027-28)",
+              "Forms opened Dec 1, 2026; last date Dec 28, 2026; first admission list Jan 20, 2027; second list Feb 5, 2027; process closes Mar 12, 2027 (FACT, Delhi DoE)",
+              "Dedicated Admissions 2027-28 hub showing live milestone dates, NEP-aligned age brackets as of Mar 31, 2027 (Nursery 3-4, LKG 4-5, UKG 5-6, Class 1 5-6), and status updates"
+            ],
+            [
+              "Delhi DoE Criteria & Fee Caps",
+              "Point criteria must mirror edudel.nic.in on the school website; Rs 25 max form fee; optional prospectus; zero parent/child interviews; video-recorded draw of lots for ties (FACT, Delhi DoE)",
+              "Crawlable HTML point-system breakdown table (distance, sibling, alumni) and clear disclaimer on non-mandatory prospectus"
+            ],
+            [
+              "CBSE Appendix-IX Mandatory Public Disclosure",
+              "Prominent homepage link with 5 blocks: General Info, self-attested Safety/Affiliation PDFs, Fee/Calendar/SMC/PTA & 3-year Class X/XII results, Staff breakdown, and Infrastructure + YouTube campus tour (FACT, CBSE Affiliation Bye-Laws)",
+              "Dedicated /mandatory-public-disclosure route linked from header/footer with fast, accessible, non-password-walled PDFs and HTML summary tables"
+            ],
+            [
+              "Coaching & Test-Prep Transparency",
+              "Clear batch schedules, faculty experience, hybrid/offline timings, and accurate fee structure without unverified guaranteed-rank claims",
+              "Course-specific landing pages (Foundation, JEE/NEET, CUET, Commerce) with scholarship test dates and instant counsellor callback"
+            ]
+          ]
+        },
+        paragraphs: [
+          "Inspect how clean academic heritage, campus trust blocks, and parent-friendly admissions inquiry flows come together in our Evergreen Academy interactive model at /projects/school and /start/demo/school."
+        ]
+      },
+      {
+        heading:
+          "3. High-converting admissions UX, WhatsApp campus-tour routing & Custom CRM pipelines",
+        body: "Parents shortlisting two or three nearby schools want immediate clarity on transport coverage, teacher-to-student ratios, annual fee bands, and when they can visit the campus. Coaching students and parents likewise want demo-class timings and scholarship test slots without waiting two days for a callback.",
+        bullets: [
+          "Above-the-fold inquiry & tour CTA: Pair a 3-field enquiry form (Parent Name, Mobile/WhatsApp, Target Class or Batch) with a direct Book Campus Tour WhatsApp button.",
+          "Automated WhatsApp Business API confirmation: Send instant campus Google Maps pin, visiting hours, required document checklist, and reschedule buttons via Meta utility templates (approx Rs 0.1150 plus taxes per utility message in India, FACT).",
+          "Role-based admissions CRM (/start/crm-development): Route leads by campus branch or grade wing (Pre-Primary, Primary, Senior Secondary, or Coaching) so counsellors log follow-up stages without exporting raw parent phone lists to Excel.",
+          "Lead-capture funnel clarity: Review how we eliminate multi-step drop-offs in /projects/neoxagency and capture intent cleanly before discovery calls."
+        ],
+        note:
+          "Model how faster counsellor response times and higher tour-show rates impact annual seat fill using /tools/roi-calculator."
+      },
+      {
+        heading:
+          "4. Google Business Profile Local 3-Pack & hyperlocal parent SEO across NCR residential belts",
+        body: "High-intent parents search with explicit neighborhood qualifiers such as CBSE school in Indirapuram, nursery admission Noida Sector 62, or JEE coaching Raj Nagar Extension. Winning those searches requires exact parity between your Google Business Profile and your branch landing pages.",
+        paragraphs: [
+          "Multi-campus school trusts and coaching chains should maintain one dedicated, verified branch page per physical campus rather than duplicating thin locality pages. Every branch page should match its Google Business Profile Name, Address, and Phone (NAP) character-for-character and include LocalBusiness / EducationalOrganization and FAQPage JSON-LD schema so Google AI Overviews, ChatGPT Search, and Perplexity cite accurate campus details.",
+          "Explore our local search gap diagnostic concepts at /projects/leadfind and /projects/leadgenius, or review our local visibility services at /start/google-business-profile and /start/seo."
+        ],
+        bullets: [
+          "Accurate GBP primary & secondary categories: Select exact school/coaching categories (for example CBSE School, Preschool, Coaching Center) without keyword-stuffing your registered campus name.",
+          "Weekly informational Google Posts: Publish admission milestone dates, science/robotics showcase photos, and open-house schedules with direct call or campus-tour booking links.",
+          "Compliant parent & alumni reviews: Request honest, unfiltered Google Maps feedback after parent orientations or academic milestones without offering fee discounts or incentives.",
+          "Hyperlocal transport & landmark context: Document nearby Metro stations, expressway access, and covered bus sectors on each campus page."
+        ]
+      },
+      {
+        heading:
+          "5. Transparent INR scopes & 100% institutional ownership with Vine B Digital",
+        body: "Vine B Digital operates as a full-service digital engineering and growth agency with dedicated Engineering & E-Commerce, Search, Local & Paid Media, and Strategy Leadership divisions serving schools, colleges, and coaching institutes across New Delhi, Noida, Greater Noida, Ghaziabad, Gurugram, and Faridabad.",
+        table: {
+          headers: [
+            "Institutional Growth Track",
+            "Core Scope Delivered",
+            "Starting Investment & Ownership"
+          ],
+          rows: [
+            [
+              "Admissions Website & Landing Architecture (/start/website-development)",
+              "Sub-second Next.js campus site, CBSE Appendix-IX / DoE disclosure structure, transport & fee tables, 3-field inquiry + WhatsApp routing",
+              "From Rs 14,999 one-time (7 to 14 business days; 100% GitHub & domain ownership)"
+            ],
+            [
+              "Google Business Profile & Local 3-Pack (/start/google-business-profile)",
+              "Suspension-safe branch GBP audit, weekly admission posts, Q&A seeding, compliant review workflow & NCR NAP citations",
+              "From Rs 9,999/month retainer (100% GBP ownership)"
+            ],
+            [
+              "Performance Marketing for Admissions (/start/performance-marketing)",
+              "Geo-fenced Google Search & Meta Click-to-WhatsApp campus-tour ads with CAPI & Enhanced Conversions tracking",
+              "From Rs 12,000/month management fee (ad spend paid directly to Google/Meta)"
+            ],
+            [
+              "Custom Admissions CRM & WhatsApp Pipeline (/start/crm-development)",
+              "Branch/wing lead routing, WhatsApp Business API tour reminders, counsellor follow-up SLA tracking & source ROI",
+              "From Rs 25,000 milestone (2 to 4 weeks; 100% code & DB ownership)"
+            ],
+            [
+              "Custom Parent, Fee & Admission Portal (/start/custom-web-apps)",
+              "Multi-campus Next.js + PostgreSQL portal for online application tracking, document verification & fee receipts",
+              "From Rs 45,000+ milestone (4 to 8 weeks; 100% repo & cloud ownership)"
+            ]
+          ]
+        },
+        paragraphs: [
+          "Every institutional website, domain, Google Business Profile, ad account, and student inquiry database stays 100% under your school trust or institute credentials. Explore interactive builds at /projects, browse all capabilities at /our-services, or connect with our regional teams via /locations/delhi, /locations/noida, /locations/ghaziabad, /locations/gurugram, and /locations/faridabad. Ready to audit your admissions funnel for the 2027-28 cycle? Book a 45-minute strategy call at /contact-us/call."
+        ]
+      }
+    ],
+    faqs: [
+      {
+        question:
+          "What must a Delhi NCR CBSE school website display for DoE and Appendix-IX compliance?",
+        answer:
+          "CBSE-affiliated schools must link a prominent Mandatory Public Disclosure page (Appendix-IX) from the homepage covering General Information, self-attested safety and affiliation PDFs, fee structure, academic calendar, SMC/PTA lists, 3-year Class X/XII results, staff ratios, and campus infrastructure. Private schools in Delhi must also mirror their DoE admission criteria and point breakdown on their official website."
+      },
+      {
+        question:
+          "What are the key Delhi DoE nursery and entry-level admission dates for the 2027-28 session?",
+        answer:
+          "Per the Delhi Directorate of Education 2027-28 admission schedule, application forms opened on December 1, 2026 with a December 28, 2026 submission deadline. The first admission and waiting list releases on January 20, 2027, followed by the second list on February 5, 2027 and final admission closure on March 12, 2027."
+      },
+      {
+        question:
+          "How does WhatsApp automation improve school campus tours and coaching counseling conversions?",
+        answer:
+          "Pairing a 3-field admissions inquiry form with instant WhatsApp Business API confirmation sends parents your campus Google Maps pin, visiting hours, and document checklist within seconds, while role-based CRM routing ensures admissions counsellors follow up consistently across Pre-Primary, K-12, or coaching batches."
+      },
+      {
+        question:
+          "How should multi-campus schools and coaching chains structure Local SEO without doorway pages?",
+        answer:
+          "Create one unique, verified page per physical campus branch matching that campus's exact Google Business Profile Name, Address, and Phone (NAP), and enrich it with local Metro/bus-route coverage, faculty highlights, campus photos, and LocalBusiness JSON-LD schema."
+      },
+      {
+        question:
+          "What does Vine B Digital charge for a school admissions website, Local SEO, or custom admissions CRM?",
+        answer:
+          "Next.js institutional websites start from Rs 14,999 one-time (7 to 14 business days), Google Business Profile and Local SEO retainers start from Rs 9,999/month, admissions ad management starts from Rs 12,000/month, custom WhatsApp admissions CRMs start from Rs 25,000, and custom parent/application portals start from Rs 45,000+, with 100% ownership."
+      }
+    ],
+    sources: [
+      {
+        label: "Directorate of Education, Govt. of NCT of Delhi (edudel.nic.in)",
+        url: "https://www.edudel.nic.in/"
+      },
+      {
+        label: "Central Board of Secondary Education (CBSE Official)",
+        url: "https://www.cbse.gov.in/"
+      },
+      {
+        label: "Vine B Digital: Evergreen Academy Interactive School Demo",
+        url: "https://vinebdigital.com/projects/school"
+      },
+      {
+        label: "Vine B Digital: Website Development Scope",
+        url: "https://vinebdigital.com/start/website-development"
+      },
+      {
+        label: "Vine B Digital: Custom CRM & WhatsApp Automation",
+        url: "https://vinebdigital.com/start/crm-development"
+      }
+    ],
+    ctaLinks: [
+      {
+        label: "Test Evergreen Academy School Demo",
+        href: "/projects/school"
+      },
+      {
+        label: "Scope Admissions Website (Rs 14,999)",
+        href: "/start/website-development"
+      },
+      {
+        label: "Build Admissions WhatsApp CRM (Rs 25,000)",
+        href: "/start/crm-development"
+      },
+      {
+        label: "Book 45-Min Admissions Audit",
+        href: "/contact-us/call"
+      }
+    ],
+    takeaway:
+      "Convert peak Delhi NCR winter parent searches into confirmed admissions by combining a fast Next.js website, visible DoE and CBSE Appendix-IX disclosures, accurate branch Google Business Profiles, and instant WhatsApp campus-tour scheduling inside an owned admissions CRM."
+  },
+  {
     slug: "amazon-flipkart-blinkit-ondc-seller-margins-noida-delhi-ncr",
     title:
       "Amazon, Flipkart, Blinkit & ONDC Seller Margins in Noida & Delhi NCR: Fee Math, Dark-Store Storage & D2C Balance",
