@@ -147,6 +147,7 @@ const SERVICE_SEO_OVERRIDES: Record<string, ServiceSeoOverride> = {
       'Clean entity alignment across website, llms.txt, Google Maps & citations',
     ],
     relatedLinks: [
+      { label: 'Technical SEO, Schema & Core Web Vitals Architecture', href: '/blog/technical-seo-schema-core-web-vitals-delhi-ncr' },
       { label: 'GEO & AI Search Playbook (Delhi NCR)', href: '/blog/geo-ai-search-optimization-delhi-ncr' },
       { label: 'Google Maps Optimization Case Studies', href: '/case-studies/google-maps-optimization' },
     ],

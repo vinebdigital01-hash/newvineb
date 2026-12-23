@@ -170,6 +170,225 @@ export const BLOG_POSTS: BlogPostEntry[] = [
     "takeaway": "Deploy AI-driven marketing systems and server-side tracking with Vine B Digital to scale your B2B or D2C brand across Delhi NCR with verified ROI."
   },
   {
+    slug: "technical-seo-schema-core-web-vitals-delhi-ncr",
+    title:
+      "Technical SEO, Schema Graph & Flagship Page Architecture in Delhi NCR: Core Web Vitals, Canonical Hygiene & AI Citations",
+    seoTitle:
+      "Technical SEO, Schema & Core Web Vitals Agency Delhi NCR",
+    description:
+      "How Delhi NCR businesses fix canonical splits, Core Web Vitals (LCP, INP, CLS), JSON-LD OfferCatalog and FAQPage schema, and Bing/AI crawler access to convert Page-2 impressions into booked calls.",
+    category: "Technical SEO & GEO",
+    readTime: "9 min read",
+    publishedDate: "2026-12-23",
+    market: "Ghaziabad, Noida, Gurugram, Faridabad & New Delhi (Delhi NCR)",
+    image: "/images/services/local-seo-google-maps-card.jpg",
+    featured: true,
+    author:
+      "Neeraj Kumar, Founder & Growth Strategist at Vine B Digital (UDYAM-UP-29-0208780), Ghaziabad, Delhi NCR",
+    lead:
+      "Delhi NCR service websites convert Page-2 impressions into booked calls by unifying apex canonicals, hitting web.dev Core Web Vitals thresholds (LCP <= 2.5s, INP <= 200ms, CLS <= 0.1), shipping server-rendered LocalBusiness, OfferCatalog, and FAQPage JSON-LD, and opening Bing and AI search crawlers alongside transparent INR scopes.",
+    sections: [
+      {
+        heading:
+          "1. Why Delhi NCR flagship pages stay stuck on Page 2 despite publishing blogs",
+        body: "Many B2B firms, clinics, real estate advisories, and SaaS teams across Ghaziabad, Noida, Gurugram, New Delhi, and Faridabad publish dozens of articles yet watch their core service pages sit between positions 15 and 95 on Google.",
+        paragraphs: [
+          "The bottleneck is rarely word count. In technical audits across Delhi NCR websites, ranking stagnation frequently traces back to fragmented crawl signals: duplicate www and non-www URLs competing for the same query, legacy route 404s, JavaScript-gated text that crawlers miss during initial passes, and homepage H1 headings that use vague slogans without clear service and city entities.",
+          "At Vine B Digital, our Engineering & E-Commerce and Search, Local & Paid Media divisions fix the technical chassis before scaling content so every new guide reinforces a clean, fast, canonical flagship page."
+        ],
+        bullets: [
+          "Host and protocol splits: Serving both www and apex domains without strict 301/308 redirects splits link equity and Google Search Console impressions across duplicate URLs.",
+          "JavaScript-delayed visibility: Hiding hero CTAs, pricing, or FAQs behind client-side opacity-0 animations or click-only tabs weakens first-pass HTML extraction.",
+          "Thin flagship entity signals: Using poetic H1 slogans without explicit service terms (Website Development, Shopify, Custom CRM, SEO) and NCR city coverage blurs topical relevance.",
+          "Orphaned service URLs: Publishing blogs without contextual internal links back to /our-services, /start/*, and /locations/* city hubs leaves commercial pages under-supported."
+        ],
+        note:
+          "Diagnostic check: Open Google Search Console Performance by Page and filter for your domain root and top service slugs. If both www and non-www URLs accrue impressions for the same NCR queries, consolidating onto one canonical host with permanent 308/301 redirects is the highest-leverage first fix."
+      },
+      {
+        heading:
+          "2. Core Web Vitals engineering on Indian 4G mobile networks (LCP, INP, CLS)",
+        body: "Most Delhi NCR buyers inspect agency, clinic, and property websites on mid-range Android devices over 4G mobile connections during commutes or between meetings.",
+        paragraphs: [
+          "Google evaluates real-user Core Web Vitals at the 75th percentile of mobile and desktop page loads across three metrics: Largest Contentful Paint (LCP <= 2.5 seconds), Interaction to Next Paint (INP <= 200 milliseconds), and Cumulative Layout Shift (CLS <= 0.1) (FACT, web.dev Core Web Vitals documentation, verified December 2026). Heavy WordPress page builders, unoptimized hero videos, and render-blocking third-party scripts routinely push mobile LCP into the Needs Improvement (2.5s to 4.0s) or Poor (> 4.0s) bands.",
+          "Engineering flagship pages in Next.js App Router with server components, WebP/AVIF responsive images, preconnected fonts, and non-blocking script loading protects both organic search quality and paid landing-page conversion."
+        ],
+        table: {
+          headers: [
+            "Metric & Good Target (web.dev)",
+            "Common NCR Website Failure Mode",
+            "Next.js Engineering Fix"
+          ],
+          rows: [
+            [
+              "LCP <= 2.5s (Loading)",
+              "Autoplay hero MP4s, unresized PNG banners, client-side opacity: 0 intro animations delaying first paint",
+              "Server-rendered H1 + priority WebP/AVIF hero assets, explicit width/height, zero opacity: 0 gating on above-the-fold text"
+            ],
+            [
+              "INP <= 200ms (Responsiveness)",
+              "Bloated JS bundles, heavy GSAP/WebGL running on main thread during form clicks or menu taps",
+              "Dynamic imports with ssr: false for non-critical WebGL, lightweight React state handlers, fast Turnstile + WhatsApp triggers"
+            ],
+            [
+              "CLS <= 0.1 (Visual Stability)",
+              "Late-loading web fonts, unreserved ad/iframe slots, expanding cookie bars shifting CTA buttons",
+              "next/font or display=swap preconnects, fixed aspect-ratio containers for embedded demos, bottom-pinned consent banners"
+            ]
+          ]
+        },
+        note:
+          "Engineering principle: Never hide server-rendered hero copy, FAQ answers, or final CTA sections at opacity: 0 waiting for client-side scroll triggers. Keep primary copy visible at first paint and animate non-blocking accent layers only."
+      },
+      {
+        heading:
+          "3. JSON-LD schema graph & the shift from legacy GBP Q&A to Ask Maps and GEO",
+        body: "Structured data is no longer just about SERP widgets. It now serves as the verified entity layer for Google AI Overviews, Google Maps conversational Ask features, ChatGPT Search, and Perplexity.",
+        paragraphs: [
+          "Google shut down the legacy My Business Q&A API on November 3, 2025 and phased out the public Q&A tab in favor of AI-driven Ask Maps experiences that synthesize answers from Business Profile attributes, customer reviews, and official website content (FACT, Google Business Profile & local search updates, verified December 2026). Separately, Google deprecated expandable FAQ rich results in traditional search on May 7, 2026, while keeping clear on-site Q&A blocks and FAQPage JSON-LD useful for machine-readable context across search crawlers and AI answer engines.",
+          "Every commercial website should ship a unified @graph linking Organization, LocalBusiness (matching exact NAP and coordinates), WebSite, BreadcrumbList, Service with explicit INR Offer pricing, and FAQPage."
+        ],
+        bullets: [
+          "Sync OfferCatalog with visible pricing: Ensure schema priceRange and Offer items match visible INR packages (Rs 9,999/mo SEO & GBP retainers, Rs 12,000/mo Ads, Rs 14,999 websites and funnels, Rs 24,999 Shopify, Rs 25,000 CRM, Rs 45,000+ custom web apps) with zero stale omissions.",
+          "Server-render JSON-LD: Emit structured data from server components or static routes rather than inside client-only UI toggles so first-wave crawlers read complete graphs immediately.",
+          "Open with a 40-60 word BLUF block: Place a self-contained factual answer directly below H1 and key H2 headings so answer engines extract clean citations.",
+          "Align entity sameAs links: Reference verified LinkedIn, Clutch, GoodFirms, and Google Maps URLs consistently across Organization and LocalBusiness nodes."
+        ],
+        note:
+          "Schema parity check: Always confirm that every service listed on /our-services appears in your LocalBusiness hasOfferCatalog JSON-LD with matching priceCurrency (INR) and billing unit (UnitPriceSpecification for monthly retainers)."
+      },
+      {
+        heading:
+          "4. Bing Webmaster, robots.ts & /llms.txt for ChatGPT, Perplexity & Google AI Overviews",
+        body: "Winning Google alone leaves a major blind spot when B2B founders and D2C operators ask ChatGPT Search, Perplexity, or Copilot to shortlist agencies and vendors.",
+        paragraphs: [
+          "OpenAI separates its web crawlers so site owners can allow OAI-SearchBot for live ChatGPT Search indexing and citations independently of GPTBot model training, alongside Bing Webmaster indexing and on-demand ChatGPT-User fetches (FACT, OpenAI crawlers documentation, verified December 2026). If a domain never verifies Bing Webmaster Tools, never submits sitemap.xml via IndexNow or the Bing Webmaster API, or blocks search bots in robots.txt, it misses conversational shortlists.",
+          "At the same time, publishing a curated /llms.txt and /llms-full.txt Markdown companion gives autonomous research agents clean access to service deliverables, INR pricing, verified portfolio builds, and policy URLs without HTML navigation clutter."
+        ],
+        table: {
+          headers: [
+            "Crawler / Discovery Layer",
+            "What It Powers",
+            "Required Technical Configuration"
+          ],
+          rows: [
+            [
+              "Googlebot & Google-Extended",
+              "Google Search, AI Overviews & Gemini grounding",
+              "Clean canonicals, XML sitemap at /sitemap.xml, fast SSR HTML, Organization/LocalBusiness/FAQPage JSON-LD"
+            ],
+            [
+              "Bingbot & OAI-SearchBot",
+              "Bing Search, Microsoft Copilot & ChatGPT Search citations",
+              "Allow both bots in robots.ts, verify domain in Bing Webmaster Tools + Bing Places, submit URLs on every deploy"
+            ],
+            [
+              "PerplexityBot & Claude-SearchBot",
+              "Real-time answer citations & vendor comparison tables",
+              "Allow search bots in robots.ts, expose 40-60 word BLUF answers, comparison tables, and /llms.txt"
+            ],
+            [
+              "/llms.txt & /llms-full.txt",
+              "LLM agent & research assistant retrieval (llmstxt.org)",
+              "Serve static text/markdown listing services, INR prices, /projects demos & NCR coverage"
+            ]
+          ]
+        },
+        note:
+          "Automation workflow: Pair sitemap.xml generation with automated Bing Webmaster URL submission after each deployment so newly published service pages and guides enter Bing's index promptly instead of waiting weeks for passive discovery."
+      },
+      {
+        heading:
+          "5. Flagship page conversion architecture: Turning impressions into booked calls",
+        body: "Technical rankings without conversion engineering only create vanity impressions. High-intent Delhi NCR visitors want proof they can inspect in 30 seconds before speaking to sales.",
+        paragraphs: [
+          "Across our flagship pages (/our-services, /projects, /start/*, and /contact-us/call), pairing technical SEO clarity with interactive proof removes the friction of opaque 'request a quote' websites. Instead of static screenshots, buyers can test live builds like /projects/leadfind (local SEO & GBP gap audit), /projects/neoxagency (B2B conversion landing architecture), and /projects/maakaliproperties (local RERA/EMI decision platform).",
+          "Once a visitor inspects a demo or estimates payback on /tools/roi-calculator, dual conversion paths let them either submit a guided brief or open WhatsApp and Cal.id directly with zero intrusive popups."
+        ],
+        bullets: [
+          "Clean static routes with zero query strings: Every service (/start/seo), demo (/projects/leadfind), and city hub (/locations/ghaziabad) uses a deterministic canonical URL.",
+          "Transparent INR entry bands: SEO & GEO retainers start at Rs 9,999/mo, business websites at Rs 14,999, Shopify stores at Rs 24,999, Custom CRMs at Rs 25,000, and Custom Web Apps at Rs 45,000+.",
+          "GA4 Key Event hygiene: Track real lead actions (generate_lead, whatsapp_click, phone_click) instead of page_view or scroll so conversion rate tests remain accurate.",
+          "100% client ownership: Domains, Git repositories, Google Search Console, Bing Webmaster, GA4, and cloud hosting remain in the client's name from day one."
+        ],
+        note:
+          "Measurement rule: Before running any headline or CTA experiment, verify in GA4 Admin that passive page_view and scroll events are not marked as Key Events, otherwise session-to-lead conversion rates become unreadable."
+      }
+    ],
+    faqs: [
+      {
+        question: "How long does a technical SEO and schema overhaul take to impact Delhi NCR rankings?",
+        answer:
+          "Crawl, canonical, and schema fixes are typically deployed within 7 to 14 days on Next.js sites, while Google and Bing re-indexing and ranking movement compound over 30 to 90 days depending on query competition."
+      },
+      {
+        question: "Do I need a full website rebuild to fix Core Web Vitals and schema?",
+        answer:
+          "Not always. If your current stack allows clean template, image, script, and JSON-LD fixes, we resolve them directly. If legacy builders or bloated plugins keep mobile LCP above 3.5 seconds, a scoped Next.js rebuild starting from Rs 14,999 is cleaner long term."
+      },
+      {
+        question: "Why does Google retiring GBP Q&A matter for my website FAQ schema?",
+        answer:
+          "With Google moving from manual Business Profile Q&A to AI-driven Ask Maps that synthesize profile attributes, reviews, and website data, publishing clear Q&A blocks backed by server-rendered FAQPage schema helps both Google Maps AI and answer engines extract accurate answers."
+      },
+      {
+        question: "Does /llms.txt guarantee citations in Google AI Overviews or ChatGPT?",
+        answer:
+          "No file guarantees citations. Search engines continue to rely primarily on crawlable HTML, structured data, and relevance signals, while /llms.txt helps AI agents and research tools read clean pricing and service facts alongside strong Bing and Google indexation."
+      },
+      {
+        question: "How do I know if www and non-www URLs are hurting my SEO?",
+        answer:
+          "Check Google Search Console Performance by Page. If both https://www.yourdomain.com and https://yourdomain.com receive impressions for the same keywords, enforce a permanent 301/308 host redirect and verify canonical tags match the primary host."
+      },
+      {
+        question: "What does Vine B Digital's Rs 9,999/mo SEO & GEO retainer include?",
+        answer:
+          "Monthly retainers start at Rs 9,999/month and cover technical crawl and indexation fixes, schema alignment, Search Console quick-win optimization, local city and service page tuning, AI-citable content workflows, and transparent reporting."
+      },
+      {
+        question: "Why should GA4 Key Events exclude page_view and scroll?",
+        answer:
+          "Marking passive page views or scroll depth as Key Events inflates conversion counts and prevents accurate CPL, ROAS, and landing-page testing. Only genuine inquiry actions such as form leads, WhatsApp clicks, and phone clicks should be Key Events."
+      },
+      {
+        question: "Who owns the code, Search Console, Bing Webmaster, and GA4 accounts?",
+        answer:
+          "You retain 100% administrative ownership of your domain, Git repository, hosting, Google Search Console, Bing Webmaster Tools, GA4, and Google Business Profile from day one."
+      }
+    ],
+    sources: [
+      {
+        label: "web.dev - Core Web Vitals Thresholds (LCP, INP, CLS)",
+        url: "https://web.dev/articles/vitals"
+      },
+      {
+        label: "Google Search Central - Introduction to Structured Data",
+        url: "https://developers.google.com/search/docs/appearance/structured-data/intro-structured-data"
+      },
+      {
+        label: "OpenAI - Overview of OpenAI Crawlers (OAI-SearchBot)",
+        url: "https://platform.openai.com/docs/bots"
+      },
+      {
+        label: "llmstxt.org - The /llms.txt Specification",
+        url: "https://llmstxt.org/"
+      },
+      {
+        label: "Next.js Documentation - Metadata & JSON-LD Guide",
+        url: "https://nextjs.org/docs/app/building-your-application/optimizing/metadata"
+      }
+    ],
+    ctaLinks: [
+      { label: "Start SEO & GEO Retainer (From Rs 9,999/mo)", href: "/start/seo" },
+      { label: "Explore All Services & INR Pricing", href: "/our-services" },
+      { label: "Inspect LeadFind Audit Demo", href: "/projects/leadfind" },
+      { label: "Book a 45-Min Technical Audit Call", href: "/contact-us/call" }
+    ],
+    takeaway:
+      "Page-2 impressions turn into booked Delhi NCR calls when you consolidate www/apex canonicals, pass mobile Core Web Vitals (LCP <= 2.5s, INP <= 200ms, CLS <= 0.1), ship complete server-rendered LocalBusiness, OfferCatalog, and FAQPage schema, and open Bing plus /llms.txt for AI search engines."
+  },
+  {
     slug: "meesho-seller-account-kaise-banaye",
     title:
       "Meesho Par Seller Account Kaise Banaye? Bina GST, 0% Commission Aur Asli Kharcha (2027)",
