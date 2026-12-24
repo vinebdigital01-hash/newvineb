@@ -72,14 +72,13 @@ export default function AnalyticsScripts() {
               });
               gtag('js', new Date());
               ${ga4Id ? `gtag('config', '${ga4Id}');` : ''}
-              ${firebaseGaId && firebaseGaId !== ga4Id ? `gtag('config', '${firebaseGaId}');` : ''}
             `}
           </Script>
         </>
       )}
 
       {CLARITY_PROJECT_ID && (
-        <Script id="microsoft-clarity" strategy="afterInteractive">
+        <Script id="microsoft-clarity" strategy="lazyOnload">
           {`
             (function(c,l,a,r,i,t,y){
               c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};

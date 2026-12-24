@@ -5,6 +5,7 @@ import dynamic from "next/dynamic";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { LazyMount } from "@/components/ui/LazyMount";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -128,14 +129,16 @@ export default function ServicesSection() {
                 zIndex: "1",
               }}
             >
-              <CircularGallery
-                items={SERVICE_GALLERY_ITEMS}
-                bend={3}
-                textColor="#ffffff"
-                borderRadius={0.06}
-                font="600 28px Inter, sans-serif"
-                scrollEase={0.08}
-              />
+              <LazyMount className="w-full h-full" rootMargin="350px">
+                <CircularGallery
+                  items={SERVICE_GALLERY_ITEMS}
+                  bend={3}
+                  textColor="#ffffff"
+                  borderRadius={0.06}
+                  font="600 28px Inter, sans-serif"
+                  scrollEase={0.08}
+                />
+              </LazyMount>
             </div>
           </div>
         </div>

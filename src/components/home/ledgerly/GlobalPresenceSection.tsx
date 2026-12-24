@@ -7,6 +7,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 import { ArrowRight } from "lucide-react";
 import { useBookingModal } from "@/components/BookingModalContext";
+import { LazyMount } from "@/components/ui/LazyMount";
 
 const Globe3D = dynamic(
   () => import("@/components/ui/3d-globe").then((mod) => mod.Globe3D),
@@ -164,29 +165,31 @@ export default function GlobalPresenceSection() {
             style={{ background: 'radial-gradient(circle, rgba(37,99,235,0.16) 0%, rgba(34,211,238,0.06) 40%, rgba(6,8,15,0) 70%)' }}
           />
           
-          <Globe3D
-            markers={sampleMarkers.map(m => ({ lat: m.lat, lng: m.lng, label: m.label }))}
-            config={{
-              radius: 2,
-              showAtmosphere: false,
-              bumpScale: 2,
-              autoRotateSpeed: 0.45,
-              enableZoom: false,
-              enablePan: false,
-              markerSize: 0.08,
-            }}
-            className="w-full h-full"
-            onMarkerClick={(marker) => {
-              const fullData = sampleMarkers.find(m => m.label === marker.label);
-              if (fullData) setHoveredData(fullData);
-            }}
-            onMarkerHover={(marker) => {
-              if (marker) {
+          <LazyMount className="w-full h-full" rootMargin="350px">
+            <Globe3D
+              markers={sampleMarkers.map(m => ({ lat: m.lat, lng: m.lng, label: m.label }))}
+              config={{
+                radius: 2,
+                showAtmosphere: false,
+                bumpScale: 2,
+                autoRotateSpeed: 0.45,
+                enableZoom: false,
+                enablePan: false,
+                markerSize: 0.08,
+              }}
+              className="w-full h-full"
+              onMarkerClick={(marker) => {
                 const fullData = sampleMarkers.find(m => m.label === marker.label);
                 if (fullData) setHoveredData(fullData);
-              }
-            }}
-          />
+              }}
+              onMarkerHover={(marker) => {
+                if (marker) {
+                  const fullData = sampleMarkers.find(m => m.label === marker.label);
+                  if (fullData) setHoveredData(fullData);
+                }
+              }}
+            />
+          </LazyMount>
 
           {/* Vignette Overlay for Depth */}
           <div className="absolute inset-0 pointer-events-none shadow-[inset_0_0_100px_rgba(6,8,15,0.85)] rounded-[2rem]" />
