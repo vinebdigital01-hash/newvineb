@@ -3,6 +3,7 @@
 import React from 'react';
 import { Phone, Mail, MapPin, MessageCircle, ArrowUpRight } from 'lucide-react';
 import { SITE_CONFIG, getWhatsAppUrl, getTelUrl, getMailtoUrl } from '@/lib/site-config';
+import { trackEvent } from '@/lib/firebase';
 
 export default function ContactDirectColumn() {
   return (
@@ -15,7 +16,7 @@ export default function ContactDirectColumn() {
           <div className="flex flex-wrap items-center gap-4">
             <a
               href={getTelUrl()}
-              data-track-location="contact"
+              onClick={() => void trackEvent('phone_click', { location: 'contact_page' })}
               className="inline-flex items-center gap-2 text-lg sm:text-xl font-semibold text-white hover:text-[#38BDF8] transition-colors"
             >
               <Phone className="w-4 h-4 text-[#38BDF8]" />
@@ -25,7 +26,6 @@ export default function ContactDirectColumn() {
               href={getWhatsAppUrl('Hi Vine B Digital, connecting from the Contact page.')}
               target="_blank"
               rel="noopener noreferrer"
-              data-track-location="contact"
               className="inline-flex items-center gap-1.5 text-xs font-semibold px-3.5 py-1.5 rounded-lg bg-[#25D366]/15 text-[#25D366] border border-[#25D366]/30 hover:bg-[#25D366] hover:text-black transition-colors"
             >
               <MessageCircle className="w-3.5 h-3.5" /> WhatsApp Chat

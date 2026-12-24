@@ -219,9 +219,7 @@ export default function HeroSection() {
                           height={232}
                           sizes="(max-width: 640px) 128px, (max-width: 1279px) 150px, 180px"
                           src={img.src}
-                          priority={idx === 0}
-                          fetchPriority={idx === 0 ? "high" : "low"}
-                          loading={idx === 0 ? "eager" : "lazy"}
+                          priority={idx < 2}
                         />
                       </div>
                     ))}

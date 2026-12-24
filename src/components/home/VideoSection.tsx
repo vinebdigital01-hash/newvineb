@@ -28,10 +28,6 @@ export default function VideoSection() {
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
-          if (!video.src && video.dataset.src) {
-            video.src = video.dataset.src;
-            video.load();
-          }
           video.play()?.catch(() => {});
         } else {
           video.pause();
@@ -170,12 +166,13 @@ export default function VideoSection() {
           >
             <video
               ref={videoRef}
+              autoPlay
               loop
               muted
               playsInline
-              preload="none"
+              preload="metadata"
               className="absolute top-0 left-0 w-full h-full object-cover"
-              data-src="https://cdn.dribbble.com/uploads/39417/original/49dbf46eae15d227fc95a69cee31251e.mp4"
+              src="https://cdn.dribbble.com/uploads/39417/original/49dbf46eae15d227fc95a69cee31251e.mp4"
             />
 
             {/* Subtle cyan pill frame ring that appears as video shrinks into slot (keeps live video visible) */}

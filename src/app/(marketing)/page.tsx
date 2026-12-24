@@ -1,19 +1,19 @@
-import dynamic from "next/dynamic";
 import HeroSection from "@/components/home/HeroSection";
 import VideoSection from "@/components/home/VideoSection";
 import ServicesSection from "@/components/home/ServicesSection";
 import MarqueeSection from "@/components/home/MarqueeSection";
-
-const LedgerlyHero = dynamic(() => import("@/components/home/ledgerly").then((m) => m.LedgerlyHero));
-const TrustStrip = dynamic(() => import("@/components/home/ledgerly").then((m) => m.TrustStrip));
-const ProductCapabilities = dynamic(() => import("@/components/home/ledgerly").then((m) => m.ProductCapabilities));
-const ProvenFrameworkSection = dynamic(() => import("@/components/home/ledgerly").then((m) => m.ProvenFrameworkSection));
-const SecuritySection = dynamic(() => import("@/components/home/ledgerly").then((m) => m.SecuritySection));
-const GlobalPresenceSection = dynamic(() => import("@/components/home/ledgerly").then((m) => m.GlobalPresenceSection));
-const UseCasesSection = dynamic(() => import("@/components/home/ledgerly").then((m) => m.UseCasesSection));
-const LedgerlyTestimonials = dynamic(() => import("@/components/home/ledgerly").then((m) => m.LedgerlyTestimonials));
-const FAQSection = dynamic(() => import("@/components/home/ledgerly").then((m) => m.FAQSection));
-const FinalCTASection = dynamic(() => import("@/components/home/ledgerly").then((m) => m.FinalCTASection));
+import {
+  LedgerlyHero,
+  TrustStrip,
+  ProductCapabilities,
+  SecuritySection,
+  UseCasesSection,
+  LedgerlyTestimonials,
+  FAQSection,
+  FinalCTASection,
+  GlobalPresenceSection,
+  ProvenFrameworkSection,
+} from "@/components/home/ledgerly";
 
 export default function Home() {
   return (

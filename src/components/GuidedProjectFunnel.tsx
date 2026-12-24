@@ -17,7 +17,6 @@ import {
 import { SITE_CONFIG, SERVICE_OPTIONS, getWhatsAppUrl } from '@/lib/site-config';
 import { SHOWCASE_ITEMS } from '@/lib/demos';
 import { submitLead, trackEvent } from '@/lib/firebase';
-import { pushTrackingEvent } from '@/lib/tracking';
 import TurnstileWidget from '@/components/TurnstileWidget';
 
 const MARKET_OPTIONS = [
@@ -174,12 +173,6 @@ export default function GuidedProjectFunnel({
       clearTimeout(advanceTimerRef.current);
       advanceTimerRef.current = null;
     }
-    if (!hasInteractedRef.current) {
-      pushTrackingEvent('form_start', {
-        source: isQuick ? 'footer_quick_form' : 'guided_project_funnel',
-        service_selected: service,
-      });
-    }
     hasInteractedRef.current = true;
     setDemoMenuOpen(false);
     setErrorMsg('');
@@ -189,12 +182,6 @@ export default function GuidedProjectFunnel({
 
   const handleSelectAndAdvance = (setter: (val: string) => void, val: string, nextStep: number) => {
     if (advanceTimerRef.current) clearTimeout(advanceTimerRef.current);
-    if (!hasInteractedRef.current) {
-      pushTrackingEvent('form_start', {
-        source: isQuick ? 'footer_quick_form' : 'guided_project_funnel',
-        service_selected: val || service,
-      });
-    }
     hasInteractedRef.current = true;
     setErrorMsg('');
     setter(val);
@@ -223,7 +210,6 @@ export default function GuidedProjectFunnel({
 
   const handleSubmit = async (e?: React.FormEvent) => {
     if (e) e.preventDefault();
-    if (submitting || submitted) return;
     if (step < totalSteps) return;
 
     if (!name.trim()) {
@@ -265,7 +251,6 @@ export default function GuidedProjectFunnel({
         email,
         city: isQuick ? 'Delhi NCR' : city,
         service,
-        budgetRange: isQuick ? '' : budget,
         website: isQuick ? '' : website,
         message: structuredNotes,
         source: isQuick ? 'footer_quick_form' : 'guided_project_funnel',

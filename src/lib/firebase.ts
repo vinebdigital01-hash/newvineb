@@ -3,11 +3,6 @@ import { getAuth, type Auth } from 'firebase/auth';
 import { getFirestore, collection, addDoc, serverTimestamp, type Firestore } from 'firebase/firestore';
 import { getStorage, type FirebaseStorage } from 'firebase/storage';
 import { getAnalytics, isSupported, logEvent, type Analytics } from 'firebase/analytics';
-import {
-  pushTrackingEvent,
-  sendMetaCapiEvent,
-  type TrackingEventName,
-} from '@/lib/tracking';
 
 const firebaseConfig = {
   apiKey: process.env.NEXT_PUBLIC_FIREBASE_API_KEY,
@@ -91,8 +86,7 @@ export async function getFirebaseAnalytics(): Promise<Analytics | null> {
 }
 
 /**
- * Logs an interaction or conversion event to Firebase Analytics and the shared dataLayer tracker.
- * Never duplicates direct gtag calls when GTM is configured.
+ * Logs an interaction or conversion event to Firebase Analytics (and gtag if loaded).
  */
 export async function trackEvent(
   eventName: string,
@@ -104,7 +98,10 @@ export async function trackEvent(
     if (analytics) {
       logEvent(analytics, eventName, params);
     }
-    pushTrackingEvent(eventName as TrackingEventName, params);
+    const win = window as unknown as { gtag?: (...args: unknown[]) => void };
+    if (typeof win.gtag === 'function') {
+      win.gtag('event', eventName, params);
+    }
   } catch {
     // Non-blocking telemetry
   }
@@ -115,7 +112,6 @@ export interface LeadSubmissionInput {
   phone: string;
   email?: string;
   service?: string;
-  budgetRange?: string;
   city?: string;
   message?: string;
   website?: string;
@@ -162,37 +158,10 @@ export async function submitLead(input: LeadSubmissionInput): Promise<{ ok: bool
     }
   }
 
-  const eventId = pushTrackingEvent('generate_lead', {
+  await trackEvent('generate_lead', {
     source: input.source,
-    service_selected: input.service || 'General',
-    ...(input.budgetRange ? { budget_range: input.budgetRange } : {}),
+    service: input.service || 'General',
     city: input.city || 'Delhi NCR',
-  });
-
-  // Also log to Firebase Analytics if configured
-  try {
-    const analytics = await getFirebaseAnalytics();
-    if (analytics) {
-      logEvent(analytics, 'generate_lead', {
-        source: input.source,
-        service: input.service || 'General',
-        city: input.city || 'Delhi NCR',
-      });
-    }
-  } catch {
-    // Non-blocking telemetry
-  }
-
-  // Optional consent-gated Meta CAPI event (SHA-256 hashed email/phone, deduplicated by event_id)
-  void sendMetaCapiEvent({
-    eventName: 'Lead',
-    eventId,
-    email: input.email,
-    phone: input.phone,
-    customData: {
-      content_name: input.service || 'General',
-      city: input.city || 'Delhi NCR',
-    },
   });
 
   return { ok: true, leadId };
