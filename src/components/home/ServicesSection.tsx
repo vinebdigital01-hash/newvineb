@@ -5,7 +5,6 @@ import dynamic from "next/dynamic";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { LazyMount } from "@/components/ui/LazyMount";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -129,41 +128,14 @@ export default function ServicesSection() {
                 zIndex: "1",
               }}
             >
-              <LazyMount
-                className="w-full h-full"
-                rootMargin="1200px"
-                fallback={
-                  <div className="w-full h-full flex items-center gap-5 overflow-x-auto px-6 sm:px-10 snap-x snap-mandatory">
-                    {SERVICE_GALLERY_ITEMS.map((item) => (
-                      <Link
-                        key={item.text}
-                        href={item.link}
-                        className="group relative shrink-0 w-[260px] sm:w-[300px] lg:w-[340px] h-[300px] sm:h-[360px] lg:h-[420px] rounded-2xl overflow-hidden border border-white/10 bg-[#0B0F1A] snap-center transition-transform duration-300 hover:-translate-y-1"
-                      >
-                        <img
-                          src={item.image}
-                          alt={item.text}
-                          loading="lazy"
-                          className="w-full h-full object-cover opacity-90 group-hover:scale-105 transition-transform duration-500"
-                        />
-                        <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent" />
-                        <span className="absolute bottom-5 left-5 right-5 text-white text-lg sm:text-xl font-semibold tracking-tight">
-                          {item.text}
-                        </span>
-                      </Link>
-                    ))}
-                  </div>
-                }
-              >
-                <CircularGallery
-                  items={SERVICE_GALLERY_ITEMS}
-                  bend={3}
-                  textColor="#ffffff"
-                  borderRadius={0.06}
-                  font="600 28px Inter, sans-serif"
-                  scrollEase={0.08}
-                />
-              </LazyMount>
+              <CircularGallery
+                items={SERVICE_GALLERY_ITEMS}
+                bend={3}
+                textColor="#ffffff"
+                borderRadius={0.06}
+                font="600 28px Inter, sans-serif"
+                scrollEase={0.08}
+              />
             </div>
           </div>
         </div>
