@@ -37,7 +37,7 @@ export default function VideoSection() {
           video.pause();
         }
       },
-      { rootMargin: '120px', threshold: 0.01 }
+      { rootMargin: '600px', threshold: 0.01 }
     );
     observer.observe(video);
     return () => observer.disconnect();

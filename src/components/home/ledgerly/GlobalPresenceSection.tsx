@@ -165,7 +165,7 @@ export default function GlobalPresenceSection() {
             style={{ background: 'radial-gradient(circle, rgba(37,99,235,0.16) 0%, rgba(34,211,238,0.06) 40%, rgba(6,8,15,0) 70%)' }}
           />
           
-          <LazyMount className="w-full h-full" rootMargin="350px">
+          <LazyMount className="w-full h-full" rootMargin="900px">
             <Globe3D
               markers={sampleMarkers.map(m => ({ lat: m.lat, lng: m.lng, label: m.label }))}
               config={{

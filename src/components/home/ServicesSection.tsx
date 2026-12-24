@@ -129,7 +129,7 @@ export default function ServicesSection() {
                 zIndex: "1",
               }}
             >
-              <LazyMount className="w-full h-full" rootMargin="350px">
+              <LazyMount className="w-full h-full" rootMargin="900px">
                 <CircularGallery
                   items={SERVICE_GALLERY_ITEMS}
                   bend={3}

@@ -20,8 +20,8 @@ export default function SmoothScroll({ children }: { children: React.ReactNode }
     }
 
     const lenis = new Lenis({
-      lerp: 0.1,
-      wheelMultiplier: 0.9,
+      lerp: 0.14,
+      wheelMultiplier: 1.0,
       touchMultiplier: 1.0,
       smoothWheel: true,
       syncTouch: false,
@@ -35,7 +35,7 @@ export default function SmoothScroll({ children }: { children: React.ReactNode }
     };
 
     gsap.ticker.add(tick);
-    gsap.ticker.lagSmoothing(0);
+    gsap.ticker.lagSmoothing(500, 33);
 
     // Debounced ScrollTrigger refresh after fonts/images settle
     let refreshTimer: number | undefined;
