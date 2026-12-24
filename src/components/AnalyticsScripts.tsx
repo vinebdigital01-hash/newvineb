@@ -168,8 +168,8 @@ export default function AnalyticsScripts() {
 
   return (
     <>
-      {/* 1. Google Consent Mode v2 defaults MUST initialize before GTM / gtag */}
-      <Script id="google-consent-default" strategy="beforeInteractive">
+      {/* 1. Google Consent Mode v2 defaults initialize before GTM / gtag */}
+      <Script id="google-consent-default" strategy="afterInteractive">
         {`
           window.dataLayer = window.dataLayer || [];
           function gtag(){dataLayer.push(arguments);}
