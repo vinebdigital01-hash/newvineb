@@ -1,16 +1,13 @@
 "use client";
 import React from "react";
 import Link from "next/link";
-import dynamic from "next/dynamic";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 gsap.registerPlugin(ScrollTrigger);
 
-const CircularGallery = dynamic(() => import("@/components/ui/circular-gallery").then((mod) => mod.CircularGallery), {
-  ssr: false, // OGL WebGL requires browser APIs
-});
+import { CircularGallery } from "@/components/ui/circular-gallery-css";
 
 const SERVICE_GALLERY_ITEMS = [
   { image: "/images/services/website-development-card.jpg", text: "Website Development", link: "/start/website-development" },
