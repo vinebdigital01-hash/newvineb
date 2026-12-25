@@ -275,8 +275,10 @@ export async function POST(req: NextRequest) {
     const result = await runAutomations('cron-post');
     return NextResponse.json(result, { status: result.ok ? 200 : 500 });
   }
-  const owner = await requireRole(['owner']);
-  if (!owner) {
+  let owner;
+  try {
+    owner = await requireRole(['owner']);
+  } catch {
     return NextResponse.json({ error: 'Forbidden' }, { status: 403 });
   }
   const result = await runAutomations(`manual:${owner.email}`);

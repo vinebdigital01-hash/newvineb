@@ -3,6 +3,7 @@ import { z } from 'zod';
 import { FieldValue } from 'firebase-admin/firestore';
 import { verifySessionUser } from '@/lib/auth';
 import { getAdminDb } from '@/lib/firebase-admin';
+import { checkRateLimit } from '@/lib/rate-limit';
 import { verifySameOrigin } from '@/lib/validate';
 
 const SubmitUtrSchema = z.object({
@@ -35,6 +36,10 @@ export async function POST(req: NextRequest) {
   const authResult = await verifySessionUser();
   if (!authResult) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+  }
+  const rl = await checkRateLimit(`portal:submit-utr:${authResult.uid}`, 10, 300);
+  if (!rl.allowed) {
+    return NextResponse.json({ error: 'Too many requests. Please wait a few minutes.' }, { status: 429 });
   }
   const db = getAdminDb();
 

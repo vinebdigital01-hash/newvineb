@@ -14,8 +14,10 @@ export async function POST(req: NextRequest) {
   if (!verifySameOrigin(req)) {
     return NextResponse.json({ error: 'INVALID_ORIGIN' }, { status: 403 });
   }
-  const owner = await requireRole(['owner']);
-  if (!owner) {
+  let owner;
+  try {
+    owner = await requireRole(['owner']);
+  } catch {
     return NextResponse.json({ error: 'Forbidden' }, { status: 403 });
   }
 

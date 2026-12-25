@@ -14,9 +14,10 @@ export function ViewportVideo({
   src,
   children,
   preload = "none",
-  autoPlay: _ignoredAutoPlay,
+  autoPlay,
   ...props
 }: ViewportVideoProps) {
+  void autoPlay;
   const videoRef = useRef<HTMLVideoElement>(null);
   const [shouldLoad, setShouldLoad] = useState(false);
 

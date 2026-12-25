@@ -445,7 +445,7 @@ export const BLOG_POSTS: BlogPostEntry[] = [
     title:
       "Google Business Profile Reinstatement, Video Verification & Local Link Building in Delhi NCR (2027)",
     seoTitle:
-      "GBP Reinstatement & Local Link Building Delhi NCR | Vine B Digital",
+      "GBP Reinstatement & Local Link Building Delhi NCR",
     description:
       "How Delhi NCR businesses resolve Google Business Profile suspensions, pass live 30-second video verification with Udyam and GST proof, and build local authority links and city pages for Maps 3-Pack and AI citations.",
     category: "Local SEO & Maps",
@@ -1132,7 +1132,7 @@ export const BLOG_POSTS: BlogPostEntry[] = [
     title:
       "Meesho Par Seller Account Kaise Banaye? Bina GST, 0% Commission Aur Asli Kharcha (2027)",
     seoTitle:
-      "Meesho Seller Account Kaise Banaye Bina GST? 0% Commission, Asli Kharcha (2027)",
+      "Meesho Seller Account Kaise Banaye Bina GST (2027)",
     description:
       "Meesho par seller account banana free hai. Bina GST Enrolment ID se shuru karo, 0% commission ka asli matlab, shipping aur return kharcha, payment kab milta hai, sab Hinglish me samjho.",
     category: "Marketplace & E-Commerce",
@@ -1775,7 +1775,7 @@ export const BLOG_POSTS: BlogPostEntry[] = [
     title:
       "Website Banwane Me Kitna Kharcha Aata Hai? Ghaziabad Ke Business Ke Liye Sachi Price (2027)",
     seoTitle:
-      "Website Banwane Me Kitna Kharcha Aata Hai? Ghaziabad Price 2027 | Vine B Digital",
+      "Website Banwane Me Kitna Kharcha Aata Hai? Ghaziabad 2027",
     description:
       "Ghaziabad me business website Rs 14,999 se shuru hoti hai aur 7 se 14 din me live hoti hai. Domain aur website aapke naam, 100 percent ownership. Patel Nagar office, pehle price jaano, phir faisla karo.",
     category: "Website Pricing Guide",
@@ -3016,7 +3016,7 @@ export const BLOG_POSTS: BlogPostEntry[] = [
     ],
     faqs: [
       {
-        question: "What Core Web Vitals targets should a B2B SaaS website hit in 2026?",
+        question: "What Core Web Vitals targets should a B2B SaaS website hit in 2027?",
         answer:
           "According to official web.dev documentation, at least 75% of real-user page views across mobile and desktop should achieve LCP at or below 2.5 seconds, INP at or below 200 milliseconds, and CLS at or below 0.1."
       },
@@ -3059,10 +3059,10 @@ export const BLOG_POSTS: BlogPostEntry[] = [
   {
     slug: "meesho-selling-price-kaise-nikale",
     title:
-      "Meesho Pe Selling Price Kaise Nikalein? Sahi Formula, Live Calculator aur Complete Guide (2026)",
-    seoTitle: "Meesho Selling Price Calculator & Formula (2026) | Vine B Digital",
+      "Meesho Pe Selling Price Kaise Nikalein? Sahi Formula, Live Calculator aur Complete Guide (2027)",
+    seoTitle: "Meesho Selling Price Calculator & Formula (2027)",
     description:
-      "Meesho par sahi selling price nikalne ka exact formula, live interactive profit calculator, return cost estimator, 2026 seller charges aur 100-order simulator.",
+      "Meesho par sahi selling price nikalne ka exact formula, live interactive profit calculator, return cost estimator, 2027 seller charges aur 100-order simulator.",
     category: "Meesho Seller Guide",
     readTime: "7 min read",
     publishedDate: "2026-12-14",
@@ -3115,11 +3115,11 @@ export const BLOG_POSTS: BlogPostEntry[] = [
           "Return cost ₹40 se ₹120 hote hi same ₹75 profit bachane ke liye selling price ₹84 badhana padta hai (₹520 se ₹604). GST 5% se 18% slab me jaate hi customer-facing price ₹75 aur badh jata hai (₹604 se ₹679), jabki seller ka profit wahi ₹75 rehta hai.",
       },
       {
-        heading: "Meesho Seller Charges Breakdown (2026)",
+        heading: "Meesho Seller Charges Breakdown (2027)",
         body:
           "Fees aur shipping slabs samay ke saath badalte rehte hain; final deductions hamesha apne Meesho Supplier Panel settlement report me verify karein.",
         table: {
-          headers: ["Charge Type", "Meesho Policy (2026)", "Seller Impact & Tip"],
+          headers: ["Charge Type", "Meesho Policy (2027)", "Seller Impact & Tip"],
           rows: [
             [
               "Commission",
@@ -3192,9 +3192,9 @@ export const BLOG_POSTS: BlogPostEntry[] = [
           "Meesho par selling price nikalne ka formula hai: Selling Price (GST se pehle) = (Product Cost + Packing + Misc Kharche + Return Cost + Ad Cost + Shipping + Target Profit) / (1 - Commission %), aur uske upar HSN code ke hisaab se GST (5%, 12% ya 18%) joda jata hai. Udaharan: ₹300 cost, ₹20 packing/misc, ₹120 return cost, ₹10 ads, ₹50 shipping aur ₹75 profit par 5% GST ke saath selling price lagbhag ₹604 banta hai.",
       },
       {
-        question: "Kya Meesho 2026 me 0% commission leta hai?",
+        question: "Kya Meesho 2027 me 0% commission leta hai?",
         answer:
-          "Haan, Meesho 2026 me bhi sabhi categories par 0% commission policy follow karta hai aur koi registration, listing ya COD collection fee nahi leta. Lekin forward shipping, customer return shipping, ads aur TCS/TDS payout se adjust hote hain, isliye inhe pricing me shamil karna zaroori hai.",
+          "Haan, Meesho abhi (2027 me) bhi sabhi categories par 0% commission policy follow karta hai aur koi registration, listing ya COD collection fee nahi leta. Lekin forward shipping, customer return shipping, ads aur TCS/TDS payout se adjust hote hain, isliye inhe pricing me shamil karna zaroori hai.",
       },
       {
         question: "Meesho par return cost per order kaise calculate karein?",
@@ -3359,8 +3359,8 @@ export const BLOG_POSTS: BlogPostEntry[] = [
   },
   {
     slug: "how-to-sell-makhana-on-blinkit",
-    title: "How to Sell Makhana on Blinkit (2026): Documents, Process and Mistakes",
-    seoTitle: "How to Sell Makhana on Blinkit (2027): Documents, Fees & Checklist",
+    title: "How to Sell Makhana on Blinkit (2027): Documents, Process and Mistakes",
+    seoTitle: "Sell Makhana on Blinkit (2027): Fees & Checklist",
     description:
       "Selling makhana on Blinkit in 2027? FSSAI and GST documents, Seller Hub steps, commission, fees and margin mistakes that cost brands money. Full checklist inside.",
     category: "Quick Commerce & D2C",
@@ -3630,7 +3630,7 @@ export const BLOG_POSTS: BlogPostEntry[] = [
         ]
       },
       {
-        heading: "2. Headless WordPress vs. Full Next.js App Router Rebuild (2026 Comparison)",
+        heading: "2. Headless WordPress vs. Full Next.js App Router Rebuild (2027 Comparison)",
         body: "Migrating away from a slow WordPress theme does not always require throwing away your editorial workflow on day one. Our Engineering & E-Commerce and Strategy Leadership divisions evaluate two proven migration paths based on team size, page count, and backend requirements.",
         table: {
           headers: ["Factor", "Headless WordPress + Next.js Frontend", "Full Next.js App Router Rebuild (RSC)"],
@@ -3870,7 +3870,7 @@ export const BLOG_POSTS: BlogPostEntry[] = [
     readTime: "12 min read",
     publishedDate: "2026-12-10",
     market: "Delhi NCR (Ghaziabad, Faridabad & Noida)",
-    image: "/images/hero/hero-3.webp",
+    image: "/images/services/website-development-card.jpg",
     featured: true,
     author: "Neeraj Kumar, Founder at Vine B Digital",
     lead: "Delhi NCR manufacturers in Ghaziabad, Faridabad, and Noida escape shared B2B directory price wars by pairing spec-led Next.js product catalogs with technical SEO, Google Maps local optimization, trade citations, and a custom WhatsApp RFQ CRM. You keep standard catalog items on directories while capturing 100% exclusive OEM and bulk inquiries on your own domain.",
@@ -3889,7 +3889,7 @@ export const BLOG_POSTS: BlogPostEntry[] = [
         ]
       },
       {
-        heading: "2. Shared B2B Marketplace vs. Owned Spec-Led Website (2026 NCR Comparison)",
+        heading: "2. Shared B2B Marketplace vs. Owned Spec-Led Website (2027 NCR Comparison)",
         body: "Industry comparisons for Indian B2B manufacturing clusters (retrieved 9-10 December 2026) show why top-performing factories separate quick cash-flow directories from owned search assets rather than treating them as identical channels.",
         table: {
           headers: ["Factor", "Shared B2B Directory Plan", "Owned Next.js Spec Website + SEO"],
@@ -4428,7 +4428,7 @@ export const BLOG_POSTS: BlogPostEntry[] = [
     lead: "To rank in the Google Maps Local 3-Pack across Greater Noida and Faridabad without doorway spam or suspension risk, fix your primary category and services catalog first, link a fast conversion-ready website in competitive niches, run compliant direct-link WhatsApp review requests with zero gating or incentives, and track real call and WhatsApp conversions monthly.",
     sections: [
       {
-        heading: "1. What actually drives Local 3-Pack visibility in 2026",
+        heading: "1. What actually drives Local 3-Pack visibility in 2027",
         body: "When someone in Pari Chowk, Knowledge Park, NIT Faridabad, or Sector 15 searches 'dental clinic near me', 'CBSE school admissions', or 'industrial fabricator Faridabad', Google Maps Local 3-Pack captures the highest-intent phone calls before users ever scroll to blue organic links.",
         paragraphs: [
           "Local search studies tracking Google Maps ranking weights (retrieved 7 December 2026) indicate Google Business Profile (GBP) signals account for roughly 32% of Local 3-Pack influence, followed closely by review signals at 16% to 20%, alongside proximity and on-page website authority.",
@@ -4576,7 +4576,7 @@ export const BLOG_POSTS: BlogPostEntry[] = [
         ]
       },
       {
-        heading: "2. Off-the-shelf SaaS vs. custom Next.js web portal: 2026 India cost math",
+        heading: "2. Off-the-shelf SaaS vs. custom Next.js web portal: 2027 India cost math",
         body: "Founders in Delhi NCR typically compare two options when leaving Excel: subscribing to configurable SaaS or low-code tools (such as Airtable, Retool, ClickUp, or vertical CRMs) or commissioning a custom Next.js + PostgreSQL web application.",
         paragraphs: [
           "Industry rate benchmarks in India (retrieved 7 December 2026) show off-the-shelf SaaS and low-code setups carry low upfront configuration costs (₹0 to ₹1.5 Lakh) but lock teams into ₹1,500 to ₹15,000+ per month in recurring per-seat and automation fees that climb to ₹5,000 to ₹50,000+/month as headcount or external portal users expand. Worse, unique Indian workflows like tiered dealer pricing, GST split invoicing, or custom dispatch rules force awkward workarounds.",
@@ -5199,7 +5199,7 @@ export const BLOG_POSTS: BlogPostEntry[] = [
   {
     slug: "geo-ai-search-optimization-delhi-ncr",
     title: "Answer Engine Optimization (GEO) in Delhi NCR: How Brands Get Cited by ChatGPT, Perplexity & Google AI Overviews",
-    seoTitle: "GEO & AI Search Playbook Delhi NCR (2026–27)",
+    seoTitle: "GEO & AI Search Playbook Delhi NCR (2027)",
     description:
       "How businesses in Delhi, Noida, Gurugram, Ghaziabad, and Faridabad structure Next.js speed, Schema.org entities, transparent INR pricing, and third-party citations to win AI search recommendations and inbound leads.",
     category: "SEO & GEO",
@@ -5211,7 +5211,7 @@ export const BLOG_POSTS: BlogPostEntry[] = [
     lead: "Generative Engine Optimization (GEO) is the engineering and content practice of making your business easy for ChatGPT Search, Perplexity, Gemini, and Google AI Overviews to verify and recommend. Across Delhi NCR, AI engines consistently skip vague websites with hidden pricing and instead cite brands with clean HTML, answer-first summaries, structured JSON-LD entities, active Google Business Profiles, and matching third-party directory citations.",
     sections: [
       {
-        heading: "1. Why Traditional Keyword Blogs Miss High-Intent NCR Buyers in 2026",
+        heading: "1. Why Traditional Keyword Blogs Miss High-Intent NCR Buyers in 2027",
         body: "Buyer discovery across Noida, Gurugram, Ghaziabad, and South Delhi has split beyond standard ten blue links. Over half of informational and early commercial searches now trigger AI-synthesized summaries before a user ever scrolls to organic listings, turning visibility into a citation game rather than a keyword-stuffing race.",
         paragraphs: [
           "When a founder or procurement manager asks ChatGPT or Perplexity which website agency, clinic, or industrial supplier to shortlist in Delhi NCR, the model does not reward repetitive city-name doorway pages. Instead, retrieval pipelines look for direct, extractable facts backed by independent third-party corroboration.",
@@ -5558,7 +5558,8 @@ export const BLOG_POSTS: BlogPostEntry[] = [
     publishedDate: "2026-12-01",
     market: "Delhi NCR Playbook",
     image: "/bento_product_design_1784821374070.jpg",
-    lead: "Every agency in Delhi NCR claims to be 'AI-powered' right now-yet most simply spin generic blog drafts and auto-generated ad copy that burn Meta & Google Ads budgets without lifting qualified WhatsApp or call leads.",
+    author: "Neeraj Kumar, Founder & Growth Strategist at Vine B Digital (UDYAM-UP-29-0208780)",
+    lead: "Every agency in Delhi NCR claims to be 'AI-powered' right now, yet most simply spin generic blog drafts and auto-generated ad copy that burn Meta & Google Ads budgets without lifting qualified WhatsApp or call leads.",
     sections: [
       {
         heading: "1. Where AI Fails NCR Local & D2C Businesses",
@@ -5570,16 +5571,31 @@ export const BLOG_POSTS: BlogPostEntry[] = [
       },
       {
         heading: "3. Why Sub-Second Next.js Architecture Multiplies Every AI Campaign",
-        body: "Sending high-intent ad clicks to a heavy 5-second WordPress page kills acquisition efficiency regardless of how smart your ad targeting is. Custom Next.js App Router sites render under a second on Indian 4G/5G mobile connections-turning paid & organic traffic into booked 45-minute strategy calls.",
+        body: "Sending high-intent ad clicks to a heavy 5-second WordPress page kills acquisition efficiency regardless of how smart your ad targeting is. Custom Next.js App Router sites render cleanly on Indian 4G/5G mobile connections, turning paid and organic traffic into booked 45-minute strategy calls.",
       },
+    ],
+    faqs: [
+      {
+        question: "Can AI-generated blogs rank on Google for Delhi NCR keywords?",
+        answer: "Only when backed by human editing, real pricing, verified local context, and structured data. Generic unedited AI articles rarely earn clicks or AI Overview citations.",
+      },
+      {
+        question: "Where should Delhi NCR founders actually use AI in marketing?",
+        answer: "Use AI for keyword clustering, creative variation testing, CRM lead summarization, and FAQ structuring, while keeping offers, claims, and landing page UX human-verified.",
+      },
+    ],
+    ctaLinks: [
+      { label: "SEO & GEO Retainers (₹9,999/mo)", href: "/start/seo" },
+      { label: "Performance Marketing (₹12,000/mo)", href: "/start/performance-marketing" },
+      { label: "Book 45-Min Strategy Call", href: "/contact-us/call" },
     ],
     takeaway:
       "Leads beat hype: combine fast Next.js landing pages, human-reviewed Google Business Profile & SEO architecture, and disciplined creative testing to compound Delhi NCR inquiries.",
   },
   {
     slug: "nextjs-ultimate-framework",
-    title: "Next.js vs WordPress in 2026: Why Sub-Second Speed Wins High-Intent Leads",
-    seoTitle: "Next.js vs WordPress 2026: Speed & Lead Gen",
+    title: "Next.js vs WordPress in 2027: Why Sub-Second Speed Wins High-Intent Leads",
+    seoTitle: "Next.js vs WordPress 2027: Speed & Lead Gen",
     description:
       "How edge-rendered React architecture lifts mobile conversion rates and Core Web Vitals compared to bloated page-builder themes.",
     category: "Engineering",
@@ -5587,19 +5603,35 @@ export const BLOG_POSTS: BlogPostEntry[] = [
     publishedDate: "2026-11-28",
     market: "Delhi NCR Playbook",
     image: "/images/hero/hero-2.webp",
-    lead: "In competitive markets across Delhi NCR, paying ₹40–₹150 per Google Search click only to send mobile visitors to a 4-second WordPress page destroys ROI before the headline even paints.",
+    author: "Neeraj Kumar, Founder & Growth Strategist at Vine B Digital (UDYAM-UP-29-0208780)",
+    lead: "In competitive markets across Delhi NCR, paying per Google Search click only to send mobile visitors to a slow WordPress page destroys ROI before the headline even paints.",
     sections: [
       {
         heading: "1. Core Web Vitals Directly Drive Paid & Organic Efficiency",
-        body: "When First Contentful Paint stays under 0.8 seconds using edge-cached Next.js rendering and modern WebP/AVIF media pipelines, bounce rates drop sharply. Lower bounce rates increase Quality Score in Google Ads and send positive engagement signals back to organic search.",
+        body: "When pages paint rapidly using static/edge Next.js rendering and modern WebP/AVIF media pipelines, bounce rates drop sharply. Lower bounce rates support better engagement signals in Google Ads landing page experience and organic search.",
       },
       {
         heading: "2. Clean Structured Data & Security by Default",
-        body: "Unlike plugin-heavy CMS installations exposed to weekly vulnerabilities, a TypeScript Next.js codebase ships clean JSON-LD schema for LocalBusiness, Services, and FAQs with zero database attack surface.",
+        body: "Unlike plugin-heavy CMS installations exposed to weekly vulnerabilities, a TypeScript Next.js codebase ships clean JSON-LD schema for LocalBusiness, Services, and FAQs with a much smaller attack surface.",
       },
     ],
+    faqs: [
+      {
+        question: "How much does a Next.js business website start at with Vine B Digital?",
+        answer: "Business websites start from ₹14,999 with 7 to 14 business day delivery and 100% domain and source code ownership handed over to the client.",
+      },
+      {
+        question: "Should every WordPress site migrate to Next.js?",
+        answer: "Not necessarily. Migration makes the most sense when slow mobile speed, plugin maintenance, or custom CRM/funnel needs are limiting leads.",
+      },
+    ],
+    ctaLinks: [
+      { label: "Website Development (₹14,999+)", href: "/start/website-development" },
+      { label: "WordPress to Next.js Migration Guide", href: "/blog/wordpress-to-nextjs-migration-delhi-ncr" },
+      { label: "Book 45-Min Strategy Call", href: "/contact-us/call" },
+    ],
     takeaway:
-      "Fast engineering isn't cosmetic polish-it is your highest-leverage multiplier on every rupee spent across SEO and paid ads.",
+      "Fast engineering isn't cosmetic polish, it is a core multiplier on every rupee spent across SEO and paid ads.",
   },
   {
     slug: "future-of-web-design",
@@ -5612,7 +5644,8 @@ export const BLOG_POSTS: BlogPostEntry[] = [
     publishedDate: "2026-11-25",
     market: "Delhi NCR Playbook",
     image: "/bento_product_design_1784821374070.jpg",
-    lead: "Ranking in the Google Maps Local 3-Pack brings the highest-intent phone calls and showroom visits in NCR-often converting 3x higher than broad social ads.",
+    author: "Neeraj Kumar, Founder & Growth Strategist at Vine B Digital (UDYAM-UP-29-0208780)",
+    lead: "Ranking in the Google Maps Local 3-Pack brings high-intent local phone calls and showroom visits across Ghaziabad, Noida, and Gurugram.",
     sections: [
       {
         heading: "1. Category Precision & Service-Area Alignment",
@@ -5620,49 +5653,81 @@ export const BLOG_POSTS: BlogPostEntry[] = [
       },
       {
         heading: "2. Review Velocity with Natural Context",
-        body: "Steady weekly authentic client reviews mentioning the service performed and neighborhood consistently beat one-off bursts. Pairing your GBP listing with fast local landing pages locks in organic authority.",
+        body: "Steady weekly authentic client reviews mentioning the service performed and neighborhood consistently beat one-off bursts. Pairing your GBP listing with fast local landing pages strengthens organic authority.",
       },
     ],
+    faqs: [
+      {
+        question: "How long does Google Business Profile optimization take to show results?",
+        answer: "Profile hygiene and category updates go live in days, while Local 3-Pack movement depends on competition, real review velocity, NAP consistency, and local website authority.",
+      },
+      {
+        question: "How much does GBP management cost?",
+        answer: "Vine B Digital offers Google Business Profile optimization starting from ₹9,999/month.",
+      },
+    ],
+    ctaLinks: [
+      { label: "Google Business Profile Service (₹9,999/mo)", href: "/start/google-business-profile" },
+      { label: "Google Maps Case Studies", href: "/case-studies/google-maps-optimization" },
+      { label: "Ghaziabad Agency Hub", href: "/locations/ghaziabad" },
+    ],
     takeaway:
-      "Consistent GBP optimization + localized high-speed landing architecture turns map impressions into predictable daily inquiries.",
+      "Consistent GBP optimization plus localized high-speed landing architecture turns map impressions into steady local inquiries.",
   },
   {
     slug: "mastering-gsap",
     title: "Conversion Engineering: Turning Cold Ad Clicks into WhatsApp & Calendar Calls",
     seoTitle: "Conversion Engineering: Turning Clicks to Leads",
     description:
-      "Why driving Meta and Google Search traffic to slow generic homepages wastes budget-and how dedicated interactive audit flows fix CPA.",
+      "Why driving Meta and Google Search traffic to slow generic homepages wastes budget, and how dedicated interactive audit flows fix CPA.",
     category: "Performance",
     readTime: "5 min read",
     publishedDate: "2026-11-22",
     market: "Delhi NCR Playbook",
     image: "/images/hero/hero-4.webp",
-    lead: "Traffic isn't the bottleneck for most growing founders-leaky post-click destinations are.",
+    author: "Neeraj Kumar, Founder & Growth Strategist at Vine B Digital (UDYAM-UP-29-0208780)",
+    lead: "Traffic is rarely the only bottleneck for growing founders; leaky post-click destinations silently waste ad spend.",
     sections: [
       {
         heading: "1. Frictionless Dual Handoff (Form + Direct Schedule)",
-        body: "Serious B2B and NCR local buyers want options: either submit a 60-second callback brief with automatic CRM + WhatsApp notification or lock a 45-minute strategy call instantly without email ping-pong.",
+        body: "Serious B2B and NCR local buyers want options: either submit a quick callback brief with instant CRM and WhatsApp notification or book a 45-minute strategy call directly without email back-and-forth.",
       },
       {
         heading: "2. Attribution Backed by Server Verification",
-        body: "Connecting Cloudflare Turnstile protection, Firestore lead persistence, and GA4/Conversion API events ensures ad algorithms optimize around real qualified leads rather than bot form fills.",
+        body: "Connecting Cloudflare Turnstile protection, server-validated lead persistence, and GA4/Conversion API events ensures ad platforms optimize around real leads instead of bot spam.",
       },
     ],
+    faqs: [
+      {
+        question: "Why should paid ad clicks go to a dedicated funnel instead of the homepage?",
+        answer: "Dedicated landing pages match exact ad intent, remove navigation distractions, load faster on mobile, and offer direct WhatsApp or booking actions.",
+      },
+      {
+        question: "What does a sales funnel setup start at?",
+        answer: "Dedicated sales funnels and lead automation setups start from ₹14,999 with 7 to 10 business day delivery.",
+      },
+    ],
+    ctaLinks: [
+      { label: "Sales Funnels & Lead Automation (₹14,999+)", href: "/start/sales-funnels" },
+      { label: "ROI & Lead-Leakage Calculator", href: "/tools/roi-calculator" },
+      { label: "Book 45-Min Strategy Call", href: "/contact-us/call" },
+    ],
     takeaway:
-      "When your landing page captures, qualifies, and books prospects automatically, ad spend scales predictably.",
+      "When your landing page captures, qualifies, and routes prospects cleanly, ad spend becomes far easier to measure and improve.",
   },
   {
     slug: "ecommerce-optimization",
     title: "D2C Checkout Optimization: Reducing COD Drop-Offs & Raising AOV",
     seoTitle: "D2C Checkout Optimization: Cut COD Drop-Offs",
     description:
-      "Practical UX and bundling tweaks on headless Shopify storefronts engineered for Indian mobile buyers.",
+      "Practical UX and bundling tweaks on Shopify storefronts engineered for Indian mobile buyers.",
     category: "E-Commerce",
     readTime: "6 min read",
     publishedDate: "2026-11-20",
     market: "India D2C Playbook",
     image: "/bento_commerce_1784821385431.jpg",
-    lead: "Acquiring first-time buyers on Meta Ads gets expensive when every cart checkouts at single-unit AOV with high Cash-on-Delivery returns.",
+    author: "Neeraj Kumar, Founder & Growth Strategist at Vine B Digital (UDYAM-UP-29-0208780)",
+    lead: "Acquiring first-time buyers on Meta Ads gets expensive when every cart checks out at single-unit AOV with high Cash-on-Delivery returns.",
     sections: [
       {
         heading: "1. Bundle Tiering & Prepaid Incentives",
@@ -5670,8 +5735,23 @@ export const BLOG_POSTS: BlogPostEntry[] = [
       },
       {
         heading: "2. Mobile Thumb-Zone Speed",
-        body: "Over 80% of Indian D2C traffic arrives on mid-range mobile devices over cellular connections. Trimming heavy scripts keeps drawer carts responsive at 60fps.",
+        body: "Most Indian D2C traffic arrives on mid-range mobile devices over cellular connections. Trimming heavy scripts keeps drawer carts responsive and cuts checkout abandonment.",
       },
+    ],
+    faqs: [
+      {
+        question: "How can Indian D2C stores cut Cash-on-Delivery RTO?",
+        answer: "Combine small prepaid UPI incentives, WhatsApp COD confirmation before dispatch, clear delivery ETA copy, and multi-unit bundle pricing to protect margins.",
+      },
+      {
+        question: "How much does a Shopify store setup start at?",
+        answer: "Shopify and e-commerce builds start from ₹24,999 with UPI/card/COD payment integration and shipping workflows.",
+      },
+    ],
+    ctaLinks: [
+      { label: "Shopify & E-Commerce Development (₹24,999+)", href: "/start/shopify-ecommerce" },
+      { label: "Flipkart Net Settlement Calculator (Free)", href: "/tools/flipkart-settlement-calculator" },
+      { label: "ROI & COD RTO Calculator", href: "/tools/roi-calculator" },
     ],
     takeaway:
       "Small conversion lifts on product pages and checkout flows frequently unlock more profit than chasing cheaper ad CPMs.",

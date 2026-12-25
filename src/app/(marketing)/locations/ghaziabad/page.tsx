@@ -111,7 +111,7 @@ export default function GhaziabadLocationPage() {
         url: pageUrl,
         telephone: '+91 97174 66626',
         email: 'hello@vinebdigital.com',
-        priceRange: '₹14,999 to ₹45,000',
+        priceRange: '₹9,999 to ₹45,000+',
         sameAs: [...SITE_CONFIG.sameAs],
         address: {
           '@type': 'PostalAddress',

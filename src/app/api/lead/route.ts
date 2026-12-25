@@ -1,26 +1,47 @@
-import { NextResponse } from 'next/server';
+import { NextResponse, type NextRequest } from 'next/server';
+import { z } from 'zod';
 import { SITE_CONFIG, getWhatsAppUrl } from '@/lib/site-config';
+import { checkRateLimit } from '@/lib/rate-limit';
+import { getClientIp, verifySameOrigin } from '@/lib/validate';
 
-interface LeadPayload {
-  name?: string;
-  phone?: string;
-  email?: string;
-  service?: string;
-  city?: string;
-  message?: string;
-  website?: string;
-  source?: string;
-  firestoreDocId?: string;
-  turnstileToken?: string;
+const leadSchema = z
+  .object({
+    name: z.string().trim().max(120).optional(),
+    phone: z.string().trim().max(32).optional(),
+    email: z.string().trim().email().max(160).or(z.literal('')).optional(),
+    service: z.string().trim().max(120).optional(),
+    city: z.string().trim().max(80).optional(),
+    message: z.string().trim().max(2000).optional(),
+    website: z.string().trim().max(240).optional(),
+    source: z.string().trim().max(80).optional(),
+    firestoreDocId: z
+      .string()
+      .trim()
+      .regex(/^[A-Za-z0-9_-]{1,64}$/)
+      .optional(),
+    turnstileToken: z.string().max(4096).optional(),
+  })
+  .strict()
+  .refine((d) => Boolean(d.name || d.phone || d.email), {
+    message: 'Please provide at least your name and phone or email.',
+  });
+
+type LeadPayload = z.infer<typeof leadSchema>;
+
+function stripHeaderBreaks(str: string): string {
+  return str.replace(/[\r\n]+/g, ' ').trim();
 }
 
 /**
- * Verifies Cloudflare Turnstile response token server-side when TURNSTILE_SECRET_KEY is configured.
+ * Verifies Cloudflare Turnstile response token server-side.
+ * Returns { ok, verified } so callers can fail closed on open email auto-replies when secret is unset.
  */
-async function verifyTurnstileToken(token?: string): Promise<boolean> {
+async function verifyTurnstileToken(
+  token?: string
+): Promise<{ ok: boolean; verified: boolean }> {
   const secret = process.env.TURNSTILE_SECRET_KEY;
-  if (!secret) return true;
-  if (!token) return false;
+  if (!secret) return { ok: true, verified: false };
+  if (!token) return { ok: false, verified: false };
 
   try {
     const formData = new URLSearchParams();
@@ -33,11 +54,12 @@ async function verifyTurnstileToken(token?: string): Promise<boolean> {
       body: formData.toString(),
     });
 
-    if (!res.ok) return false;
+    if (!res.ok) return { ok: false, verified: false };
     const data = (await res.json()) as { success?: boolean };
-    return Boolean(data.success);
+    const success = Boolean(data.success);
+    return { ok: success, verified: success };
   } catch {
-    return false;
+    return { ok: false, verified: false };
   }
 }
 
@@ -132,7 +154,7 @@ async function notifyTelegram(payload: LeadPayload): Promise<void> {
  * Dispatches internal HTML lead alert (always active via onboarding@resend.dev or verified domain)
  * and branded client auto-reply email once RESEND_DOMAIN_VERIFIED=true.
  */
-async function notifyResend(payload: LeadPayload): Promise<void> {
+async function notifyResend(payload: LeadPayload, turnstileVerified: boolean): Promise<void> {
   const apiKey = process.env.RESEND_API_KEY;
   if (!apiKey) return;
 
@@ -170,7 +192,9 @@ async function notifyResend(payload: LeadPayload): Promise<void> {
           from: fromAddress,
           to: [alertTo],
           reply_to: payload.email?.trim() || undefined,
-          subject: `New Lead: ${payload.name || 'Visitor'} - ${payload.service || 'Inquiry'}`,
+          subject: stripHeaderBreaks(
+            `New Lead: ${payload.name || 'Visitor'} - ${payload.service || 'Inquiry'}`
+          ),
           html: `
             <div style="font-family:Arial,sans-serif;max-width:560px;margin:0 auto;padding:24px;background:#06080F;color:#ffffff;border-radius:12px;border:1px solid #1E293B;">
               <p style="color:#22D3EE;font-size:11px;letter-spacing:2px;text-transform:uppercase;margin:0 0 8px;">Vine B Digital · New Lead</p>
@@ -195,8 +219,8 @@ async function notifyResend(payload: LeadPayload): Promise<void> {
     );
   }
 
-  // Branded client auto-reply (activates automatically once vinebdigital.com is verified in Resend)
-  if (isDomainVerified && payload.email?.trim()) {
+  // Branded client auto-reply (only when domain is verified AND Turnstile passed, preventing open email-relay abuse)
+  if (isDomainVerified && turnstileVerified && payload.email?.trim()) {
     requests.push(
       fetch('https://api.resend.com/emails', {
         method: 'POST',
@@ -208,7 +232,9 @@ async function notifyResend(payload: LeadPayload): Promise<void> {
           from: fromAddress,
           to: [payload.email.trim()],
           reply_to: SITE_CONFIG.email,
-          subject: `We received your brief, ${payload.name?.trim() || 'there'} - Vine B Digital`,
+          subject: stripHeaderBreaks(
+            `We received your brief, ${payload.name?.trim() || 'there'} - Vine B Digital`
+          ),
           html: `
             <div style="font-family:Arial,sans-serif;max-width:580px;margin:0 auto;padding:28px;background:#06080F;color:#ffffff;border-radius:12px;border:1px solid #1E293B;">
               <p style="color:#22D3EE;font-size:11px;letter-spacing:2px;text-transform:uppercase;margin:0 0 10px;">Vine B Digital · Delhi NCR</p>
@@ -237,22 +263,33 @@ async function notifyResend(payload: LeadPayload): Promise<void> {
   }
 }
 
-export async function POST(request: Request) {
-  try {
-    const body = (await request.json()) as LeadPayload;
-    const name = body.name?.trim() || '';
-    const phone = body.phone?.trim() || '';
-    const email = body.email?.trim() || '';
+export async function POST(request: NextRequest) {
+  if (!verifySameOrigin(request)) {
+    return NextResponse.json({ ok: false, error: 'Invalid request origin' }, { status: 403 });
+  }
 
-    if (!name && !phone && !email) {
+  const ip = getClientIp(request);
+  const rl = await checkRateLimit(`public:lead:${ip}`, 8, 300);
+  if (!rl.allowed) {
+    return NextResponse.json(
+      { ok: false, error: 'Too many submissions. Please try again in a few minutes.' },
+      { status: 429 }
+    );
+  }
+
+  try {
+    const raw = await request.json();
+    const parsed = leadSchema.safeParse(raw);
+    if (!parsed.success) {
       return NextResponse.json(
-        { ok: false, error: 'Please provide at least your name and phone or email.' },
+        { ok: false, error: 'Please provide valid contact details (name and phone or email).' },
         { status: 400 }
       );
     }
+    const body = parsed.data;
 
-    const humanVerified = await verifyTurnstileToken(body.turnstileToken);
-    if (!humanVerified) {
+    const turnstile = await verifyTurnstileToken(body.turnstileToken);
+    if (!turnstile.ok) {
       return NextResponse.json(
         { ok: false, error: 'Please complete the security check before submitting.' },
         { status: 403 }
@@ -264,7 +301,7 @@ export async function POST(request: Request) {
       leadId = await persistViaFirestoreRest(body);
     }
 
-    await Promise.allSettled([notifyTelegram(body), notifyResend(body)]);
+    await Promise.allSettled([notifyTelegram(body), notifyResend(body, turnstile.verified)]);
 
     return NextResponse.json({ ok: true, leadId: leadId || null });
   } catch {

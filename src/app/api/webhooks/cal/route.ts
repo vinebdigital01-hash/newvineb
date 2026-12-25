@@ -25,100 +25,102 @@ interface CalWebhookBody {
 }
 
 /**
- * Verifies the HMAC-SHA256 webhook signature when CAL_WEBHOOK_SECRET is configured.
+ * Verifies the HMAC-SHA256 webhook signature (fails closed when secret is missing).
  */
-function verifyCalSignature(rawBody: string, signatureHeader: string | null): boolean {
+function verifyCalSignature(
+  rawBody: string,
+  signatureHeader: string | null
+): 'ok' | 'unconfigured' | 'invalid' {
   const secret = process.env.CAL_WEBHOOK_SECRET;
-  if (!secret) return true;
-  if (!signatureHeader) return false;
+  if (!secret) return 'unconfigured';
+  if (!signatureHeader) return 'invalid';
 
   const expected = crypto.createHmac('sha256', secret).update(rawBody).digest('hex');
   const provided = signatureHeader.replace(/^sha256=/i, '');
-  if (provided.length !== expected.length) return false;
+  if (provided.length !== expected.length) return 'invalid';
 
-  return crypto.timingSafeEqual(Buffer.from(provided), Buffer.from(expected));
+  return crypto.timingSafeEqual(Buffer.from(provided), Buffer.from(expected))
+    ? 'ok'
+    : 'invalid';
 }
 
 /**
- * Stores Cal.id booking events in Firestore via REST API so bookings sync alongside website leads.
+ * Stores Cal.id booking events in Firestore via Admin SDK only.
  */
 async function storeBookingInFirestore(event: CalWebhookBody): Promise<void> {
-  const projectId = process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID;
-  const apiKey = process.env.NEXT_PUBLIC_FIREBASE_API_KEY;
-  if (!projectId || !apiKey) return;
+  if (!hasFirebaseAdminConfig()) return;
 
   const p = event.payload || {};
   const attendee = p.attendees?.[0];
-  const docId = p.uid ? encodeURIComponent(p.uid) : `cal_${Date.now()}`;
-  const url = `https://firestore.googleapis.com/v1/projects/${projectId}/databases/(default)/documents/bookings/${docId}?key=${apiKey}`;
+  const safeUid = (p.uid || '').replace(/[^A-Za-z0-9_-]/g, '').slice(0, 120);
+  const docId = safeUid || `cal_${Date.now()}`;
 
-  await fetch(url, {
-    method: 'PATCH',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({
-      fields: {
-        triggerEvent: { stringValue: event.triggerEvent || 'BOOKING_CREATED' },
-        uid: { stringValue: p.uid || '' },
-        title: { stringValue: p.title || 'Strategy Call (45m)' },
-        status: { stringValue: p.status || 'ACCEPTED' },
-        startTime: { stringValue: p.startTime || '' },
-        endTime: { stringValue: p.endTime || '' },
-        attendeeName: { stringValue: attendee?.name || '' },
-        attendeeEmail: { stringValue: attendee?.email || '' },
-        attendeeTimeZone: { stringValue: attendee?.timeZone || '' },
-        notes: { stringValue: p.additionalNotes || '' },
-        updatedAt: { stringValue: new Date().toISOString() },
-      },
-    }),
-  });
+  try {
+    const db = getAdminDb();
 
-  if (hasFirebaseAdminConfig()) {
-    try {
-      const db = getAdminDb();
-      let companyId = '';
-      if (attendee?.email) {
-        const compSnap = await db
-          .collection('companies')
-          .where('email', '==', attendee.email)
-          .limit(1)
-          .get();
-        if (!compSnap.empty) {
-          companyId = compSnap.docs[0].id;
-        }
+    await db
+      .collection('bookings')
+      .doc(docId)
+      .set(
+        {
+          triggerEvent: String(event.triggerEvent || 'BOOKING_CREATED').slice(0, 60),
+          uid: safeUid,
+          title: String(p.title || 'Strategy Call (45m)').slice(0, 160),
+          status: String(p.status || 'ACCEPTED').slice(0, 40),
+          startTime: String(p.startTime || '').slice(0, 60),
+          endTime: String(p.endTime || '').slice(0, 60),
+          attendeeName: String(attendee?.name || '').slice(0, 120),
+          attendeeEmail: String(attendee?.email || '').slice(0, 160),
+          attendeeTimeZone: String(attendee?.timeZone || '').slice(0, 60),
+          notes: String(p.additionalNotes || '').slice(0, 1000),
+          updatedAt: FieldValue.serverTimestamp(),
+        },
+        { merge: true }
+      );
+
+    let companyId = '';
+    if (attendee?.email) {
+      const compSnap = await db
+        .collection('companies')
+        .where('email', '==', attendee.email)
+        .limit(1)
+        .get();
+      if (!compSnap.empty) {
+        companyId = compSnap.docs[0].id;
       }
-
-      const meetingDocId = p.uid ? `cal_${p.uid}` : `cal_${Date.now()}`;
-      await db
-        .collection('meetings')
-        .doc(meetingDocId)
-        .set(
-          {
-            companyId,
-            title: p.title || 'Strategy Call (45m)',
-            scheduledAt: p.startTime || new Date().toISOString(),
-            endTime: p.endTime || null,
-            status: event.triggerEvent === 'BOOKING_CANCELLED' ? 'cancelled' : 'scheduled',
-            attendeeName: attendee?.name || '',
-            attendeeEmail: attendee?.email || '',
-            notes: p.additionalNotes || '',
-            source: 'cal.id',
-            updatedAt: FieldValue.serverTimestamp(),
-          },
-          { merge: true }
-        );
-
-      if (companyId) {
-        await createPortalNotification({
-          companyId,
-          type: 'meeting_synced',
-          title: `Meeting ${event.triggerEvent === 'BOOKING_CANCELLED' ? 'Cancelled' : 'Scheduled'}: ${p.title || 'Strategy Call'}`,
-          body: p.startTime ? `Scheduled for ${p.startTime}` : 'Cal.id booking updated.',
-          href: '/portal/meetings',
-        });
-      }
-    } catch {
-      // Non-blocking meetings sync
     }
+
+    const meetingDocId = safeUid ? `cal_${safeUid}` : `cal_${Date.now()}`;
+    await db
+      .collection('meetings')
+      .doc(meetingDocId)
+      .set(
+        {
+          companyId,
+          title: String(p.title || 'Strategy Call (45m)').slice(0, 160),
+          scheduledAt: p.startTime || new Date().toISOString(),
+          endTime: p.endTime || null,
+          status: event.triggerEvent === 'BOOKING_CANCELLED' ? 'cancelled' : 'scheduled',
+          attendeeName: String(attendee?.name || '').slice(0, 120),
+          attendeeEmail: String(attendee?.email || '').slice(0, 160),
+          notes: String(p.additionalNotes || '').slice(0, 1000),
+          source: 'cal.id',
+          updatedAt: FieldValue.serverTimestamp(),
+        },
+        { merge: true }
+      );
+
+    if (companyId) {
+      await createPortalNotification({
+        companyId,
+        type: 'meeting_synced',
+        title: `Meeting ${event.triggerEvent === 'BOOKING_CANCELLED' ? 'Cancelled' : 'Scheduled'}: ${p.title || 'Strategy Call'}`,
+        body: p.startTime ? `Scheduled for ${p.startTime}` : 'Cal.id booking updated.',
+        href: '/portal/meetings',
+      });
+    }
+  } catch {
+    // Non-blocking meetings sync
   }
 }
 
@@ -131,7 +133,11 @@ export async function POST(request: Request) {
     const signature =
       request.headers.get('x-cal-signature-256') || request.headers.get('x-hub-signature-256');
 
-    if (!verifyCalSignature(rawBody, signature)) {
+    const check = verifyCalSignature(rawBody, signature);
+    if (check === 'unconfigured') {
+      return NextResponse.json({ error: 'Webhook secret not configured' }, { status: 503 });
+    }
+    if (check === 'invalid') {
       return NextResponse.json({ error: 'Invalid Cal webhook signature' }, { status: 401 });
     }
 

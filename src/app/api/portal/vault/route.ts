@@ -4,6 +4,7 @@ import { FieldValue } from 'firebase-admin/firestore';
 import { verifySessionUser } from '@/lib/auth';
 import { encryptSecret } from '@/lib/crypto';
 import { getAdminDb } from '@/lib/firebase-admin';
+import { checkRateLimit } from '@/lib/rate-limit';
 import { verifySameOrigin } from '@/lib/validate';
 
 const CreateCredentialSchema = z.object({
@@ -26,6 +27,11 @@ export async function POST(req: NextRequest) {
   const user = await verifySessionUser();
   if (!user) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+  }
+
+  const rl = await checkRateLimit(`portal:vault:${user.uid}`, 15, 300);
+  if (!rl.allowed) {
+    return NextResponse.json({ error: 'RATE_LIMITED' }, { status: 429 });
   }
 
   try {
@@ -72,8 +78,7 @@ export async function POST(req: NextRequest) {
 
     return NextResponse.json({ ok: true, id: ref.id, maskedSecret });
   } catch (err) {
-    const msg = err instanceof Error ? err.message : 'Encryption failed.';
-    console.error('[api/portal/vault] Error:', msg);
-    return NextResponse.json({ error: msg }, { status: 500 });
+    console.error('[api/portal/vault] Error:', err instanceof Error ? err.message : err);
+    return NextResponse.json({ error: 'VAULT_SAVE_FAILED' }, { status: 500 });
   }
 }

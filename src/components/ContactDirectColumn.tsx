@@ -5,9 +5,9 @@ import { Phone, Mail, MapPin, MessageCircle, ArrowUpRight } from 'lucide-react';
 import { SITE_CONFIG, getWhatsAppUrl, getTelUrl, getMailtoUrl } from '@/lib/site-config';
 import { trackEvent } from '@/lib/firebase';
 
-export default function ContactDirectColumn() {
+export default function ContactDirectColumn({ className = '' }: { className?: string } = {}) {
   return (
-    <div className="lg:col-span-5 space-y-8">
+    <div className={`lg:col-span-5 space-y-8 ${className}`}>
       <div className="border-t border-white/15 pt-6 space-y-6">
         <div>
           <p className="font-mono text-[11px] uppercase tracking-wider text-white/45 mb-1.5">

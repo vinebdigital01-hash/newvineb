@@ -104,7 +104,7 @@ export function StaggeredGrid({
             const middleColumnIndex = Math.floor(numColumns / 2)
 
             const columns: Element[][] = Array.from({ length: numColumns }, () => [])
-            gridFullItems.forEach((item: any) => {
+            gridFullItems.forEach((item: Element) => {
                 const colAttr = item.getAttribute('data-col');
                 // Use data-col if available, fallback to a safe index calculation
                 const columnIndex = colAttr !== null ? parseInt(colAttr, 10) : 0;

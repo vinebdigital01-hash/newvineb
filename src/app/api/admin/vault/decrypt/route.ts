@@ -4,6 +4,7 @@ import { FieldValue } from 'firebase-admin/firestore';
 import { requireRole } from '@/lib/auth';
 import { decryptSecret } from '@/lib/crypto';
 import { getAdminDb } from '@/lib/firebase-admin';
+import { checkRateLimit } from '@/lib/rate-limit';
 import { verifySameOrigin } from '@/lib/validate';
 
 const DecryptSchema = z.object({
@@ -14,9 +15,16 @@ export async function POST(req: NextRequest) {
   if (!verifySameOrigin(req)) {
     return NextResponse.json({ error: 'INVALID_ORIGIN' }, { status: 403 });
   }
-  const owner = await requireRole(['owner']);
-  if (!owner) {
+  let owner;
+  try {
+    owner = await requireRole(['owner']);
+  } catch {
     return NextResponse.json({ error: 'Only agency owner can decrypt credentials.' }, { status: 403 });
+  }
+
+  const rl = await checkRateLimit(`admin:vault-decrypt:${owner.uid}`, 20, 300);
+  if (!rl.allowed) {
+    return NextResponse.json({ error: 'RATE_LIMITED' }, { status: 429 });
   }
 
   try {
@@ -51,8 +59,7 @@ export async function POST(req: NextRequest) {
 
     return NextResponse.json({ ok: true, secret });
   } catch (err) {
-    const msg = err instanceof Error ? err.message : 'Decryption failed.';
-    console.error('[api/admin/vault/decrypt] Error:', msg);
-    return NextResponse.json({ error: msg }, { status: 500 });
+    console.error('[api/admin/vault/decrypt] Error:', err instanceof Error ? err.message : err);
+    return NextResponse.json({ error: 'DECRYPTION_FAILED' }, { status: 500 });
   }
 }
