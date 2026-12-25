@@ -407,7 +407,21 @@ export default function DelhiLocationPage() {
             Systems Built for New Delhi Business Corridors
           </h2>
           <p className="text-white/70 mb-8 max-w-3xl">
-            From high-craft South Delhi D2C labels to Okhla manufacturers and East Delhi academies, every build targets faster conversions and clean lead ownership.
+            From high-craft South Delhi D2C labels to Okhla manufacturers and East Delhi academies, every build targets faster conversions and clean lead ownership. Need a dedicated{' '}
+            <Link
+              href="/start/shopify-ecommerce"
+              className="text-[#38BDF8] underline underline-offset-4 hover:text-white transition-colors"
+            >
+              Shopify development agency in Delhi
+            </Link>
+            ? Start with our fixed-scope D2C storefront checklist, or visit our HQ team via our{' '}
+            <Link
+              href="/locations/ghaziabad"
+              className="text-white underline underline-offset-4 hover:text-[#38BDF8] transition-colors"
+            >
+              digital marketing agency in Ghaziabad
+            </Link>{' '}
+            page.
           </p>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {DELHI_HUBS.map((item) => (

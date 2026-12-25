@@ -463,7 +463,14 @@ export default function NoidaLocationPage() {
             <span>
               <strong>Zero Vendor Lock-In:</strong> Domains, cloud hosting, source code, database
               backups, and Meta WhatsApp Business API credentials stay in your company name from day
-              one.
+              one. All Noida retainers are run directly from our Patel Nagar office; explore our{' '}
+              <Link
+                href="/locations/ghaziabad"
+                className="text-emerald-300 underline underline-offset-4 hover:text-white transition-colors"
+              >
+                digital marketing agency in Ghaziabad
+              </Link>{' '}
+              HQ details.
             </span>
           </div>
         </section>

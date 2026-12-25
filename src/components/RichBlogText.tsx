@@ -7,6 +7,8 @@ const ROUTE_LABELS: Record<string, string> = {
   '/contact-us': 'Contact Us',
   '/contact-us/call': 'Book 45-Min Strategy Call',
   '/tools/roi-calculator': 'ROI & Lead-Leakage Calculator',
+  '/tools/flipkart-settlement-calculator': 'Flipkart Net Settlement Calculator',
+  '/locations/ghaziabad': 'Ghaziabad Office & Services',
   '/start': 'Start Your Project',
   '/start/website-development': 'Website Development',
   '/start/shopify-ecommerce': 'Shopify & E-Commerce',
@@ -47,6 +49,8 @@ function formatRouteLabel(route: string): string {
 
 const INTERNAL_ROUTE_RE =
   /(\/(?:projects|start|blog|tools|case-studies|locations|our-services|contact-us)(?:\/[a-z0-9-]+)*)/g;
+const INTERNAL_ROUTE_EXACT_RE =
+  /^\/(?:projects|start|blog|tools|case-studies|locations|our-services|contact-us)(?:\/[a-z0-9-]+)*$/;
 
 export function RichBlogText({ text }: { text: string }) {
   const parts = text.split(INTERNAL_ROUTE_RE);
@@ -57,8 +61,7 @@ export function RichBlogText({ text }: { text: string }) {
   return (
     <>
       {parts.map((part, idx) => {
-        if (part.startsWith('/') && INTERNAL_ROUTE_RE.test(part)) {
-          INTERNAL_ROUTE_RE.lastIndex = 0;
+        if (INTERNAL_ROUTE_EXACT_RE.test(part)) {
           return (
             <Link
               key={idx}
@@ -70,7 +73,6 @@ export function RichBlogText({ text }: { text: string }) {
             </Link>
           );
         }
-        INTERNAL_ROUTE_RE.lastIndex = 0;
         return <span key={idx}>{part}</span>;
       })}
     </>

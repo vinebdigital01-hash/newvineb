@@ -1147,6 +1147,9 @@ export const BLOG_POSTS: BlogPostEntry[] = [
       {
         heading: "Ek nazar me: Meesho seller account ki sachai",
         body: "Seedhi baat ye hai: Meesho shuru karna asaan hai, lekin profit tabhi bachega jab aap price nikalte time shipping, return aur packing ka kharcha pehle se jodoge. Is guide me account banane ke steps, bina GST wala rule, asli kharcha table, payment timing aur pehla product list karne se pehle ki taiyaari, sab Hinglish me samjhaya gaya hai.",
+        paragraphs: [
+          "Agar aap price set karne se pehle live calculation check karna chahte ho, to seedha /blog/meesho-selling-price-kaise-nikale kholo, aur Flipkart fees compare karne ke liye /tools/flipkart-settlement-calculator use karo.",
+        ],
         table: {
           headers: ["Sawal", "Seedha jawab"],
           rows: [
@@ -3388,21 +3391,25 @@ export const BLOG_POSTS: BlogPostEntry[] = [
         heading: "Is Blinkit the right first channel for makhana?",
         body: "Blinkit lists a curated range, and makhana is a brand-heavy shelf where established brands are already present. It suits you if you have a packed, branded product, steady supply, and margins that can handle platform fees.",
         paragraphs: [
-          "It may be too early if you sell loose or unbranded makhana, cannot restock reliably, have not tested your packing in transit, or your margin disappears after fees. In that case, start with your own website, Amazon, Flipkart or Meesho, and collect reviews and sales data first."
+          "It may be too early if you sell loose or unbranded makhana, cannot restock reliably, have not tested your packing in transit, or your margin disappears after fees. In that case, start with your own website (/projects/makhana), Amazon, Flipkart or Meesho, and read our Hinglish starter guide (/blog/makhana-business-ideas-hindi) first to stabilise basics and collect reviews."
         ]
       },
       {
         heading: "Documents you will usually need",
-        body: "Blinkit can change its checklist, so confirm on its current seller portal. Typically:",
-        bullets: [
-          "GST registration",
-          "PAN",
-          "Cancelled cheque and bank details",
-          "FSSAI licence or registration (mandatory for food)",
-          "Product catalogue with SKU details",
-          "Brand authorisation or trademark proof, if you resell someone else's brand",
-          "Trade licence, if it applies to your business"
-        ]
+        body: "Blinkit can change its checklist, so confirm on its current seller portal. Here is the quick summary table before you apply:",
+        table: {
+          headers: ["Document", "Who Needs It", "Where to Check / Apply", "Mandatory"],
+          rows: [
+            ["GST Registration (GSTIN)", "All commercial brands & distributors", "gst.gov.in", "Yes"],
+            ["PAN Card", "Proprietor, firm, or company entity", "incometax.gov.in", "Yes"],
+            ["FSSAI Licence / Registration", "Every packed food & makhana seller", "fssai.gov.in", "Yes"],
+            ["Bank Details & Cancelled Cheque", "Entity matching GSTIN legal name", "Your business bank branch", "Yes"],
+            ["Product Catalogue & EAN / MRP Sheet", "SKU-wise pack size, shelf life, nutrition info", "Prepared before onboarding call", "Yes"],
+            ["Brand Authorisation / Trademark", "Resellers or brand owners protecting packaging", "ipindia.gov.in / brand letter", "If applicable"],
+            ["Trade Licence / APOB", "Multi-state or warehouse stockists", "Municipal portal / CA review", "If applicable"]
+          ]
+        },
+        note: "Quick-commerce onboarding checklists update frequently; always verify exact document requirements inside Blinkit's live seller portal before printing bulk packaging or buying stock."
       },
       {
         heading: "The process, step by step",
@@ -3504,6 +3511,9 @@ export const BLOG_POSTS: BlogPostEntry[] = [
       {
         heading: "Makhana business me mauka kahan hai?",
         body: "Ek report ke hisaab se Bihar ka zyada tar makhana abhi bhi raw form me bikta hai. Yani packing, branding aur flavour jaisi value addition me jagah hai.",
+        paragraphs: [
+          "Agar aap seedha Blinkit onboarding ya FSSAI checklist dekhna chahte hain, to /blog/how-to-sell-makhana-on-blinkit padhein, aur apna direct storefront kaisa dikhta hai ye /projects/makhana demo me dekhein."
+        ],
         bullets: [
           "Sarkari aur APEDA material ke mutabiq Bihar ka share India ke makhana production me lagbhag 80 se 85% hai (alag sources me aankde thode alag hain).",
           "Mithila Makhana ko 2022 me GI tag mila.",
