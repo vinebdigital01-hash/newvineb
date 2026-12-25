@@ -23,6 +23,10 @@ export function FunnelsView({ onStatClick }: FunnelsViewProps) {
 
   return (
     <div className="space-y-4 sm:space-y-6">
+      <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-slate-100/90 border border-slate-200/80 px-3.5 py-2 text-[11px] text-slate-600">
+        <span className="font-semibold text-slate-800">Illustrative Sample Funnel</span>
+        <span>Demo layout showing how client pipeline stages are tracked (not live agency totals).</span>
+      </div>
       <KpiStatGrid items={statCards} onStatClick={onStatClick} />
 
       <div className="grid grid-cols-1 gap-4 sm:gap-6">

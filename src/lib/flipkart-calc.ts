@@ -231,13 +231,9 @@ export function getEffectiveCommissionPercent(
   >,
   useSolverRule = false
 ): number {
-  if (inputs.commissionManualOverride && !useSolverRule) {
-    return clampPercent(inputs.commissionPercent);
-  }
   if (inputs.categoryType === 'fashion') return 0;
-  if (price < 1000) {
-    return inputs.commissionManualOverride ? clampPercent(inputs.commissionPercent) : 0;
-  }
+  // Official Flipkart rule: 0% commission below Rs 1,000 on all categories
+  if (price < 1000) return 0;
   // Price >= 1000 on Non-Fashion
   if (useSolverRule) {
     return clampPercent(

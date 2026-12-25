@@ -55,13 +55,16 @@ export default function FAQSection() {
             <div key={index} className="faq-item border-b border-slate-200 last:border-b-0 will-change-[transform,opacity]">
               <button
                 type="button"
+                id={`faq-trigger-${index}`}
+                aria-expanded={openIndex === index}
+                aria-controls={`faq-panel-${index}`}
                 onClick={() => toggleQuestion(index)}
-                className="w-full flex items-center justify-between py-6 text-left group focus:outline-none cursor-pointer"
+                className="w-full flex items-center justify-between py-6 min-h-[48px] text-left group focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] rounded-lg cursor-pointer"
               >
                 <span className="text-lg sm:text-xl font-medium text-[#0F172A] group-hover:text-[#2563EB] transition-colors pr-4">
                   {faq.question}
                 </span>
-                <span className="ml-4 flex-shrink-0 text-slate-400 group-hover:text-[#2563EB] transition-colors relative w-6 h-6 flex items-center justify-center">
+                <span className="ml-4 flex-shrink-0 text-slate-400 group-hover:text-[#2563EB] transition-colors relative w-6 h-6 flex items-center justify-center pointer-events-none">
                   <span className={`absolute transition-all duration-300 ${openIndex === index ? 'rotate-180 opacity-0 scale-50' : 'rotate-0 opacity-100 scale-100'}`}>
                     <Plus className="w-5 h-5" />
                   </span>
@@ -72,6 +75,9 @@ export default function FAQSection() {
               </button>
 
               <div
+                id={`faq-panel-${index}`}
+                role="region"
+                aria-labelledby={`faq-trigger-${index}`}
                 className={`grid transition-all duration-500 ease-in-out ${
                   openIndex === index ? 'grid-rows-[1fr] opacity-100 mb-6' : 'grid-rows-[0fr] opacity-0 mb-0'
                 }`}

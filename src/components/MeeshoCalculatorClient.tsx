@@ -31,7 +31,8 @@ const DEFAULTS = {
 };
 
 function fmtInr(n: number): string {
-  return `₹${Math.round(n).toLocaleString('en-IN')}`;
+  const rounded = Math.round(n);
+  return `${rounded < 0 ? '-' : ''}₹${Math.abs(rounded).toLocaleString('en-IN')}`;
 }
 
 export function MeeshoCalculatorClient() {
@@ -651,7 +652,13 @@ export function MeeshoCalculatorClient() {
             onChange={(e) => setSimReturnRate(Number(e.target.value))}
             className="w-full accent-[#F5F5F2]"
           />
-          <div className="rounded-xl border border-white/[0.1] bg-[#0B0E14] px-4 py-3 flex flex-wrap items-center justify-between gap-2 text-xs">
+          <div
+            className={`rounded-xl border px-4 py-3 flex flex-wrap items-center justify-between gap-2 text-xs transition-colors ${
+              simCustom.totalProfit >= 0
+                ? 'border-white/[0.1] bg-[#0B0E14]'
+                : 'border-red-500/45 bg-red-950/35'
+            }`}
+          >
             <span className="text-[#CBD5E1]">
               100 Orders par Estimated Net Profit ({simCustom.delivered} delivered):
             </span>

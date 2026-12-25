@@ -59,8 +59,8 @@ export const SHOWCASE_ITEMS: ShowcaseItem[] = [
   {
     id: 'skchevron',
     name: 'SK Chevron',
-    domain: 'www.skchevron.com',
-    url: 'https://www.skchevron.com',
+    domain: 'skchevron.com',
+    url: 'https://skchevron.com',
     kind: 'Live Client',
     category: 'business',
     categoryLabel: 'Business & B2B',

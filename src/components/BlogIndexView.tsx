@@ -2,7 +2,7 @@
 
 import React, { useMemo, useState } from 'react';
 import Link from 'next/link';
-import { ArrowRight, ArrowUpRight, CheckCircle2 } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, CheckCircle2, Search, X } from 'lucide-react';
 import type { BlogPostEntry } from '@/lib/blog-posts';
 
 export default function BlogIndexView({ posts }: { posts: BlogPostEntry[] }) {
@@ -12,12 +12,28 @@ export default function BlogIndexView({ posts }: { posts: BlogPostEntry[] }) {
   }, [posts]);
 
   const [selectedCategory, setSelectedCategory] = useState<string>('All');
+  const [searchQuery, setSearchQuery] = useState<string>('');
   const [featured, ...archive] = posts;
 
+  const trimmedQuery = searchQuery.trim().toLowerCase();
+
   const filteredPosts = useMemo(() => {
-    if (selectedCategory === 'All') return archive;
-    return posts.filter((p) => p.category === selectedCategory);
-  }, [archive, posts, selectedCategory]);
+    const base =
+      selectedCategory === 'All'
+        ? trimmedQuery
+          ? posts
+          : archive
+        : posts.filter((p) => p.category === selectedCategory);
+    if (!trimmedQuery) return base;
+    return base.filter(
+      (p) =>
+        p.title.toLowerCase().includes(trimmedQuery) ||
+        p.description.toLowerCase().includes(trimmedQuery) ||
+        p.category.toLowerCase().includes(trimmedQuery) ||
+        p.market.toLowerCase().includes(trimmedQuery) ||
+        p.slug.toLowerCase().includes(trimmedQuery)
+    );
+  }, [archive, posts, selectedCategory, trimmedQuery]);
 
   return (
     <div className="space-y-16 sm:space-y-20">
@@ -109,40 +125,86 @@ export default function BlogIndexView({ posts }: { posts: BlogPostEntry[] }) {
 
       {/* Filter Bar & Clean Architectural Index */}
       <section className="space-y-8">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-5 border-b border-white/12">
-          <div>
-            <p className="font-mono text-xs uppercase tracking-[0.18em] text-[#38BDF8]">
-              Playbook Archive
-            </p>
-            <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-white mt-1">
-              Engineering, SEO &amp; Growth Field Notes
-            </h2>
+        <div className="flex flex-col gap-5 pb-5 border-b border-white/12">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+            <div>
+              <p className="font-mono text-xs uppercase tracking-[0.18em] text-[#38BDF8]">
+                Playbook Archive
+              </p>
+              <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-white mt-1">
+                Engineering, SEO &amp; Growth Field Notes
+              </h2>
+            </div>
+
+            <div className="relative w-full md:w-80">
+              <Search className="w-4 h-4 text-white/45 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+              <input
+                type="search"
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                placeholder="Search playbooks (e.g. meesho, shopify)..."
+                aria-label="Search blog playbooks"
+                className="w-full rounded-xl border border-white/12 bg-[#0B0E14] pl-10 pr-9 py-2.5 text-sm text-white placeholder:text-white/40 focus:border-[#38BDF8] focus:outline-none transition-colors"
+              />
+              {searchQuery && (
+                <button
+                  type="button"
+                  onClick={() => setSearchQuery('')}
+                  aria-label="Clear search"
+                  className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 text-white/50 hover:text-white cursor-pointer"
+                >
+                  <X className="w-3.5 h-3.5" />
+                </button>
+              )}
+            </div>
           </div>
 
-          <div className="flex flex-wrap gap-2">
-            {categories.map((cat) => {
-              const active = selectedCategory === cat;
-              return (
-                <button
-                  key={cat}
-                  type="button"
-                  onClick={() => setSelectedCategory(cat)}
-                  className={`px-3.5 py-1.5 rounded-lg text-xs font-medium transition-colors cursor-pointer ${
-                    active
-                      ? 'bg-white text-[#06080F] font-semibold'
-                      : 'bg-white/[0.04] text-white/70 hover:text-white border border-white/10'
-                  }`}
-                >
-                  {cat}
-                </button>
-              );
-            })}
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div className="flex flex-wrap gap-2">
+              {categories.map((cat) => {
+                const active = selectedCategory === cat;
+                return (
+                  <button
+                    key={cat}
+                    type="button"
+                    onClick={() => setSelectedCategory(cat)}
+                    className={`px-3.5 py-1.5 rounded-lg text-xs font-medium transition-colors cursor-pointer ${
+                      active
+                        ? 'bg-white text-[#06080F] font-semibold'
+                        : 'bg-white/[0.04] text-white/70 hover:text-white border border-white/10'
+                    }`}
+                  >
+                    {cat}
+                  </button>
+                );
+              })}
+            </div>
+            <span className="font-mono text-[11px] text-white/50 shrink-0">
+              Showing {filteredPosts.length} of {posts.length} guides
+            </span>
           </div>
         </div>
 
         {/* Pure Editorial Index Rows (Zero Fake Clip-Art Thumbnails) */}
         <div className="divide-y divide-white/10 border-b border-white/10">
-          {filteredPosts.map((post, idx) => (
+          {filteredPosts.length === 0 ? (
+            <div className="py-14 text-center space-y-3">
+              <p className="text-base text-white/80">
+                No playbooks matched &ldquo;{searchQuery.trim()}&rdquo;.
+              </p>
+              <button
+                type="button"
+                onClick={() => {
+                  setSearchQuery('');
+                  setSelectedCategory('All');
+                }}
+                className="text-xs font-mono uppercase tracking-wider text-[#38BDF8] hover:underline cursor-pointer"
+              >
+                Reset filters
+              </button>
+            </div>
+          ) : (
+            filteredPosts.map((post, idx) => (
             <article key={post.slug} className="group py-7 sm:py-8">
               <Link
                 href={`/blog/${post.slug}`}
@@ -172,7 +234,8 @@ export default function BlogIndexView({ posts }: { posts: BlogPostEntry[] }) {
                 </div>
               </Link>
             </article>
-          ))}
+            ))
+          )}
         </div>
       </section>
     </div>

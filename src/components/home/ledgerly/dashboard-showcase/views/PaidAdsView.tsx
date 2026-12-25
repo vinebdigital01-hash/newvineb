@@ -95,13 +95,14 @@ export function PaidAdsView({ onStatClick }: PaidAdsViewProps) {
         <div className="lg:col-span-2 bg-white rounded-2xl border border-black/5 shadow-[0_2px_8px_-2px_rgba(0,0,0,0.04)] p-4 sm:p-5 md:p-6">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4 mb-4 sm:mb-6">
             <div>
-              <h3 className="text-base sm:text-lg font-semibold text-slate-900">ROAS Trajectory</h3>
+              <h3 className="text-base sm:text-lg font-semibold text-slate-900">Illustrative Trend Curve</h3>
+              <p className="text-xs text-slate-500">Sample trajectory chart paired with verified VINEB ADS totals above</p>
             </div>
             <div className="flex bg-slate-100/80 p-1 rounded-lg w-fit">
               {["Daily", "Weekly", "Monthly"].map((t) => (
                 <button
                   key={t}
-                  onClick={() => setTimeframe(t as any)}
+                  onClick={() => setTimeframe(t as 'Daily' | 'Weekly' | 'Monthly')}
                   className={cn(
                     "px-2.5 sm:px-3 py-1 sm:py-1.5 text-xs font-medium rounded-md transition-all",
                     timeframe === t ? "bg-white text-slate-900 shadow-sm" : "text-slate-500 hover:text-slate-700"
@@ -124,7 +125,7 @@ export function PaidAdsView({ onStatClick }: PaidAdsViewProps) {
                 <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#E2E8F0" />
                 <XAxis dataKey="name" axisLine={false} tickLine={false} tick={{ fontSize: 11, fill: '#64748B' }} dy={10} />
                 <YAxis axisLine={false} tickLine={false} tick={{ fontSize: 11, fill: '#64748B' }} tickFormatter={formatINR} />
-                <RechartsTooltip contentStyle={{ borderRadius: '12px', border: 'none', boxShadow: '0 4px 20px rgba(0,0,0,0.08)' }} formatter={(value: any) => [`₹${Number(value).toLocaleString()}`, 'Ad Revenue']} />
+                <RechartsTooltip contentStyle={{ borderRadius: '12px', border: 'none', boxShadow: '0 4px 20px rgba(0,0,0,0.08)' }} formatter={(value) => [`₹${Number(value ?? 0).toLocaleString()}`, 'Ad Revenue']} />
                 <Area type="monotone" dataKey="revenue" stroke="#3B82F6" strokeWidth={2.5} fillOpacity={1} fill="url(#colorPaidRevenue)" isAnimationActive={false} />
               </AreaChart>
             </ResponsiveContainer>
@@ -134,7 +135,10 @@ export function PaidAdsView({ onStatClick }: PaidAdsViewProps) {
         {/* Donut Chart */}
         <div className="bg-white rounded-2xl border border-black/5 shadow-[0_2px_8px_-2px_rgba(0,0,0,0.04)] p-4 sm:p-5 md:p-6">
           <div className="flex items-center justify-between mb-2">
-            <h3 className="text-base sm:text-lg font-semibold text-slate-900">Spend by Channel</h3>
+            <div>
+              <h3 className="text-base sm:text-lg font-semibold text-slate-900">Spend by Channel</h3>
+              <p className="text-[11px] text-slate-500">Illustrative mix · Verified VINEB ADS total</p>
+            </div>
           </div>
           <div className="h-[200px] sm:h-[220px] w-full relative">
             <ResponsiveContainer width="100%" height="100%">
@@ -142,12 +146,12 @@ export function PaidAdsView({ onStatClick }: PaidAdsViewProps) {
                 <Pie data={donutData["Paid"]} cx="50%" cy="50%" innerRadius={56} outerRadius={80} paddingAngle={2} dataKey="value" isAnimationActive={false}>
                   {donutData["Paid"].map((entry, index) => <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />)}
                 </Pie>
-                <RechartsTooltip contentStyle={{ borderRadius: '12px', border: 'none', boxShadow: '0 4px 20px rgba(0,0,0,0.08)' }} formatter={(value: any) => [`${value}%`, 'Budget']} />
+                <RechartsTooltip contentStyle={{ borderRadius: '12px', border: 'none', boxShadow: '0 4px 20px rgba(0,0,0,0.08)' }} formatter={(value) => [`${value ?? 0}%`, 'Budget']} />
               </PieChart>
             </ResponsiveContainer>
             <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
               <span className="text-xs text-slate-500 font-medium">Total</span>
-              <span className="text-lg font-bold text-slate-900 tabular-nums">₹4.6L</span>
+              <span className="text-lg font-bold text-slate-900 tabular-nums">₹39.8K</span>
             </div>
           </div>
           <div className="flex flex-wrap gap-x-4 gap-y-2 justify-center mt-2">

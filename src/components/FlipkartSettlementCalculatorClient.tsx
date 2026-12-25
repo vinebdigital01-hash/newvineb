@@ -1,9 +1,8 @@
 'use client';
 
-import { useEffect, useMemo, useState } from 'react';
+import { useMemo, useState, useSyncExternalStore } from 'react';
 import { createPortal } from 'react-dom';
 import Link from 'next/link';
-import NumberFlow from '@number-flow/react';
 import {
   AlertTriangle,
   ArrowRight,
@@ -198,11 +197,11 @@ export default function FlipkartSettlementCalculatorClient() {
   const [reverseMode, setReverseMode] = useState<ReverseMode>('profit');
   const [reverseTarget, setReverseTarget] = useState<number>(100);
   const [copied, setCopied] = useState(false);
-  const [mounted, setMounted] = useState(false);
-
-  useEffect(() => {
-    setMounted(true);
-  }, []);
+  const mounted = useSyncExternalStore(
+    () => () => {},
+    () => true,
+    () => false
+  );
 
   const out = useMemo(() => calculateFlipkartSettlement(inputs), [inputs]);
   const reverse = useMemo(
@@ -264,9 +263,9 @@ export default function FlipkartSettlementCalculatorClient() {
     setInputs((prev) => ({
       ...prev,
       commissionPercent: rawPct,
-      commissionManualOverride: true,
+      commissionManualOverride: false,
       nonFashionCommissionAbove1000:
-        rawPct > 0 ? rawPct : prev.nonFashionCommissionAbove1000,
+        rawPct > 0 || prev.sellingPrice >= 1000 ? rawPct : prev.nonFashionCommissionAbove1000,
     }));
   };
 
@@ -631,6 +630,9 @@ export default function FlipkartSettlementCalculatorClient() {
                       onChange={(e) => handleCommissionChange(numInput(e.target.value, 0))}
                       className={DARK_INPUT}
                     />
+                    <p className="text-[10px] text-[#7C8391]">
+                      Auto 0% below ₹1,000 &amp; on Fashion
+                    </p>
                   </div>
                   <div className="space-y-1.5">
                     <label htmlFor="fk-mrp" className={DARK_LABEL}>
@@ -907,11 +909,7 @@ export default function FlipkartSettlementCalculatorClient() {
                   </p>
                   <div className="flex flex-wrap items-baseline gap-3 mt-2">
                     <span className="text-5xl sm:text-7xl font-bold font-mono tabular-nums tracking-[-0.045em] text-[#111318] leading-none">
-                      <NumberFlow
-                        value={Math.round(out.bankSettlement)}
-                        locales="en-IN"
-                        format={{ style: 'currency', currency: 'INR', maximumFractionDigits: 0 }}
-                      />
+                      {formatInrWhole(out.bankSettlement)}
                     </span>
                     <span className="text-sm font-mono tabular-nums font-medium text-[#525866]">
                       {out.bankSettlementSharePct.toFixed(1)}% of price
@@ -1235,15 +1233,9 @@ export default function FlipkartSettlementCalculatorClient() {
                           Required Price
                         </p>
                         <p className="text-3xl font-bold font-mono tabular-nums">
-                          {reverse.requiredPrice !== null ? (
-                            <NumberFlow
-                              value={reverse.requiredPrice}
-                              locales="en-IN"
-                              format={{ style: 'currency', currency: 'INR', maximumFractionDigits: 0 }}
-                            />
-                          ) : (
-                            'N/A'
-                          )}
+                          {reverse.requiredPrice !== null
+                            ? formatInrWhole(reverse.requiredPrice)
+                            : 'N/A'}
                         </p>
                       </div>
                       {reverse.achievedMarginPct !== null && (

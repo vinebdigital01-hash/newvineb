@@ -23,6 +23,10 @@ export function WebDevelopmentView({ onStatClick }: WebDevelopmentViewProps) {
 
   return (
     <div className="space-y-4 sm:space-y-6">
+      <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-slate-100/90 border border-slate-200/80 px-3.5 py-2 text-[11px] text-slate-600">
+        <span className="font-semibold text-slate-800">Target Engineering Benchmark</span>
+        <span>Sample client web vitals dashboard view (actual scores vary by site).</span>
+      </div>
       <KpiStatGrid items={statCards} onStatClick={onStatClick} />
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-6">

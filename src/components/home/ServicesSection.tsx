@@ -55,7 +55,7 @@ export default function ServicesSection() {
     <>
       <section className="services-section relative w-full pt-[40px] lg:pt-0 overflow-x-clip">
         <div className="services-pin-stage">
-          <div className="container mx-auto px-6 sm:px-8 lg:px-12">
+          <div className="container mx-auto px-6 sm:px-8 lg:px-12 relative z-20">
             <div className="grid grid-cols-1 lg:grid-cols-12">
               <div className="lg:col-span-7">
                 <div className="vineb-heading">
@@ -77,7 +77,8 @@ export default function ServicesSection() {
                         ></span>
                         <span> you</span>
                       </span>
-                      <span> design</span>
+                      {' '}
+                      <span>design</span>{' '}
                       <br />
                       <span>
                         and build better digital products. All in ONE place!

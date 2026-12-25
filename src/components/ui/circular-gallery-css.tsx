@@ -221,7 +221,10 @@ export function CircularGallery({
     const onPointerMove = (e: PointerEvent) => {
       if (!draggingRef.current) return;
       const dx = e.clientX - dragStartXRef.current;
-      if (Math.abs(dx) > 6) movedRef.current = true;
+      if (Math.abs(dx) > 6) {
+        movedRef.current = true;
+        window.getSelection()?.removeAllRanges();
+      }
       dragOffsetRef.current = dragStartOffsetRef.current - dx * 1.15;
       kick();
     };

@@ -391,6 +391,9 @@ export default function GhaziabadLocationPage() {
             {[
               {
                 name: 'Maa Kali Property Solution',
+                tag: 'Real Estate Platform',
+                domain: 'Crossings Republik · NH-24',
+                initials: 'MK',
                 kind: 'Live Client' as const,
                 built:
                   'Real estate decision website for Crossings Republik & NH-24, Ghaziabad with 3-unit comparison, UP Stamp Duty calculator, and RERA legal checklists.',
@@ -399,6 +402,9 @@ export default function GhaziabadLocationPage() {
               },
               {
                 name: 'SK Chevron',
+                tag: 'B2B Manufacturing',
+                domain: 'skchevron.com',
+                initials: 'SK',
                 kind: 'Live Client' as const,
                 built:
                   'B2B architectural glass manufacturing website catalog with distributor enquiry flow and Google Business Profile optimization.',
@@ -407,6 +413,9 @@ export default function GhaziabadLocationPage() {
               },
               {
                 name: 'Cuberro UK',
+                tag: 'E-Commerce Storefront',
+                domain: 'cuberro.com',
+                initials: 'CU',
                 kind: 'Live Client' as const,
                 built:
                   'Multi-category baby gear and nursery e-commerce storefront with structured category discovery and mobile cart UX.',
@@ -415,6 +424,9 @@ export default function GhaziabadLocationPage() {
               },
               {
                 name: 'Duti Heritage',
+                tag: 'D2C Apparel Store',
+                domain: 'dutiheritage.co.in',
+                initials: 'DH',
                 kind: 'Live Client' as const,
                 built:
                   'Mobile-first women ethnic and fusion apparel storefront with curated collections and WhatsApp order support.',
@@ -423,6 +435,9 @@ export default function GhaziabadLocationPage() {
               },
               {
                 name: 'Fashion4rock',
+                tag: 'Apparel Demo & GBP',
+                domain: 'Interactive Demo',
+                initials: 'F4',
                 kind: 'Demo' as const,
                 built:
                   'Interactive apparel storefront demo with shop-the-reel merchandising, plus documented Google Business Profile optimization.',
@@ -431,6 +446,9 @@ export default function GhaziabadLocationPage() {
               },
               {
                 name: 'Gauraa Creation',
+                tag: 'Local SEO & Maps',
+                domain: 'Ghaziabad · Delhi NCR',
+                initials: 'GC',
                 kind: 'Live Client' as const,
                 built:
                   'Local search and Google Business Profile optimization in Ghaziabad and Delhi NCR for higher map discovery.',
@@ -439,6 +457,9 @@ export default function GhaziabadLocationPage() {
               },
               {
                 name: 'M/S Bhumika Kitchen Center',
+                tag: 'Local SEO & Maps',
+                domain: 'Ghaziabad · Kitchenware',
+                initials: 'BK',
                 kind: 'Live Client' as const,
                 built:
                   'Local search and Google Business Profile optimization in Ghaziabad for kitchenware and appliance buyers.',
@@ -451,31 +472,55 @@ export default function GhaziabadLocationPage() {
                 <Link
                   key={item.name}
                   href={item.href}
-                  className={`rounded-2xl p-5 space-y-4 transition-colors block ${
+                  className={`group rounded-2xl p-5 space-y-4 transition-colors block ${
                     isDemo
-                      ? 'bg-[#0B0E14]/80 border border-dashed border-[#38BDF8]/40 hover:border-[#38BDF8]'
-                      : 'bg-[#0B0E14] border border-emerald-500/25 hover:border-emerald-400/60'
+                      ? 'bg-[#0B0E14]/90 border border-[#38BDF8]/30 hover:border-[#38BDF8]'
+                      : 'bg-[#0B0E14] border border-white/10 hover:border-emerald-400/50'
                   }`}
                 >
-                  {/* TODO: Replace placeholder box with verified screenshot for ${item.name} */}
-                  <div className="h-36 rounded-xl border border-white/10 bg-[#06080F] flex flex-col items-center justify-center px-4 text-center">
-                    <span className="font-mono text-[10px] uppercase tracking-wider text-white/40">
-                      TODO: Screenshot
-                    </span>
-                    <span className="text-sm font-semibold text-white/80 mt-1">
-                      {item.name}
-                    </span>
+                  <div
+                    className="h-36 rounded-xl border border-white/[0.08] bg-[#06080F] p-4 flex flex-col justify-between relative overflow-hidden"
+                    style={{
+                      backgroundImage:
+                        'radial-gradient(rgba(255,255,255,0.06) 1px, transparent 1px)',
+                      backgroundSize: '16px 16px',
+                    }}
+                  >
+                    <div className="flex items-center justify-between gap-2 relative z-10">
+                      <span
+                        className={`inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-wider px-2 py-0.5 rounded-full border ${
+                          isDemo
+                            ? 'text-[#38BDF8] border-[#38BDF8]/30 bg-[#0B0E14]/90'
+                            : 'text-emerald-400 border-emerald-500/30 bg-[#0B0E14]/90'
+                        }`}
+                      >
+                        <span
+                          className={`w-1.5 h-1.5 rounded-full ${
+                            isDemo ? 'bg-[#38BDF8]' : 'bg-emerald-400'
+                          }`}
+                        />
+                        {item.kind}
+                      </span>
+                      <span className="font-mono text-[10px] text-white/45 truncate">
+                        {item.tag}
+                      </span>
+                    </div>
+
+                    <div className="flex items-end justify-between gap-3 relative z-10">
+                      <div className="min-w-0">
+                        <p className="text-base font-bold text-white truncate group-hover:text-[#38BDF8] transition-colors">
+                          {item.name}
+                        </p>
+                        <p className="font-mono text-[11px] text-white/50 truncate mt-0.5">
+                          {item.domain}
+                        </p>
+                      </div>
+                      <span className="w-10 h-10 rounded-xl border border-white/12 bg-white/[0.04] font-mono text-xs font-bold text-white/85 flex items-center justify-center shrink-0">
+                        {item.initials}
+                      </span>
+                    </div>
                   </div>
                   <div className="space-y-2">
-                    <span
-                      className={`inline-block font-mono text-[10px] uppercase tracking-wider px-2.5 py-0.5 rounded border ${
-                        isDemo
-                          ? 'text-[#38BDF8] border-[#38BDF8]/40 bg-[#38BDF8]/10'
-                          : 'text-emerald-400 border-emerald-500/30 bg-emerald-500/10'
-                      }`}
-                    >
-                      {item.kind}
-                    </span>
                     <h3 className="text-lg font-semibold text-white">{item.name}</h3>
                     <p className="text-sm text-white/70 leading-relaxed">{item.built}</p>
                     <p className="text-xs font-mono text-[#38BDF8] pt-1">

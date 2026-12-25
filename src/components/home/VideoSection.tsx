@@ -140,8 +140,8 @@ export default function VideoSection() {
     // Desktop (>= 1024px)
     mm.add('(min-width: 1024px)', () => createMorphTimeline('top top', 'bottom top'));
 
-    // Mobile & Tablet (< 1024px): complete morph while "We help [pill] you" sits cleanly in mid-viewport
-    mm.add('(max-width: 1023px)', () => createMorphTimeline('top 52%', 'bottom 18%'));
+    // Mobile & Tablet (< 1024px): complete morph cleanly into #image-palced without riding over the Services badge
+    mm.add('(max-width: 1023px)', () => createMorphTimeline('top 60%', 'bottom 30%'));
 
     // Refresh measurements once webfonts finish loading so #image-palced bounding box is exact
     if (typeof document !== 'undefined' && document.fonts?.ready) {
@@ -160,7 +160,7 @@ export default function VideoSection() {
   };
 
   return (
-    <section ref={container} className="video-images-section bg-transparent pointer-events-none text-white w-full relative z-30">
+    <section ref={container} className="video-images-section bg-transparent pointer-events-none text-white w-full relative z-10">
       <div className="w-full relative mx-auto px-[16px] lg:px-0 top-0 py-8 sm:py-12 lg:py-0 lg:h-screen flex flex-col justify-center">
         <div ref={revealRef} className="relative w-full flex justify-center pointer-events-auto will-change-transform">
           <figure
