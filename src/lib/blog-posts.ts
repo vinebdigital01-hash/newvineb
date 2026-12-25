@@ -45,6 +45,143 @@ export interface BlogPostEntry {
 
 export const BLOG_POSTS: BlogPostEntry[] = [
   {
+    "slug": "local-citations-digital-pr-google-maps-geo-search-delhi-ncr",
+    "title": "Local Citations and Digital PR for Google Maps and AI Search in Delhi NCR",
+    "seoTitle": "Local Citations & Digital PR Delhi NCR",
+    "description": "Dominate Google Maps 3-Pack and AI search engines in Delhi NCR with verified NAP citations, authoritative Digital PR, and Geo-targeted schema markup.",
+    "category": "Local SEO & GEO",
+    "readTime": "9 min read",
+    "publishedDate": "2026-12-25",
+    "market": "Delhi NCR & Pan-India",
+    "image": "/images/services/local-seo-google-maps-card.jpg",
+    "featured": true,
+    "author": "Neeraj Kumar, Founder at Vine B Digital",
+    "lead": "To capture high-intent local buyers in Delhi NCR, businesses must look beyond basic keyword stuffing. Modern visibility requires a robust ecosystem of verified local citations, high-authority digital PR placements, and LocalBusiness schema markup that feeds Google Maps and AI-driven search engines like ChatGPT and Perplexity.",
+    "sections": [
+      {
+        "heading": "Why Traditional Local SEO is Evolving into GEO and AI Search",
+        "body": "Search behavior across Delhi, Noida, Gurugram, and Ghaziabad has fundamentally shifted. Consumers no longer just type a service into a static blue-link engine; they ask conversational AI assistants for immediate recommendations. If your NAP (Name, Address, Phone Number) data is inconsistent across directories, or if your brand lacks contextual mentions in regional news portals, AI search engines will bypass your business entirely in favor of competitors with stronger digital footprints.",
+        "paragraphs": [
+          "At Vine B Digital, our local SEO retainers start from Rs 9,999/month, engineered specifically to sync your Google Business Profile with structured data, high-DA local citations, and authoritative digital PR."
+        ],
+        "bullets": [
+          "Consistent NAP syndication across 50+ trusted Indian and global business directories.",
+          "Integration of LocalBusiness JSON-LD schema with geo-coordinates for Delhi NCR micro-markets.",
+          "Digital PR campaigns targeting regional news syndicates and industry review platforms.",
+          "Proactive Google Business Profile optimization to capture the coveted Maps 3-Pack."
+        ],
+        "table": {
+          "headers": [
+            "Optimization Pillar",
+            "Traditional Local SEO",
+            "Modern AI & GEO Search Optimization"
+          ],
+          "rows": [
+            [
+              "Directory Citations",
+              "Basic listings with mismatched NAP data",
+              "Verified NAP sync across high-authority aggregators"
+            ],
+            [
+              "Schema Markup",
+              "Basic Organization schema",
+              "Nested LocalBusiness and GeoCoordinates JSON-LD"
+            ],
+            [
+              "Brand Mentions",
+              "Isolated keyword backlinks",
+              "Contextual Digital PR and regional media features"
+            ],
+            [
+              "Map Ranking",
+              "Keyword stuffing in business title",
+              "Review velocity, proximity signals, and entity authority"
+            ]
+          ]
+        }
+      },
+      {
+        "heading": "The Anatomy of a High-Impact Local Citation Strategy",
+        "body": "A citation is any online mention of your business name, address, and phone number. For enterprises operating in competitive hubs like Connaught Place, Sector 18 Noida, or Sahibabad Industrial Area, citation accuracy acts as a trust signal for search algorithms. Discrepancies between your GST registration, physical signboard, and online directory listings dilute local authority and cause algorithmic suppression in map results.",
+        "paragraphs": [
+          "We audit existing citation profiles, purge duplicate or spam listings, and build tier-one citations on authoritative platforms such as Justdial, IndiaMART, Sulekha, and niche-specific industry directories."
+        ],
+        "bullets": [
+          "Complete NAP audit to identify and rectify historical address or phone number mismatches.",
+          "Manual submission to verified geo-local directories across Delhi NCR districts.",
+          "Continuous monitoring to prevent unauthorized third-party overrides on listing data."
+        ]
+      },
+      {
+        "heading": "Amplifying Map Rankings with Digital PR and Entity Authority",
+        "body": "Google Maps algorithms heavily weigh prominence - how well-known a business is offline and online. Digital PR bridges the gap between physical business operations and digital algorithmic trust. By securing earned media coverage in recognized digital publications, your brand establishes entity authority that traditional link building cannot replicate.",
+        "paragraphs": [
+          "Our content strategists pitch original data, local case studies, and industry expert quotes to journalists and digital publishers, earning high-authority contextual links that reinforce your Google Business Profile rankings."
+        ],
+        "bullets": [
+          "Targeted media outreach to regional and national digital news outlets.",
+          "Thought-leadership article placement highlighting founder expertise and company milestones.",
+          "Synergistic linking between PR coverage, landing pages, and Google Maps listings."
+        ]
+      },
+      {
+        "heading": "Transparent Investment for Local Search Dominance",
+        "body": "Sustainable local visibility requires continuous upkeep, review management, citation monitoring, and geo-grid rank tracking. Vine B Digital offers transparent, results-driven retainers designed for MSMEs and scaling brands across Northern India.",
+        "paragraphs": [
+          "Partner with an agency that understands local micro-geography, from Rohini and Dwarka to Indirapuram and Greater Noida. Book a strategy session today to review your current local visibility gaps."
+        ],
+        "bullets": [
+          "Monthly retainer pricing starting from Rs 9,999/month.",
+          "Dedicated geo-grid rank tracking across 5km to 20km service radiuses.",
+          "Comprehensive monthly reporting covering map views, call tracking, and citation health."
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "question": "How long does it take to rank in the Google Maps 3-Pack in Delhi NCR?",
+        "answer": "Depending on category competition and current NAP consistency, noticeable improvements in map rankings typically occur within 60 to 90 days of consistent citation cleanup, review velocity enhancement, and local schema implementation."
+      },
+      {
+        "question": "What is the difference between standard SEO and GEO (Generative Engine Optimization)?",
+        "answer": "Standard SEO focuses on ranking blue links for specific keywords, whereas GEO optimizes your brand entity so that AI search engines like ChatGPT, Gemini, and Perplexity reference your business as a trusted recommendation in conversational queries."
+      },
+      {
+        "question": "Why are local citations important if I already have a website?",
+        "answer": "Search engines cross-reference your website data with third-party directories to verify your physical existence and legitimacy. Clean, uniform citations build algorithmic trust, which directly boosts your local map pack rankings."
+      },
+      {
+        "question": "What is included in Vine B Digital's local SEO retainer?",
+        "answer": "Our retainers start from Rs 9,999/month and include Google Business Profile optimization, NAP citation building, schema markup integration, review management strategies, and monthly geo-grid rank tracking."
+      }
+    ],
+    "sources": [
+      {
+        "label": "Vine B Digital SEO Services",
+        "url": "https://vinebdigital.com/start/seo"
+      },
+      {
+        "label": "Google Business Profile Optimization",
+        "url": "https://vinebdigital.com/start/google-business-profile"
+      }
+    ],
+    "ctaLinks": [
+      {
+        "label": "Explore SEO Retainers",
+        "href": "/start/seo"
+      },
+      {
+        "label": "Optimize Google Business Profile",
+        "href": "/start/google-business-profile"
+      },
+      {
+        "label": "Book 45-Min Strategy Call",
+        "href": "/contact-us/call"
+      }
+    ],
+    "takeaway": "Combining verified NAP citations with authoritative Digital PR and advanced GEO schema guarantees top-tier visibility in both Google Maps 3-Pack and AI search engines across Delhi NCR."
+  },
+  {
     slug: "google-business-profile-reinstatement-local-link-building-delhi-ncr",
     title:
       "Google Business Profile Reinstatement, Video Verification & Local Link Building in Delhi NCR (2027)",
