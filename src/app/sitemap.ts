@@ -72,6 +72,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${base}/locations/delhi`, lastModified: now, changeFrequency: 'monthly', priority: 0.86 },
     { url: `${base}/locations/faridabad`, lastModified: now, changeFrequency: 'monthly', priority: 0.86 },
     { url: `${base}/tools/roi-calculator`, lastModified: now, changeFrequency: 'monthly', priority: 0.82 },
+    { url: `${base}/tools/flipkart-settlement-calculator`, lastModified: now, changeFrequency: 'monthly', priority: 0.88 },
     { url: `${base}/contact-us`, lastModified: now, changeFrequency: 'monthly', priority: 0.9 },
     { url: `${base}/contact-us/call`, lastModified: now, changeFrequency: 'monthly', priority: 0.85 },
     { url: `${base}/blog`, lastModified: now, changeFrequency: 'weekly', priority: 0.85 },

@@ -1326,6 +1326,7 @@ export const BLOG_POSTS: BlogPostEntry[] = [
     ],
     ctaLinks: [
       { label: "Meesho Selling Price Calculator", href: "/blog/meesho-selling-price-kaise-nikale" },
+      { label: "Flipkart Net Settlement Calculator (Free)", href: "/tools/flipkart-settlement-calculator" },
       { label: "Website Banwane Ka Kharcha (Ghaziabad)", href: "/blog/website-banwane-me-kitna-kharcha-aata-hai-ghaziabad" },
       { label: "Saari Services & INR Prices", href: "/our-services" },
       { label: "Start a Project", href: "/start" },
@@ -3217,6 +3218,7 @@ export const BLOG_POSTS: BlogPostEntry[] = [
       },
     ],
     ctaLinks: [
+      { label: "Flipkart Net Settlement Calculator (Free)", href: "/tools/flipkart-settlement-calculator" },
       { label: "Marketplace Management Services", href: "/start/marketplace-management" },
       { label: "Book Free Store Audit", href: "/contact-us/call" },
     ],

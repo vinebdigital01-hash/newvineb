@@ -30,7 +30,7 @@ export default function StartFunnelPage() {
             Interactive Conversion Funnel · Zero Popups
           </p>
           <h1 className="text-4xl sm:text-6xl font-bold tracking-tight leading-[1.05] mb-5">
-            Configure your project roadmap in 3 clean steps.
+            Configure your project roadmap in a few quick steps.
           </h1>
           <p className="text-base sm:text-xl text-white/70 leading-relaxed">
             Jump straight to a dedicated service brief below or select a custom combination across

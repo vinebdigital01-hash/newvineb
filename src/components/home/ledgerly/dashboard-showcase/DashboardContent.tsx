@@ -68,22 +68,20 @@ function ActiveProjectsContent({ onAction }: { onAction: (source: string) => voi
 
 function CampaignROASContent() {
   const campaigns = [
-    { name: "Meta - Kaya D2C Retargeting", spend: "₹12,400", revenue: "₹58,200", roas: "4.69x", clicks: "3,241", ctr: "2.8%", status: "Active" },
-    { name: "Google Search - Noida Realty", spend: "₹8,600", revenue: "₹41,800", roas: "4.86x", clicks: "2,105", ctr: "3.1%", status: "Active" },
-    { name: "Instagram - Indirapuram Clinic", spend: "₹6,200", revenue: "₹18,600", roas: "3.00x", clicks: "5,890", ctr: "1.9%", status: "Active" },
-    { name: "Google Display - B2B Catalog", spend: "₹4,800", revenue: "₹9,120", roas: "1.90x", clicks: "8,420", ctr: "0.6%", status: "Paused" },
-    { name: "Google Shopping - Kaya D2C", spend: "₹13,500", revenue: "₹87,800", roas: "6.50x", clicks: "1,240", ctr: "4.2%", status: "Active" },
+    { name: "Broad Business Funnel (VBD_Archive_Nov23_24)", spend: "₹8,524.60", revenue: "230 WA Leads", roas: "₹37.06/lead", clicks: "550", ctr: "1.33%", status: "Tracked" },
+    { name: "High-Ticket Targeted (VBD_CTWA_LeadGen_Nov26)", spend: "₹4,254.80", revenue: "10 WA Leads", roas: "₹425.48/lead", clicks: "1,630 eng.", ctr: "1.07%", status: "Tracked" },
+    { name: "Gurgaon Real Estate (GURGAON_RE_WEB_WA_LEADS_V1)", spend: "₹3,134.40", revenue: "10 WA Leads", roas: "₹313.44/lead", clicks: "120", ctr: "₹38.80/link", status: "Tracked" },
   ];
 
   return (
     <div className="p-3.5 sm:p-6 md:p-8 max-w-[1200px] mx-auto animate-in fade-in duration-300">
       <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
         <div>
-          <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-slate-900">Campaign ROAS</h1>
-          <p className="text-xs sm:text-sm text-slate-500 mt-1">Return on ad spend across all active campaigns</p>
+          <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-slate-900">VINEB ADS Verified Spend</h1>
+          <p className="text-xs sm:text-sm text-slate-500 mt-1">Real Meta Ads campaign data · Total account spend ₹39,797.90</p>
         </div>
         <div className="flex items-center gap-3">
-          <div className="px-3 py-1.5 bg-emerald-50 text-emerald-700 text-xs font-semibold rounded-full whitespace-nowrap">Avg ROAS: 4.19x</div>
+          <div className="px-3 py-1.5 bg-emerald-50 text-emerald-700 text-xs font-semibold rounded-full whitespace-nowrap">Best CPL: ₹37.06</div>
         </div>
       </div>
       <div className="bg-white rounded-xl border border-black/5 shadow-sm overflow-hidden">
@@ -93,10 +91,10 @@ function CampaignROASContent() {
               <tr className="border-b border-slate-100 bg-slate-50/50">
                 <th className="text-left px-4 py-3 text-xs font-semibold text-slate-500 uppercase tracking-wider">Campaign</th>
                 <th className="text-right px-4 py-3 text-xs font-semibold text-slate-500 uppercase tracking-wider">Spend</th>
-                <th className="text-right px-4 py-3 text-xs font-semibold text-slate-500 uppercase tracking-wider">Revenue</th>
-                <th className="text-right px-4 py-3 text-xs font-semibold text-slate-500 uppercase tracking-wider">ROAS</th>
-                <th className="text-right px-4 py-3 text-xs font-semibold text-slate-500 uppercase tracking-wider">Clicks</th>
-                <th className="text-right px-4 py-3 text-xs font-semibold text-slate-500 uppercase tracking-wider">CTR</th>
+                <th className="text-right px-4 py-3 text-xs font-semibold text-slate-500 uppercase tracking-wider">WhatsApp Leads</th>
+                <th className="text-right px-4 py-3 text-xs font-semibold text-slate-500 uppercase tracking-wider">Cost / Lead</th>
+                <th className="text-right px-4 py-3 text-xs font-semibold text-slate-500 uppercase tracking-wider">Clicks / Eng.</th>
+                <th className="text-right px-4 py-3 text-xs font-semibold text-slate-500 uppercase tracking-wider">CTR / Link</th>
                 <th className="text-center px-4 py-3 text-xs font-semibold text-slate-500 uppercase tracking-wider">Status</th>
               </tr>
             </thead>
@@ -331,11 +329,11 @@ export function DashboardContent({ activeTab }: DashboardContentProps) {
 
   const handleExportCSV = () => {
     const csvContent = "data:text/csv;charset=utf-8," 
-      + "Metric,Value,Change\n"
-      + "Total Ad Spend,₹45500,12.4%\n"
-      + "Revenue Generated,₹215400,8.1%\n"
-      + "Active Clients,5,3\n"
-      + "Lead Conversions,1204,-22%";
+      + "Metric,Value,Note\n"
+      + "Total Ad Spend,₹39797.90,VINEB ADS Account\n"
+      + "Tracked Impressions,71600+,Across campaigns\n"
+      + "Video Plays / Views,18900+,Across campaigns\n"
+      + "Direct WhatsApp Leads,250+,Lowest CPL ₹37.06";
     const encodedUri = encodeURI(csvContent);
     const link = document.createElement("a");
     link.setAttribute("href", encodedUri);
@@ -378,7 +376,7 @@ export function DashboardContent({ activeTab }: DashboardContentProps) {
             </div>
           </div>
           <p className="text-zinc-500 text-[11px] sm:text-xs">
-            Vine B Digital · Client ROAS up <span className="text-emerald-600 font-semibold">+142%</span> this quarter
+            Vine B Digital · Verified VINEB ADS: <span className="text-emerald-600 font-semibold">₹39,798 spend · 250+ WhatsApp leads</span>
           </p>
         </div>
         

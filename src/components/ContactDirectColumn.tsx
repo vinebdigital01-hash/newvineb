@@ -26,6 +26,7 @@ export default function ContactDirectColumn() {
               href={getWhatsAppUrl('Hi Vine B Digital, connecting from the Contact page.')}
               target="_blank"
               rel="noopener noreferrer"
+              onClick={() => void trackEvent('whatsapp_click', { location: 'contact_page' })}
               className="inline-flex items-center gap-1.5 text-xs font-semibold px-3.5 py-1.5 rounded-lg bg-[#25D366]/15 text-[#25D366] border border-[#25D366]/30 hover:bg-[#25D366] hover:text-black transition-colors"
             >
               <MessageCircle className="w-3.5 h-3.5" /> WhatsApp Chat

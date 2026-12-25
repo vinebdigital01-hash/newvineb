@@ -163,6 +163,16 @@ export default function RoiCalculatorPage() {
             industry benchmarks, and not results achieved by any client. Vine B Digital does not
             guarantee any outcome. Use the conservative case when making a decision.
           </p>
+          <p className="text-xs text-white/75 pt-2">
+            Selling on Flipkart? Try our free{' '}
+            <Link
+              href="/tools/flipkart-settlement-calculator"
+              className="text-[#38BDF8] underline underline-offset-4 hover:text-white transition-colors"
+            >
+              Flipkart Net Settlement Calculator
+            </Link>{' '}
+            to see exact bank payout, Marketplace Fee, Customer Logistics Fee, GST ITC, TCS/TDS, and return losses.
+          </p>
         </section>
 
         <section className="space-y-4">

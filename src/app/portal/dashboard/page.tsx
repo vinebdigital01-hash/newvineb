@@ -10,6 +10,7 @@ import {
   getPortalNotifications,
   getPortalProjects,
   getPortalProposals,
+  getPortalServiceAddons,
   getPortalServices,
   getPortalTickets,
 } from '@/lib/portal-data';
@@ -20,16 +21,17 @@ import { EmptyState } from '@/components/ui/EmptyState';
 
 export default async function PortalDashboardPage() {
   const user = await requirePortalSession();
-  const [company, services, projects, invoices, documents, proposals, tickets, notifications] =
+  const [company, services, projects, addons, invoices, documents, proposals, tickets, notifications] =
     await Promise.all([
       getPortalCompany(user.companyId),
       getPortalServices(user.companyId),
       getPortalProjects(user.companyId),
+      getPortalServiceAddons(user.companyId),
       getPortalInvoices(user.companyId),
       getPortalDocuments(user.companyId),
       getPortalProposals(user.companyId),
       getPortalTickets(user.companyId),
-      getPortalNotifications(user.uid),
+      getPortalNotifications(user.uid, user.companyId),
     ]);
 
   const activeServicesCount = services.filter((s) => s.status === 'active').length;
@@ -37,6 +39,7 @@ export default async function PortalDashboardPage() {
   const amountDue = dueInvoices.reduce((sum, inv) => sum + inv.total, 0);
   const pendingProposals = proposals.filter((p) => p.status === 'sent' || p.status === 'viewed');
   const openTickets = tickets.filter((t) => t.status !== 'closed');
+  const pendingAddonsCount = addons.filter((a) => a.status === 'requested').length;
   const unreadCount = notifications.filter((n) => !n.read).length;
 
   return (
@@ -65,7 +68,7 @@ export default async function PortalDashboardPage() {
         </div>
 
         {/* Pending Actions Strip */}
-        {(dueInvoices.length > 0 || pendingProposals.length > 0 || openTickets.length > 0) && (
+        {(dueInvoices.length > 0 || pendingProposals.length > 0 || openTickets.length > 0 || pendingAddonsCount > 0) && (
           <div className="flex items-center gap-3 overflow-x-auto pb-1">
             {dueInvoices.length > 0 && (
               <Link
@@ -91,6 +94,15 @@ export default async function PortalDashboardPage() {
               >
                 <span className="font-mono font-bold">{openTickets.length}</span> open support
                 ticket(s)
+              </Link>
+            )}
+            {pendingAddonsCount > 0 && (
+              <Link
+                href="/portal/projects"
+                className="shrink-0 inline-flex items-center gap-2 rounded-full bg-cyan-50 border border-cyan-200 px-3.5 py-1.5 text-xs font-medium text-cyan-800"
+              >
+                <span className="font-mono font-bold">{pendingAddonsCount}</span> add-on request(s)
+                in review
               </Link>
             )}
           </div>
@@ -133,19 +145,31 @@ export default async function PortalDashboardPage() {
               />
             ) : (
               <div className="space-y-3">
-                {projects.slice(0, 4).map((p) => (
-                  <Link
-                    key={p.id}
-                    href="/portal/projects"
-                    className="block rounded-2xl bg-white border border-[#E2E8F0] hover:border-[#0891B2] p-5 transition-colors"
-                  >
-                    <div className="flex items-center justify-between gap-3">
-                      <p className="text-sm font-semibold text-[#0F172A]">{p.name}</p>
-                      <StatusPill status="in-progress" />
-                    </div>
-                    <p className="text-xs font-mono text-[#64748B] mt-1">Stage: {p.stage}</p>
-                  </Link>
-                ))}
+                {projects.slice(0, 4).map((p) => {
+                  const projectAddonsCount = addons.filter(
+                    (a) => a.projectId === p.id && a.status !== 'declined'
+                  ).length;
+                  return (
+                    <Link
+                      key={p.id}
+                      href="/portal/projects"
+                      className="block rounded-2xl bg-white border border-[#E2E8F0] hover:border-[#0891B2] p-5 transition-colors"
+                    >
+                      <div className="flex items-center justify-between gap-3">
+                        <p className="text-sm font-semibold text-[#0F172A]">{p.name}</p>
+                        <StatusPill status="in-progress" />
+                      </div>
+                      <div className="flex flex-wrap items-center justify-between gap-2 mt-1">
+                        <p className="text-xs font-mono text-[#64748B]">Stage: {p.stage}</p>
+                        <span className="text-[11px] font-mono text-[#0891B2]">
+                          {projectAddonsCount > 0
+                            ? `${projectAddonsCount} add-on(s)`
+                            : '+ Add-on available'}
+                        </span>
+                      </div>
+                    </Link>
+                  );
+                })}
               </div>
             )}
           </section>

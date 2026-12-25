@@ -9,11 +9,10 @@ interface PaidAdsViewProps {
   onStatClick?: (statTitle: string) => void;
 }
 
-const mockCampaigns = [
-  { id: 1, name: "Q3 Retargeting - India", platform: "meta", spend: 45000, conversions: 124, roas: 4.2 },
-  { id: 2, name: "Search Non-Brand Exact", platform: "google", spend: 120000, conversions: 310, roas: 3.8 },
-  { id: 3, name: "Instagram Reels Top Funnel", platform: "instagram", spend: 85000, conversions: 89, roas: 2.1 },
-  { id: 4, name: "Performance Max Global", platform: "google", spend: 210000, conversions: 605, roas: 5.4 },
+const realCampaigns = [
+  { id: 1, name: "Broad Business Funnel (VBD_Archive_Nov23_24)", platform: "meta", spend: 8524.6, conversions: 230, cpl: "₹37.06" },
+  { id: 2, name: "High-Ticket Targeted (VBD_CTWA_LeadGen_Nov26)", platform: "meta", spend: 4254.8, conversions: 10, cpl: "₹425.48" },
+  { id: 3, name: "Gurgaon Real Estate (GURGAON_RE_WEB_WA_LEADS_V1)", platform: "meta", spend: 3134.4, conversions: 10, cpl: "₹313.44" },
 ];
 
 export function PaidAdsView({ onStatClick }: PaidAdsViewProps) {
@@ -21,13 +20,13 @@ export function PaidAdsView({ onStatClick }: PaidAdsViewProps) {
   const [sortConfig, setSortConfig] = useState<{ key: string, direction: 'asc' | 'desc' }>({ key: 'spend', direction: 'desc' });
 
   const statCards: KpiStatItem[] = [
-    { label: "Total Ad Spend", value: "₹4.60L", delta: "+12%", sub: "Last 30 days", isPositive: true },
-    { label: "Avg. ROAS", value: "3.8x", delta: "+0.4x", sub: "Paid blended", isPositive: true, accent: true },
-    { label: "CTR", value: "2.4%", delta: "-0.2%", sub: "All placements", isPositive: false },
-    { label: "Cost / Click", value: "₹18.40", delta: "-₹2.10", sub: "Efficiency gain", isPositive: true },
+    { label: "Total Ad Spend", value: "₹39,798", delta: "Verified", sub: "VINEB ADS total", isPositive: true },
+    { label: "WhatsApp Leads", value: "250+", delta: "Direct", sub: "Tracked CTWA", isPositive: true, accent: true },
+    { label: "Lowest CPL", value: "₹37.06", delta: "1.33% CTR", sub: "Broad Business Funnel", isPositive: true },
+    { label: "Impressions", value: "71,600+", delta: "18,900+", sub: "Video plays / views", isPositive: true },
   ];
 
-  const sortedCampaigns = [...mockCampaigns].sort((a, b) => {
+  const sortedCampaigns = [...realCampaigns].sort((a, b) => {
     const key = sortConfig.key as keyof typeof a;
     if (a[key] < b[key]) return sortConfig.direction === 'asc' ? -1 : 1;
     if (a[key] > b[key]) return sortConfig.direction === 'asc' ? 1 : -1;
@@ -65,8 +64,8 @@ export function PaidAdsView({ onStatClick }: PaidAdsViewProps) {
                 <th className="px-4 sm:px-6 py-3 sm:py-4 cursor-pointer hover:text-slate-900" onClick={() => requestSort('name')}>Campaign Name</th>
                 <th className="px-4 sm:px-6 py-3 sm:py-4 cursor-pointer hover:text-slate-900" onClick={() => requestSort('platform')}>Platform</th>
                 <th className="px-4 sm:px-6 py-3 sm:py-4 cursor-pointer hover:text-slate-900" onClick={() => requestSort('spend')}>Spend (INR)</th>
-                <th className="px-4 sm:px-6 py-3 sm:py-4 cursor-pointer hover:text-slate-900" onClick={() => requestSort('conversions')}>Conversions</th>
-                <th className="px-4 sm:px-6 py-3 sm:py-4 cursor-pointer hover:text-slate-900" onClick={() => requestSort('roas')}>ROAS</th>
+                <th className="px-4 sm:px-6 py-3 sm:py-4 cursor-pointer hover:text-slate-900" onClick={() => requestSort('conversions')}>WhatsApp Leads</th>
+                <th className="px-4 sm:px-6 py-3 sm:py-4 cursor-pointer hover:text-slate-900" onClick={() => requestSort('cpl')}>Cost / Lead</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-black/5">
@@ -79,9 +78,9 @@ export function PaidAdsView({ onStatClick }: PaidAdsViewProps) {
                       {camp.platform}
                     </div>
                   </td>
-                  <td className="px-4 sm:px-6 py-3 sm:py-4 text-slate-600 tabular-nums">₹{camp.spend.toLocaleString()}</td>
+                  <td className="px-4 sm:px-6 py-3 sm:py-4 text-slate-600 tabular-nums">₹{camp.spend.toLocaleString('en-IN')}</td>
                   <td className="px-4 sm:px-6 py-3 sm:py-4 font-medium tabular-nums">{camp.conversions}</td>
-                  <td className="px-4 sm:px-6 py-3 sm:py-4 text-emerald-600 font-semibold tabular-nums">{camp.roas}x</td>
+                  <td className="px-4 sm:px-6 py-3 sm:py-4 text-emerald-600 font-semibold tabular-nums">{camp.cpl}</td>
                 </tr>
               ))}
             </tbody>

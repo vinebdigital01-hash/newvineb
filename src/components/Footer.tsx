@@ -1,8 +1,7 @@
 "use client";
 
-import React, { useEffect, useRef, useState } from "react";
+import React from "react";
 import Link from "next/link";
-import dynamic from "next/dynamic";
 import {
   FaWhatsapp,
   FaMapMarkerAlt,
@@ -24,10 +23,7 @@ import { trackEvent } from "@/lib/firebase";
 import GuidedProjectFunnel from "@/components/GuidedProjectFunnel";
 import { openDpdpConsentModal } from "@/components/ConsentBanner";
 
-const InteractiveParticles = dynamic(
-  () => import("./ui/interactive-particles"),
-  { ssr: false }
-);
+import FooterWordmark from "@/components/FooterWordmark";
 
 const directChannels = [
   {
@@ -96,46 +92,7 @@ const directChannels = [
 ] as const;
 
 function ParticlesWhenVisible() {
-  const ref = useRef<HTMLDivElement>(null);
-  const [visible, setVisible] = useState(false);
-
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setVisible(true);
-          observer.disconnect();
-        }
-      },
-      { rootMargin: "200px" }
-    );
-
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, []);
-
-  return (
-    <div
-      ref={ref}
-      className="relative w-full h-[42vh] sm:h-[50vh] mt-[40px] lg:mt-[80px] overflow-hidden bg-[#06080F] border-t border-white/10"
-    >
-      <div className="absolute inset-0 z-0">
-        {visible && (
-          <InteractiveParticles
-            text="VINE B DIGITAL"
-            allowUpload={false}
-            color="#e2e8f0"
-            background="#06080F"
-            maxDimension={320}
-            size={1}
-          />
-        )}
-      </div>
-    </div>
-  );
+  return <FooterWordmark />;
 }
 
 export default function Footer() {

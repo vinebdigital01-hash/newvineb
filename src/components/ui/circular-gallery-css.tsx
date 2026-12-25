@@ -22,44 +22,79 @@ interface CircularGalleryProps {
 }
 
 /**
- * Pure GPU-composited CSS 3D curved circular arc gallery.
- * Preserves the exact curved visual arc, rounded cards, pinning scroll motion,
- * drag interaction, and zero-scrollbar edge-to-edge layout of the WebGL gallery
- * while eliminating OGL WebGL context crashes and lowering JS/GPU overhead.
+ * Full-density, responsive GPU-composited 3D curved circular arc gallery.
+ * Dynamically caps card height against the actual container height so cards
+ * and titles NEVER clip on any device (360px phones, short 1366x768 laptops,
+ * tablets, desktops, or 1920px+ ultrawides). Zero WebGL crashes, zero scrollbars.
  */
 export function CircularGallery({
   items,
   bend = 3,
   textColor = "#ffffff",
+  scrollEase = 0.08,
   className = "",
 }: CircularGalleryProps) {
   const wrapperRef = useRef<HTMLDivElement>(null);
-  const trackRef = useRef<HTMLDivElement>(null);
   const router = useRouter();
 
-  const progressRef = useRef(0);
+  // Tripled ribbon guarantees full edge-to-edge density even on 1920px+ ultrawides
+  const ribbon = [...items, ...items, ...items];
+  const cardRefs = useRef<(HTMLDivElement | null)[]>([]);
+
+  const targetOffsetRef = useRef(0);
+  const currentOffsetRef = useRef(0);
+  const scrollOffsetRef = useRef(0);
   const dragOffsetRef = useRef(0);
   const draggingRef = useRef(false);
   const dragStartXRef = useRef(0);
   const dragStartOffsetRef = useRef(0);
   const movedRef = useRef(false);
-  const [cardDims, setCardDims] = useState({ width: 320, height: 400, gap: 40 });
+  const rafRef = useRef<number | null>(null);
 
-  // Double items for seamless wide arc feel
-  const doubled = [...items, ...items];
-  const cardRefs = useRef<(HTMLDivElement | null)[]>([]);
+  const [cardDims, setCardDims] = useState({ width: 310, height: 370, gap: 26 });
 
   useEffect(() => {
     const updateDims = () => {
       const w = window.innerWidth;
-      if (w < 640) {
-        setCardDims({ width: 220, height: 270, gap: 24 });
+      const containerH = wrapperRef.current?.clientHeight || Math.round(window.innerHeight * 0.62);
+      // Reserve vertical headroom for bottom label + arc curve + shadow
+      const labelReserve = w < 640 ? 78 : w < 1024 ? 92 : 108;
+      const maxCardH = Math.max(180, containerH - labelReserve);
+
+      let width: number;
+      let targetHeight: number;
+      let gap: number;
+
+      if (w < 420) {
+        width = 196;
+        targetHeight = 232;
+        gap = 16;
+      } else if (w < 640) {
+        width = 216;
+        targetHeight = 256;
+        gap = 18;
       } else if (w < 1024) {
-        setCardDims({ width: 268, height: 330, gap: 32 });
+        width = 264;
+        targetHeight = 312;
+        gap = 22;
+      } else if (w < 1440) {
+        width = 304;
+        targetHeight = 362;
+        gap = 26;
       } else {
-        setCardDims({ width: 320, height: 396, gap: 44 });
+        width = 340;
+        targetHeight = 406;
+        gap = 30;
       }
+
+      const height = Math.min(targetHeight, maxCardH);
+      // Keep aspect ratio balanced if height was clamped on short-height laptops
+      const clampedWidth =
+        height < targetHeight ? Math.max(176, Math.round(width * (height / targetHeight))) : width;
+
+      setCardDims({ width: clampedWidth, height, gap });
     };
+
     updateDims();
     window.addEventListener("resize", updateDims, { passive: true });
     return () => window.removeEventListener("resize", updateDims);
@@ -71,39 +106,72 @@ export function CircularGallery({
 
     const total = items.length;
     const step = cardDims.width + cardDims.gap;
-    const maxOffset = step * total;
+    const loopWidth = step * total;
+    const ribbonWidth = ribbon.length * step;
+    const halfRibbon = ribbonWidth / 2;
 
-    const renderArc = () => {
+    const renderFrame = (offset: number) => {
       const vw = el.clientWidth || window.innerWidth;
-      const center = vw / 2;
-      const rawOffset = progressRef.current * maxOffset + dragOffsetRef.current;
-      // Wrap smoothly in [0, maxOffset)
-      const wrapped = ((rawOffset % maxOffset) + maxOffset) % maxOffset;
-      const bendFactor = bend * 14;
+      const isMobile = vw < 640;
+      const halfView = Math.max(vw / 2, 220);
+      const wrapped = ((offset % loopWidth) + loopWidth) % loopWidth;
+      const arcStrength = isMobile ? Math.min(bend, 2.0) : Math.max(bend, 2.2);
 
-      for (let i = 0; i < doubled.length; i++) {
+      for (let i = 0; i < ribbon.length; i++) {
         const card = cardRefs.current[i];
         if (!card) continue;
 
         let x = i * step - wrapped;
-        // Wrap individual cards around viewport center for continuous circular loop
-        const totalTrack = doubled.length * step;
-        while (x < -totalTrack / 2) x += totalTrack;
-        while (x > totalTrack / 2) x -= totalTrack;
+        while (x < -halfRibbon) x += ribbonWidth;
+        while (x > halfRibbon) x -= ribbonWidth;
 
-        // Normalize distance from center (-1 .. 1 relative to half viewport)
-        const norm = x / Math.max(center, 320);
-        const y = norm * norm * bendFactor;
-        const rotZ = norm * bend * 2.2;
-        const rotY = -norm * 10;
-        const scale = Math.max(0.84, 1 - Math.abs(norm) * 0.06);
+        const norm = x / halfView;
+        const absNorm = Math.abs(norm);
 
-        card.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) rotateZ(${rotZ.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg) scale(${scale.toFixed(3)})`;
-        card.style.opacity = Math.abs(norm) > 2.3 ? "0" : "1";
+        if (absNorm > 1.9) {
+          card.style.visibility = "hidden";
+          continue;
+        }
+        card.style.visibility = "visible";
+
+        // Balanced curve that never clips top corners or bottom titles
+        const yCurve = isMobile ? 11 : 17;
+        const y = norm * norm * arcStrength * yCurve - (isMobile ? 4 : 8);
+        const z = -norm * norm * (isMobile ? 55 : 95) + (1 - Math.min(absNorm, 1)) * 28;
+        const rotZ = norm * arcStrength * (isMobile ? 1.8 : 2.3);
+        const rotY = -norm * (isMobile ? 10 : 15);
+        const scale = Math.max(0.84, 1.0 - absNorm * 0.08);
+        const zIndex = Math.round(100 - absNorm * 40);
+
+        card.style.zIndex = String(zIndex);
+        card.style.opacity =
+          absNorm > 1.55 ? String(Math.max(0, 1 - (absNorm - 1.55) / 0.35)) : "1";
+        card.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, ${z.toFixed(1)}px) rotateZ(${rotZ.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg) scale(${scale.toFixed(3)})`;
       }
     };
 
-    renderArc();
+    const animate = () => {
+      targetOffsetRef.current = scrollOffsetRef.current + dragOffsetRef.current;
+      const diff = targetOffsetRef.current - currentOffsetRef.current;
+
+      if (Math.abs(diff) > 0.15) {
+        currentOffsetRef.current += diff * Math.min(Math.max(scrollEase * 1.4, 0.08), 0.25);
+        renderFrame(currentOffsetRef.current);
+        rafRef.current = window.requestAnimationFrame(animate);
+      } else {
+        currentOffsetRef.current = targetOffsetRef.current;
+        renderFrame(currentOffsetRef.current);
+        rafRef.current = null;
+      }
+    };
+
+    const kick = () => {
+      if (rafRef.current === null) {
+        rafRef.current = window.requestAnimationFrame(animate);
+      }
+    };
+
+    renderFrame(currentOffsetRef.current);
 
     gsap.registerPlugin(ScrollTrigger);
     const mm = gsap.matchMedia();
@@ -119,8 +187,8 @@ export function CircularGallery({
         scrub: 0.25,
         invalidateOnRefresh: true,
         onUpdate: (self) => {
-          progressRef.current = self.progress;
-          renderArc();
+          scrollOffsetRef.current = self.progress * loopWidth;
+          kick();
         },
       });
       return () => st.kill();
@@ -136,8 +204,8 @@ export function CircularGallery({
         scrub: 0.25,
         invalidateOnRefresh: true,
         onUpdate: (self) => {
-          progressRef.current = self.progress;
-          renderArc();
+          scrollOffsetRef.current = self.progress * loopWidth;
+          kick();
         },
       });
       return () => st.kill();
@@ -155,41 +223,58 @@ export function CircularGallery({
       const dx = e.clientX - dragStartXRef.current;
       if (Math.abs(dx) > 6) movedRef.current = true;
       dragOffsetRef.current = dragStartOffsetRef.current - dx * 1.15;
-      renderArc();
+      kick();
     };
 
-    const onPointerUp = () => {
+    const stopDrag = () => {
       draggingRef.current = false;
     };
 
-    const onResize = () => renderArc();
+    const onResize = () => renderFrame(currentOffsetRef.current);
 
     el.addEventListener("pointerdown", onPointerDown, { passive: true });
     window.addEventListener("pointermove", onPointerMove, { passive: true });
-    window.addEventListener("pointerup", onPointerUp, { passive: true });
+    window.addEventListener("pointerup", stopDrag, { passive: true });
+    window.addEventListener("pointercancel", stopDrag, { passive: true });
+    window.addEventListener("blur", stopDrag, { passive: true });
     window.addEventListener("resize", onResize, { passive: true });
 
     return () => {
+      if (rafRef.current !== null) {
+        window.cancelAnimationFrame(rafRef.current);
+        rafRef.current = null;
+      }
       mm.revert();
       el.removeEventListener("pointerdown", onPointerDown);
       window.removeEventListener("pointermove", onPointerMove);
-      window.removeEventListener("pointerup", onPointerUp);
+      window.removeEventListener("pointerup", stopDrag);
+      window.removeEventListener("pointercancel", stopDrag);
+      window.removeEventListener("blur", stopDrag);
       window.removeEventListener("resize", onResize);
     };
-  }, [items, doubled.length, bend, cardDims.width, cardDims.gap]);
+  }, [items, ribbon.length, bend, scrollEase, cardDims.width, cardDims.gap]);
 
   return (
     <div
       ref={wrapperRef}
-      className={`relative w-full h-full overflow-hidden select-none cursor-grab active:cursor-grabbing flex items-center justify-center ${className}`}
-      style={{ perspective: "1200px", touchAction: "pan-y" }}
+      className={`relative w-full h-full min-h-[340px] sm:min-h-[410px] md:min-h-[490px] lg:min-h-[540px] overflow-x-clip overflow-y-visible select-none cursor-grab active:cursor-grabbing flex items-center justify-center py-6 sm:py-8 ${className}`}
+      style={{ perspective: "1350px", touchAction: "pan-y" }}
     >
+      {/* Subtle ambient glow behind center arc card */}
       <div
-        ref={trackRef}
+        aria-hidden="true"
+        className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[62%] h-[78%] rounded-full"
+        style={{
+          background:
+            "radial-gradient(ellipse at center, rgba(34,211,238,0.14) 0%, rgba(37,99,235,0.08) 42%, rgba(6,8,15,0) 74%)",
+        }}
+      />
+
+      <div
         className="relative w-full h-full flex items-center justify-center"
         style={{ transformStyle: "preserve-3d" }}
       >
-        {doubled.map((item, idx) => (
+        {ribbon.map((item, idx) => (
           <div
             key={`${item.link}-${idx}`}
             ref={(node) => {
@@ -209,13 +294,13 @@ export function CircularGallery({
                 router.push(item.link);
               }
             }}
-            className="absolute flex flex-col items-center gap-3 sm:gap-4 will-change-transform group"
+            className="absolute flex flex-col items-center gap-2.5 sm:gap-3.5 will-change-transform group rounded-[24px] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#22D3EE]"
             style={{
               width: cardDims.width,
             }}
           >
             <div
-              className="w-full overflow-hidden rounded-[20px] sm:rounded-[24px] bg-[#0B0F1A] shadow-[0_24px_60px_rgba(0,0,0,0.45)] border border-white/10 transition-shadow duration-300 group-hover:shadow-[0_28px_70px_rgba(34,211,238,0.18)]"
+              className="relative w-full overflow-hidden rounded-[20px] sm:rounded-[24px] bg-[#0B0F1A] shadow-[0_26px_70px_rgba(0,0,0,0.6)] ring-1 ring-white/15 group-hover:ring-[#22D3EE]/55 transition-all duration-300"
               style={{ height: cardDims.height }}
             >
               <img
@@ -224,11 +309,15 @@ export function CircularGallery({
                 draggable={false}
                 loading="lazy"
                 decoding="async"
-                className="w-full h-full object-cover pointer-events-none select-none transition-transform duration-500 group-hover:scale-[1.03]"
+                className="w-full h-full object-cover pointer-events-none select-none transition-transform duration-500 group-hover:scale-[1.04]"
+              />
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-black/55 to-transparent"
               />
             </div>
             <span
-              className="text-base sm:text-xl lg:text-[24px] font-semibold tracking-tight text-center whitespace-nowrap"
+              className="max-w-full truncate px-1 text-sm sm:text-lg lg:text-[22px] font-semibold tracking-[-0.02em] text-center drop-shadow-[0_2px_10px_rgba(0,0,0,0.75)] group-hover:text-[#22D3EE] transition-colors"
               style={{ color: textColor }}
             >
               {item.text}
@@ -236,6 +325,16 @@ export function CircularGallery({
           </div>
         ))}
       </div>
+
+      {/* Soft cinematic edge fade (narrower on mobile so cards stay crisp) */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-y-0 left-0 w-10 sm:w-20 lg:w-28 bg-gradient-to-r from-[#06080F] to-transparent z-[120]"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-y-0 right-0 w-10 sm:w-20 lg:w-28 bg-gradient-to-l from-[#06080F] to-transparent z-[120]"
+      />
     </div>
   );
 }

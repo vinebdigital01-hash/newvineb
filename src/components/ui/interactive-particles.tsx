@@ -56,6 +56,8 @@ uniform float uTime;
 uniform float uRandom;
 uniform float uDepth;
 uniform float uSize;
+uniform float uOutline;
+uniform float uPixelScale;
 uniform vec2 uTextureSize;
 uniform sampler2D uTexture;
 uniform sampler2D uTouch;
@@ -89,9 +91,10 @@ void main() {
   displaced.x += cos(angle) * t * 20.0 * rndz;
   displaced.y += sin(angle) * t * 20.0 * rndz;
 
-  float psize = (snoise(vec2(uTime, pindex) * 0.5) + 2.0);
-  psize *= max(grey, 0.2);
-  psize *= uSize;
+  float n = snoise(vec2(uTime, pindex) * 0.5);
+  float psize = uOutline > 0.5
+    ? (1.15 + 0.35 * n) * uSize * uPixelScale
+    : (n + 2.0) * max(grey, 0.2) * uSize;
 
   vec4 mvPosition = modelViewMatrix * vec4(displaced, 1.0);
   mvPosition.xyz += position * psize;
@@ -106,6 +109,7 @@ precision highp float;
 
 uniform sampler2D uTexture;
 uniform vec3 uColor;
+uniform float uOutline;
 
 varying vec2 vPUv;
 varying vec2 vUv;
@@ -118,12 +122,16 @@ void main() {
   float grey = colA.r * 0.21 + colA.g * 0.71 + colA.b * 0.07;
 
   float radius = 0.5;
-  float border = 0.45;
+  float border = uOutline > 0.5 ? 0.36 : 0.45;
   float dist = radius - distance(uv, vec2(0.5));
   float t = smoothstep(0.0, border, dist);
 
-  vec3 rgb = vec3(grey) * uColor;
-  float alpha = t * (0.35 + 0.65 * grey);
+  vec3 rgb = uOutline > 0.5
+    ? mix(uColor, vec3(1.0), smoothstep(0.35, 0.95, grey))
+    : vec3(grey) * uColor;
+  float alpha = uOutline > 0.5
+    ? t * smoothstep(0.08, 0.42, grey) * 0.95
+    : t * (0.35 + 0.65 * grey);
 
   gl_FragColor = vec4(rgb, alpha);
 }
@@ -200,6 +208,8 @@ class TouchTexture {
 export interface InteractiveParticlesProps {
   src?: string;
   text?: string;
+  outline?: boolean;
+  halfCrop?: "none" | "top";
   allowUpload?: boolean;
   uploadLabel?: string;
   onUpload?: (file: File) => void;
@@ -217,6 +227,8 @@ export interface InteractiveParticlesProps {
 export function InteractiveParticles({
   src,
   text,
+  outline = false,
+  halfCrop = "none",
   allowUpload = true,
   uploadLabel = "Upload image",
   onUpload,
@@ -261,17 +273,44 @@ export function InteractiveParticles({
     let finalSrc = effectiveSrc;
     if (text) {
       const tempCanvas = document.createElement("canvas");
-      tempCanvas.width = 1200;
-      tempCanvas.height = 300;
+      const tempW = 1200;
+      const tempH = halfCrop === "top" ? 66 : 300;
+      tempCanvas.width = tempW;
+      tempCanvas.height = tempH;
       const ctx = tempCanvas.getContext("2d");
       if (ctx) {
         ctx.fillStyle = "black";
-        ctx.fillRect(0, 0, tempCanvas.width, tempCanvas.height);
-        ctx.font = "bold 140px Inter, sans-serif";
-        ctx.fillStyle = "white";
+        ctx.fillRect(0, 0, tempW, tempH);
+
+        const applyFont = (px: number) => {
+          ctx.font = `700 ${px}px "Plus Jakarta Sans", Inter, system-ui, sans-serif`;
+          if ("letterSpacing" in ctx) {
+            (ctx as CanvasRenderingContext2D & { letterSpacing: string }).letterSpacing = `${Math.round(px * 0.06)}px`;
+          }
+        };
+
+        applyFont(100);
+        const probeWidth = ctx.measureText(text).width || 1;
+        const fontSize = Math.min(100 * ((tempW * 0.94) / probeWidth), halfCrop === "top" ? 210 : 160);
+        applyFont(fontSize);
+
         ctx.textAlign = "center";
-        ctx.textBaseline = "middle";
-        ctx.fillText(text, tempCanvas.width / 2, tempCanvas.height / 2);
+        ctx.textBaseline = halfCrop === "top" ? "alphabetic" : "middle";
+        const metrics = ctx.measureText(text);
+        const ascent = metrics.actualBoundingBoxAscent || fontSize * 0.72;
+        const descent = metrics.actualBoundingBoxDescent || 0;
+        const drawY = halfCrop === "top" ? tempH + (ascent - descent) / 2 : tempH / 2;
+
+        if (outline) {
+          ctx.strokeStyle = "white";
+          ctx.lineJoin = "round";
+          ctx.lineCap = "round";
+          ctx.lineWidth = Math.max(7, Math.round(fontSize * 0.062));
+          ctx.strokeText(text, tempW / 2, drawY);
+        } else {
+          ctx.fillStyle = "white";
+          ctx.fillText(text, tempW / 2, drawY);
+        }
         finalSrc = tempCanvas.toDataURL();
       }
     }
@@ -289,7 +328,242 @@ export function InteractiveParticles({
     const camera = new THREE.PerspectiveCamera(50, view.width / view.height, 1, 10000);
     camera.position.z = 300;
 
-    const renderer = new THREE.WebGLRenderer({ canvas, antialias: false, alpha: true, powerPreference: "high-performance" });
+    // Safely probe WebGL availability so sandboxed/disabled-GPU browsers never throw or log red errors.
+    // When WebGL is unavailable, render a lightweight interactive 2D Canvas dot-matrix particle fallback.
+    const glProbe =
+      canvas.getContext("webgl2", { failIfMajorPerformanceCaveat: false }) ||
+      canvas.getContext("webgl", { failIfMajorPerformanceCaveat: false }) ||
+      canvas.getContext("experimental-webgl");
+
+    if (!glProbe) {
+      const ctx2d = canvas.getContext("2d");
+      if (!ctx2d || !text) return;
+
+      let w = container.clientWidth || 1;
+      let h = container.clientHeight || 1;
+      const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      canvas.width = Math.round(w * dpr);
+      canvas.height = Math.round(h * dpr);
+      ctx2d.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      const off = document.createElement("canvas");
+      const offCtx = off.getContext("2d");
+      if (!offCtx) return;
+
+      type Dot = {
+        ox: number;
+        oy: number;
+        x: number;
+        y: number;
+        vx: number;
+        vy: number;
+        r: number;
+        phase: number;
+        hue: string;
+        baseAlpha: number;
+      };
+      let dots: Dot[] = [];
+
+      const PALETTE = ["#FFFFFF", "#F8FAFC", "#F1F5F9", "#E2E8F0", "#FFFFFF", "#F8FAFC"];
+
+      const buildDots = () => {
+        w = container.clientWidth || 1;
+        h = container.clientHeight || 1;
+        canvas.width = Math.round(w * dpr);
+        canvas.height = Math.round(h * dpr);
+        ctx2d.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        off.width = w;
+        off.height = h;
+        offCtx.clearRect(0, 0, w, h);
+
+        const applyFont = (px: number) => {
+          offCtx.font = `700 ${px}px "Plus Jakarta Sans", Inter, system-ui, sans-serif`;
+          if ("letterSpacing" in offCtx) {
+            (offCtx as CanvasRenderingContext2D & { letterSpacing: string }).letterSpacing = `${Math.round(px * 0.06)}px`;
+          }
+        };
+
+        applyFont(100);
+        const probeW = offCtx.measureText(text).width || 1;
+        const targetRatio = halfCrop === "top" ? 0.94 : 0.9;
+        const rawFont = 100 * ((w * targetRatio) / probeW);
+        const maxFont = halfCrop === "top" ? h * 2.1 : h * 0.74;
+        const fontSize = Math.max(24, Math.min(rawFont, maxFont));
+        applyFont(fontSize);
+
+        offCtx.textAlign = "center";
+        offCtx.textBaseline = halfCrop === "top" ? "alphabetic" : "middle";
+        const metrics = offCtx.measureText(text);
+        const ascent = metrics.actualBoundingBoxAscent || fontSize * 0.72;
+        const descent = metrics.actualBoundingBoxDescent || 0;
+        const drawY = halfCrop === "top" ? h + (ascent - descent) / 2 : h / 2;
+
+        if (outline) {
+          offCtx.lineJoin = "round";
+          offCtx.lineCap = "round";
+          offCtx.lineWidth = Math.max(2.0, Math.min(4.2, fontSize * 0.03));
+          offCtx.strokeStyle = "#ffffff";
+          offCtx.strokeText(text, w / 2, drawY);
+        } else {
+          offCtx.fillStyle = "#ffffff";
+          offCtx.fillText(text, w / 2, drawY);
+        }
+
+        const img = offCtx.getImageData(0, 0, w, h).data;
+        const step = outline ? 2 : 3;
+        const alphaCutoff = outline ? 95 : 140;
+        dots = [];
+        for (let py = 0; py < h; py += step) {
+          for (let px = 0; px < w; px += step) {
+            const alphaVal = img[(py * w + px) * 4 + 3];
+            if (alphaVal > alphaCutoff) {
+              const t = px / Math.max(w, 1);
+              const rand = Math.random();
+              const hue =
+                rand > 0.88
+                  ? "#FFFFFF"
+                  : PALETTE[Math.min(PALETTE.length - 1, Math.floor(t * 4.5 + rand * 0.8))];
+              const baseR = outline ? (w < 640 ? 0.92 : 1.15) : w < 640 ? 0.85 : 1.0;
+              dots.push({
+                ox: px,
+                oy: py,
+                x: px,
+                y: py,
+                vx: 0,
+                vy: 0,
+                r: baseR + Math.random() * 0.25,
+                phase: Math.random() * Math.PI * 2,
+                hue,
+                baseAlpha: outline ? 0.86 + Math.random() * 0.14 : 0.62 + Math.random() * 0.36,
+              });
+            }
+          }
+        }
+      };
+
+      buildDots();
+      document.fonts?.ready.then(() => {
+        if (!disposed) buildDots();
+      });
+
+      const pointer = { x: -9999, y: -9999, active: false };
+      let raf2d: number | null = null;
+      const startTime = performance.now();
+
+      const onMove2d = (e: PointerEvent) => {
+        const rect = canvas.getBoundingClientRect();
+        pointer.x = e.clientX - rect.left;
+        pointer.y = e.clientY - rect.top;
+        pointer.active = true;
+      };
+      const onLeave2d = () => {
+        pointer.active = false;
+        pointer.x = -9999;
+        pointer.y = -9999;
+      };
+
+      const render2d = (now: number) => {
+        if (disposed) return;
+        const time = (now - startTime) * 0.0018;
+        ctx2d.clearRect(0, 0, w, h);
+
+        // Subtle monochrome white ambient haze behind the wordmark
+        const glowY = halfCrop === "top" ? h : h * 0.5;
+        const bgGrad = ctx2d.createRadialGradient(
+          w * 0.5,
+          glowY,
+          Math.min(w, h) * 0.08,
+          w * 0.5,
+          glowY,
+          Math.max(w * 0.48, 220)
+        );
+        bgGrad.addColorStop(0, "rgba(255, 255, 255, 0.05)");
+        bgGrad.addColorStop(0.55, "rgba(255, 255, 255, 0.015)");
+        bgGrad.addColorStop(1, "rgba(6, 8, 15, 0)");
+        ctx2d.fillStyle = bgGrad;
+        ctx2d.fillRect(0, 0, w, h);
+
+        // Cursor energy spotlight when hovering
+        if (pointer.active) {
+          const spotR = Math.max(95, w * 0.1);
+          const spot = ctx2d.createRadialGradient(pointer.x, pointer.y, 0, pointer.x, pointer.y, spotR);
+          spot.addColorStop(0, "rgba(255, 255, 255, 0.14)");
+          spot.addColorStop(0.45, "rgba(255, 255, 255, 0.04)");
+          spot.addColorStop(1, "rgba(255, 255, 255, 0)");
+          ctx2d.fillStyle = spot;
+          ctx2d.beginPath();
+          ctx2d.arc(pointer.x, pointer.y, spotR, 0, Math.PI * 2);
+          ctx2d.fill();
+        }
+
+        const repelR = Math.max(72, w * 0.085);
+        const repelR2 = repelR * repelR;
+
+        for (let i = 0; i < dots.length; i++) {
+          const d = dots[i];
+          // Subtle living wave shimmer
+          const waveY = Math.sin(time + d.ox * 0.018 + d.phase * 0.2) * 0.85;
+          const targetX = d.ox;
+          const targetY = d.oy + waveY;
+
+          const dx = d.x - pointer.x;
+          const dy = d.y - pointer.y;
+          const dist2 = dx * dx + dy * dy;
+          let heat = 0;
+
+          if (pointer.active && dist2 < repelR2 && dist2 > 0.01) {
+            const dist = Math.sqrt(dist2);
+            const norm = (repelR - dist) / repelR;
+            const force = norm * norm * 11.5;
+            d.vx += (dx / dist) * force;
+            d.vy += (dy / dist) * force;
+            heat = norm;
+          }
+
+          d.vx += (targetX - d.x) * 0.07;
+          d.vy += (targetY - d.y) * 0.07;
+          d.vx *= 0.84;
+          d.vy *= 0.84;
+          d.x += d.vx;
+          d.y += d.vy;
+
+          const speed = Math.min(1, Math.hypot(d.vx, d.vy) * 0.14);
+          const energy = Math.min(1, Math.max(heat, speed));
+          const twinkle = 0.88 + 0.12 * Math.sin(time * 2.1 + d.phase);
+          const radius = d.r * (1 + energy * 0.55);
+
+          ctx2d.globalAlpha = Math.min(1, (d.baseAlpha + energy * 0.48) * twinkle);
+          ctx2d.fillStyle = energy > 0.45 ? "#FFFFFF" : d.hue;
+          ctx2d.beginPath();
+          ctx2d.arc(d.x, d.y, radius, 0, Math.PI * 2);
+          ctx2d.fill();
+        }
+        ctx2d.globalAlpha = 1;
+        raf2d = window.requestAnimationFrame(render2d);
+      };
+
+      raf2d = window.requestAnimationFrame(render2d);
+      const ro2d = new ResizeObserver(buildDots);
+      ro2d.observe(container);
+      canvas.addEventListener("pointermove", onMove2d, { passive: true });
+      canvas.addEventListener("pointerleave", onLeave2d, { passive: true });
+
+      return () => {
+        disposed = true;
+        if (raf2d !== null) window.cancelAnimationFrame(raf2d);
+        ro2d.disconnect();
+        canvas.removeEventListener("pointermove", onMove2d);
+        canvas.removeEventListener("pointerleave", onLeave2d);
+      };
+    }
+
+    let renderer: THREE.WebGLRenderer;
+    try {
+      renderer = new THREE.WebGLRenderer({ canvas, antialias: false, alpha: true, powerPreference: "high-performance" });
+    } catch {
+      return;
+    }
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, window.innerWidth < 768 ? 1.1 : 1.35));
     renderer.setSize(view.width, view.height);
     renderer.setClearColor(0x000000, 0);
@@ -334,7 +608,13 @@ export function InteractiveParticles({
 
       const image = texture.image as HTMLImageElement;
 
-      const effectiveMaxDim = window.innerWidth < 768 ? Math.min(maxDimension, 180) : Math.min(maxDimension, 240);
+      const effectiveMaxDim = outline
+        ? halfCrop === "top"
+          ? Math.min(Math.max(maxDimension, 480), 600)
+          : Math.min(Math.max(maxDimension, 360), 480)
+        : window.innerWidth < 768
+          ? Math.min(maxDimension, 180)
+          : Math.min(maxDimension, 240);
       const longest = Math.max(image.width, image.height);
       const scaleDown = longest > effectiveMaxDim ? effectiveMaxDim / longest : 1;
       imgWidth = Math.max(1, Math.round(image.width * scaleDown));
@@ -359,6 +639,8 @@ export function InteractiveParticles({
         uRandom: { value: 1.0 },
         uDepth: { value: 2.0 },
         uSize: { value: 0.0 },
+        uOutline: { value: outline ? 1.0 : 0.0 },
+        uPixelScale: { value: outline ? fovHeight / Math.max(view.height, 1) : 1.0 },
         uTextureSize: { value: new THREE.Vector2(imgWidth, imgHeight) },
         uTexture: { value: texture },
         uTouch: { value: null },
@@ -426,13 +708,19 @@ export function InteractiveParticles({
     });
 
     const applyScale = () => {
+      if (uniforms && outline) {
+        uniforms.uPixelScale.value = fovHeight / Math.max(view.height, 1);
+      }
       if (!object3D || !hitArea || !imgHeight || !imgWidth) return;
       const fovWidth = fovHeight * camera.aspect;
-      const scaleH = fovHeight / imgHeight;
-      const scaleW = (fovWidth * 0.9) / imgWidth; // 90% of screen width to leave some padding
+      const scaleH = (fovHeight * (halfCrop === "top" ? 0.92 : 1)) / imgHeight;
+      const scaleW = (fovWidth * 0.94) / imgWidth;
       const scale = Math.min(scaleH, scaleW);
+      const yOffset = halfCrop === "top" ? -fovHeight / 2 + (imgHeight * scale) / 2 : 0;
       object3D.scale.set(scale, scale, 1);
+      object3D.position.y = yOffset;
       hitArea.scale.set(scale, scale, 1);
+      hitArea.position.y = yOffset;
     };
 
     const applySize = () => {
@@ -485,7 +773,7 @@ export function InteractiveParticles({
       if (touch) touch.texture.dispose();
       renderer.dispose();
     };
-  }, [effectiveSrc, text, color, size, randomness, depth, touchRadius, threshold, maxDimension]);
+  }, [effectiveSrc, text, outline, halfCrop, color, size, randomness, depth, touchRadius, threshold, maxDimension]);
 
   return (
     <div

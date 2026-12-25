@@ -15,9 +15,9 @@ export default function FinalCTASection() {
 
   useGSAP(() => {
     gsap.from('.cta-content > *', {
-      y: 40,
-      opacity: 0,
-      duration: 0.85,
+      y: 24,
+      opacity: 1,
+      duration: 0.7,
       stagger: 0.15,
       ease: 'power3.out',
       force3D: true,
@@ -29,9 +29,9 @@ export default function FinalCTASection() {
     });
 
     gsap.from('.cta-preview-card', {
-      y: 60,
-      opacity: 0,
-      duration: 0.85,
+      y: 32,
+      opacity: 1,
+      duration: 0.7,
       ease: 'power3.out',
       force3D: true,
       scrollTrigger: {

@@ -14,10 +14,10 @@ export function OverviewView({ onStatClick }: OverviewViewProps) {
   const [trafficFilter, setTrafficFilter] = useState("All");
 
   const statCards: KpiStatItem[] = [
-    { label: "Ad Spend", value: "₹2.45L", delta: "+18.4%", sub: "vs last 30d" },
-    { label: "Revenue", value: "₹14.8L", delta: "+38.2%", sub: "Attributed ROI", accent: true },
-    { label: "Blended ROAS", value: "4.8x", delta: "+0.9x", sub: "Across 6 channels" },
-    { label: "Qualified Leads", value: "1,840", delta: "+24.6%", sub: "4.9% conv. rate" },
+    { label: "Total Ad Spend", value: "₹39,798", delta: "Verified", sub: "VINEB ADS account" },
+    { label: "WhatsApp Leads", value: "250+", delta: "Direct", sub: "Tracked CTWA leads", accent: true },
+    { label: "Lowest Cost / Lead", value: "₹37.06", delta: "1.33% CTR", sub: "Broad Business Funnel" },
+    { label: "Impressions", value: "71,600+", delta: "18.9K+ views", sub: "Video plays tracked" },
   ];
 
   return (
@@ -31,8 +31,8 @@ export function OverviewView({ onStatClick }: OverviewViewProps) {
         <div className="lg:col-span-2 bg-white rounded-2xl border border-black/5 shadow-[0_2px_8px_-2px_rgba(0,0,0,0.04)] p-5 md:p-6">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
             <div>
-              <h3 className="text-lg font-semibold text-slate-900">Growth Trajectory</h3>
-              <p className="text-sm text-slate-500">Client revenue growth over the last 6 months</p>
+              <h3 className="text-lg font-semibold text-slate-900">Account Performance</h3>
+              <p className="text-sm text-slate-500">Illustrative trend curve paired with verified VINEB ADS totals</p>
             </div>
             <div className="flex bg-slate-100/80 p-1 rounded-lg">
               {["Daily", "Weekly", "Monthly"].map((t) => (

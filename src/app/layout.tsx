@@ -29,6 +29,10 @@ export default function RootLayout({
           rel="stylesheet"
           href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
         />
+        <link
+          rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;700&text=ABDEGILNTV%20&display=swap"
+        />
       </head>
       <body className="font-sans antialiased bg-[var(--brand-dark)] text-white preloader-complete">
         {children}

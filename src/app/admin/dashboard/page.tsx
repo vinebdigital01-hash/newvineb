@@ -7,6 +7,7 @@ import {
   getAdminInvoices,
   getAdminLeads,
   getAdminProjects,
+  getAdminServiceAddons,
   getAdminTickets,
 } from '@/lib/admin-data';
 import { formatInr, formatRelativeTime } from '@/lib/portal-data';
@@ -15,10 +16,11 @@ import { AdminStatCard } from '@/components/admin/AdminStatCard';
 
 export default async function AdminDashboardPage() {
   const user = await requireAdminSession();
-  const [leads, companies, projects, invoices, tickets, activities] = await Promise.all([
+  const [leads, companies, projects, addons, invoices, tickets, activities] = await Promise.all([
     getAdminLeads(),
     getAdminCompanies(),
     getAdminProjects(),
+    getAdminServiceAddons(),
     getAdminInvoices(),
     getAdminTickets(),
     getAdminActivities(),
@@ -27,6 +29,7 @@ export default async function AdminDashboardPage() {
   const showMoney = canViewFinancialAmounts(user.role);
   const openLeads = leads.filter((l) => l.stage !== 'won' && l.stage !== 'lost').length;
   const openTickets = tickets.filter((t) => t.status !== 'closed').length;
+  const pendingAddons = addons.filter((a) => a.status === 'requested').length;
   const dueInr = invoices
     .filter((i) => i.status !== 'paid' && i.status !== 'cancelled')
     .reduce((sum, i) => sum + i.total, 0);
@@ -46,7 +49,15 @@ export default async function AdminDashboardPage() {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           <AdminStatCard label="Open Leads" value={openLeads} hint={`${leads.length} total leads`} />
           <AdminStatCard label="Active Clients" value={companies.length} hint="Firestore companies" />
-          <AdminStatCard label="Active Projects" value={projects.length} hint={`${openTickets} open tickets`} />
+          <AdminStatCard
+            label="Active Projects"
+            value={projects.length}
+            hint={
+              pendingAddons > 0
+                ? `${openTickets} open tickets · ${pendingAddons} add-on req`
+                : `${openTickets} open tickets`
+            }
+          />
           {showMoney ? (
             <AdminStatCard label="Receivables Due" value={dueInr} isCurrency hint="Unpaid invoices" />
           ) : (

@@ -210,6 +210,7 @@ export default function GuidedProjectFunnel({
 
   const handleSubmit = async (e?: React.FormEvent) => {
     if (e) e.preventDefault();
+    if (submitting || submitted) return;
     if (step < totalSteps) return;
 
     if (!name.trim()) {

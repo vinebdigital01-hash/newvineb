@@ -117,9 +117,9 @@ export default function ServicesSection() {
           </div>
 
           {/* Full-bleed Circular Gallery - clean borderless edge-to-edge circular arc */}
-          <div className="text-white relative w-full mt-[12px] sm:mt-[24px] md:mt-[36px] lg:mt-[48px] pb-[12px] md:pb-[48px]">
+          <div className="text-white relative w-full mt-[28px] sm:mt-[32px] md:mt-[40px] lg:mt-[48px] pb-[28px] md:pb-[48px]">
             <div
-              className="service-splide-container w-full h-[350px] sm:h-[420px] md:h-[500px] lg:h-[68vh] lg:min-h-[540px] lg:max-h-[680px]"
+              className="service-splide-container w-full h-[360px] min-h-[360px] sm:h-[430px] sm:min-h-[430px] md:h-[510px] md:min-h-[510px] lg:h-[68vh] lg:min-h-[540px] lg:max-h-[680px]"
               style={{
                 position: "relative",
                 zIndex: "1",

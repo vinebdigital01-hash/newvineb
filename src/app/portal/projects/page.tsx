@@ -1,17 +1,34 @@
 import { FolderKanban } from 'lucide-react';
+import { PUBLIC_SERVICES } from '@/lib/agency-knowledge';
 import { requirePortalSession } from '@/lib/auth';
-import { formatIstDate, getPortalCompany, getPortalProjects } from '@/lib/portal-data';
+import {
+  formatIstDate,
+  getPortalCompany,
+  getPortalProjects,
+  getPortalServiceAddons,
+} from '@/lib/portal-data';
 import { PortalShell } from '@/components/portal/PortalShell';
+import { ProjectAddonsSection } from '@/components/portal/ProjectAddonsSection';
 import { ProofingCanvas } from '@/components/portal/ProofingCanvas';
 import { StatusTimeline } from '@/components/portal/StatusTimeline';
 import { EmptyState } from '@/components/ui/EmptyState';
 
 export default async function PortalProjectsPage() {
   const user = await requirePortalSession();
-  const [company, projects] = await Promise.all([
+  const [company, projects, addons] = await Promise.all([
     getPortalCompany(user.companyId),
     getPortalProjects(user.companyId),
+    getPortalServiceAddons(user.companyId),
   ]);
+
+  const addonCatalog = PUBLIC_SERVICES.map((s) => ({
+    slug: s.slug,
+    name: s.name,
+    startingPriceInr: s.startingPriceInr,
+    billingModel: s.billingModel,
+    deliveryTimeline: s.deliveryTimeline,
+    summary: s.summary,
+  }));
 
   return (
     <PortalShell userName={user.name || user.email} companyName={company?.name}>
@@ -64,6 +81,14 @@ export default async function PortalProjectsPage() {
                     </ul>
                   </div>
                 )}
+
+                <ProjectAddonsSection
+                  projectId={proj.id}
+                  projectName={proj.name}
+                  primaryServiceRef={proj.serviceRef}
+                  addons={addons.filter((a) => a.projectId === proj.id)}
+                  catalog={addonCatalog}
+                />
 
                 <ProofingCanvas projectId={proj.id} projectName={proj.name} />
               </div>

@@ -291,6 +291,7 @@ export function buildLlmsIndexMarkdown(): string {
 - [New Delhi Agency Hub](${base}/locations/delhi): South Delhi, Connaught Place, Okhla, and East Delhi websites, Shopify stores, and SEO retainers.
 - [Faridabad Agency Hub](${base}/locations/faridabad): Mathura Road, NIT Faridabad, Sector 15, and Neharpar B2B websites, CRMs, and marketplace growth.
 - [CRM, Website & Shopify COD ROI Calculator](${base}/tools/roi-calculator): Interactive payback and lead-leakage estimator (estimates only).
+- [Flipkart Net Settlement Calculator](${base}/tools/flipkart-settlement-calculator): Free Hinglish calculator for Flipkart bank settlement, Marketplace Fee, Customer Logistics Fee, 18% GST ITC, TCS 0.5%, TDS 0.1%, return/RTO losses, break-even price (with Rs 1,000 commission jump alert), and reverse pricing (rates checked 26 Dec 2026).
 - [Start Your Project Guided Funnel](${base}/start): 3-step guided project estimator & onboarding funnel without popups.
 - [Book a 45-Min Strategy Call](${base}/contact-us/call): Dedicated scheduling route for direct discovery & architecture calls.
 - [About ${SITE_CONFIG.brandName}](${base}/about-us): Agency background, based in Ghaziabad (${SITE_CONFIG.udyamNumber}), founder Neeraj Kumar, and client ownership standards.
@@ -381,6 +382,7 @@ ${servicesBlock}
 ${projectsBlock}
 
 ## 4. Billing, Refund & Digital Delivery Summary
+- **Free Seller Tool:** [Flipkart Net Settlement Calculator](${base}/tools/flipkart-settlement-calculator) - Free Hinglish calculator (checked 26 Dec 2026) covering 0% commission below Rs 1,000 & all Fashion, Marketplace Fee, Customer Logistics Fee, 18% GST ITC, TCS 0.5%, TDS 0.1%, customer return & RTO loss, break-even price, reverse pricing, and WhatsApp/PDF export.
 - **Payment Terms:** Starter fixed packages (upfront/milestone); Custom builds 50% advance + 50% upon delivery; Monthly retainers billed per 30-day cycle with formal INR invoices.
 - **Refund SLA:** Approved refunds processed back to original payment method within 5–7 working days ([Full Policy](${base}/refund-and-cancellation)).
 - **Delivery Mode:** 100% digital delivery (staging links, code repositories, credentials & reports via email; zero physical shipping) ([Full Policy](${base}/service-delivery-policy)).

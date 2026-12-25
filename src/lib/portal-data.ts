@@ -24,6 +24,30 @@ export interface PortalService {
   status: string;
 }
 
+export type AddonStatus =
+  | 'requested'
+  | 'approved'
+  | 'in-progress'
+  | 'completed'
+  | 'declined';
+
+export interface PortalServiceAddon {
+  id: string;
+  companyId: string;
+  projectId: string;
+  projectName?: string;
+  serviceRef: string;
+  serviceName: string;
+  billingModel: string;
+  quotedPriceInr: number;
+  notes?: string;
+  adminNote?: string;
+  status: AddonStatus;
+  linkedServiceId?: string;
+  createdAt?: string;
+  updatedAt?: string;
+}
+
 export interface PortalProject {
   id: string;
   companyId: string;
@@ -231,6 +255,37 @@ export async function getPortalProjects(companyId?: string): Promise<PortalProje
     deliverables: Array.isArray(d.deliverables) ? d.deliverables.map(String) : undefined,
     updatedAt: toIso(d.updatedAt),
   }));
+}
+
+const VALID_ADDON_STATUSES = new Set<AddonStatus>([
+  'requested',
+  'approved',
+  'in-progress',
+  'completed',
+  'declined',
+]);
+
+export async function getPortalServiceAddons(companyId?: string): Promise<PortalServiceAddon[]> {
+  const items = await queryCompanyCollection('service_addons', companyId, (id, d) => {
+    const rawStatus = String(d.status || 'requested').toLowerCase() as AddonStatus;
+    return {
+      id,
+      companyId: String(d.companyId || ''),
+      projectId: String(d.projectId || ''),
+      projectName: typeof d.projectName === 'string' ? d.projectName : undefined,
+      serviceRef: String(d.serviceRef || ''),
+      serviceName: String(d.serviceName || 'Add-On Service'),
+      billingModel: String(d.billingModel || 'One-Time'),
+      quotedPriceInr: Number(d.quotedPriceInr || 0),
+      notes: typeof d.notes === 'string' ? d.notes : undefined,
+      adminNote: typeof d.adminNote === 'string' ? d.adminNote : undefined,
+      status: VALID_ADDON_STATUSES.has(rawStatus) ? rawStatus : 'requested',
+      linkedServiceId: typeof d.linkedServiceId === 'string' ? d.linkedServiceId : undefined,
+      createdAt: toIso(d.createdAt),
+      updatedAt: toIso(d.updatedAt),
+    };
+  });
+  return items.sort((a, b) => (b.createdAt || '').localeCompare(a.createdAt || ''));
 }
 
 export async function getPortalProposals(companyId?: string): Promise<PortalProposal[]> {

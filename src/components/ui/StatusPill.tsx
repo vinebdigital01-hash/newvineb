@@ -15,7 +15,11 @@ export type StatusKind =
   | 'cancelled'
   | 'draft'
   | 'open'
-  | 'closed';
+  | 'closed'
+  | 'requested'
+  | 'approved'
+  | 'completed'
+  | 'declined';
 
 const STATUS_STYLES: Record<StatusKind, { bg: string; dot: string; text: string; label: string }> = {
   paid: {
@@ -101,6 +105,30 @@ const STATUS_STYLES: Record<StatusKind, { bg: string; dot: string; text: string;
     dot: 'bg-slate-400',
     text: 'text-slate-600',
     label: 'Draft',
+  },
+  requested: {
+    bg: 'bg-amber-50 border-amber-200',
+    dot: 'bg-amber-500',
+    text: 'text-amber-800',
+    label: 'Requested',
+  },
+  approved: {
+    bg: 'bg-emerald-50 border-emerald-200',
+    dot: 'bg-emerald-600',
+    text: 'text-emerald-700',
+    label: 'Approved',
+  },
+  completed: {
+    bg: 'bg-sky-50 border-sky-200',
+    dot: 'bg-sky-600',
+    text: 'text-sky-700',
+    label: 'Completed',
+  },
+  declined: {
+    bg: 'bg-red-50 border-red-200',
+    dot: 'bg-red-500',
+    text: 'text-red-700',
+    label: 'Declined',
   },
 };
 

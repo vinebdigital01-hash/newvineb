@@ -241,6 +241,7 @@ const SERVICE_SEO_OVERRIDES: Record<string, ServiceSeoOverride> = {
       'Buy Box health, settlement reconciliation & owned Shopify D2C transition',
     ],
     relatedLinks: [
+      { label: 'Flipkart Net Settlement Calculator (Free)', href: '/tools/flipkart-settlement-calculator' },
       { label: 'Amazon, Flipkart, Blinkit & ONDC Seller Margins', href: '/blog/amazon-flipkart-blinkit-ondc-seller-margins-noida-delhi-ncr' },
       { label: 'Meesho Selling Price Calculator & Guide', href: '/blog/meesho-selling-price-kaise-nikale' },
       { label: 'Amazon, Flipkart & Shopify Hybrid Playbook', href: '/blog/amazon-flipkart-shopify-hybrid-delhi-ncr' },

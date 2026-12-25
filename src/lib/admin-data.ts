@@ -44,6 +44,25 @@ export interface AdminProject {
   updatedAt?: string;
 }
 
+export interface AdminServiceAddon {
+  id: string;
+  companyId: string;
+  companyName?: string;
+  projectId: string;
+  projectName?: string;
+  serviceRef: string;
+  serviceName: string;
+  billingModel: string;
+  quotedPriceInr: number;
+  notes?: string;
+  adminNote?: string;
+  status: 'requested' | 'approved' | 'in-progress' | 'completed' | 'declined';
+  requestedByName?: string;
+  linkedServiceId?: string;
+  createdAt?: string;
+  updatedAt?: string;
+}
+
 export interface AdminInvoice {
   id: string;
   companyId: string;
@@ -184,6 +203,39 @@ export async function getAdminProjects(): Promise<AdminProject[]> {
       : 'Discovery') as AdminProject['stage'],
     updatedAt: toIso(d.updatedAt),
   }));
+}
+
+const VALID_ADDON_STATUSES = new Set<AdminServiceAddon['status']>([
+  'requested',
+  'approved',
+  'in-progress',
+  'completed',
+  'declined',
+]);
+
+export async function getAdminServiceAddons(): Promise<AdminServiceAddon[]> {
+  const items = await fetchCollection('service_addons', (id, d) => {
+    const raw = String(d.status || 'requested').toLowerCase() as AdminServiceAddon['status'];
+    return {
+      id,
+      companyId: String(d.companyId || ''),
+      companyName: typeof d.companyName === 'string' ? d.companyName : undefined,
+      projectId: String(d.projectId || ''),
+      projectName: typeof d.projectName === 'string' ? d.projectName : undefined,
+      serviceRef: String(d.serviceRef || ''),
+      serviceName: String(d.serviceName || 'Add-On Service'),
+      billingModel: String(d.billingModel || 'One-Time'),
+      quotedPriceInr: Number(d.quotedPriceInr || 0),
+      notes: typeof d.notes === 'string' ? d.notes : undefined,
+      adminNote: typeof d.adminNote === 'string' ? d.adminNote : undefined,
+      status: VALID_ADDON_STATUSES.has(raw) ? raw : 'requested',
+      requestedByName: typeof d.requestedByName === 'string' ? d.requestedByName : undefined,
+      linkedServiceId: typeof d.linkedServiceId === 'string' ? d.linkedServiceId : undefined,
+      createdAt: toIso(d.createdAt),
+      updatedAt: toIso(d.updatedAt),
+    };
+  });
+  return items.sort((a, b) => (b.createdAt || '').localeCompare(a.createdAt || ''));
 }
 
 export async function getAdminInvoices(): Promise<AdminInvoice[]> {

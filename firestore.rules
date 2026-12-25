@@ -50,6 +50,11 @@ service cloud.firestore {
       allow write: if false;
     }
 
+    match /service_addons/{addonId} {
+      allow read: if isAgencyStaff() || (isSignedIn() && resource.data.companyId == request.auth.token.companyId);
+      allow write: if false;
+    }
+
     match /tasks/{taskId} {
       allow read: if isAgencyStaff();
       allow write: if false;
