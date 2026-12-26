@@ -208,13 +208,18 @@ export async function getAdminLeads(): Promise<AdminLead[]> {
       budgetBand: typeof d.budgetBand === 'string' ? d.budgetBand : typeof d.budget === 'string' ? d.budget : undefined,
       source: typeof d.source === 'string' ? d.source : 'website',
       stage,
-      notes: typeof d.notes === 'string' ? d.notes : undefined,
+      notes:
+        typeof d.notes === 'string' && d.notes.trim()
+          ? d.notes
+          : typeof d.message === 'string' && d.message.trim()
+            ? d.message
+            : undefined,
       followUpCount: typeof d.followUpCount === 'number' ? d.followUpCount : 0,
       lastFollowUpAt: toIso(d.lastFollowUpAt),
       lastFollowUpChannel:
         typeof d.lastFollowUpChannel === 'string' ? d.lastFollowUpChannel : undefined,
       followUpApproved: Boolean(d.followUpApproved),
-      createdAt: toIso(d.createdAt),
+      createdAt: toIso(d.createdAt) || toIso(d.clientTimestamp),
     };
   });
 }

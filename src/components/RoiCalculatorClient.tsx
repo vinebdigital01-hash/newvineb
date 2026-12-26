@@ -3,6 +3,7 @@
 import React, { useState } from 'react';
 import Link from 'next/link';
 import { ArrowRight, Calculator, MessageCircle } from 'lucide-react';
+import { CalculatorLeadBridge } from '@/components/CalculatorLeadBridge';
 import { getWhatsAppUrl, SITE_CONFIG } from '@/lib/site-config';
 
 type PresetKey = 'realestate' | 'clinic' | 'd2c';
@@ -297,6 +298,20 @@ export default function RoiCalculatorClient() {
             <MessageCircle className="w-4 h-4 text-[#25D366]" /> Check With {SITE_CONFIG.phoneDisplay}
           </a>
         </div>
+      </div>
+
+      <div className="pt-3 border-t border-white/10">
+        <CalculatorLeadBridge
+          source="roi-calculator"
+          serviceTag={
+            activePreset === 'd2c'
+              ? 'Shopify & E-Commerce Store Development'
+              : 'Custom CRM Development (WhatsApp & Lead Pipeline)'
+          }
+          heading="Send your ROI estimate to our team"
+          ctaLabel="Send These Numbers for Free Audit"
+          summaryText={`ROI Calculator (${state.label}): Est. Base Gain ${formatInr(netBaseGain)}/mo | Payback Base: ${basePaybackText} | Conservative: ${conservativePaybackText} | Investment: ${formatInr(state.investment)} | Leads/mo: ${state.leadsPerMonth} | Leak: ${state.leakRatePct}% | COD Orders: ${state.codOrders}`}
+        />
       </div>
     </div>
   );

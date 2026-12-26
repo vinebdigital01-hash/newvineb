@@ -13,6 +13,7 @@ import {
   RotateCcw,
 } from 'lucide-react';
 import { toast } from 'sonner';
+import { CalculatorLeadBridge } from '@/components/CalculatorLeadBridge';
 import { getWhatsAppUrl } from '@/lib/site-config';
 import {
   DEFAULT_FLIPKART_INPUTS,
@@ -1420,6 +1421,16 @@ export default function FlipkartSettlementCalculatorClient() {
               </Link>
             </div>
           </div>
+        </div>
+
+        <div className="mt-6 pt-5 border-t border-white/[0.08]">
+          <CalculatorLeadBridge
+            source="flipkart-calculator"
+            serviceTag="Amazon & Flipkart Seller Management"
+            heading="Save your Flipkart payout numbers for a free pricing & return audit"
+            ctaLabel="Send My Flipkart Numbers for Free Review"
+            summaryText={`Flipkart Calculator: Price ${formatInrExact(out.sellingPrice)} (${inputs.categoryType}) | Bank Settlement ${formatInrExact(out.bankSettlement)} | Profit/Shipped ${formatInrExact(out.profitPerShippedOrder)} | Break-Even ${out.breakEvenPrice !== null ? formatInrWhole(out.breakEvenPrice) : 'N/A'} | Logistics ${out.logisticsPctOfPrice.toFixed(1)}% | Ret ${inputs.returnPercent}% | RTO ${inputs.rtoPercent}%`}
+          />
         </div>
       </section>
 

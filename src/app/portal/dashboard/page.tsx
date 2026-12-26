@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { ArrowRight, FolderKanban, Receipt } from 'lucide-react';
+import { ArrowRight, Calculator, FolderKanban, LineChart, Receipt } from 'lucide-react';
 import { requirePortalSession } from '@/lib/auth';
 import {
   formatInr,
@@ -49,6 +49,56 @@ export default async function PortalDashboardPage() {
   const openTickets = tickets.filter((t) => t.status !== 'closed');
   const pendingAddonsCount = addons.filter((a) => a.status === 'requested').length;
   const unreadCount = notifications.filter((n) => !n.read).length;
+
+  // Service-based contextual tools (only shows calculators relevant to what THIS client bought!)
+  const refs = new Set(
+    [...services.map((s) => s.serviceRef), ...projects.map((p) => p.serviceRef)]
+      .filter(Boolean)
+      .map((r) => r.toLowerCase())
+  );
+  const matchesAny = (keywords: string[]) =>
+    Array.from(refs).some((r) => keywords.some((kw) => r.includes(kw)));
+  const isEcommerceClient = matchesAny(['shopify', 'ecommerce', 'marketplace', 'amazon', 'flipkart', 'meesho']);
+  const isGrowthOrCrmClient = matchesAny(['crm', 'performance', 'ads', 'marketing', 'funnel', 'whatsapp']);
+  const isWebOrSeoClient = matchesAny(['website', 'web-app', 'seo', 'gbp', 'local', 'brand']) || refs.size === 0;
+
+  const matchedTools: { href: string; title: string; desc: string; icon: 'calc' | 'chart'; external?: boolean }[] = [];
+  if (isEcommerceClient) {
+    matchedTools.push({
+      href: '/tools/flipkart-settlement-calculator',
+      title: 'Flipkart Net Settlement Calculator',
+      desc: 'Check bank payout, Marketplace Fee, Logistics Fee, GST ITC, TCS/TDS & RTO impact.',
+      icon: 'calc',
+      external: true,
+    });
+  }
+  if (isGrowthOrCrmClient || isEcommerceClient) {
+    matchedTools.push({
+      href: '/tools/roi-calculator',
+      title: isEcommerceClient
+        ? 'Shopify COD / RTO & Lead ROI Calculator'
+        : 'Lead-Leakage & CRM Payback Calculator',
+      desc: isEcommerceClient
+        ? 'Estimate monthly profit saved by reducing COD returns (RTO).'
+        : 'Measure unanswered-lead loss and CRM / campaign payback months.',
+      icon: 'calc',
+      external: true,
+    });
+  } else if (isWebOrSeoClient) {
+    matchedTools.push({
+      href: '/tools/roi-calculator',
+      title: 'Website Payback & Enquiry Calculator',
+      desc: 'Estimate how quickly website enquiry lift covers your project scope.',
+      icon: 'calc',
+      external: true,
+    });
+  }
+  matchedTools.push({
+    href: '/portal/reports',
+    title: 'SEO & GA4 Performance Reports',
+    desc: 'View published organic clicks, impressions, sessions & export PDF report.',
+    icon: 'chart',
+  });
 
   return (
     <PortalShell
@@ -247,6 +297,43 @@ export default async function PortalDashboardPage() {
             )}
           </section>
         </div>
+
+        {/* Service-Matched Tools (Contextual to this client's active services) */}
+        <section className="space-y-3">
+          <div>
+            <p className="text-[11px] font-mono uppercase tracking-[0.12em] text-[#0891B2]">
+              Matched to Your Services
+            </p>
+            <h2 className="text-base font-semibold text-[#0F172A] mt-0.5">
+              Helpful Tools &amp; Reports
+            </h2>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            {matchedTools.map((tool) => (
+              <Link
+                key={tool.title}
+                href={tool.href}
+                target={tool.external ? '_blank' : undefined}
+                rel={tool.external ? 'noopener noreferrer' : undefined}
+                className="group rounded-2xl bg-white border border-[#E2E8F0] hover:border-[#0891B2] p-5 flex items-start gap-3.5 transition-colors"
+              >
+                <div className="w-9 h-9 rounded-xl bg-cyan-50 border border-cyan-100 flex items-center justify-center shrink-0">
+                  {tool.icon === 'calc' ? (
+                    <Calculator className="w-4 h-4 text-[#0891B2]" />
+                  ) : (
+                    <LineChart className="w-4 h-4 text-[#0891B2]" />
+                  )}
+                </div>
+                <div className="min-w-0 space-y-1">
+                  <p className="text-sm font-semibold text-[#0F172A] group-hover:text-[#0891B2] transition-colors">
+                    {tool.title}
+                  </p>
+                  <p className="text-xs text-[#64748B] leading-relaxed">{tool.desc}</p>
+                </div>
+              </Link>
+            ))}
+          </div>
+        </section>
       </div>
     </PortalShell>
   );
