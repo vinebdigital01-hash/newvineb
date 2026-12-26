@@ -127,7 +127,7 @@ export function PortalShell({
   return (
     <div className="min-h-screen flex flex-col bg-[#F8FAFC] text-[#0F172A] pb-20 md:pb-0">
       {/* Topbar */}
-      <header className="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-[#E2E8F0]">
+      <header className="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-[#E2E8F0] print:hidden">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
           {/* Brand */}
           <Link href="/portal/dashboard" className="flex items-center gap-2.5 shrink-0">
@@ -253,7 +253,7 @@ export function PortalShell({
       </main>
 
       {/* Portal Footer */}
-      <footer className="border-t border-[#E2E8F0] bg-white py-5 px-4 sm:px-6 lg:px-8 text-xs text-[#64748B]">
+      <footer className="border-t border-[#E2E8F0] bg-white py-5 px-4 sm:px-6 lg:px-8 text-xs text-[#64748B] print:hidden">
         <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
           <span>Vine B Digital · MSME UDYAM-UP-29-0208780</span>
           <div className="flex flex-wrap items-center gap-4">
@@ -322,7 +322,7 @@ export function PortalShell({
       {/* Mobile Bottom Tab Bar */}
       <nav
         aria-label="Mobile portal navigation"
-        className="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white border-t border-[#E2E8F0] px-2 py-1.5 grid grid-cols-5 gap-1"
+        className="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white border-t border-[#E2E8F0] px-2 py-1.5 grid grid-cols-5 gap-1 print:hidden"
       >
         {PRIMARY_NAV.map((item) => {
           const Icon = item.icon;

@@ -9,6 +9,7 @@ import {
 import { formatInr } from '@/lib/portal-data';
 import { AdminShell } from '@/components/admin/AdminShell';
 import { AdminProposalAiPanel } from '@/components/admin/AdminProposalAiPanel';
+import { ExportProposalPdfButton } from '@/components/portal/ExportProposalPdfButton';
 
 export default async function AdminProposalsPage() {
   const user = await requireAdminSession();
@@ -49,12 +50,24 @@ export default async function AdminProposalsPage() {
                     Client: {companyMap.get(p.companyId) || p.companyId}
                   </p>
                 </div>
-                <div className="flex items-center gap-4">
+                <div className="flex items-center gap-3">
                   {showMoney && (
                     <span className="font-mono font-semibold text-white">
                       {formatInr(p.totalInr)}
                     </span>
                   )}
+                  <ExportProposalPdfButton
+                    dark
+                    proposal={{
+                      title: p.title,
+                      clientName: companyMap.get(p.companyId) || p.companyId,
+                      totalInr: showMoney ? p.totalInr : undefined,
+                      status: p.status,
+                      sections: p.sections,
+                      signature: p.signature,
+                      createdAt: p.createdAt,
+                    }}
+                  />
                   <span className="font-mono uppercase text-[10px] rounded bg-[#22D3EE]/10 text-[#22D3EE] px-2 py-0.5">
                     {p.status}
                   </span>

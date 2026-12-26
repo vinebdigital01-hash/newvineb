@@ -10,6 +10,7 @@ import {
 import { formatInr, formatIstDate } from '@/lib/portal-data';
 import { AdminShell } from '@/components/admin/AdminShell';
 import { AdminCreateInvoiceForm } from '@/components/admin/AdminCreateInvoiceForm';
+import { AdminExportButtons } from '@/components/admin/AdminExportButtons';
 
 export default async function AdminInvoicesPage() {
   const user = await requireAdminSession();
@@ -34,11 +35,52 @@ export default async function AdminInvoicesPage() {
             </p>
             <h1 className="text-2xl font-bold text-white mt-1">Invoices</h1>
           </div>
-          {user.role === 'owner' && (
-            <AdminCreateInvoiceForm
-              companies={companies.map((c) => ({ id: c.id, name: c.name }))}
-            />
-          )}
+          <div className="flex flex-wrap items-center gap-2.5">
+            {showMoney && (
+              <AdminExportButtons
+                filename="VineB-Invoices-Ledger"
+                eyebrow="Billing Ledger"
+                title="Invoices & Receivables"
+                subtitle={`${invoices.length} invoice record(s)`}
+                kpis={[
+                  {
+                    label: 'Invoiced',
+                    value: formatInr(invoices.reduce((s, i) => s + i.total, 0)),
+                  },
+                  {
+                    label: 'Collected',
+                    value: formatInr(invoices.reduce((s, i) => s + (i.paidAmount || 0), 0)),
+                  },
+                  {
+                    label: 'Balance Due',
+                    value: formatInr(
+                      invoices
+                        .filter((i) => i.status !== 'cancelled')
+                        .reduce((s, i) => s + Math.max(0, i.total - (i.paidAmount || 0)), 0)
+                    ),
+                  },
+                ]}
+                headers={['Invoice #', 'Client', 'Title', 'Total (INR)', 'Paid (INR)', 'Balance Due (INR)', 'Status', 'Due Date']}
+                rows={invoices.map((inv) => [
+                  inv.number,
+                  companyMap.get(inv.companyId) || inv.companyId,
+                  inv.title || '-',
+                  inv.total,
+                  inv.paidAmount || 0,
+                  inv.status === 'cancelled' ? 0 : Math.max(0, inv.total - (inv.paidAmount || 0)),
+                  inv.status,
+                  formatIstDate(inv.dueDate),
+                ])}
+                rightAlignCols={[3, 4, 5]}
+                landscape
+              />
+            )}
+            {user.role === 'owner' && (
+              <AdminCreateInvoiceForm
+                companies={companies.map((c) => ({ id: c.id, name: c.name }))}
+              />
+            )}
+          </div>
         </div>
 
         <div className="rounded-2xl bg-[#0B0F1A] border border-white/8 overflow-x-auto">

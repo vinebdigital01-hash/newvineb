@@ -47,7 +47,29 @@ export default async function PortalInvoiceDetailPage({
             Back to Invoices
           </Link>
           <div className="flex items-center gap-2.5">
-            <PrintInvoiceButton />
+            <PrintInvoiceButton
+              invoice={{
+                number: invoice.number,
+                title: invoice.title,
+                status: invoice.status,
+                subtotal: invoice.subtotal,
+                gstRate: invoice.gstRate || 0,
+                total: invoice.total,
+                paidAmount: invoice.paidAmount || 0,
+                issuedAt: invoice.createdAt,
+                dueDate: invoice.dueDate,
+                paidAt: invoice.paidAt,
+                lastPaymentUtr: invoice.lastPaymentUtr,
+                paymentTermNote: invoice.paymentTermNote,
+                lineItems: invoice.lineItems,
+                clientName: company?.name || invoice.companyId,
+                clientContact: company?.contactPerson,
+                clientEmail: company?.email,
+                clientPhone: company?.phone,
+                clientCity: company?.city,
+                clientGstin: company?.gstin,
+              }}
+            />
             {invoice.status !== 'paid' && invoice.status !== 'cancelled' && (
               <PayInvoiceButton invoice={invoice} variant="primary" />
             )}

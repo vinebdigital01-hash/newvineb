@@ -2,6 +2,7 @@ import { LineChart } from 'lucide-react';
 import { requirePortalSession } from '@/lib/auth';
 import { formatIstDate, getPortalCompany, getPortalReports } from '@/lib/portal-data';
 import { PortalShell } from '@/components/portal/PortalShell';
+import { ExportReportPdfButton } from '@/components/portal/ExportReportPdfButton';
 import { EmptyState } from '@/components/ui/EmptyState';
 
 export default async function PortalReportsPage() {
@@ -40,11 +41,26 @@ export default async function PortalReportsPage() {
                     </p>
                     <h2 className="text-lg font-bold text-[#0F172A] mt-0.5">{r.month}</h2>
                   </div>
-                  {r.createdAt && (
-                    <span className="text-xs font-mono text-[#64748B]">
-                      Published {formatIstDate(r.createdAt)}
-                    </span>
-                  )}
+                  <div className="flex items-center gap-3">
+                    {r.createdAt && (
+                      <span className="text-xs font-mono text-[#64748B]">
+                        Published {formatIstDate(r.createdAt)}
+                      </span>
+                    )}
+                    <ExportReportPdfButton
+                      report={{
+                        clientName: company?.name || 'Client Account',
+                        month: r.month,
+                        source: r.source,
+                        clicks: r.clicks,
+                        impressions: r.impressions,
+                        sessions: r.sessions,
+                        summary: r.summary,
+                        topQueries: r.topQueries,
+                        createdAt: r.createdAt,
+                      }}
+                    />
+                  </div>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">

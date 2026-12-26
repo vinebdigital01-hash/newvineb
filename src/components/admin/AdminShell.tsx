@@ -84,7 +84,7 @@ export function AdminShell({
   return (
     <div className="min-h-screen flex bg-[#06080F] text-[#E2E8F0]">
       {/* Desktop Sidebar */}
-      <aside className="hidden lg:flex w-60 shrink-0 flex-col border-r border-white/8 bg-[#0B0F1A]">
+      <aside className="hidden lg:flex w-60 shrink-0 flex-col border-r border-white/8 bg-[#0B0F1A] print:hidden">
         <div className="h-16 px-5 flex items-center gap-2.5 border-b border-white/8">
           <img
             src="/images/vineb-mark.png"
@@ -145,7 +145,7 @@ export function AdminShell({
       {/* Main Column */}
       <div className="flex-1 flex flex-col min-w-0">
         {/* Topbar */}
-        <header className="h-16 border-b border-white/8 bg-[#06080F]/95 backdrop-blur px-4 sm:px-6 flex items-center justify-between gap-4 sticky top-0 z-30">
+        <header className="h-16 border-b border-white/8 bg-[#06080F]/95 backdrop-blur px-4 sm:px-6 flex items-center justify-between gap-4 sticky top-0 z-30 print:hidden">
           <div className="flex items-center gap-3">
             <button
               type="button"

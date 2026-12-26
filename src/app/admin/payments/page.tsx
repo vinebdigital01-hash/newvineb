@@ -10,6 +10,7 @@ import {
 import { AGENCY_BANK_DETAILS } from '@/lib/payment-config';
 import { formatInr, formatIstDate } from '@/lib/portal-data';
 import { AdminShell } from '@/components/admin/AdminShell';
+import { AdminExportButtons } from '@/components/admin/AdminExportButtons';
 import {
   RecordManualPaymentForm,
   VerifyPaymentButtons,
@@ -40,9 +41,41 @@ export default async function AdminPaymentsPage() {
             </p>
             <h1 className="text-2xl font-bold text-white mt-1">Payments</h1>
           </div>
-          <div className="rounded-xl border border-white/8 bg-[#0B0F1A] px-3.5 py-2 text-[11px] text-[#94A3B8] font-mono">
-            UPI: <span className="text-[#22D3EE]">{AGENCY_BANK_DETAILS.upiId}</span> |{' '}
-            {AGENCY_BANK_DETAILS.bankName} ({AGENCY_BANK_DETAILS.ifsc})
+          <div className="flex flex-wrap items-center gap-2.5">
+            <AdminExportButtons
+              filename="VineB-Payments-Ledger"
+              eyebrow="Payment Reconciliation"
+              title="Payments & UTR Ledger"
+              subtitle={`${AGENCY_BANK_DETAILS.bankName} | ${AGENCY_BANK_DETAILS.upiId}`}
+              kpis={[
+                { label: 'Records', value: String(payments.length) },
+                { label: 'Pending UTRs', value: String(pendingPayments.length) },
+                {
+                  label: 'Verified Total',
+                  value: formatInr(
+                    payments
+                      .filter((p) => p.status === 'verified')
+                      .reduce((s, p) => s + p.amount, 0)
+                  ),
+                },
+              ]}
+              headers={['Invoice #', 'Client', 'Method', 'UTR / Ref', 'Amount (INR)', 'Status', 'Date']}
+              rows={payments.map((p) => [
+                p.invoiceNumber || p.invoiceId,
+                companyMap.get(p.companyId) || p.companyId,
+                p.method,
+                p.utrNumber,
+                p.amount,
+                p.status,
+                formatIstDate(p.verifiedAt || p.submittedAt),
+              ])}
+              rightAlignCols={[4]}
+              landscape
+            />
+            <div className="rounded-xl border border-white/8 bg-[#0B0F1A] px-3.5 py-2 text-[11px] text-[#94A3B8] font-mono">
+              UPI: <span className="text-[#22D3EE]">{AGENCY_BANK_DETAILS.upiId}</span> |{' '}
+              {AGENCY_BANK_DETAILS.bankName} ({AGENCY_BANK_DETAILS.ifsc})
+            </div>
           </div>
         </div>
 

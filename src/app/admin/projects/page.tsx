@@ -2,15 +2,18 @@ import { redirect } from 'next/navigation';
 import { requireAdminSession } from '@/lib/auth';
 import {
   canAccessAdminSection,
+  canViewFinancialAmounts,
   getAdminCompanies,
   getAdminProjectRevisions,
   getAdminProjects,
   getAdminServiceAddons,
 } from '@/lib/admin-data';
 import { AdminShell } from '@/components/admin/AdminShell';
+import { AdminExportButtons } from '@/components/admin/AdminExportButtons';
 import { AdminProjectAddonsManager } from '@/components/admin/AdminProjectAddonsManager';
 import { AdminProjectProgressEditor } from '@/components/admin/AdminProjectProgressEditor';
 import { AdminRevisionsManager } from '@/components/admin/AdminRevisionsManager';
+import { formatInr } from '@/lib/portal-data';
 
 export default async function AdminProjectsPage() {
   const user = await requireAdminSession();
@@ -30,6 +33,7 @@ export default async function AdminProjectsPage() {
     user.role === 'owner' || user.role === 'manager' || user.role === 'sales';
   const canEditAddonPrice = user.role === 'owner' || user.role === 'sales';
   const canDeleteAddons = user.role === 'owner';
+  const showMoney = canViewFinancialAmounts(user.role);
 
   return (
     <AdminShell userName={user.name || user.email} userRole={user.role}>
@@ -42,6 +46,54 @@ export default async function AdminProjectsPage() {
             <h1 className="text-2xl font-bold text-white mt-1">Projects</h1>
           </div>
           <div className="flex flex-wrap items-center gap-2 text-[11px] font-mono">
+            <AdminExportButtons
+              filename="VineB-Projects-Summary"
+              eyebrow="Delivery Operations"
+              title="Projects Summary"
+              subtitle={`${projects.length} active project(s)`}
+              kpis={
+                showMoney
+                  ? [
+                      { label: 'Projects', value: String(projects.length) },
+                      {
+                        label: 'Total Scope',
+                        value: formatInr(projects.reduce((s, p) => s + (p.totalScopeInr || 0), 0)),
+                      },
+                      {
+                        label: 'Remaining Due',
+                        value: formatInr(projects.reduce((s, p) => s + (p.remainingAmountInr || 0), 0)),
+                      },
+                    ]
+                  : [{ label: 'Projects', value: String(projects.length) }]
+              }
+              headers={
+                showMoney
+                  ? ['Project', 'Client', 'Stage', '% Done', 'Scope (INR)', 'Paid (INR)', 'Remaining (INR)', 'Revisions']
+                  : ['Project', 'Client', 'Stage', '% Done', 'Revisions']
+              }
+              rows={projects.map((p) =>
+                showMoney
+                  ? [
+                      p.name,
+                      companyMap.get(p.companyId) || p.companyName || '-',
+                      p.stage,
+                      `${p.progressPct ?? 0}%`,
+                      p.totalScopeInr ?? 0,
+                      p.paidAmountInr ?? 0,
+                      p.remainingAmountInr ?? 0,
+                      `${p.revisionsUsed ?? 0}/${p.maxRevisions ?? 3}`,
+                    ]
+                  : [
+                      p.name,
+                      companyMap.get(p.companyId) || p.companyName || '-',
+                      p.stage,
+                      `${p.progressPct ?? 0}%`,
+                      `${p.revisionsUsed ?? 0}/${p.maxRevisions ?? 3}`,
+                    ]
+              )}
+              rightAlignCols={showMoney ? [3, 4, 5, 6] : [3]}
+              landscape
+            />
             <a href="#revisions-section" className="rounded-lg border border-white/10 bg-[#0B0F1A] px-3 py-1.5 text-[#CBD5E1] hover:border-[#22D3EE]">
               Revisions ({revisions.filter((r) => r.status === 'pending').length} pending)
             </a>

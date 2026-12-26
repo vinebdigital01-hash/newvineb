@@ -115,6 +115,8 @@ export interface AdminProposal {
   title: string;
   totalInr: number;
   status: string;
+  sections?: { heading: string; body: string }[];
+  signature?: { name: string; signedAt: string };
   createdAt?: string;
 }
 
@@ -340,6 +342,16 @@ export async function getAdminProposals(): Promise<AdminProposal[]> {
     title: String(d.title || 'Proposal'),
     totalInr: Number(d.totalInr || 0),
     status: String(d.status || 'draft'),
+    sections: Array.isArray(d.sections)
+      ? (d.sections as { heading: string; body: string }[])
+      : undefined,
+    signature:
+      d.signature && typeof d.signature === 'object'
+        ? {
+            name: String((d.signature as Record<string, unknown>).name || ''),
+            signedAt: toIso((d.signature as Record<string, unknown>).signedAt) || '',
+          }
+        : undefined,
     createdAt: toIso(d.createdAt),
   }));
 }

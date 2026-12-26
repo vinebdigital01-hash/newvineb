@@ -7,6 +7,7 @@ import {
   getPortalProposals,
 } from '@/lib/portal-data';
 import { PortalShell } from '@/components/portal/PortalShell';
+import { ExportProposalPdfButton } from '@/components/portal/ExportProposalPdfButton';
 import { ProposalSignBlock } from '@/components/portal/ProposalSignBlock';
 import { StatusPill } from '@/components/ui/StatusPill';
 import { EmptyState } from '@/components/ui/EmptyState';
@@ -50,7 +51,20 @@ export default async function PortalProposalsPage() {
                       </p>
                     )}
                   </div>
-                  <StatusPill status={prop.status} />
+                  <div className="flex items-center gap-2.5">
+                    <ExportProposalPdfButton
+                      proposal={{
+                        title: prop.title,
+                        clientName: company?.name || user.name || 'Client',
+                        totalInr: prop.totalInr,
+                        status: prop.status,
+                        createdAt: prop.createdAt,
+                        sections: prop.sections,
+                        signature: prop.signature,
+                      }}
+                    />
+                    <StatusPill status={prop.status} />
+                  </div>
                 </div>
 
                 {prop.sections && prop.sections.length > 0 && (

@@ -1,8 +1,9 @@
 'use client';
 
 import React, { useState } from 'react';
-import { Download, Eye, FileText, Loader2, X } from 'lucide-react';
+import { Download, Eye, FileDown, FileText, Loader2, X } from 'lucide-react';
 import { toast } from 'sonner';
+import { buildLetterPdfHtml, openPrintDocument } from '@/lib/document-export';
 import { formatIstDate } from '@/lib/portal-format';
 import type { PortalDocument } from '@/lib/portal-data';
 import { ClientFileDropzone } from './ClientFileDropzone';
@@ -191,6 +192,24 @@ export function DocumentListClient({ initialDocuments }: { initialDocuments: Por
                 {preview.title}
               </p>
               <div className="flex items-center gap-2 shrink-0">
+                {preview.bodyText && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      const logoUrl = `${window.location.origin}/images/vineb-mark.png`;
+                      const html = buildLetterPdfHtml({
+                        logoUrl,
+                        title: preview.title,
+                        bodyText: preview.bodyText || '',
+                      });
+                      void openPrintDocument({ filename: preview.title, html });
+                    }}
+                    className="inline-flex items-center gap-1.5 rounded-lg border border-[#E2E8F0] px-3 py-1.5 text-xs font-medium text-[#0F172A] hover:border-[#0891B2]"
+                  >
+                    <FileDown className="w-3.5 h-3.5 text-[#0891B2]" />
+                    Save PDF
+                  </button>
+                )}
                 {preview.url && (
                   <a
                     href={preview.url}

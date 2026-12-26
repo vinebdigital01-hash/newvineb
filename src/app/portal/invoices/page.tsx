@@ -9,6 +9,7 @@ import {
 } from '@/lib/portal-data';
 import { PortalShell } from '@/components/portal/PortalShell';
 import { PayInvoiceButton } from '@/components/portal/PayInvoiceModal';
+import { PrintInvoiceButton } from '@/components/portal/PrintInvoiceButton';
 import { StatusPill } from '@/components/ui/StatusPill';
 import { EmptyState } from '@/components/ui/EmptyState';
 
@@ -88,6 +89,30 @@ export default async function PortalInvoicesPage() {
                           >
                             View
                           </Link>
+                          <PrintInvoiceButton
+                            compact
+                            invoice={{
+                              number: inv.number,
+                              title: inv.title,
+                              status: inv.status,
+                              subtotal: inv.subtotal,
+                              gstRate: inv.gstRate || 0,
+                              total: inv.total,
+                              paidAmount: inv.paidAmount || 0,
+                              issuedAt: inv.createdAt,
+                              dueDate: inv.dueDate,
+                              paidAt: inv.paidAt,
+                              lastPaymentUtr: inv.lastPaymentUtr,
+                              paymentTermNote: inv.paymentTermNote,
+                              lineItems: inv.lineItems,
+                              clientName: company?.name || inv.companyId,
+                              clientContact: company?.contactPerson,
+                              clientEmail: company?.email,
+                              clientPhone: company?.phone,
+                              clientCity: company?.city,
+                              clientGstin: company?.gstin,
+                            }}
+                          />
                           {inv.status !== 'paid' && inv.status !== 'cancelled' ? (
                             <PayInvoiceButton invoice={inv} />
                           ) : (
