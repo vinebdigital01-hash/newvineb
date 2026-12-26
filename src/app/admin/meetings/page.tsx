@@ -19,6 +19,7 @@ export default async function AdminMeetingsPage() {
     getAdminMeetings(),
     getAdminCompanies(),
   ]);
+  const companyMap = new Map(companies.map((c) => [c.id, c.name]));
 
   return (
     <AdminShell userName={user.name || user.email} userRole={user.role}>
@@ -42,9 +43,18 @@ export default async function AdminMeetingsPage() {
               <div key={m.id} className="p-4 flex items-center justify-between gap-4 text-xs">
                 <div>
                   <p className="font-semibold text-white text-sm">{m.title}</p>
-                  <p className="text-[#64748B]">{m.attendeeEmail || m.companyId || '-'}</p>
+                  <p className="text-[#94A3B8]">
+                    {m.companyId ? companyMap.get(m.companyId) || m.companyId : ''}
+                    {m.companyId && m.attendeeEmail ? ' · ' : ''}
+                    {m.attendeeEmail || (!m.companyId ? '-' : '')}
+                  </p>
                 </div>
-                <span className="font-mono text-[#22D3EE]">{formatIstDate(m.scheduledAt)}</span>
+                <div className="text-right shrink-0">
+                  <span className="block font-mono text-[#22D3EE]">{formatIstDate(m.scheduledAt)}</span>
+                  <span className="font-mono uppercase text-[10px] text-[#64748B]">
+                    {m.status || 'scheduled'}
+                  </span>
+                </div>
               </div>
             ))
           )}

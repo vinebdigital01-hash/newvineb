@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import * as DropdownMenu from '@radix-ui/react-dropdown-menu';
@@ -11,6 +11,7 @@ import {
   Calendar,
   CheckSquare,
   ChevronDown,
+  Download,
   FileCheck,
   FileText,
   FolderKanban,
@@ -21,9 +22,38 @@ import {
   MoreHorizontal,
   Receipt,
   Settings,
+  X,
 } from 'lucide-react';
 import LogoutButton from '@/components/auth/LogoutButton';
 import { cn } from '@/lib/utils';
+
+const LEGAL_MODAL_COPY: Record<string, { title: string; path: string; body: string }> = {
+  privacy: {
+    title: 'Privacy Policy Summary',
+    path: '/privacy-policy',
+    body: 'Vine B Digital stores your project files, tickets, invoices, and encrypted credentials strictly for active service delivery inside your tenant-isolated portal workspace. Submit data export or deletion requests anytime under Portal Settings.',
+  },
+  terms: {
+    title: 'Terms & Conditions Summary',
+    path: '/terms-and-conditions',
+    body: 'All custom website, storefront, and software source code transfers to your ownership upon milestone settlement. Scope approvals, add-on requests, and revision pins recorded in this portal form the shared delivery record.',
+  },
+  refund: {
+    title: 'Refund & Cancellation Policy',
+    path: '/refund-and-cancellation',
+    body: 'Completed sprint milestones and delivered assets are non-refundable. Active monthly retainers may be cancelled before the next billing cycle via a Support ticket directly inside this portal.',
+  },
+  delivery: {
+    title: 'Service Delivery Policy',
+    path: '/service-delivery-policy',
+    body: 'Standard websites ship in 7 to 14 business days after asset receipt, Shopify stores in 2 to 4 weeks, and custom CRM or web apps per signed proposal milestones tracked on your Projects page.',
+  },
+};
+
+interface BeforeInstallPromptEvent extends Event {
+  prompt: () => Promise<void>;
+  userChoice: Promise<{ outcome: 'accepted' | 'dismissed' }>;
+}
 
 const PRIMARY_NAV = [
   { href: '/portal/dashboard', label: 'Dashboard', icon: LayoutDashboard },
@@ -53,11 +83,46 @@ interface PortalShellProps {
 export function PortalShell({
   userName,
   companyName,
-  unreadCount = 0,
+  unreadCount,
   children,
 }: PortalShellProps) {
   const pathname = usePathname();
   const [mobileMoreOpen, setMobileMoreOpen] = useState(false);
+  const [liveUnread, setLiveUnread] = useState<number>(unreadCount ?? 0);
+  const [legalKey, setLegalKey] = useState<keyof typeof LEGAL_MODAL_COPY | null>(null);
+  const [installPrompt, setInstallPrompt] = useState<BeforeInstallPromptEvent | null>(null);
+
+  useEffect(() => {
+    if (typeof unreadCount === 'number') {
+      return undefined;
+    }
+    let active = true;
+    fetch('/api/portal/notifications/unread-count')
+      .then((r) => (r.ok ? r.json() : null))
+      .then((data) => {
+        if (active && data && typeof data.unreadCount === 'number') {
+          setLiveUnread(data.unreadCount);
+        }
+      })
+      .catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, [unreadCount, pathname]);
+
+  useEffect(() => {
+    const handler = (e: Event) => {
+      e.preventDefault();
+      setInstallPrompt(e as BeforeInstallPromptEvent);
+    };
+    window.addEventListener('beforeinstallprompt', handler);
+    return () => window.removeEventListener('beforeinstallprompt', handler);
+  }, []);
+
+  const badgeCount = typeof unreadCount === 'number' ? unreadCount : liveUnread;
+  const isRouteActive = (href: string) =>
+    pathname === href || pathname.startsWith(`${href}/`);
+  const isMoreActive = MORE_NAV.some((item) => isRouteActive(item.href));
 
   return (
     <div className="min-h-screen flex flex-col bg-[#F8FAFC] text-[#0F172A] pb-20 md:pb-0">
@@ -66,9 +131,13 @@ export function PortalShell({
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
           {/* Brand */}
           <Link href="/portal/dashboard" className="flex items-center gap-2.5 shrink-0">
-            <span className="w-8 h-8 rounded-lg bg-gradient-to-br from-[#2563EB] to-[#0891B2] text-white font-bold text-xs flex items-center justify-center">
-              VB
-            </span>
+            <img
+              src="/images/vineb-mark.png"
+              alt="Vine B Digital"
+              width={32}
+              height={32}
+              className="w-8 h-8 rounded-lg object-contain bg-white p-0.5 border border-[#E2E8F0]"
+            />
             <div className="leading-tight">
               <span className="block text-sm font-bold tracking-tight text-[#0F172A]">
                 Vine B Digital
@@ -82,7 +151,7 @@ export function PortalShell({
           {/* Desktop Center Nav */}
           <nav className="hidden md:flex items-center gap-1" aria-label="Portal navigation">
             {PRIMARY_NAV.map((item) => {
-              const active = pathname === item.href;
+              const active = isRouteActive(item.href);
               return (
                 <Link
                   key={item.href}
@@ -103,7 +172,12 @@ export function PortalShell({
               <DropdownMenu.Trigger asChild>
                 <button
                   type="button"
-                  className="inline-flex items-center gap-1 px-3.5 py-2 rounded-xl text-sm font-medium text-[#475569] hover:text-[#0F172A] hover:bg-slate-100 transition-colors"
+                  className={cn(
+                    'inline-flex items-center gap-1 px-3.5 py-2 rounded-xl text-sm font-medium transition-colors',
+                    isMoreActive
+                      ? 'bg-cyan-50 text-[#0891B2]'
+                      : 'text-[#475569] hover:text-[#0F172A] hover:bg-slate-100'
+                  )}
                 >
                   More <ChevronDown className="w-4 h-4" />
                 </button>
@@ -140,13 +214,26 @@ export function PortalShell({
 
           {/* Right Actions */}
           <div className="flex items-center gap-2.5">
+            {installPrompt && (
+              <button
+                type="button"
+                onClick={async () => {
+                  await installPrompt.prompt();
+                  setInstallPrompt(null);
+                }}
+                className="hidden lg:inline-flex items-center gap-1.5 rounded-xl border border-[#0891B2]/30 bg-cyan-50 px-3 py-2 text-xs font-semibold text-[#0891B2] hover:bg-cyan-100 transition-colors"
+              >
+                <Download className="w-3.5 h-3.5" />
+                Install App
+              </button>
+            )}
             <Link
               href="/portal/notifications"
               aria-label="Notifications"
               className="relative w-10 h-10 rounded-xl border border-[#E2E8F0] hover:border-[#0891B2] flex items-center justify-center text-[#475569] transition-colors"
             >
               <Bell className="w-4 h-4" strokeWidth={1.5} />
-              {unreadCount > 0 && (
+              {badgeCount > 0 && (
                 <span className="absolute top-2 right-2 w-2 h-2 rounded-full bg-[#0891B2]" />
               )}
             </Link>
@@ -170,21 +257,67 @@ export function PortalShell({
         <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
           <span>Vine B Digital · MSME UDYAM-UP-29-0208780</span>
           <div className="flex flex-wrap items-center gap-4">
-            <Link href="/privacy-policy" className="hover:text-[#0F172A]">
+            <button type="button" onClick={() => setLegalKey('privacy')} className="hover:text-[#0F172A] cursor-pointer">
               Privacy Policy
-            </Link>
-            <Link href="/terms-and-conditions" className="hover:text-[#0F172A]">
+            </button>
+            <button type="button" onClick={() => setLegalKey('terms')} className="hover:text-[#0F172A] cursor-pointer">
               Terms
-            </Link>
-            <Link href="/refund-and-cancellation" className="hover:text-[#0F172A]">
+            </button>
+            <button type="button" onClick={() => setLegalKey('refund')} className="hover:text-[#0F172A] cursor-pointer">
               Refund Policy
-            </Link>
-            <Link href="/service-delivery-policy" className="hover:text-[#0F172A]">
+            </button>
+            <button type="button" onClick={() => setLegalKey('delivery')} className="hover:text-[#0F172A] cursor-pointer">
               Delivery Policy
-            </Link>
+            </button>
           </div>
         </div>
       </footer>
+
+      {/* In-Portal Legal Policy Modal (keeps client inside workspace) */}
+      {legalKey && (
+        <div
+          className="fixed inset-0 z-50 bg-slate-950/55 backdrop-blur-[2px] flex items-center justify-center p-4"
+          role="dialog"
+          aria-modal="true"
+          aria-label={LEGAL_MODAL_COPY[legalKey].title}
+        >
+          <div className="w-full max-w-md rounded-2xl bg-white border border-[#E2E8F0] shadow-xl p-6 space-y-4">
+            <div className="flex items-start justify-between gap-3">
+              <h2 className="text-base font-bold text-[#0F172A]">
+                {LEGAL_MODAL_COPY[legalKey].title}
+              </h2>
+              <button
+                type="button"
+                aria-label="Close policy modal"
+                onClick={() => setLegalKey(null)}
+                className="rounded-lg p-1 text-[#64748B] hover:bg-slate-100 hover:text-[#0F172A]"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+            <p className="text-sm leading-relaxed text-[#475569]">
+              {LEGAL_MODAL_COPY[legalKey].body}
+            </p>
+            <div className="flex items-center justify-between pt-2 border-t border-[#E2E8F0]">
+              <Link
+                href={LEGAL_MODAL_COPY[legalKey].path}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-xs font-medium text-[#0891B2] hover:underline"
+              >
+                Full legal text
+              </Link>
+              <button
+                type="button"
+                onClick={() => setLegalKey(null)}
+                className="rounded-lg bg-[#0F172A] px-3.5 py-1.5 text-xs font-semibold text-white"
+              >
+                Close
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* Mobile Bottom Tab Bar */}
       <nav
@@ -193,7 +326,7 @@ export function PortalShell({
       >
         {PRIMARY_NAV.map((item) => {
           const Icon = item.icon;
-          const active = pathname === item.href;
+          const active = isRouteActive(item.href);
           return (
             <Link
               key={item.href}
@@ -213,7 +346,10 @@ export function PortalShell({
           <Drawer.Trigger asChild>
             <button
               type="button"
-              className="flex flex-col items-center justify-center min-h-[44px] rounded-xl text-[11px] font-medium text-[#64748B] gap-0.5"
+              className={cn(
+                'flex flex-col items-center justify-center min-h-[44px] rounded-xl text-[11px] font-medium gap-0.5',
+                isMoreActive ? 'text-[#0891B2] bg-cyan-50/70' : 'text-[#64748B]'
+              )}
             >
               <MoreHorizontal className="w-4 h-4" strokeWidth={1.5} />
               <span>More</span>
@@ -234,7 +370,12 @@ export function PortalShell({
                       key={item.href}
                       href={item.href}
                       onClick={() => setMobileMoreOpen(false)}
-                      className="flex items-center gap-2.5 rounded-xl border border-[#E2E8F0] px-3.5 py-3 text-xs font-medium text-[#0F172A]"
+                      className={cn(
+                        'flex items-center gap-2.5 rounded-xl border px-3.5 py-3 text-xs font-medium',
+                        isRouteActive(item.href)
+                          ? 'border-[#0891B2] bg-cyan-50 text-[#0891B2]'
+                          : 'border-[#E2E8F0] text-[#0F172A]'
+                      )}
                     >
                       <Icon className="w-4 h-4 text-[#0891B2]" strokeWidth={1.5} />
                       <span>{item.label}</span>

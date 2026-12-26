@@ -3,6 +3,7 @@ import { redirect } from 'next/navigation';
 import { requireAdminSession } from '@/lib/auth';
 import {
   canAccessAdminSection,
+  getAdminCompanies,
   getAdminInvoices,
   getAdminPayments,
 } from '@/lib/admin-data';
@@ -20,10 +21,12 @@ export default async function AdminPaymentsPage() {
     redirect('/admin/dashboard');
   }
 
-  const [payments, invoices] = await Promise.all([
+  const [payments, invoices, companies] = await Promise.all([
     getAdminPayments(),
     getAdminInvoices(),
+    getAdminCompanies(),
   ]);
+  const companyMap = new Map(companies.map((c) => [c.id, c.name]));
 
   const pendingPayments = payments.filter((p) => p.status === 'submitted');
 
@@ -77,13 +80,16 @@ export default async function AdminPaymentsPage() {
                 ) : (
                   pendingPayments.map((p) => (
                     <tr key={p.id} className="hover:bg-white/[0.02]">
-                      <td className="py-3 px-4 font-mono font-semibold text-white">
+                      <td className="py-3 px-4">
                         <Link
                           href={`/portal/invoices/${p.invoiceId}`}
-                          className="hover:text-[#22D3EE] underline-offset-2 hover:underline"
+                          className="font-mono font-semibold text-white hover:text-[#22D3EE] underline-offset-2 hover:underline block"
                         >
                           {p.invoiceNumber || p.invoiceId}
                         </Link>
+                        <span className="text-[10px] text-[#64748B]">
+                          {companyMap.get(p.companyId) || p.companyId}
+                        </span>
                       </td>
                       <td className="py-3 px-4 uppercase font-mono text-[#94A3B8]">
                         {p.method.replace('_', ' ')}

@@ -15,6 +15,10 @@ export interface AdminLead {
   source?: string;
   stage: LeadStage;
   notes?: string;
+  followUpCount?: number;
+  lastFollowUpAt?: string;
+  lastFollowUpChannel?: string;
+  followUpApproved?: boolean;
   createdAt?: string;
 }
 
@@ -41,7 +45,36 @@ export interface AdminProject {
   name: string;
   serviceRef: string;
   stage: 'Discovery' | 'Design' | 'Development' | 'Review' | 'Live';
+  progressPct?: number;
+  progressNote?: string;
+  completedDeliverables?: string[];
+  remainingDeliverables?: string[];
+  totalScopeInr?: number;
+  paidAmountInr?: number;
+  remainingAmountInr?: number;
+  paymentDripEnabled?: boolean;
+  maxRevisions?: number;
+  revisionsUsed?: number;
+  stagingUrl?: string;
+  previewImageUrl?: string;
+  walkthroughVideoUrl?: string;
   updatedAt?: string;
+}
+
+export interface AdminProjectRevision {
+  id: string;
+  projectId: string;
+  companyId: string;
+  projectName?: string;
+  revisionNumber: number;
+  whereProblem: string;
+  expectedOutcome: string;
+  howItShouldWork: string;
+  justification: string;
+  status: 'pending' | 'in-progress' | 'completed' | 'declined';
+  adminNote?: string;
+  submittedByName?: string;
+  createdAt?: string;
 }
 
 export interface AdminServiceAddon {
@@ -71,6 +104,7 @@ export interface AdminInvoice {
   subtotal: number;
   gstRate: number;
   total: number;
+  paidAmount: number;
   status: string;
   dueDate?: string;
 }
@@ -168,6 +202,11 @@ export async function getAdminLeads(): Promise<AdminLead[]> {
       source: typeof d.source === 'string' ? d.source : 'website',
       stage,
       notes: typeof d.notes === 'string' ? d.notes : undefined,
+      followUpCount: typeof d.followUpCount === 'number' ? d.followUpCount : 0,
+      lastFollowUpAt: toIso(d.lastFollowUpAt),
+      lastFollowUpChannel:
+        typeof d.lastFollowUpChannel === 'string' ? d.lastFollowUpChannel : undefined,
+      followUpApproved: Boolean(d.followUpApproved),
       createdAt: toIso(d.createdAt),
     };
   });
@@ -201,6 +240,26 @@ export async function getAdminProjects(): Promise<AdminProject[]> {
     stage: (['Discovery', 'Design', 'Development', 'Review', 'Live'].includes(String(d.stage))
       ? String(d.stage)
       : 'Discovery') as AdminProject['stage'],
+    progressPct: typeof d.progressPct === 'number' ? d.progressPct : undefined,
+    progressNote: typeof d.progressNote === 'string' ? d.progressNote : undefined,
+    completedDeliverables: Array.isArray(d.completedDeliverables)
+      ? d.completedDeliverables.map(String)
+      : undefined,
+    remainingDeliverables: Array.isArray(d.remainingDeliverables)
+      ? d.remainingDeliverables.map(String)
+      : undefined,
+    totalScopeInr: typeof d.totalScopeInr === 'number' ? d.totalScopeInr : undefined,
+    paidAmountInr: typeof d.paidAmountInr === 'number' ? d.paidAmountInr : undefined,
+    remainingAmountInr:
+      typeof d.remainingAmountInr === 'number' ? d.remainingAmountInr : undefined,
+    paymentDripEnabled:
+      typeof d.paymentDripEnabled === 'boolean' ? d.paymentDripEnabled : true,
+    maxRevisions: typeof d.maxRevisions === 'number' ? d.maxRevisions : 3,
+    revisionsUsed: typeof d.revisionsUsed === 'number' ? d.revisionsUsed : 0,
+    stagingUrl: typeof d.stagingUrl === 'string' ? d.stagingUrl : undefined,
+    previewImageUrl: typeof d.previewImageUrl === 'string' ? d.previewImageUrl : undefined,
+    walkthroughVideoUrl:
+      typeof d.walkthroughVideoUrl === 'string' ? d.walkthroughVideoUrl : undefined,
     updatedAt: toIso(d.updatedAt),
   }));
 }
@@ -212,6 +271,27 @@ const VALID_ADDON_STATUSES = new Set<AdminServiceAddon['status']>([
   'completed',
   'declined',
 ]);
+
+export async function getAdminProjectRevisions(): Promise<AdminProjectRevision[]> {
+  const items = await fetchCollection('project_revisions', (id, d) => ({
+    id,
+    projectId: String(d.projectId || ''),
+    companyId: String(d.companyId || ''),
+    projectName: typeof d.projectName === 'string' ? d.projectName : undefined,
+    revisionNumber: Number(d.revisionNumber || 1),
+    whereProblem: String(d.whereProblem || ''),
+    expectedOutcome: String(d.expectedOutcome || ''),
+    howItShouldWork: String(d.howItShouldWork || ''),
+    justification: String(d.justification || ''),
+    status: (['pending', 'in-progress', 'completed', 'declined'].includes(String(d.status))
+      ? String(d.status)
+      : 'pending') as AdminProjectRevision['status'],
+    adminNote: typeof d.adminNote === 'string' ? d.adminNote : undefined,
+    submittedByName: typeof d.submittedByName === 'string' ? d.submittedByName : undefined,
+    createdAt: toIso(d.createdAt),
+  }));
+  return items.sort((a, b) => (b.createdAt || '').localeCompare(a.createdAt || ''));
+}
 
 export async function getAdminServiceAddons(): Promise<AdminServiceAddon[]> {
   const items = await fetchCollection('service_addons', (id, d) => {
@@ -247,6 +327,7 @@ export async function getAdminInvoices(): Promise<AdminInvoice[]> {
     subtotal: Number(d.subtotal || d.total || 0),
     gstRate: Number(d.gstRate || 0),
     total: Number(d.total || 0),
+    paidAmount: Number(d.paidAmount || 0),
     status: String(d.status || 'draft'),
     dueDate: toIso(d.dueDate),
   }));

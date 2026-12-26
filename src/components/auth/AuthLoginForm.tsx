@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
+import Image from 'next/image';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
@@ -89,14 +90,26 @@ export default function AuthLoginForm({ variant, nextPath }: AuthLoginFormProps)
           : 'w-full max-w-md rounded-2xl bg-[#0B0F1A] border border-white/10 p-8 space-y-6'
       }
     >
-      <div className="space-y-2">
-        <div
-          className={`inline-flex items-center gap-2 text-[11px] font-mono uppercase tracking-[0.14em] ${
-            isPortal ? 'text-[#0891B2]' : 'text-[#22D3EE]'
-          }`}
-        >
-          {isPortal ? <Lock className="w-3.5 h-3.5" /> : <Shield className="w-3.5 h-3.5" />}
-          <span>{isPortal ? 'Vine B Digital · Client Portal' : 'Vine B Digital · Admin CRM'}</span>
+      <div className="space-y-2.5">
+        <div className="flex items-center gap-3">
+          <div className="w-10 h-10 rounded-xl bg-white border border-slate-200 flex items-center justify-center p-1 shrink-0 shadow-sm">
+            <Image
+              src="/images/vineb-mark.png"
+              alt="Vine B Digital"
+              width={32}
+              height={32}
+              className="w-8 h-8 object-contain"
+              priority
+            />
+          </div>
+          <div
+            className={`inline-flex items-center gap-2 text-[11px] font-mono uppercase tracking-[0.14em] ${
+              isPortal ? 'text-[#0891B2]' : 'text-[#22D3EE]'
+            }`}
+          >
+            {isPortal ? <Lock className="w-3.5 h-3.5" /> : <Shield className="w-3.5 h-3.5" />}
+            <span>{isPortal ? 'Vine B Digital · Client Portal' : 'Vine B Digital · Admin CRM'}</span>
+          </div>
         </div>
         <h1
           className={`text-2xl font-bold tracking-tight ${

@@ -1,9 +1,9 @@
 import { redirect } from 'next/navigation';
 import { requireAdminSession } from '@/lib/auth';
-import { canAccessAdminSection, getAdminTickets } from '@/lib/admin-data';
+import { canAccessAdminSection, getAdminCompanies, getAdminTickets } from '@/lib/admin-data';
 import { formatRelativeTime } from '@/lib/portal-data';
 import { AdminShell } from '@/components/admin/AdminShell';
-import { AdminTicketReplyForm } from '@/components/admin/AdminForms';
+import { AdminTicketThread } from '@/components/admin/AdminTicketThread';
 
 export default async function AdminSupportPage() {
   const user = await requireAdminSession();
@@ -11,7 +11,11 @@ export default async function AdminSupportPage() {
     redirect('/admin/dashboard');
   }
 
-  const tickets = await getAdminTickets();
+  const [tickets, companies] = await Promise.all([
+    getAdminTickets(),
+    getAdminCompanies(),
+  ]);
+  const companyMap = new Map(companies.map((c) => [c.id, c.name]));
 
   return (
     <AdminShell userName={user.name || user.email} userRole={user.role}>
@@ -35,7 +39,7 @@ export default async function AdminSupportPage() {
                   <div>
                     <p className="text-sm font-semibold text-white">{t.subject}</p>
                     <p className="text-xs font-mono text-[#64748B]">
-                      Company: {t.companyId} · Priority: {t.priority} · Updated{' '}
+                      {companyMap.get(t.companyId) || t.companyId} · Priority: {t.priority} · Updated{' '}
                       {formatRelativeTime(t.updatedAt)}
                     </p>
                   </div>
@@ -43,7 +47,7 @@ export default async function AdminSupportPage() {
                     {t.status}
                   </span>
                 </div>
-                <AdminTicketReplyForm ticketId={t.id} />
+                <AdminTicketThread ticketId={t.id} initialStatus={t.status} />
               </div>
             ))
           )}

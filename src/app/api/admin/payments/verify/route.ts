@@ -2,8 +2,44 @@ import { NextRequest, NextResponse } from 'next/server';
 import { z } from 'zod';
 import { FieldValue } from 'firebase-admin/firestore';
 import { requireRole } from '@/lib/auth';
-import { getAdminDb } from '@/lib/firebase-admin';
+import { getAdminDb, hasFirebaseAdminConfig } from '@/lib/firebase-admin';
 import { verifySameOrigin } from '@/lib/validate';
+
+async function syncProjectBalanceAfterPayment(
+  adminDb: FirebaseFirestore.Firestore,
+  companyId: string,
+  deltaPaidInr: number
+) {
+  if (!companyId || deltaPaidInr <= 0) return;
+  try {
+    const projSnap = await adminDb
+      .collection('projects')
+      .where('companyId', '==', companyId)
+      .limit(2)
+      .get();
+    // Auto-sync safely only when company has a single unambiguous project
+    if (projSnap.size !== 1) return;
+    const doc = projSnap.docs[0];
+    const p = doc.data() as Record<string, unknown>;
+    const scope = Number(p.totalScopeInr || 0);
+    const prevPaid = Number(p.paidAmountInr || 0);
+    const prevRem =
+      typeof p.remainingAmountInr === 'number'
+        ? p.remainingAmountInr
+        : Math.max(0, scope - prevPaid);
+    if (scope <= 0 && prevRem <= 0) return;
+    const nextPaid = prevPaid + deltaPaidInr;
+    const nextRem = Math.max(0, prevRem - deltaPaidInr);
+    await doc.ref.update({
+      paidAmountInr: nextPaid,
+      remainingAmountInr: nextRem,
+      ...(nextRem === 0 ? { paymentDripEnabled: false } : {}),
+      updatedAt: FieldValue.serverTimestamp(),
+    });
+  } catch {
+    // Non-blocking sync
+  }
+}
 
 const VerifyActionSchema = z.discriminatedUnion('action', [
   z.object({
@@ -35,6 +71,9 @@ export async function POST(req: NextRequest) {
   } catch {
     return NextResponse.json({ error: 'Forbidden' }, { status: 403 });
   }
+  if (!hasFirebaseAdminConfig()) {
+    return NextResponse.json({ error: 'SERVICE_UNAVAILABLE' }, { status: 503 });
+  }
   const adminDb = getAdminDb();
 
   try {
@@ -62,7 +101,7 @@ export async function POST(req: NextRequest) {
       const prevPaid = Number(inv.paidAmount || 0);
       const total = Number(inv.total || 0);
       const newPaid = prevPaid + Math.round(data.amount);
-      const nextStatus = newPaid >= total ? 'paid' : 'partially_paid';
+      const nextStatus = newPaid >= total ? 'paid' : 'partial';
 
       const paymentRef = await adminDb.collection('payments').add({
         companyId,
@@ -88,6 +127,8 @@ export async function POST(req: NextRequest) {
         paidAt: nextStatus === 'paid' ? now : inv.paidAt || null,
         updatedAt: now,
       });
+
+      await syncProjectBalanceAfterPayment(adminDb, companyId, Math.round(data.amount));
 
       await adminDb.collection('notifications').add({
         companyId,
@@ -130,7 +171,7 @@ export async function POST(req: NextRequest) {
         const prevPaid = Number(inv.paidAmount || 0);
         const total = Number(inv.total || 0);
         const newPaid = prevPaid + amount;
-        const nextStatus = newPaid >= total ? 'paid' : 'partially_paid';
+        const nextStatus = newPaid >= total ? 'paid' : 'partial';
 
         await invRef.update({
           paidAmount: newPaid,
@@ -140,6 +181,8 @@ export async function POST(req: NextRequest) {
           paidAt: nextStatus === 'paid' ? now : inv.paidAt || null,
           updatedAt: now,
         });
+
+        await syncProjectBalanceAfterPayment(adminDb, companyId, Math.round(amount));
       }
 
       await adminDb.collection('notifications').add({

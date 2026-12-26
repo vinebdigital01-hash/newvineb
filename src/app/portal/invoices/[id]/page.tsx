@@ -73,7 +73,16 @@ export default async function PortalInvoiceDetailPage({
             </div>
 
             <div className="text-left sm:text-right text-xs text-[#64748B] space-y-1">
-              <p className="text-sm font-bold text-[#0F172A]">Vine B Digital</p>
+              <div className="flex items-center gap-2 sm:justify-end mb-1.5">
+                <img
+                  src="/images/vineb-mark.png"
+                  alt="Vine B Digital"
+                  width={28}
+                  height={28}
+                  className="w-7 h-7 rounded-md object-contain"
+                />
+                <p className="text-sm font-bold text-[#0F172A]">Vine B Digital</p>
+              </div>
               <p>{AGENCY_BANK_DETAILS.accountHolderName}</p>
               <p>G, Ravidas Nagar, Patel Nagar 2nd, Ghaziabad, UP 201001</p>
               <p className="font-mono">UDYAM-UP-29-0208780</p>
@@ -184,6 +193,11 @@ export default async function PortalInvoiceDetailPage({
                   <span>Balance Due</span>
                   <span className="font-mono tabular-nums">{formatInr(balanceDue)}</span>
                 </div>
+                {invoice.paymentTermNote && (
+                  <p className="pt-2 text-[11px] leading-relaxed text-[#475569]">
+                    <strong className="text-[#0F172A]">Terms:</strong> {invoice.paymentTermNote}
+                  </p>
+                )}
               </div>
             </div>
           </div>

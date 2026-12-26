@@ -2,7 +2,16 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
-import { DndContext, useDraggable, useDroppable, type DragEndEvent } from '@dnd-kit/core';
+import {
+  DndContext,
+  PointerSensor,
+  TouchSensor,
+  useDraggable,
+  useDroppable,
+  useSensor,
+  useSensors,
+  type DragEndEvent,
+} from '@dnd-kit/core';
 import { ArrowRight, Phone } from 'lucide-react';
 import { toast } from 'sonner';
 import type { AdminLead, LeadStage } from '@/lib/admin-data';
@@ -16,7 +25,13 @@ const STAGE_META: { id: LeadStage; label: string }[] = [
   { id: 'lost', label: 'Lost' },
 ];
 
-function LeadCard({ lead }: { lead: AdminLead }) {
+function LeadCard({
+  lead,
+  onMoveStage,
+}: {
+  lead: AdminLead;
+  onMoveStage: (leadId: string, stage: LeadStage) => void;
+}) {
   const { attributes, listeners, setNodeRef, transform, isDragging } = useDraggable({
     id: lead.id,
   });
@@ -56,17 +71,41 @@ function LeadCard({ lead }: { lead: AdminLead }) {
           Convert <ArrowRight className="w-3 h-3" />
         </Link>
       </div>
+      <div className="pt-1.5 border-t border-white/6" onPointerDown={(e) => e.stopPropagation()}>
+        <select
+          aria-label={`Move ${lead.name} to stage`}
+          value={lead.stage}
+          onChange={(e) => onMoveStage(lead.id, e.target.value as LeadStage)}
+          className="w-full h-7 rounded-lg bg-[#06080F] border border-white/10 px-2 text-[10px] font-mono uppercase text-[#CBD5E1] focus:border-[#22D3EE] focus:outline-none"
+        >
+          {STAGE_META.map((s) => (
+            <option key={s.id} value={s.id}>
+              Stage: {s.label}
+            </option>
+          ))}
+        </select>
+      </div>
     </div>
   );
 }
 
-function StageColumn({ stage, label, leads }: { stage: LeadStage; label: string; leads: AdminLead[] }) {
+function StageColumn({
+  stage,
+  label,
+  leads,
+  onMoveStage,
+}: {
+  stage: LeadStage;
+  label: string;
+  leads: AdminLead[];
+  onMoveStage: (leadId: string, stage: LeadStage) => void;
+}) {
   const { setNodeRef, isOver } = useDroppable({ id: stage });
 
   return (
     <div
       ref={setNodeRef}
-      className={`rounded-2xl bg-[#0B0F1A] border p-3.5 min-h-[320px] flex flex-col gap-3 transition-colors ${
+      className={`rounded-2xl bg-[#0B0F1A] border p-3.5 min-h-[260px] flex flex-col gap-3 transition-colors ${
         isOver ? 'border-[#22D3EE]/60 bg-[#22D3EE]/[0.04]' : 'border-white/8'
       }`}
     >
@@ -76,7 +115,7 @@ function StageColumn({ stage, label, leads }: { stage: LeadStage; label: string;
       </div>
       <div className="space-y-2.5">
         {leads.map((lead) => (
-          <LeadCard key={lead.id} lead={lead} />
+          <LeadCard key={lead.id} lead={lead} onMoveStage={onMoveStage} />
         ))}
       </div>
     </div>
@@ -86,11 +125,12 @@ function StageColumn({ stage, label, leads }: { stage: LeadStage; label: string;
 export function LeadsKanban({ initialLeads }: { initialLeads: AdminLead[] }) {
   const [leads, setLeads] = useState<AdminLead[]>(initialLeads);
 
-  const handleDragEnd = async (event: DragEndEvent) => {
-    const { active, over } = event;
-    if (!over) return;
-    const leadId = String(active.id);
-    const targetStage = String(over.id) as LeadStage;
+  const sensors = useSensors(
+    useSensor(PointerSensor, { activationConstraint: { distance: 8 } }),
+    useSensor(TouchSensor, { activationConstraint: { delay: 180, tolerance: 5 } })
+  );
+
+  const moveLeadStage = async (leadId: string, targetStage: LeadStage) => {
     const current = leads.find((l) => l.id === leadId);
     if (!current || current.stage === targetStage) return;
 
@@ -111,8 +151,14 @@ export function LeadsKanban({ initialLeads }: { initialLeads: AdminLead[] }) {
     }
   };
 
+  const handleDragEnd = async (event: DragEndEvent) => {
+    const { active, over } = event;
+    if (!over) return;
+    await moveLeadStage(String(active.id), String(over.id) as LeadStage);
+  };
+
   return (
-    <DndContext onDragEnd={handleDragEnd}>
+    <DndContext sensors={sensors} onDragEnd={handleDragEnd}>
       <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-6 gap-4">
         {STAGE_META.map((col) => (
           <StageColumn
@@ -120,6 +166,7 @@ export function LeadsKanban({ initialLeads }: { initialLeads: AdminLead[] }) {
             stage={col.id}
             label={col.label}
             leads={leads.filter((l) => l.stage === col.id)}
+            onMoveStage={moveLeadStage}
           />
         ))}
       </div>

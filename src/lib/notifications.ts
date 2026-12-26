@@ -11,6 +11,7 @@ export async function sendResendEmail(params: {
   to: string;
   subject: string;
   html: string;
+  text?: string;
   replyTo?: string;
   logMeta?: {
     template: string;
@@ -54,6 +55,7 @@ export async function sendResendEmail(params: {
         to: [params.to],
         subject: params.subject,
         html: params.html,
+        ...(params.text ? { text: params.text } : {}),
         reply_to: params.replyTo || 'hello@vinebdigital.com',
       }),
     });

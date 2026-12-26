@@ -51,6 +51,7 @@ function AddonRowCard({
   const [adminNote, setAdminNote] = useState(addon.adminNote || '');
   const [syncToServices, setSyncToServices] = useState(!addon.linkedServiceId);
   const [busyAction, setBusyAction] = useState<string | null>(null);
+  const [confirmDelete, setConfirmDelete] = useState(false);
 
   async function updateAddon(nextStatus?: AdminServiceAddon['status'], label?: string) {
     setBusyAction(label || nextStatus || 'save');
@@ -95,9 +96,6 @@ function AddonRowCard({
   }
 
   async function handleDelete() {
-    if (!window.confirm(`Delete "${addon.serviceName}" request from ${addon.projectName || 'project'}?`)) {
-      return;
-    }
     setBusyAction('delete');
     try {
       const res = await fetch(`/api/admin/addons/${addon.id}`, {
@@ -108,6 +106,7 @@ function AddonRowCard({
         return;
       }
       toast.success('Add-on request removed');
+      setConfirmDelete(false);
       router.refresh();
     } catch {
       toast.error('Network error.');
@@ -276,15 +275,36 @@ function AddonRowCard({
               )}
 
               {canDelete && (
-                <button
-                  type="button"
-                  disabled={busyAction !== null}
-                  onClick={handleDelete}
-                  aria-label="Delete add-on request"
-                  className="inline-flex items-center justify-center rounded-lg border border-white/10 p-1.5 text-[#64748B] hover:text-red-400 hover:border-red-500/30 disabled:opacity-50"
-                >
-                  <Trash2 className="w-3.5 h-3.5" />
-                </button>
+                confirmDelete ? (
+                  <div className="inline-flex items-center gap-1">
+                    <button
+                      type="button"
+                      disabled={busyAction !== null}
+                      onClick={handleDelete}
+                      className="rounded-lg bg-red-600 px-2.5 py-1 text-[10px] font-semibold text-white hover:bg-red-500 disabled:opacity-50"
+                    >
+                      Confirm Delete
+                    </button>
+                    <button
+                      type="button"
+                      disabled={busyAction !== null}
+                      onClick={() => setConfirmDelete(false)}
+                      className="rounded-lg border border-white/15 px-2 py-1 text-[10px] text-[#94A3B8]"
+                    >
+                      Cancel
+                    </button>
+                  </div>
+                ) : (
+                  <button
+                    type="button"
+                    disabled={busyAction !== null}
+                    onClick={() => setConfirmDelete(true)}
+                    aria-label="Delete add-on request"
+                    className="inline-flex items-center justify-center rounded-lg border border-white/10 p-1.5 text-[#64748B] hover:text-red-400 hover:border-red-500/30 disabled:opacity-50"
+                  >
+                    <Trash2 className="w-3.5 h-3.5" />
+                  </button>
+                )
               )}
             </div>
           </div>

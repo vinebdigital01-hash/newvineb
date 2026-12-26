@@ -2,7 +2,8 @@ import { NextResponse, type NextRequest } from 'next/server';
 import { FieldValue } from 'firebase-admin/firestore';
 import { z } from 'zod';
 import { requireRole } from '@/lib/auth';
-import { getAdminDb } from '@/lib/firebase-admin';
+import { getAdminDb, hasFirebaseAdminConfig } from '@/lib/firebase-admin';
+import { createPortalNotification } from '@/lib/notifications';
 import { verifySameOrigin } from '@/lib/validate';
 
 const createInvoiceSchema = z
@@ -25,6 +26,10 @@ export async function POST(request: NextRequest) {
     user = await requireRole(['owner']);
   } catch {
     return NextResponse.json({ error: 'FORBIDDEN' }, { status: 403 });
+  }
+
+  if (!hasFirebaseAdminConfig()) {
+    return NextResponse.json({ error: 'SERVICE_UNAVAILABLE' }, { status: 503 });
   }
 
   let parsed;
@@ -50,10 +55,20 @@ export async function POST(request: NextRequest) {
     subtotal: d.subtotal,
     gstRate: d.gstRate,
     total,
+    paidAmount: 0,
+    lineItems: [{ label: d.title, amount: d.subtotal }],
     status: 'sent',
     dueDate: new Date(Date.now() + d.dueDays * 86400000).toISOString(),
     createdBy: user.uid,
     createdAt: FieldValue.serverTimestamp(),
+  });
+
+  await createPortalNotification({
+    companyId: d.companyId,
+    type: 'invoice_issued',
+    title: `New Invoice ${number}: INR ${total.toLocaleString('en-IN')}`,
+    body: `${d.title}. Due in ${d.dueDays} day(s). View & pay via UPI QR or NEFT inside your portal.`,
+    href: `/portal/invoices/${ref.id}`,
   });
 
   await db.collection('activities').add({

@@ -12,6 +12,7 @@ import {
   getPortalProposals,
   getPortalServiceAddons,
   getPortalServices,
+  getPortalTasks,
   getPortalTickets,
 } from '@/lib/portal-data';
 import { PortalShell } from '@/components/portal/PortalShell';
@@ -21,7 +22,7 @@ import { EmptyState } from '@/components/ui/EmptyState';
 
 export default async function PortalDashboardPage() {
   const user = await requirePortalSession();
-  const [company, services, projects, addons, invoices, documents, proposals, tickets, notifications] =
+  const [company, services, projects, addons, invoices, documents, proposals, tasks, tickets, notifications] =
     await Promise.all([
       getPortalCompany(user.companyId),
       getPortalServices(user.companyId),
@@ -30,14 +31,21 @@ export default async function PortalDashboardPage() {
       getPortalInvoices(user.companyId),
       getPortalDocuments(user.companyId),
       getPortalProposals(user.companyId),
+      getPortalTasks(user.companyId),
       getPortalTickets(user.companyId),
       getPortalNotifications(user.uid, user.companyId),
     ]);
 
   const activeServicesCount = services.filter((s) => s.status === 'active').length;
   const dueInvoices = invoices.filter((i) => i.status !== 'paid' && i.status !== 'cancelled');
-  const amountDue = dueInvoices.reduce((sum, inv) => sum + inv.total, 0);
+  const amountDue = dueInvoices.reduce(
+    (sum, inv) => sum + Math.max(0, inv.total - (inv.paidAmount || 0)),
+    0
+  );
   const pendingProposals = proposals.filter((p) => p.status === 'sent' || p.status === 'viewed');
+  const pendingTasks = tasks.filter(
+    (t) => t.status !== 'approved' && t.status !== 'done' && t.status !== 'completed'
+  );
   const openTickets = tickets.filter((t) => t.status !== 'closed');
   const pendingAddonsCount = addons.filter((a) => a.status === 'requested').length;
   const unreadCount = notifications.filter((n) => !n.read).length;
@@ -68,7 +76,7 @@ export default async function PortalDashboardPage() {
         </div>
 
         {/* Pending Actions Strip */}
-        {(dueInvoices.length > 0 || pendingProposals.length > 0 || openTickets.length > 0 || pendingAddonsCount > 0) && (
+        {(dueInvoices.length > 0 || pendingProposals.length > 0 || pendingTasks.length > 0 || openTickets.length > 0 || pendingAddonsCount > 0) && (
           <div className="flex items-center gap-3 overflow-x-auto pb-1">
             {dueInvoices.length > 0 && (
               <Link
@@ -85,6 +93,14 @@ export default async function PortalDashboardPage() {
               >
                 <span className="font-mono font-bold">{pendingProposals.length}</span> proposal(s)
                 awaiting signature
+              </Link>
+            )}
+            {pendingTasks.length > 0 && (
+              <Link
+                href="/portal/tasks"
+                className="shrink-0 inline-flex items-center gap-2 rounded-full bg-sky-50 border border-sky-200 px-3.5 py-1.5 text-xs font-medium text-sky-800"
+              >
+                <span className="font-mono font-bold">{pendingTasks.length}</span> task(s) to approve
               </Link>
             )}
             {openTickets.length > 0 && (
@@ -162,11 +178,21 @@ export default async function PortalDashboardPage() {
                       <div className="flex flex-wrap items-center justify-between gap-2 mt-1">
                         <p className="text-xs font-mono text-[#64748B]">Stage: {p.stage}</p>
                         <span className="text-[11px] font-mono text-[#0891B2]">
-                          {projectAddonsCount > 0
-                            ? `${projectAddonsCount} add-on(s)`
-                            : '+ Add-on available'}
+                          {typeof p.progressPct === 'number'
+                            ? `${p.progressPct}% done · ${Math.max(0, 100 - p.progressPct)}% left`
+                            : projectAddonsCount > 0
+                              ? `${projectAddonsCount} add-on(s)`
+                              : '+ Add-on available'}
                         </span>
                       </div>
+                      {typeof p.progressPct === 'number' && (
+                        <div className="h-1.5 w-full rounded-full bg-slate-100 overflow-hidden mt-2.5">
+                          <div
+                            className="h-full rounded-full bg-gradient-to-r from-[#2563EB] to-[#0891B2]"
+                            style={{ width: `${Math.max(0, Math.min(100, p.progressPct))}%` }}
+                          />
+                        </div>
+                      )}
                     </Link>
                   );
                 })}
@@ -189,20 +215,34 @@ export default async function PortalDashboardPage() {
               />
             ) : (
               <div className="rounded-2xl bg-white border border-[#E2E8F0] divide-y divide-[#E2E8F0]">
-                {invoices.slice(0, 5).map((inv) => (
-                  <div key={inv.id} className="p-4 flex items-center justify-between gap-3">
-                    <div>
-                      <p className="text-sm font-mono font-semibold text-[#0F172A]">{inv.number}</p>
-                      <p className="text-xs text-[#64748B]">Due {formatIstDate(inv.dueDate)}</p>
-                    </div>
-                    <div className="flex items-center gap-3">
-                      <span className="text-sm font-mono font-semibold tabular-nums text-[#0F172A]">
-                        {formatInr(inv.total)}
-                      </span>
-                      <StatusPill status={inv.status} />
-                    </div>
-                  </div>
-                ))}
+                {invoices.slice(0, 5).map((inv) => {
+                  const due = Math.max(0, inv.total - (inv.paidAmount || 0));
+                  return (
+                    <Link
+                      key={inv.id}
+                      href={`/portal/invoices/${inv.id}`}
+                      className="p-4 flex items-center justify-between gap-3 hover:bg-slate-50 transition-colors"
+                    >
+                      <div>
+                        <p className="text-sm font-mono font-semibold text-[#0F172A]">{inv.number}</p>
+                        <p className="text-xs text-[#64748B]">Due {formatIstDate(inv.dueDate)}</p>
+                      </div>
+                      <div className="flex items-center gap-3">
+                        <div className="text-right">
+                          <span className="block text-sm font-mono font-semibold tabular-nums text-[#0F172A]">
+                            {formatInr(inv.status === 'paid' ? inv.total : due)}
+                          </span>
+                          {inv.paidAmount > 0 && due > 0 && (
+                            <span className="block text-[10px] font-mono text-[#64748B]">
+                              of {formatInr(inv.total)}
+                            </span>
+                          )}
+                        </div>
+                        <StatusPill status={inv.status} />
+                      </div>
+                    </Link>
+                  );
+                })}
               </div>
             )}
           </section>

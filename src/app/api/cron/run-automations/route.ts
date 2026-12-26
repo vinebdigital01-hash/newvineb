@@ -7,6 +7,10 @@ import {
   sendResendEmail,
   sendTelegramAlert,
 } from '@/lib/notifications';
+import {
+  buildGhostLeadFollowUpEmail,
+  buildPaymentDripEmail,
+} from '@/lib/email-templates';
 
 function toMillis(val: unknown): number | null {
   if (!val) return null;
@@ -36,29 +40,39 @@ async function runAutomations(triggeredBy: string) {
 
     let overdueMarked = 0;
     let remindersSent = 0;
+    let projectDripsSent = 0;
     let dripsSent = 0;
     let pendingUtrsNotified = 0;
     const errors: string[] = [];
 
-    const [invoicesSnap, companiesSnap, pendingPaymentsSnap, leadsSnap] = await Promise.all([
-      db.collection('invoices').limit(200).get(),
-      db.collection('companies').limit(200).get(),
-      db.collection('payments').where('status', '==', 'submitted').limit(50).get(),
-      db.collection('leads').limit(200).get(),
-    ]);
+    const [invoicesSnap, companiesSnap, pendingPaymentsSnap, leadsSnap, projectsSnap] =
+      await Promise.all([
+        db.collection('invoices').limit(200).get(),
+        db.collection('companies').limit(200).get(),
+        db.collection('payments').where('status', '==', 'submitted').limit(50).get(),
+        db.collection('leads').limit(200).get(),
+        db.collection('projects').limit(200).get(),
+      ]);
 
     const companyMap = new Map<
       string,
-      { name: string; email?: string; automationsPaused: boolean }
+      { name: string; contactPerson?: string; email?: string; automationsPaused: boolean }
     >();
     for (const doc of companiesSnap.docs) {
       const d = doc.data() as Record<string, unknown>;
       companyMap.set(doc.id, {
         name: String(d.name || 'Client'),
+        contactPerson:
+          typeof d.contactPerson === 'string' && d.contactPerson.trim()
+            ? d.contactPerson.trim()
+            : undefined,
         email: typeof d.email === 'string' ? d.email : undefined,
         automationsPaused: Boolean(d.automationsPaused),
       });
     }
+
+    const remindedCompaniesThisRun = new Set<string>();
+    const fourteenDaysMs = 14 * oneDayMs;
 
     for (const invDoc of invoicesSnap.docs) {
       const inv = invDoc.data() as Record<string, unknown>;
@@ -104,29 +118,25 @@ async function runAutomations(triggeredBy: string) {
         });
 
         if (company?.email) {
+          const emailPayload = buildPaymentDripEmail({
+            companyName: company.name,
+            contactPerson: company.contactPerson,
+            invNumber,
+            totalAmount: total,
+            paidAmount,
+            remainingAmount: balance,
+            stageLabel: isOverdue ? 'Overdue Balance' : 'Upcoming Due',
+            portalInvoiceUrl: `https://vinebdigital.com/portal/invoices/${invDoc.id}`,
+          });
           const res = await sendResendEmail({
             to: company.email,
-            subject: `${label}: Invoice ${invNumber} (INR ${balance.toLocaleString('en-IN')})`,
+            subject: emailPayload.subject,
+            html: emailPayload.html,
+            text: emailPayload.text,
             logMeta: {
               template: isOverdue ? 'invoice_overdue' : 'invoice_due_soon',
               companyId,
             },
-            html: `
-              <div style="font-family:sans-serif;max-width:560px;margin:0 auto;color:#0f172a">
-                <h2 style="margin-bottom:8px">${label}: Invoice ${invNumber}</h2>
-                <p>Hi ${company.name},</p>
-                <p>Your invoice <strong>${invNumber}</strong> has an open balance of <strong>INR ${balance.toLocaleString(
-              'en-IN'
-            )}</strong>.</p>
-                <p>You can pay instantly with zero gateway fees using UPI QR or Bank Transfer in your Client Portal:</p>
-                <p style="margin:20px 0">
-                  <a href="https://vinebdigital.com/portal/invoices/${invDoc.id}" style="background:#0891b2;color:#fff;padding:10px 18px;border-radius:8px;text-decoration:none;font-weight:600">
-                    View &amp; Pay Invoice
-                  </a>
-                </p>
-                <p style="color:#64748b;font-size:12px">Vine B Digital | Ghaziabad, Delhi NCR</p>
-              </div>
-            `,
           });
           if (!res.ok && !res.skipped && res.reason) {
             errors.push(`Resend (${invNumber}): ${res.reason}`);
@@ -136,16 +146,100 @@ async function runAutomations(triggeredBy: string) {
         await invDoc.ref.update({
           lastReminderAt: FieldValue.serverTimestamp(),
         });
+        remindedCompaniesThisRun.add(companyId);
         remindersSent += 1;
       }
     }
 
-    // Day 1 / Day 3 / Day 7 Lead Drip Runner
+    // Project-Level Remaining Balance Auto-Drip Runner (Day 3 / Day 7 / Day 14, stops at INR 0)
+    for (const projDoc of projectsSnap.docs) {
+      const proj = projDoc.data() as Record<string, unknown>;
+      const remaining = Number(proj.remainingAmountInr || 0);
+      if (remaining <= 0 || proj.paymentDripEnabled === false) continue;
+
+      const companyId = String(proj.companyId || '');
+      const company = companyMap.get(companyId);
+      if (!company || company.automationsPaused) continue;
+      if (remindedCompaniesThisRun.has(companyId)) continue;
+
+      const lastDripMs = toMillis(proj.lastPaymentDripAt);
+      if (lastDripMs !== null && nowMs - lastDripMs < twoDaysMs) continue;
+
+      const anchorMs = toMillis(proj.paymentDripStartedAt) ?? toMillis(proj.createdAt);
+      if (!anchorMs) continue;
+
+      const ageMs = nowMs - anchorMs;
+      const stageNum = Number(proj.paymentDripStage || 0);
+      let nextStage: 1 | 2 | 3 | null = null;
+      let stageLabel: 'Friendly Reminder' | 'Upcoming Due' | 'Final Reminder' =
+        'Friendly Reminder';
+
+      if (stageNum === 0 && ageMs >= threeDaysMs) {
+        nextStage = 1;
+        stageLabel = 'Friendly Reminder';
+      } else if (stageNum === 1 && ageMs >= sevenDaysMs) {
+        nextStage = 2;
+        stageLabel = 'Upcoming Due';
+      } else if (stageNum === 2 && ageMs >= fourteenDaysMs) {
+        nextStage = 3;
+        stageLabel = 'Final Reminder';
+      }
+
+      if (!nextStage) continue;
+
+      const projName = String(proj.name || 'Ongoing Project');
+      const totalScope = Number(proj.totalScopeInr || remaining);
+      const paidAmount = Number(proj.paidAmountInr || Math.max(0, totalScope - remaining));
+
+      await createPortalNotification({
+        companyId,
+        type: 'payment_drip_reminder',
+        title: `${stageLabel}: ${projName}`,
+        body: `Remaining project balance of INR ${remaining.toLocaleString('en-IN')}. View invoices inside your portal to pay via UPI QR or Bank Transfer.`,
+        href: '/portal/invoices',
+      });
+
+      if (company.email) {
+        const emailPayload = buildPaymentDripEmail({
+          companyName: company.name,
+          contactPerson: company.contactPerson,
+          invNumber: projName,
+          totalAmount: totalScope,
+          paidAmount,
+          remainingAmount: remaining,
+          stageLabel,
+          portalInvoiceUrl: 'https://vinebdigital.com/portal/invoices',
+        });
+        const res = await sendResendEmail({
+          to: company.email,
+          subject: emailPayload.subject,
+          html: emailPayload.html,
+          text: emailPayload.text,
+          logMeta: {
+            template: `project_payment_drip_stage_${nextStage}`,
+            companyId,
+          },
+        });
+        if (!res.ok && !res.skipped && res.reason) {
+          errors.push(`ProjectDrip (${projName}): ${res.reason}`);
+        }
+      }
+
+      await projDoc.ref.update({
+        paymentDripStage: nextStage,
+        lastPaymentDripAt: FieldValue.serverTimestamp(),
+      });
+      remindedCompaniesThisRun.add(companyId);
+      projectDripsSent += 1;
+    }
+
+    // Approval-Gated Lead Follow-Up Drip Runner (NEVER sends emails without explicit admin approval!)
     for (const leadDoc of leadsSnap.docs) {
       const lead = leadDoc.data() as Record<string, unknown>;
       const stage = String(lead.stage || lead.status || 'new').toLowerCase();
       if (stage !== 'new' && stage !== 'contacted') continue;
       if (Boolean(lead.dripPaused)) continue;
+      if (!Boolean(lead.followUpApproved)) continue;
 
       const email = typeof lead.email === 'string' ? lead.email.trim() : '';
       if (!email || !email.includes('@')) continue;
@@ -159,50 +253,29 @@ async function runAutomations(triggeredBy: string) {
       const service = String(lead.service || 'Digital Growth');
 
       let nextStage: 1 | 2 | 3 | null = null;
-      let subject = '';
-      let bodyHtml = '';
-
       if (currentDripStage === 0 && ageMs >= oneDayMs) {
         nextStage = 1;
-        subject = `Quick portfolio + 48h audit for your ${service} plan`;
-        bodyHtml = `
-          <p>Hi ${name},</p>
-          <p>Following up on your recent inquiry with Vine B Digital for <strong>${service}</strong>.</p>
-          <p>You can explore our 14 live client builds and interactive demos here: <a href="https://vinebdigital.com/projects">vinebdigital.com/projects</a>.</p>
-          <p>Reply to this email with your website or brand name and our engineering team will send a 3-point speed &amp; conversion audit at no cost.</p>
-        `;
       } else if (currentDripStage === 1 && ageMs >= threeDaysMs) {
         nextStage = 2;
-        subject = `How Delhi NCR brands cut load times & double WhatsApp leads`;
-        bodyHtml = `
-          <p>Hi ${name},</p>
-          <p>Most businesses we speak with in Delhi NCR lose 40%+ of paid and organic clicks on slow templates or unverified Google Profiles.</p>
-          <p>See our transparent INR packages and deliverables: <a href="https://vinebdigital.com/our-services">vinebdigital.com/our-services</a>.</p>
-        `;
       } else if (currentDripStage === 2 && ageMs >= sevenDaysMs) {
         nextStage = 3;
-        subject = `Final check-in: 15-min strategy slot for ${name}`;
-        bodyHtml = `
-          <p>Hi ${name},</p>
-          <p>Just a quick final note in case you are still planning your <strong>${service}</strong> rollout this month.</p>
-          <p>Book a quick 15-min call directly here: <a href="https://vinebdigital.com/contact-us/call">vinebdigital.com/contact-us/call</a>.</p>
-        `;
       }
 
       if (nextStage) {
+        const emailPayload = buildGhostLeadFollowUpEmail({
+          leadName: name,
+          companyName: typeof lead.company === 'string' ? lead.company : undefined,
+          serviceWanted: service,
+        });
         const res = await sendResendEmail({
           to: email,
-          subject,
+          subject: emailPayload.subject,
+          html: emailPayload.html,
+          text: emailPayload.text,
           logMeta: {
-            template: `lead_drip_day_${nextStage === 1 ? '1' : nextStage === 2 ? '3' : '7'}`,
+            template: `lead_drip_approved_day_${nextStage === 1 ? '1' : nextStage === 2 ? '3' : '7'}`,
             leadId: leadDoc.id,
           },
-          html: `
-            <div style="font-family:sans-serif;max-width:560px;margin:0 auto;color:#0f172a">
-              ${bodyHtml}
-              <p style="color:#64748b;font-size:12px;margin-top:20px">Neeraj Kumar | Vine B Digital | Ghaziabad, Delhi NCR</p>
-            </div>
-          `,
         });
 
         if (res.ok) {
@@ -230,6 +303,7 @@ async function runAutomations(triggeredBy: string) {
       triggeredBy,
       overdueMarked,
       remindersSent,
+      projectDripsSent,
       dripsSent,
       pendingUtrsNotified,
       errors,
@@ -242,6 +316,7 @@ async function runAutomations(triggeredBy: string) {
       ok: true,
       overdueMarked,
       remindersSent,
+      projectDripsSent,
       dripsSent,
       pendingUtrsNotified,
       errors,

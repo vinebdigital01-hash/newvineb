@@ -55,8 +55,34 @@ export interface PortalProject {
   serviceRef: string;
   stage: 'Discovery' | 'Design' | 'Development' | 'Review' | 'Live';
   progressPct?: number;
+  progressNote?: string;
+  completedDeliverables?: string[];
+  remainingDeliverables?: string[];
+  totalScopeInr?: number;
+  paidAmountInr?: number;
+  remainingAmountInr?: number;
+  paymentDripEnabled?: boolean;
+  maxRevisions?: number;
+  revisionsUsed?: number;
   deliverables?: string[];
+  stagingUrl?: string;
+  previewImageUrl?: string;
+  walkthroughVideoUrl?: string;
   updatedAt?: string;
+}
+
+export interface PortalProjectRevision {
+  id: string;
+  projectId: string;
+  revisionNumber: number;
+  whereProblem: string;
+  expectedOutcome: string;
+  howItShouldWork: string;
+  justification: string;
+  status: 'pending' | 'in-progress' | 'completed' | 'declined';
+  adminNote?: string;
+  submittedByName?: string;
+  createdAt?: string;
 }
 
 export interface PortalProposal {
@@ -78,6 +104,9 @@ export interface PortalTask {
   description?: string;
   status: string;
   dueDate?: string;
+  approvedBy?: string;
+  approvedAt?: string;
+  revisionNote?: string;
 }
 
 export interface PortalInvoice {
@@ -97,14 +126,22 @@ export interface PortalInvoice {
   paidAt?: string;
   createdAt?: string;
   lineItems?: { label: string; amount: number }[];
+  paymentTermNote?: string;
+  projectScopeTotal?: number;
 }
 
 export interface PortalDocument {
   id: string;
   companyId: string;
   type: string;
+  category?: string;
   title: string;
   storageUrl?: string;
+  storageKey?: string;
+  bodyText?: string;
+  mimeType?: string;
+  sizeBytes?: number;
+  uploadedByRole?: string;
   sentAt?: string;
 }
 
@@ -114,8 +151,25 @@ export interface PortalMeeting {
   title: string;
   scheduledAt?: string;
   joinUrl?: string;
+  recordingUrl?: string;
   notes?: string;
   status?: string;
+}
+
+export interface PortalMessageAttachment {
+  documentId: string;
+  title: string;
+  mimeType?: string;
+}
+
+export interface PortalMessage {
+  id: string;
+  authorUid: string;
+  authorRole: string;
+  authorName: string;
+  body: string;
+  attachments?: PortalMessageAttachment[];
+  createdAt?: string;
 }
 
 export interface PortalTicket {
@@ -252,7 +306,26 @@ export async function getPortalProjects(companyId?: string): Promise<PortalProje
       ? String(d.stage)
       : 'Discovery') as PortalProject['stage'],
     progressPct: typeof d.progressPct === 'number' ? d.progressPct : undefined,
+    progressNote: typeof d.progressNote === 'string' ? d.progressNote : undefined,
+    completedDeliverables: Array.isArray(d.completedDeliverables)
+      ? d.completedDeliverables.map(String)
+      : undefined,
+    remainingDeliverables: Array.isArray(d.remainingDeliverables)
+      ? d.remainingDeliverables.map(String)
+      : undefined,
+    totalScopeInr: typeof d.totalScopeInr === 'number' ? d.totalScopeInr : undefined,
+    paidAmountInr: typeof d.paidAmountInr === 'number' ? d.paidAmountInr : undefined,
+    remainingAmountInr:
+      typeof d.remainingAmountInr === 'number' ? d.remainingAmountInr : undefined,
+    paymentDripEnabled:
+      typeof d.paymentDripEnabled === 'boolean' ? d.paymentDripEnabled : true,
+    maxRevisions: typeof d.maxRevisions === 'number' ? d.maxRevisions : 3,
+    revisionsUsed: typeof d.revisionsUsed === 'number' ? d.revisionsUsed : 0,
     deliverables: Array.isArray(d.deliverables) ? d.deliverables.map(String) : undefined,
+    stagingUrl: typeof d.stagingUrl === 'string' ? d.stagingUrl : undefined,
+    previewImageUrl: typeof d.previewImageUrl === 'string' ? d.previewImageUrl : undefined,
+    walkthroughVideoUrl:
+      typeof d.walkthroughVideoUrl === 'string' ? d.walkthroughVideoUrl : undefined,
     updatedAt: toIso(d.updatedAt),
   }));
 }
@@ -318,6 +391,9 @@ export async function getPortalTasks(companyId?: string): Promise<PortalTask[]> 
     description: typeof d.description === 'string' ? d.description : undefined,
     status: String(d.status || 'pending'),
     dueDate: toIso(d.dueDate),
+    approvedBy: typeof d.approvedBy === 'string' ? d.approvedBy : undefined,
+    approvedAt: toIso(d.approvedAt),
+    revisionNote: typeof d.revisionNote === 'string' ? d.revisionNote : undefined,
   }));
 }
 
@@ -386,6 +462,9 @@ export async function getPortalInvoiceById(
       lineItems: Array.isArray(d.lineItems)
         ? (d.lineItems as { label: string; amount: number }[])
         : undefined,
+      paymentTermNote: typeof d.paymentTermNote === 'string' ? d.paymentTermNote : undefined,
+      projectScopeTotal:
+        typeof d.projectScopeTotal === 'number' ? d.projectScopeTotal : undefined,
     };
   } catch (err) {
     console.error('[portal-data] Failed to read invoice:', err);
@@ -394,30 +473,39 @@ export async function getPortalInvoiceById(
 }
 
 export async function getPortalDocuments(companyId?: string): Promise<PortalDocument[]> {
-  return queryCompanyCollection('documents', companyId, (id, d) => ({
+  const docs = await queryCompanyCollection('documents', companyId, (id, d) => ({
     id,
     companyId: String(d.companyId || ''),
     type: String(d.type || 'document'),
+    category: typeof d.category === 'string' ? d.category : undefined,
     title: String(d.title || 'Document'),
     storageUrl: typeof d.storageUrl === 'string' ? d.storageUrl : undefined,
+    storageKey: typeof d.storageKey === 'string' ? d.storageKey : undefined,
+    bodyText: typeof d.bodyText === 'string' ? d.bodyText : undefined,
+    mimeType: typeof d.mimeType === 'string' ? d.mimeType : undefined,
+    sizeBytes: typeof d.sizeBytes === 'number' ? d.sizeBytes : undefined,
+    uploadedByRole: typeof d.uploadedByRole === 'string' ? d.uploadedByRole : undefined,
     sentAt: toIso(d.sentAt || d.createdAt),
   }));
+  return docs.sort((a, b) => (b.sentAt || '').localeCompare(a.sentAt || ''));
 }
 
 export async function getPortalMeetings(companyId?: string): Promise<PortalMeeting[]> {
-  return queryCompanyCollection('meetings', companyId, (id, d) => ({
+  const items = await queryCompanyCollection('meetings', companyId, (id, d) => ({
     id,
     companyId: String(d.companyId || ''),
     title: String(d.title || 'Strategy Sync'),
     scheduledAt: toIso(d.scheduledAt),
     joinUrl: typeof d.joinUrl === 'string' ? d.joinUrl : undefined,
+    recordingUrl: typeof d.recordingUrl === 'string' ? d.recordingUrl : undefined,
     notes: typeof d.notes === 'string' ? d.notes : undefined,
     status: typeof d.status === 'string' ? d.status : 'scheduled',
   }));
+  return items.sort((a, b) => (b.scheduledAt || '').localeCompare(a.scheduledAt || ''));
 }
 
 export async function getPortalTickets(companyId?: string): Promise<PortalTicket[]> {
-  return queryCompanyCollection('support_tickets', companyId, (id, d) => ({
+  const items = await queryCompanyCollection('support_tickets', companyId, (id, d) => ({
     id,
     companyId: String(d.companyId || ''),
     subject: String(d.subject || 'Support Request'),
@@ -426,6 +514,93 @@ export async function getPortalTickets(companyId?: string): Promise<PortalTicket
     status: String(d.status || 'open'),
     updatedAt: toIso(d.updatedAt || d.createdAt),
   }));
+  return items.sort((a, b) => (b.updatedAt || '').localeCompare(a.updatedAt || ''));
+}
+
+export async function getPortalTicketById(
+  companyId: string | undefined,
+  ticketId: string,
+  allowAll = false
+): Promise<PortalTicket | null> {
+  if (!ticketId || !hasFirebaseAdminConfig()) return null;
+  try {
+    const snap = await getAdminDb().collection('support_tickets').doc(ticketId).get();
+    if (!snap.exists) return null;
+    const d = snap.data() as Record<string, unknown>;
+    if (!allowAll && String(d.companyId || '') !== companyId) return null;
+    return {
+      id: snap.id,
+      companyId: String(d.companyId || ''),
+      subject: String(d.subject || 'Support Request'),
+      priority: String(d.priority || 'normal'),
+      category: typeof d.category === 'string' ? d.category : undefined,
+      status: String(d.status || 'open'),
+      updatedAt: toIso(d.updatedAt || d.createdAt),
+    };
+  } catch {
+    return null;
+  }
+}
+
+export async function getPortalTicketMessages(
+  ticketId: string,
+  companyId?: string,
+  allowAll = false
+): Promise<PortalMessage[]> {
+  if (!ticketId || !hasFirebaseAdminConfig()) return [];
+  try {
+    const snap = await getAdminDb()
+      .collection('ticket_messages')
+      .where('ticketId', '==', ticketId)
+      .limit(100)
+      .get();
+    const items = snap.docs
+      .map((doc) => ({ id: doc.id, d: doc.data() as Record<string, unknown> }))
+      .filter(({ d }) => allowAll || !companyId || String(d.companyId || '') === companyId)
+      .map(({ id, d }) => ({
+        id,
+        authorUid: String(d.authorUid || ''),
+        authorRole: String(d.authorRole || 'client'),
+        authorName: String(d.authorName || 'User'),
+        body: String(d.body || ''),
+        attachments: Array.isArray(d.attachments)
+          ? (d.attachments as PortalMessageAttachment[])
+          : undefined,
+        createdAt: toIso(d.createdAt),
+      }));
+    return items.sort((a, b) => (a.createdAt || '').localeCompare(b.createdAt || ''));
+  } catch {
+    return [];
+  }
+}
+
+export async function getPortalProjectRevisions(
+  companyId?: string
+): Promise<PortalProjectRevision[]> {
+  const items = await queryCompanyCollection('project_revisions', companyId, (id, d) => ({
+    id,
+    projectId: String(d.projectId || ''),
+    revisionNumber: Number(d.revisionNumber || 1),
+    whereProblem: String(d.whereProblem || ''),
+    expectedOutcome: String(d.expectedOutcome || ''),
+    howItShouldWork: String(d.howItShouldWork || ''),
+    justification: String(d.justification || ''),
+    status: (['pending', 'in-progress', 'completed', 'declined'].includes(String(d.status))
+      ? String(d.status)
+      : 'pending') as PortalProjectRevision['status'],
+    adminNote: typeof d.adminNote === 'string' ? d.adminNote : undefined,
+    submittedByName: typeof d.submittedByName === 'string' ? d.submittedByName : undefined,
+    createdAt: toIso(d.createdAt),
+  }));
+  return items.sort((a, b) => (b.createdAt || '').localeCompare(a.createdAt || ''));
+}
+
+export async function getPortalUnreadCount(
+  userId: string,
+  companyId?: string
+): Promise<number> {
+  const notifications = await getPortalNotifications(userId, companyId);
+  return notifications.filter((n) => !n.read).length;
 }
 
 export async function getPortalCredentials(companyId?: string): Promise<PortalCredential[]> {

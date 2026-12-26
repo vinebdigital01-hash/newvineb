@@ -20,6 +20,7 @@ export default async function AdminProposalsPage() {
     getAdminProposals(),
     getAdminCompanies(),
   ]);
+  const companyMap = new Map(companies.map((c) => [c.id, c.name]));
   const showMoney = canViewFinancialAmounts(user.role);
 
   return (
@@ -44,7 +45,9 @@ export default async function AdminProposalsPage() {
               <div key={p.id} className="p-4 flex items-center justify-between gap-4 text-xs">
                 <div>
                   <p className="font-semibold text-white text-sm">{p.title}</p>
-                  <p className="font-mono text-[#64748B] mt-0.5">Company: {p.companyId}</p>
+                  <p className="text-[#94A3B8] mt-0.5">
+                    Client: {companyMap.get(p.companyId) || p.companyId}
+                  </p>
                 </div>
                 <div className="flex items-center gap-4">
                   {showMoney && (

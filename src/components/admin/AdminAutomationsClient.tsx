@@ -19,7 +19,7 @@ export function RunAutomationsButton() {
         return;
       }
       toast.success(
-        `Done: ${data.overdueMarked} overdue, ${data.remindersSent} reminder(s), ${data.dripsSent || 0} lead drip(s).`
+        `Done: ${data.overdueMarked} overdue, ${data.remindersSent} invoice reminder(s), ${data.projectDripsSent || 0} balance drip(s), ${data.dripsSent || 0} lead drip(s).`
       );
       router.refresh();
     } catch {

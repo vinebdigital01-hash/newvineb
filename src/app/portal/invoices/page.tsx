@@ -50,46 +50,54 @@ export default async function PortalInvoicesPage() {
                 </tr>
               </thead>
               <tbody className="divide-y divide-[#E2E8F0]">
-                {invoices.map((inv) => (
-                  <tr key={inv.id} className="hover:bg-slate-50/70">
-                    <td className="py-4 px-5 font-mono font-semibold text-[#0F172A]">
-                      <Link href={`/portal/invoices/${inv.id}`} className="hover:text-[#0891B2] underline-offset-2 hover:underline">
-                        {inv.number}
-                      </Link>
-                    </td>
-                    <td className="py-4 px-5 text-xs text-[#64748B]">
-                      {formatIstDate(inv.dueDate)}
-                    </td>
-                    <td className="py-4 px-5 text-right font-mono font-semibold tabular-nums text-[#0F172A]">
-                      {formatInr(inv.total)}
-                    </td>
-                    <td className="py-4 px-5">
-                      <div className="flex flex-wrap items-center gap-1.5">
-                        <StatusPill status={inv.status} />
-                        {inv.paymentVerificationStatus === 'pending_verification' && inv.status !== 'paid' && (
-                          <span className="inline-flex items-center rounded-full bg-amber-100 px-2 py-0.5 text-[10px] font-mono font-medium text-amber-800">
-                            UTR Pending
+                {invoices.map((inv) => {
+                  const balanceDue = Math.max(0, inv.total - (inv.paidAmount || 0));
+                  return (
+                    <tr key={inv.id} className="hover:bg-slate-50/70">
+                      <td className="py-4 px-5 font-mono font-semibold text-[#0F172A]">
+                        <Link href={`/portal/invoices/${inv.id}`} className="hover:text-[#0891B2] underline-offset-2 hover:underline">
+                          {inv.number}
+                        </Link>
+                      </td>
+                      <td className="py-4 px-5 text-xs text-[#64748B]">
+                        {formatIstDate(inv.dueDate)}
+                      </td>
+                      <td className="py-4 px-5 text-right font-mono font-semibold tabular-nums text-[#0F172A]">
+                        <span className="block">{formatInr(inv.total)}</span>
+                        {inv.paidAmount > 0 && balanceDue > 0 && (
+                          <span className="block text-[10px] font-medium text-amber-700 mt-0.5">
+                            Paid {formatInr(inv.paidAmount)} · Due {formatInr(balanceDue)}
                           </span>
                         )}
-                      </div>
-                    </td>
-                    <td className="py-4 px-5 text-right">
-                      <div className="inline-flex items-center gap-2">
-                        <Link
-                          href={`/portal/invoices/${inv.id}`}
-                          className="rounded-lg border border-[#E2E8F0] px-2.5 py-1.5 text-xs font-medium text-[#0F172A] hover:bg-slate-50"
-                        >
-                          View
-                        </Link>
-                        {inv.status !== 'paid' && inv.status !== 'cancelled' ? (
-                          <PayInvoiceButton invoice={inv} />
-                        ) : (
-                          <span className="text-xs text-[#059669] font-medium">Settled</span>
-                        )}
-                      </div>
-                    </td>
-                  </tr>
-                ))}
+                      </td>
+                      <td className="py-4 px-5">
+                        <div className="flex flex-wrap items-center gap-1.5">
+                          <StatusPill status={inv.status} />
+                          {inv.paymentVerificationStatus === 'pending_verification' && inv.status !== 'paid' && (
+                            <span className="inline-flex items-center rounded-full bg-amber-100 px-2 py-0.5 text-[10px] font-mono font-medium text-amber-800">
+                              UTR Pending
+                            </span>
+                          )}
+                        </div>
+                      </td>
+                      <td className="py-4 px-5 text-right">
+                        <div className="inline-flex items-center gap-2">
+                          <Link
+                            href={`/portal/invoices/${inv.id}`}
+                            className="rounded-lg border border-[#E2E8F0] px-2.5 py-1.5 text-xs font-medium text-[#0F172A] hover:bg-slate-50"
+                          >
+                            View
+                          </Link>
+                          {inv.status !== 'paid' && inv.status !== 'cancelled' ? (
+                            <PayInvoiceButton invoice={inv} />
+                          ) : (
+                            <span className="text-xs text-[#059669] font-medium">Settled</span>
+                          )}
+                        </div>
+                      </td>
+                    </tr>
+                  );
+                })}
               </tbody>
             </table>
           </div>

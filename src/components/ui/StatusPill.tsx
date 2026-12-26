@@ -19,7 +19,11 @@ export type StatusKind =
   | 'requested'
   | 'approved'
   | 'completed'
-  | 'declined';
+  | 'declined'
+  | 'changes-requested'
+  | 'partial'
+  | 'partially_paid'
+  | 'scheduled';
 
 const STATUS_STYLES: Record<StatusKind, { bg: string; dot: string; text: string; label: string }> = {
   paid: {
@@ -129,6 +133,30 @@ const STATUS_STYLES: Record<StatusKind, { bg: string; dot: string; text: string;
     dot: 'bg-red-500',
     text: 'text-red-700',
     label: 'Declined',
+  },
+  'changes-requested': {
+    bg: 'bg-orange-50 border-orange-200',
+    dot: 'bg-orange-500',
+    text: 'text-orange-800',
+    label: 'Changes Requested',
+  },
+  partial: {
+    bg: 'bg-amber-50 border-amber-200',
+    dot: 'bg-amber-500',
+    text: 'text-amber-800',
+    label: 'Partially Paid',
+  },
+  partially_paid: {
+    bg: 'bg-amber-50 border-amber-200',
+    dot: 'bg-amber-500',
+    text: 'text-amber-800',
+    label: 'Partially Paid',
+  },
+  scheduled: {
+    bg: 'bg-sky-50 border-sky-200',
+    dot: 'bg-sky-600',
+    text: 'text-sky-700',
+    label: 'Scheduled',
   },
 };
 

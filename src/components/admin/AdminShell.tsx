@@ -86,9 +86,13 @@ export function AdminShell({
       {/* Desktop Sidebar */}
       <aside className="hidden lg:flex w-60 shrink-0 flex-col border-r border-white/8 bg-[#0B0F1A]">
         <div className="h-16 px-5 flex items-center gap-2.5 border-b border-white/8">
-          <span className="w-7 h-7 rounded-lg bg-gradient-to-br from-[#2563EB] to-[#0891B2] text-white font-bold text-xs flex items-center justify-center">
-            VB
-          </span>
+          <img
+            src="/images/vineb-mark.png"
+            alt="Vine B Digital"
+            width={28}
+            height={28}
+            className="w-7 h-7 rounded-lg object-contain bg-white p-0.5"
+          />
           <div className="leading-tight">
             <span className="block text-sm font-bold text-white">Vine B CRM</span>
             <span className="block text-[10px] font-mono uppercase tracking-[0.12em] text-[#22D3EE]">
@@ -97,26 +101,39 @@ export function AdminShell({
           </div>
         </div>
 
-        <nav className="flex-1 overflow-y-auto p-3 space-y-1" aria-label="Admin navigation">
-          {visibleNav.map((item) => {
-            const Icon = item.icon;
-            const active = pathname === item.href || pathname.startsWith(`${item.href}/`);
-            return (
-              <Link
-                key={item.href}
-                href={item.href}
-                className={cn(
-                  'flex items-center gap-2.5 px-3 py-2 rounded-xl text-[13px] font-medium transition-colors border-l-2',
-                  active
-                    ? 'border-[#22D3EE] bg-[#22D3EE]/10 text-white'
-                    : 'border-transparent text-[#94A3B8] hover:text-white hover:bg-white/[0.04]'
-                )}
-              >
-                <Icon className="w-4 h-4 shrink-0" strokeWidth={1.5} />
-                <span>{item.label}</span>
-              </Link>
-            );
-          })}
+        <nav className="flex-1 overflow-y-auto p-3 space-y-4" aria-label="Admin navigation">
+          {(['Overview', 'Sales', 'Delivery', 'Finance', 'Support', 'System'] as const).map(
+            (group) => {
+              const items = visibleNav.filter((i) => i.group === group);
+              if (items.length === 0) return null;
+              return (
+                <div key={group} className="space-y-1">
+                  <p className="px-3 text-[10px] font-mono uppercase tracking-[0.12em] text-[#475569]">
+                    {group}
+                  </p>
+                  {items.map((item) => {
+                    const Icon = item.icon;
+                    const active = pathname === item.href || pathname.startsWith(`${item.href}/`);
+                    return (
+                      <Link
+                        key={item.href}
+                        href={item.href}
+                        className={cn(
+                          'flex items-center gap-2.5 px-3 py-2 rounded-xl text-[13px] font-medium transition-colors border-l-2',
+                          active
+                            ? 'border-[#22D3EE] bg-[#22D3EE]/10 text-white'
+                            : 'border-transparent text-[#94A3B8] hover:text-white hover:bg-white/[0.04]'
+                        )}
+                      >
+                        <Icon className="w-4 h-4 shrink-0" strokeWidth={1.5} />
+                        <span>{item.label}</span>
+                      </Link>
+                    );
+                  })}
+                </div>
+              );
+            }
+          )}
         </nav>
 
         <div className="p-4 border-t border-white/8 space-y-3">
@@ -173,14 +190,24 @@ export function AdminShell({
       {mobileNavOpen && (
         <div className="fixed inset-0 z-50 lg:hidden flex">
           <div className="fixed inset-0 bg-black/60" onClick={() => setMobileNavOpen(false)} />
-          <div className="relative w-64 bg-[#0B0F1A] border-r border-white/10 p-4 flex flex-col justify-between z-10">
+          <div className="relative w-64 bg-[#0B0F1A] border-r border-white/10 p-4 flex flex-col justify-between z-10 overflow-y-auto">
             <div className="space-y-4">
               <div className="flex items-center justify-between">
-                <span className="text-sm font-bold text-white">Vine B CRM</span>
+                <div className="flex items-center gap-2">
+                  <img
+                    src="/images/vineb-mark.png"
+                    alt="Vine B Digital"
+                    width={24}
+                    height={24}
+                    className="w-6 h-6 rounded-md object-contain bg-white p-0.5"
+                  />
+                  <span className="text-sm font-bold text-white">Vine B CRM</span>
+                </div>
                 <button
                   type="button"
+                  aria-label="Close menu"
                   onClick={() => setMobileNavOpen(false)}
-                  className="text-[#94A3B8]"
+                  className="text-[#94A3B8] hover:text-white p-1"
                 >
                   <X className="w-4 h-4" />
                 </button>
@@ -188,12 +215,18 @@ export function AdminShell({
               <nav className="space-y-1">
                 {visibleNav.map((item) => {
                   const Icon = item.icon;
+                  const active = pathname === item.href || pathname.startsWith(`${item.href}/`);
                   return (
                     <Link
                       key={item.href}
                       href={item.href}
                       onClick={() => setMobileNavOpen(false)}
-                      className="flex items-center gap-2.5 px-3 py-2 rounded-xl text-sm text-[#E2E8F0] hover:bg-white/[0.05]"
+                      className={cn(
+                        'flex items-center gap-2.5 px-3 py-2 rounded-xl text-sm transition-colors',
+                        active
+                          ? 'bg-[#22D3EE]/15 text-white font-medium'
+                          : 'text-[#94A3B8] hover:bg-white/[0.05] hover:text-white'
+                      )}
                     >
                       <Icon className="w-4 h-4 text-[#22D3EE]" strokeWidth={1.5} />
                       <span>{item.label}</span>
@@ -202,7 +235,9 @@ export function AdminShell({
                 })}
               </nav>
             </div>
-            <LogoutButton redirectTo="/admin/login" dark />
+            <div className="pt-4 border-t border-white/8 mt-4">
+              <LogoutButton redirectTo="/admin/login" dark />
+            </div>
           </div>
         </div>
       )}

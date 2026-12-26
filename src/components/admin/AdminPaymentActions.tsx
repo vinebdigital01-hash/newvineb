@@ -8,21 +8,20 @@ import { toast } from 'sonner';
 export function VerifyPaymentButtons({ paymentId }: { paymentId: string }) {
   const router = useRouter();
   const [loading, setLoading] = useState<'approve' | 'reject' | null>(null);
+  const [rejectOpen, setRejectOpen] = useState(false);
+  const [reason, setReason] = useState('');
 
   async function handle(action: 'approve' | 'reject') {
-    let reason: string | undefined;
-    if (action === 'reject') {
-      const input = window.prompt('Reason for rejecting this UTR (shown to client):');
-      if (input === null) return;
-      reason = input.trim() || undefined;
-    }
-
     setLoading(action);
     try {
       const res = await fetch('/api/admin/payments/verify', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ action, paymentId, reason }),
+        body: JSON.stringify({
+          action,
+          paymentId,
+          ...(action === 'reject' && reason.trim() ? { reason: reason.trim() } : {}),
+        }),
       });
       const data = await res.json();
       if (!res.ok) {
@@ -30,12 +29,47 @@ export function VerifyPaymentButtons({ paymentId }: { paymentId: string }) {
         return;
       }
       toast.success(action === 'approve' ? 'Payment verified & invoice updated!' : 'UTR marked rejected.');
+      setRejectOpen(false);
+      setReason('');
       router.refresh();
     } catch {
       toast.error('Network error.');
     } finally {
       setLoading(null);
     }
+  }
+
+  if (rejectOpen) {
+    return (
+      <div className="inline-flex flex-wrap items-center justify-end gap-1.5">
+        <input
+          type="text"
+          value={reason}
+          onChange={(e) => setReason(e.target.value)}
+          placeholder="Reason shown to client"
+          className="h-7 w-40 rounded-lg bg-[#06080F] border border-red-500/40 px-2 text-[11px] text-white focus:outline-none"
+        />
+        <button
+          type="button"
+          disabled={loading !== null}
+          onClick={() => handle('reject')}
+          className="rounded-lg bg-red-600 px-2 py-1 text-[11px] font-semibold text-white hover:bg-red-500 disabled:opacity-50"
+        >
+          Confirm
+        </button>
+        <button
+          type="button"
+          disabled={loading !== null}
+          onClick={() => {
+            setRejectOpen(false);
+            setReason('');
+          }}
+          className="rounded-lg border border-white/15 px-2 py-1 text-[11px] text-[#94A3B8]"
+        >
+          Cancel
+        </button>
+      </div>
+    );
   }
 
   return (
@@ -56,14 +90,10 @@ export function VerifyPaymentButtons({ paymentId }: { paymentId: string }) {
       <button
         type="button"
         disabled={loading !== null}
-        onClick={() => handle('reject')}
+        onClick={() => setRejectOpen(true)}
         className="inline-flex items-center gap-1 rounded-lg border border-red-500/40 px-2.5 py-1 text-[11px] font-semibold text-red-400 hover:bg-red-500/10 disabled:opacity-50"
       >
-        {loading === 'reject' ? (
-          <Loader2 className="h-3 w-3 animate-spin" />
-        ) : (
-          <X className="h-3 w-3" />
-        )}
+        <X className="h-3 w-3" />
         Reject
       </button>
     </div>
@@ -73,16 +103,16 @@ export function VerifyPaymentButtons({ paymentId }: { paymentId: string }) {
 export function RecordManualPaymentForm({
   invoices,
 }: {
-  invoices: { id: string; number: string; total: number; status: string }[];
+  invoices: { id: string; number: string; total: number; paidAmount?: number; status: string }[];
 }) {
   const router = useRouter();
   const openInvoices = invoices.filter((i) => i.status !== 'paid' && i.status !== 'cancelled');
+  const getDue = (inv?: { total: number; paidAmount?: number }) =>
+    inv ? Math.max(0, inv.total - (inv.paidAmount || 0)) || inv.total : 0;
   const [invoiceId, setInvoiceId] = useState(openInvoices[0]?.id || '');
   const [method, setMethod] = useState<'upi' | 'bank_transfer' | 'cash'>('upi');
   const [utrNumber, setUtrNumber] = useState('');
-  const [amount, setAmount] = useState(
-    openInvoices[0] ? String(openInvoices[0].total) : ''
-  );
+  const [amount, setAmount] = useState(openInvoices[0] ? String(getDue(openInvoices[0])) : '');
   const [submitting, setSubmitting] = useState(false);
 
   if (openInvoices.length === 0) return null;
@@ -147,13 +177,13 @@ export function RecordManualPaymentForm({
               const id = e.target.value;
               setInvoiceId(id);
               const found = openInvoices.find((i) => i.id === id);
-              if (found) setAmount(String(found.total));
+              if (found) setAmount(String(getDue(found)));
             }}
             className="w-full rounded-xl border border-white/10 bg-[#06080F] px-3 py-2 text-xs text-white focus:border-[#22D3EE] focus:outline-none"
           >
             {openInvoices.map((inv) => (
               <option key={inv.id} value={inv.id}>
-                {inv.number} (INR {inv.total.toLocaleString('en-IN')})
+                {inv.number} (Due INR {getDue(inv).toLocaleString('en-IN')})
               </option>
             ))}
           </select>
