@@ -5,7 +5,18 @@ import { useRouter } from 'next/navigation';
 import { CalendarClock, Check, Copy, Loader2, MessageCircle, Send } from 'lucide-react';
 import { toast } from 'sonner';
 import type { AdminCompany, AdminProject } from '@/lib/admin-data';
-import { formatIstDate } from '@/lib/portal-data';
+
+function formatIstDate(iso?: string): string {
+  if (!iso) return 'N/A';
+  const d = new Date(iso);
+  if (Number.isNaN(d.getTime())) return 'N/A';
+  return new Intl.DateTimeFormat('en-IN', {
+    day: '2-digit',
+    month: 'short',
+    year: 'numeric',
+    timeZone: 'Asia/Kolkata',
+  }).format(d);
+}
 
 const STAGE_DEFAULT_PCT: Record<string, number> = {
   Discovery: 15,
