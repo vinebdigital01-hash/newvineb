@@ -42,10 +42,250 @@ export interface BlogPostEntry {
   sources?: BlogSourceLink[];
   ctaLinks?: { label: string; href: string }[];
   interactiveWidget?: 'meesho-calculator';
+  schemaType?: 'Article' | 'BlogPosting';
+  serviceSchema?: {
+    name: string;
+    price: number;
+    priceCurrency: 'INR';
+    areaServed: string[];
+  };
   takeaway: string;
 }
 
 export const BLOG_POSTS: BlogPostEntry[] = [
+  {
+    slug: "up-medical-store-website-fsda-order",
+    title:
+      "UP Medical Store Website Lazmi Hai? FSDA Order, Licence, Pharmacist aur Weekly Stock ka Sach 2027",
+    seoTitle:
+      "UP Medical Store Website Lazmi Hai? FSDA Order, Licence, Pharmacist aur Weekly Stock ka Sach 2027",
+    skipBrandSuffix: true,
+    description:
+      "UP medical store ke liye FSDA order ke hisaab se website par licence, pharmacist aur weekly stock. Kharcha Rs 14,999 se, QR counter ke liye.",
+    category: "Healthcare & Compliance Websites",
+    readTime: "5 min read",
+    publishedDate: "2026-12-26",
+    updatedDate: "2026-12-26",
+    market: "Ghaziabad, Uttar Pradesh",
+    image: "/images/services/website-development-card.jpg",
+    featured: true,
+    author:
+      "Neeraj Kumar, Vine B Digital, Patel Nagar 2nd Ghaziabad, +91 97174 66626.",
+    schemaType: "Article",
+    serviceSchema: {
+      name: "UP Medical Store & Pharmacy Website Development",
+      price: 14999,
+      priceCurrency: "INR",
+      areaServed: ["Ghaziabad", "Uttar Pradesh"],
+    },
+    lead:
+      "UP me retail medical store ke liye public website ki baat order me aayi hai, jo 1 November 2026 se lagu batayi gayi hai. Website par drug licence, licence holder, dukaan ka pata, pharmacist ka naam registration number aur photo, aur hafte me update hone wala medicine stock dikhana hai. Counter par website ka pata aur QR code lagana hai. Asal circular apne drug inspector se confirm karo, ye blog kanooni salah nahi hai.",
+    sections: [
+      {
+        heading: "Order kya hai, kisko lagega",
+        body: "FSDA Uttar Pradesh ka order 1 October 2026 ka bataya gaya hai. Ye retail pharmacy par hai, hospital ke andar wali pharmacy par bhi. Hospital pharmacy ko dawa ke daam ki list bhi deni hai, kharid daam aur mareez se liya daam ke saath. Aam medical store ko daam ki list wala hissa nahi hai, ye farq saaf samjho.",
+      },
+      {
+        heading: "Website par kya-kya dikhana hai",
+        body: "Dukaan ka naam licence jaisa hi, Form 20 aur Form 21 licence number, licence holder ka naam, licence wala pata, pharmacist ka naam, Pharmacy Council registration number aur photo uski izazat se, medicine stock ki list update ki date ke saath. Page sab ke liye khula ho, login ya OTP nahi.",
+      },
+      {
+        heading: "Stock hafte me kaise update karein",
+        body: "Billing software se stock ki list nikalo, website par date ke saath daalo, hafte me ek din pakka rakho, jaise Somvaar subah. Update ke baad date wali photo apne paas rakho. Stock me dawa ka naam, pack aur uplabdhata saaf likho.",
+      },
+      {
+        heading: "Counter par QR",
+        body: "Billing counter par board lagao, bada QR code aur neeche website ka pata bade aksharon me. Sirf bill par QR chhapna kaafi nahi mana jayega, counter par dikhna chahiye.",
+      },
+      {
+        heading: "Kharcha kitna aayega",
+        body: "Bazaar me vendor Rs 1,999 se Rs 40,000 tak bol rahe hain. Vine B Digital me poori medical store website Rs 14,999 se hai: home, licence page, pharmacist page, stock page, timing, map, WhatsApp enquiry aur QR poster ka design. Domain aur code dukaan wale ke naam, 7-14 din me live. Stock har hafte hum update karein to wo alag monthly service hogi, kharcha pehle saaf likh kar milega.",
+      },
+      {
+        heading: "Galtiyan mat karo",
+        body: "Facebook page ya WhatsApp catalogue ko website mat samjho. Pharmacist ki photo bina izazat mat lagao. Licence ka naam spelling me alag mat likho. Stock purana pada mat rakho, date dikhni chahiye. Domain banane wale ke naam par mat rakho, warna website bandhak ban jayegi.",
+      },
+      {
+        heading: "CTA",
+        body: "Apne licence ki photo WhatsApp par bhejo, checklist muft milegi ki website par kya-kya lagega. Vine B Digital, Patel Nagar 2nd, Ghaziabad, +91 97174 66626.",
+        paragraphs: [
+          "/locations/ghaziabad /projects /start /our-services",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: "Kya UP me medical store ki website lazmi hai?",
+        answer: "Order ke hisaab se haan, asal circular drug inspector se confirm karo.",
+      },
+      {
+        question: "Website par kya dikhana hai?",
+        answer: "Licence, holder, pata, pharmacist naam registration photo, weekly stock.",
+      },
+      {
+        question: "Stock kitni baar update karna hai?",
+        answer: "Hafte me kam se kam ek baar, date ke saath.",
+      },
+      {
+        question: "QR kahan lagana hai?",
+        answer: "Billing counter par, website pate ke saath.",
+      },
+      {
+        question: "Hospital pharmacy ka niyam alag hai?",
+        answer: "Haan, daam ki list bhi deni hai.",
+      },
+      {
+        question: "Kharcha kitna hai?",
+        answer: "Vine B Digital me Rs 14,999 se, domain code aapke naam.",
+      },
+      {
+        question: "Kitne din lagega?",
+        answer: "7-14 din, licence aur photo milne ke baad.",
+      },
+      {
+        question: "Online dawa bechna padega?",
+        answer: "Nahi, ye jaankari dikhane ka niyam hai, online bikri ka nahi.",
+      },
+    ],
+    ctaLinks: [
+      { label: "Ghaziabad Office & Services", href: "/locations/ghaziabad" },
+      { label: "Projects & Live Demos", href: "/projects" },
+      { label: "Start a Project", href: "/start" },
+      { label: "Our Services & INR Pricing", href: "/our-services" },
+    ],
+    takeaway:
+      "Apne licence ki photo WhatsApp par bhejo, checklist muft milegi ki website par kya-kya lagega. Vine B Digital, Patel Nagar 2nd, Ghaziabad, +91 97174 66626.",
+  },
+  {
+    slug: "factory-website-cost-sahibabad-ghaziabad",
+    title:
+      "Sahibabad Factory ki Website Banwane me Kitna Kharcha? Catalogue, RFQ aur Dealer Enquiry ka Sach 2027",
+    seoTitle:
+      "Sahibabad Factory ki Website Banwane me Kitna Kharcha? Catalogue, RFQ aur Dealer Enquiry ka Sach 2027",
+    skipBrandSuffix: true,
+    description:
+      "Sahibabad factory website Rs 14,999 se, 7-14 din, domain code aapke naam. Catalogue, RFQ, WhatsApp enquiry, IndiaMART hisaab.",
+    category: "B2B Manufacturing & Web Cost",
+    readTime: "6 min read",
+    publishedDate: "2026-12-26",
+    updatedDate: "2026-12-26",
+    market: "Sahibabad, Ghaziabad",
+    image: "/images/services/website-development-card.jpg",
+    featured: true,
+    author:
+      "Neeraj Kumar, Vine B Digital, Patel Nagar 2nd, Ghaziabad. Phone/WhatsApp +91 97174 66626.",
+    schemaType: "Article",
+    serviceSchema: {
+      name: "Sahibabad Factory Website Development",
+      price: 14999,
+      priceCurrency: "INR",
+      areaServed: ["Sahibabad", "Ghaziabad"],
+    },
+    lead:
+      "Sahibabad me factory ki website Rs 14,999 se shuru hoti hai, 7-14 din me live hoti hai, aur domain aur code aapke naam rehte hain. Isme product catalogue, machine aur capacity page, certificate page, RFQ form aur WhatsApp enquiry shamil hai. Bazaar me manufacturer website aam taur par Rs 18,000-45,000 ki hai, kuch remote wale Rs 10,000 se bhi dete hain. Vine B Digital ka office Patel Nagar, Ghaziabad me hai, aap aa kar mil sakte hain.",
+    sections: [
+      {
+        heading: "IndiaMART hai to website kyun?",
+        body: "IndiaMART ka catalogue plan lagbhag Rs 40,000 saal ka hai aur wahan enquiry dusre supplier ke saath bantti hai. Apni website ki enquiry sirf aapki hoti hai aur website band nahi hoti jab plan band ho. Sach ye hai ki IndiaMART band mat karo. Naya buyer wahan se lao, regular buyer ko apni website par lao. Dono saath chalenge to enquiry bhi badhegi aur kharcha bhi control me rahega.",
+        table: {
+          headers: ["Option", "Kharcha", "Lead", "Band karne par"],
+          rows: [
+            ["IndiaMART", "Saal ka kharcha lagbhag Rs 40,000+", "Lead shared", "Band karne par kuch nahi bachta"],
+            ["Apni website", "Rs 14,999 ek baar", "Lead sirf aapki", "Domain code aapke naam"],
+          ],
+        },
+      },
+      {
+        heading: "Kharidne wale teen type ke hain",
+        body: "OEM ki purchase team capacity, machine aur certificate dekhti hai. Dealer product range, size aur MOQ dekhta hai. Sarkari buyer GeM aur tender ke liye company profile aur certificate dekhta hai. Website me teeno ke liye alag page hona chahiye, ek hi home page sab ke liye kaam nahi karega.",
+      },
+      {
+        heading: "Rs 14,999 me kya milega, kya nahi",
+        body: "Milega: home page, product catalogue grade aur size ke saath, machine aur capacity page, certificate page, factory ki asal photo, RFQ form jo WhatsApp par aaye, Google Map, call button, PDF catalogue download.",
+        paragraphs: [
+          "Nahi milega: dealer login, online payment, bada portal, ERP jodna. Wo custom web app hai, Rs 45,000 se shuru. Ye baat pehle din saaf hai, baad me jhagda nahi hoga.",
+        ],
+      },
+      {
+        heading: "Bazaar ka kharcha",
+        body: "Remote freelancer Rs 10,000 se, Vaishali agency Rs 9,999 se, manufacturer website Rs 18,000-45,000, specialist Rs 30,000-75,000, Vine B Digital Rs 14,999 Patel Nagar office ke saath. Sasta hamesha bura nahi hota, lekin poochho domain kiske naam hoga, product page kitne milenge, aur enquiry kahan aayegi.",
+      },
+      {
+        heading: "Saal ka kharcha",
+        body: "Domain lagbhag Rs 1,000 saal ka, aapke naam. Hosting aur dekhbhal jo aap chuno, pehle saaf likh kar milega. Chhupa kharcha nahi hona chahiye.",
+      },
+      {
+        heading: "Dealer enquiry kaise aayegi",
+        body: "Har product ka alag page hoga, grade, size, MOQ aur specification ke saath. Product page par Rate Poochho button hoga. Form me product, quantity aur sheher bhara jayega aur enquiry seedha WhatsApp par aayegi. Jawab usi din do, dealer wahi rukta hai jahan jawab jaldi mile.",
+      },
+      {
+        heading: "Galtiyan jo factory wale karte hain",
+        body: "Sirf home page bana kar chhod dena. Product ki asal photo na hona. Rate chhupana aur enquiry ka raasta bhi na dena. Domain agency ke naam par hona aur website bandhak ban jana. Certificate purana pada rehna.",
+      },
+      {
+        heading: "Ownership, bandhak nahi",
+        body: "Domain, code aur Google Business Profile sab aapke naam. Kal ko aap kisi aur se kaam karana chaho to website aapki rahegi. Yahi asal bharosa hai.",
+      },
+      {
+        heading: "CTA",
+        body: "Apni factory ke product ki list WhatsApp par bhejo, kharcha saaf bata denge. Vine B Digital, Patel Nagar 2nd, Ghaziabad, +91 97174 66626.",
+        paragraphs: [
+          "/locations/ghaziabad /projects /start /our-services",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: "Factory website banwane me kitna kharcha aayega?",
+        answer:
+          "Rs 14,999 se shuru, product zyada ho to kharcha badhega, pehle saaf bata denge.",
+      },
+      {
+        question: "Kitne din lagega?",
+        answer: "7-14 din, photo aur product list milne ke baad.",
+      },
+      {
+        question: "Domain kiske naam hoga?",
+        answer: "Aapke naam, code bhi aapka.",
+      },
+      {
+        question: "IndiaMART band karna padega?",
+        answer: "Nahi, dono saath chalenge.",
+      },
+      {
+        question: "Baad me naya product jod sakte hain?",
+        answer: "Haan.",
+      },
+      {
+        question: "Photo kaun dega?",
+        answer: "Aap doge to asal lagega, hum guide kar denge.",
+      },
+      {
+        question: "Dealer login milega?",
+        answer: "Rs 14,999 me nahi, wo web app hai Rs 45,000 se.",
+      },
+      {
+        question: "GeM aur tender me kaam aayegi?",
+        answer: "Haan, company profile aur certificate page usi ke liye hai.",
+      },
+      {
+        question: "Payment kaise hoga?",
+        answer: "Kaam shuru se pehle saaf likh kar.",
+      },
+      {
+        question: "Saal ka kharcha kitna?",
+        answer: "Domain lagbhag Rs 1,000, baaki jo aap chuno.",
+      },
+    ],
+    ctaLinks: [
+      { label: "Ghaziabad Office & Services", href: "/locations/ghaziabad" },
+      { label: "Projects & Live Demos", href: "/projects" },
+      { label: "Start a Project", href: "/start" },
+      { label: "Our Services & INR Pricing", href: "/our-services" },
+    ],
+    takeaway:
+      "Apni factory ke product ki list WhatsApp par bhejo, kharcha saaf bata denge. Vine B Digital, Patel Nagar 2nd, Ghaziabad, +91 97174 66626.",
+  },
   {
     slug: "custom-web-app-mvp-validation-nextjs-system-architecture-delhi-ncr",
     title:

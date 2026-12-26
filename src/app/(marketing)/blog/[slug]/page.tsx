@@ -78,7 +78,7 @@ export default async function BlogPost({ params }: { params: Promise<{ slug: str
     '@context': 'https://schema.org',
     '@graph': [
       {
-        '@type': 'BlogPosting',
+        '@type': article.schemaType ?? 'BlogPosting',
         '@id': `${pageUrl}#article`,
         headline: article.title,
         description: article.description,
@@ -91,7 +91,7 @@ export default async function BlogPost({ params }: { params: Promise<{ slug: str
           url: `${SITE_CONFIG.domain}/about-us`,
           sameAs: [SITE_CONFIG.founderLinkedIn],
         },
-        publisher: { '@id': `${SITE_CONFIG.domain}/#organization` },
+        publisher: { '@id': `${SITE_CONFIG.domain}/#localbusiness` },
         speakable: {
           '@type': 'SpeakableSpecification',
           cssSelector: ['h1', '.geo-summary'],
@@ -101,6 +101,24 @@ export default async function BlogPost({ params }: { params: Promise<{ slug: str
           '@id': pageUrl,
         },
       },
+      ...(article.serviceSchema
+        ? [
+            {
+              '@type': 'Service',
+              '@id': `${pageUrl}#service`,
+              name: article.serviceSchema.name,
+              provider: { '@id': `${SITE_CONFIG.domain}/#localbusiness` },
+              areaServed: article.serviceSchema.areaServed,
+              url: pageUrl,
+              offers: {
+                '@type': 'Offer',
+                price: article.serviceSchema.price,
+                priceCurrency: article.serviceSchema.priceCurrency,
+                url: pageUrl,
+              },
+            },
+          ]
+        : []),
       {
         '@type': 'BreadcrumbList',
         '@id': `${pageUrl}#breadcrumb`,
