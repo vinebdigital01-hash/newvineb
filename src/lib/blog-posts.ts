@@ -45,6 +45,117 @@ export interface BlogPostEntry {
 
 export const BLOG_POSTS: BlogPostEntry[] = [
   {
+    "slug": "makhana-business-kaise-kare-online-selling-guide",
+    "title": "Makhana Ka Business Kaise Kare: Complete Online Selling & D2C Guide",
+    "seoTitle": "Makhana Business Kaise Kare Guide",
+    "description": "Learn how to start makhana business from home, source raw fox nuts in Bihar/Delhi NCR, build an e-commerce website, and sell on Amazon, Flipkart & Blin...",
+    "category": "E-Commerce & Marketplaces",
+    "readTime": "10 min read",
+    "publishedDate": "2026-12-26",
+    "market": "Delhi NCR & Pan-India",
+    "image": "/images/services/ecommerce-storefront.jpg",
+    "featured": true,
+    "author": "Neeraj Kumar, Founder at Vine B Digital",
+    "lead": "Starting a makhana (fox nut) business in India requires strategic raw material sourcing from Bihar hubs like Madhubani, hygienic roasting and packaging, and multi-channel online distribution across Shopify, Amazon, and quick-commerce apps like Blinkit. This practical guide covers capital requirements, GST compliance, and growth tactics for Delhi NCR entrepreneurs.",
+    "sections": [
+      {
+        "heading": "1. Sourcing Raw Makhana & Processing Setup in Delhi NCR",
+        "body": "The foundation of a profitable makhana brand lies in direct sourcing from primary agricultural hubs in Bihar or wholesale mandis in Delhi (like Khari Baoli). Raw lotus seeds (jharna) must be graded by size (such as 5s, 6s, 7s, and gourmet 9s/10s jumbo grades) before roasting and flavoring.",
+        "paragraphs": [
+          "If you are setting up a local processing, roasting, and nitrogen-flushed packaging unit in Ghaziabad or Noida, keep initial machinery and food-grade sealing equipment ready. Nitrogen flushing is critical to prevent rancidity and maintain crispness for 6 to 12 months."
+        ],
+        "bullets": [
+          "Source direct from farmer collectives in Darbhanga and Madhubani to cut out middlemen commissions.",
+          "Invest in moisture-resistant aluminum foil zip-lock pouches with clear FSSAI labeling.",
+          "Establish stringent quality checks to eliminate broken kernels and black spots before retail packing."
+        ],
+        "table": {
+          "headers": [
+            "Makhana Grade Size",
+            "Ideal Target Market",
+            "Recommended Retail Packaging"
+          ],
+          "rows": [
+            [
+              "5s & 6s (Standard)",
+              "Bulk wholesale / Daily snacking",
+              "250g & 500g economy packs"
+            ],
+            [
+              "7s & 8s (Premium)",
+              "Supermarkets & E-Commerce",
+              "100g flavored pouches (Peri Peri, Himalayan Salt)"
+            ],
+            [
+              "9s & 10s (Jumbo)",
+              "D2C Gourmet Buyers & Exports",
+              "Jar packaging & luxury gift boxes"
+            ]
+          ]
+        }
+      },
+      {
+        "heading": "2. Legal Registration, FSSAI Licensing & GST Compliance",
+        "body": "Selling packaged food items in India requires mandatory government registrations to sell legally on retail shelves, quick-commerce, and major marketplaces like Amazon and Flipkart.",
+        "paragraphs": [
+          "Ensure your enterprise is MSME registered (Udyam) to unlock priority sector lending benefits and government scheme eligibility. Vine B Digital is an MSME-registered agency (UDYAM-UP-29-0208780) helping regional manufacturers digitize."
+        ],
+        "bullets": [
+          "Obtain a mandatory FSSAI State or Central License depending on your annual turnover.",
+          "Register for GST under HSN Code 1904 (prepared foods obtained by swelling or roasting cereal/seeds).",
+          "Set up current bank accounts and trademark your brand name to protect proprietary flavors."
+        ]
+      },
+      {
+        "heading": "3. Building Your D2C Shopify Store & Marketplace Presence",
+        "body": "Relying solely on marketplaces erodes margins due to high commissions and heavy ad competition. Building a dedicated Shopify D2C store allows you to capture customer data, run retargeting ads, and boost repeat purchase rates.",
+        "paragraphs": [
+          "Vine B Digital builds high-performance e-commerce stores starting from Rs 24,999, integrating localized UPI checkout (PhonePe, Google Pay, Paytm) and WhatsApp automation for order tracking and RTO reduction."
+        ],
+        "bullets": [
+          "Launch a custom Shopify storefront with mobile-first UI and fast page loading speeds.",
+          "List your catalog on Amazon, Flipkart, and quick-commerce platforms like Blinkit and Instamart.",
+          "Run Performance Marketing campaigns (Google Shopping and Meta Ads) starting from Rs 12,000/month to drive direct consumer ROAS."
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "question": "How much investment is required to start a makhana brand in India?",
+        "answer": "A small-scale makhana packaging and online brand can be launched with an initial capital of Rs 50,000 to Rs 1,50,000, covering raw material procurement, FSSAI registration, custom packaging design, and initial digital marketing."
+      },
+      {
+        "question": "Do I need GST and FSSAI to sell makhana online on Amazon and Flipkart?",
+        "answer": "Yes. Both Amazon and Flipkart strictly require a valid GSTIN, bank account details, and an active FSSAI food license for onboarding food and grocery sellers."
+      },
+      {
+        "question": "How can Vine B Digital help scale my makhana brand?",
+        "answer": "Vine B Digital provides comprehensive digital growth services including Shopify store development (from Rs 24,999), marketplace catalog management, SEO retainers (from Rs 9,999/month), and performance marketing (from Rs 12,000/month)."
+      }
+    ],
+    "sources": [
+      {
+        "label": "Vine B Digital Shopify & E-Commerce Services",
+        "url": "https://vinebdigital.com/start/shopify-ecommerce"
+      },
+      {
+        "label": "Vine B Digital Performance Marketing",
+        "url": "https://vinebdigital.com/start/performance-marketing"
+      }
+    ],
+    "ctaLinks": [
+      {
+        "label": "View E-Commerce Pricing",
+        "href": "/our-services"
+      },
+      {
+        "label": "Book 45-Min Strategy Call",
+        "href": "/contact-us/call"
+      }
+    ],
+    "takeaway": "Launching a profitable makhana business combines direct farming sourcing from Bihar with robust FSSAI compliance, a lightning-fast Shopify D2C store, and targeted performance advertising."
+  },
+  {
     slug: "conversion-rate-optimization-paid-ads-weekly-attribution-delhi-ncr",
     title:
       "Landing Page CRO, Paid Ads Funnels & Weekly CPL/CPQL Attribution Audit in Delhi NCR (2027)",
