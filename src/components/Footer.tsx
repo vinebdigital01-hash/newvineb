@@ -14,6 +14,7 @@ import {
   FaPinterestP,
 } from "react-icons/fa";
 import {
+  REVIEW_PLATFORMS,
   SITE_CONFIG,
   getWhatsAppUrl,
   getTelUrl,
@@ -241,6 +242,39 @@ export default function Footer() {
                     >
                       GoodFirms
                     </a>
+                    <span aria-hidden="true" className="text-slate-600">·</span>
+                    <a
+                      href={SITE_CONFIG.googleMapsUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="hover:text-[#22D3EE] transition-colors underline underline-offset-2"
+                    >
+                      Google
+                    </a>
+                  </p>
+                  <p className="text-xs text-slate-400 flex flex-wrap items-center gap-x-2 gap-y-1">
+                    <span className="text-slate-400">Leave a review:</span>
+                    {REVIEW_PLATFORMS.map((platform, idx) => (
+                      <React.Fragment key={platform.id}>
+                        {idx > 0 && (
+                          <span aria-hidden="true" className="text-slate-600">·</span>
+                        )}
+                        <a
+                          href={platform.href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          onClick={() =>
+                            void trackEvent("review_platform_click", {
+                              location: "footer",
+                              platform: platform.id,
+                            })
+                          }
+                          className="hover:text-[#22D3EE] transition-colors underline underline-offset-2"
+                        >
+                          {platform.shortLabel}
+                        </a>
+                      </React.Fragment>
+                    ))}
                   </p>
                 </div>
 

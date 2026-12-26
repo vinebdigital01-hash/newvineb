@@ -57,6 +57,37 @@ export const SITE_CONFIG = {
   measurementId: 'G-S0KSWJM8X1',
 } as const;
 
+export const REVIEW_PLATFORMS = [
+  {
+    id: 'google',
+    label: 'Google Business Profile',
+    shortLabel: 'Google',
+    href: SITE_CONFIG.googleMapsUrl,
+    hint: 'Helps local Delhi NCR businesses find us on Maps',
+  },
+  {
+    id: 'clutch',
+    label: 'Clutch',
+    shortLabel: 'Clutch',
+    href: SITE_CONFIG.clutchUrl,
+    hint: 'Verified B2B engineering & agency review',
+  },
+  {
+    id: 'goodfirms',
+    label: 'GoodFirms',
+    shortLabel: 'GoodFirms',
+    href: SITE_CONFIG.goodfirmsUrl,
+    hint: 'Global software & marketing directory review',
+  },
+  {
+    id: 'facebook',
+    label: 'Facebook',
+    shortLabel: 'Facebook',
+    href: 'https://www.facebook.com/people/Vinebdigital',
+    hint: 'Quick recommendation on our Facebook page',
+  },
+] as const;
+
 export const SERVICE_OPTIONS = [
   'Website Development (Business & Custom Web)',
   'Custom CRM Development (WhatsApp & Lead Pipeline)',

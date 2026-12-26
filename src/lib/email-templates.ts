@@ -1,4 +1,4 @@
-import { SITE_CONFIG } from './site-config';
+import { REVIEW_PLATFORMS, SITE_CONFIG } from './site-config';
 
 const LOGO_URL = `${SITE_CONFIG.domain}/images/vineb-mark.png`;
 
@@ -28,6 +28,7 @@ interface EmailShellOptions {
   ctaHref?: string;
   secondaryNote?: string;
   footerReason: string;
+  showReviewLinks?: boolean;
 }
 
 /**
@@ -58,6 +59,15 @@ function renderEmailShell(opts: EmailShellOptions): string {
 
   const secondaryBlock = opts.secondaryNote
     ? `<p style="margin:0 0 16px 0;font-size:13px;line-height:1.55;color:#475569;">${escapeHtml(opts.secondaryNote)}</p>`
+    : '';
+
+  const reviewLinksHtml = opts.showReviewLinks
+    ? `<p style="margin:10px 0 0 0;font-size:11px;line-height:1.6;color:#475569;">
+         Share an honest review: ${REVIEW_PLATFORMS.map(
+           (p) =>
+             `<a href="${escapeHtml(p.href)}" target="_blank" rel="noopener noreferrer" style="color:#0369A1;text-decoration:underline;">${escapeHtml(p.shortLabel)}</a>`
+         ).join(' &middot; ')}
+       </p>`
     : '';
 
   return `<!DOCTYPE html>
@@ -110,9 +120,9 @@ function renderEmailShell(opts: EmailShellOptions): string {
               <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-top:24px;border-top:1px solid #E2E8F0;padding-top:18px;">
                 <tr>
                   <td>
-                    <p style="margin:0;font-size:14px;font-weight:700;color:#0F172A;">Neeraj Kumar</p>
+                    <p style="margin:0;font-size:14px;font-weight:700;color:#0F172A;">Vine B Digital Team</p>
                     <p style="margin:3px 0 0 0;font-size:12px;line-height:1.5;color:#475569;">
-                      Founder, Vine B Digital &middot; Patel Nagar 2nd, Ghaziabad (Delhi NCR)<br />
+                      Patel Nagar 2nd, Ghaziabad (Delhi NCR)<br />
                       <a href="tel:+919717466626" style="color:#0369A1;text-decoration:none;font-weight:600;">+91 97174 66626</a>
                       &nbsp;&middot;&nbsp;
                       <a href="mailto:hello@vinebdigital.com" style="color:#0369A1;text-decoration:none;">hello@vinebdigital.com</a>
@@ -130,6 +140,7 @@ function renderEmailShell(opts: EmailShellOptions): string {
                 Vine B Digital &middot; MSME ${escapeHtml(SITE_CONFIG.udyamNumber)} &middot;
                 <a href="${SITE_CONFIG.domain}" style="color:#0369A1;text-decoration:underline;">vinebdigital.com</a>
               </p>
+              ${reviewLinksHtml}
             </td>
           </tr>
         </table>
@@ -235,7 +246,7 @@ export function buildWelcomeOnboardingEmail(params: {
     `Activate your portal (expires in 7 days):`,
     params.inviteUrl,
     ``,
-    `Neeraj Kumar | Vine B Digital | +91 97174 66626 | hello@vinebdigital.com`,
+    `Vine B Digital Team | +91 97174 66626 | hello@vinebdigital.com`,
   ].join('\n');
 
   return { subject, html, text };
@@ -312,6 +323,7 @@ export function buildRevisionNotificationEmail(params: {
   whereProblem: string;
   adminNote?: string;
   portalProjectUrl: string;
+  projectProgressPct?: number;
 }): { subject: string; html: string; text: string } {
   const subject = `Revision #${params.revisionNumber} ${params.status}: ${params.projectName}`;
   const bodyHtml = `
@@ -336,6 +348,14 @@ export function buildRevisionNotificationEmail(params: {
     }
   `;
 
+  const isCompletedStatus = ['completed', 'resolved', 'approved', 'done', 'closed'].includes(
+    params.status.trim().toLowerCase()
+  );
+  const showReviewLinks =
+    isCompletedStatus &&
+    typeof params.projectProgressPct === 'number' &&
+    params.projectProgressPct > 70;
+
   const html = renderEmailShell({
     preheader: `Revision #${params.revisionNumber} for ${params.projectName} is ${params.status}.`,
     eyebrow: 'Revision Update',
@@ -344,6 +364,7 @@ export function buildRevisionNotificationEmail(params: {
     ctaLabel: 'Open Project Workspace',
     ctaHref: params.portalProjectUrl,
     footerReason: 'Sent because you have an active revision tracked inside your Vine B Digital Client Portal.',
+    showReviewLinks,
   });
 
   const text = [
@@ -352,6 +373,12 @@ export function buildRevisionNotificationEmail(params: {
     `Area: ${params.whereProblem}`,
     params.adminNote ? `Team Note: ${params.adminNote}` : '',
     `Open Project: ${params.portalProjectUrl}`,
+    ...(showReviewLinks
+      ? [
+          '',
+          `Share an honest review: Google (${SITE_CONFIG.googleMapsUrl}) | Clutch (${SITE_CONFIG.clutchUrl}) | GoodFirms (${SITE_CONFIG.goodfirmsUrl})`,
+        ]
+      : []),
   ]
     .filter(Boolean)
     .join('\n');
@@ -372,8 +399,8 @@ export function buildGhostLeadFollowUpEmail(params: {
     `Still planning ${safeService}${params.companyName ? ` for ${params.companyName}` : ''}?`;
 
   const defaultParagraphs = [
-    `You reached out to us earlier about ${safeService}. We never got to close the loop, so I wanted to check in briefly.`,
-    `If timing shifted or you had questions on budget, ownership, or deliverables, just reply with one line and I will send a clear scope and exact timeline.`,
+    `You reached out to us earlier about ${safeService}. We never got to close the loop, so our team wanted to check in briefly.`,
+    `If timing shifted or you had questions on budget, ownership, or deliverables, just reply with one line and we will send a clear scope and exact timeline.`,
     `No hard pitch, you can also test our live builds first at vinebdigital.com/projects before deciding.`,
   ];
 
@@ -398,13 +425,13 @@ export function buildGhostLeadFollowUpEmail(params: {
   `;
 
   const html = renderEmailShell({
-    preheader: `Quick follow-up regarding ${safeService} from Neeraj at Vine B Digital.`,
+    preheader: `Quick follow-up regarding ${safeService} from Vine B Digital Team.`,
     eyebrow: 'Personal Follow-Up',
     headline: `Checking in on ${safeService}`,
     bodyHtml,
     ctaLabel: 'Book a 15-Min Call or View Live Demos',
     ctaHref: `${SITE_CONFIG.domain}/contact-us/call`,
-    secondaryNote: 'Prefer WhatsApp? Message me directly on +91 97174 66626 with your goal and I will reply personally.',
+    secondaryNote: 'Prefer WhatsApp? Message us directly on +91 97174 66626 with your goal and our team will reply promptly.',
     footerReason: `You received this personal follow-up because you previously contacted Vine B Digital regarding ${safeService}. Reply "stop" if you would prefer no further follow-ups.`,
   });
 
@@ -416,7 +443,7 @@ export function buildGhostLeadFollowUpEmail(params: {
     `Book a quick call: ${SITE_CONFIG.domain}/contact-us/call`,
     `Or WhatsApp: +91 97174 66626`,
     ``,
-    `Neeraj Kumar | Vine B Digital, Ghaziabad`,
+    `Vine B Digital Team | Ghaziabad`,
   ].join('\n');
 
   return { subject, html, text };

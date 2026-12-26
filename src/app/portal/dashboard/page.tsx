@@ -1,6 +1,7 @@
 import Link from 'next/link';
-import { ArrowRight, Calculator, FolderKanban, LineChart, Receipt } from 'lucide-react';
+import { ArrowRight, Calculator, ExternalLink, FolderKanban, LineChart, Receipt, Star } from 'lucide-react';
 import { requirePortalSession } from '@/lib/auth';
+import { REVIEW_PLATFORMS } from '@/lib/site-config';
 import {
   formatInr,
   formatIstDate,
@@ -49,6 +50,21 @@ export default async function PortalDashboardPage() {
   const openTickets = tickets.filter((t) => t.status !== 'closed');
   const pendingAddonsCount = addons.filter((a) => a.status === 'requested').length;
   const unreadCount = notifications.filter((n) => !n.read).length;
+
+  const stageDefaultPct: Record<string, number> = {
+    Discovery: 15,
+    Design: 35,
+    Development: 65,
+    Review: 85,
+    Live: 100,
+  };
+  const hasProjectOver70 = projects.some((p) => {
+    const pct =
+      typeof p.progressPct === 'number'
+        ? Math.max(0, Math.min(100, p.progressPct))
+        : (stageDefaultPct[p.stage] ?? 0);
+    return pct > 70;
+  });
 
   // Service-based contextual tools (only shows calculators relevant to what THIS client bought!)
   const refs = new Set(
@@ -334,6 +350,55 @@ export default async function PortalDashboardPage() {
             ))}
           </div>
         </section>
+
+        {/* Honest Client Reviews (shown only after work progress crosses 70%) */}
+        {hasProjectOver70 && (
+          <section className="rounded-2xl bg-white border border-[#E2E8F0] p-6 space-y-4">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div>
+                <p className="text-[11px] font-mono uppercase tracking-[0.12em] text-[#0891B2] inline-flex items-center gap-1.5">
+                  <Star className="w-3.5 h-3.5" /> Share Honest Feedback
+                </p>
+                <h2 className="text-base font-semibold text-[#0F172A] mt-0.5">
+                  Enjoying working with Vine B Digital?
+                </h2>
+                <p className="text-xs text-[#64748B] mt-1">
+                  An honest 2-line review mentioning the service we worked on and your city helps other businesses evaluate our team.
+                </p>
+              </div>
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+              {REVIEW_PLATFORMS.map((platform) => (
+                <a
+                  key={platform.id}
+                  href={platform.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] hover:border-[#0891B2] hover:bg-white p-3.5 flex items-start justify-between gap-2 transition-colors"
+                >
+                  <div className="min-w-0 space-y-0.5">
+                    <p className="text-xs font-semibold text-[#0F172A] group-hover:text-[#0891B2] transition-colors">
+                      {platform.label}
+                    </p>
+                    <p className="text-[11px] text-[#64748B] leading-snug">{platform.hint}</p>
+                  </div>
+                  <ExternalLink className="w-3.5 h-3.5 text-[#64748B] group-hover:text-[#0891B2] shrink-0 mt-0.5" />
+                </a>
+              ))}
+            </div>
+            <div className="rounded-xl bg-emerald-50/70 border border-emerald-200 px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <p className="text-xs text-emerald-900 leading-relaxed">
+                <strong>Returning Client Perk:</strong> Eligible for an extra discount on your next project or service add-on with Vine B Digital. No review required.
+              </p>
+              <Link
+                href="/portal/projects"
+                className="shrink-0 inline-flex items-center justify-center rounded-lg bg-emerald-700 hover:bg-emerald-800 px-3 py-1.5 text-[11px] font-semibold text-white transition-colors"
+              >
+                Explore Add-Ons
+              </Link>
+            </div>
+          </section>
+        )}
       </div>
     </PortalShell>
   );

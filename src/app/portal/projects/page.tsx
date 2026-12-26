@@ -1,6 +1,7 @@
-import { FolderKanban, IndianRupee } from 'lucide-react';
+import { ExternalLink, FolderKanban, IndianRupee, Star } from 'lucide-react';
 import Link from 'next/link';
 import { PUBLIC_SERVICES } from '@/lib/agency-knowledge';
+import { REVIEW_PLATFORMS } from '@/lib/site-config';
 import { requirePortalSession } from '@/lib/auth';
 import {
   formatInr,
@@ -222,6 +223,54 @@ export default async function PortalProjectsPage() {
                   stagingUrl={proj.stagingUrl}
                   walkthroughVideoUrl={proj.walkthroughVideoUrl}
                 />
+
+                {(() => {
+                  const stageDefaultPct: Record<string, number> = {
+                    Discovery: 15,
+                    Design: 35,
+                    Development: 65,
+                    Review: 85,
+                    Live: 100,
+                  };
+                  const pct =
+                    typeof proj.progressPct === 'number'
+                      ? Math.max(0, Math.min(100, proj.progressPct))
+                      : stageDefaultPct[proj.stage] ?? 15;
+                  if (pct <= 70) return null;
+                  const isLive = proj.stage === 'Live' || pct >= 100;
+                  return (
+                    <div className="rounded-xl bg-cyan-50/60 border border-cyan-200/80 px-4 py-3 space-y-2">
+                      <div className="flex flex-wrap items-center justify-between gap-3">
+                        <div className="flex items-center gap-2 text-xs text-[#0F172A]">
+                          <Star className="w-3.5 h-3.5 text-[#0891B2] shrink-0" />
+                          <span>
+                            <strong>{isLive ? 'Live delivery complete.' : `${pct}% complete.`}</strong>{' '}
+                            {isLive
+                              ? 'Share an honest review:'
+                              : 'Happy with progress so far? Share an honest review:'}
+                          </span>
+                        </div>
+                        <div className="flex flex-wrap items-center gap-2">
+                          {REVIEW_PLATFORMS.map((platform) => (
+                            <a
+                              key={platform.id}
+                              href={platform.href}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="inline-flex items-center gap-1 rounded-lg bg-white border border-cyan-200 hover:border-[#0891B2] px-2.5 py-1 text-[11px] font-semibold text-[#0F172A] hover:text-[#0891B2] transition-colors"
+                            >
+                              {platform.shortLabel}
+                              <ExternalLink className="w-3 h-3" />
+                            </a>
+                          ))}
+                        </div>
+                      </div>
+                      <p className="text-[11px] text-[#475569] border-t border-cyan-200/60 pt-2">
+                        <strong className="text-emerald-800">Returning Client Perk:</strong> Ask our team about your extra discount on your next project or add-on (independent of leaving a review).
+                      </p>
+                    </div>
+                  );
+                })()}
               </div>
             ))}
           </div>

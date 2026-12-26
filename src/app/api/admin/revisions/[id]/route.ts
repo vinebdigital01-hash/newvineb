@@ -86,6 +86,18 @@ export async function PATCH(
       projectSnap?.exists && typeof projectSnap.data()?.maxRevisions === 'number'
         ? Number(projectSnap.data()?.maxRevisions)
         : 3;
+    const stageDefaultPct: Record<string, number> = {
+      Discovery: 15,
+      Design: 35,
+      Development: 65,
+      Review: 85,
+      Live: 100,
+    };
+    const projectData = projectSnap?.exists ? projectSnap.data() : undefined;
+    const projectProgressPct =
+      projectData && typeof projectData.progressPct === 'number'
+        ? Math.max(0, Math.min(100, projectData.progressPct))
+        : (stageDefaultPct[String(projectData?.stage || '')] ?? 0);
 
     if (companyEmail) {
       const payload = buildRevisionNotificationEmail({
@@ -97,6 +109,7 @@ export async function PATCH(
         whereProblem: String(rev.whereProblem || ''),
         adminNote: parsed.data.adminNote,
         portalProjectUrl: `${SITE_CONFIG.domain}/portal/projects`,
+        projectProgressPct,
       });
       await sendResendEmail({
         to: companyEmail,

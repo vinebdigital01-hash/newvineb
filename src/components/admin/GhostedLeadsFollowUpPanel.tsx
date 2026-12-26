@@ -33,8 +33,8 @@ function buildDefaultEmailSubject(lead: AdminLead, serviceWanted: string): strin
 function buildDefaultEmailBody(lead: AdminLead, serviceWanted: string): string {
   const svc = serviceWanted.trim() || 'your digital project';
   return [
-    `You reached out to us earlier about ${svc}. We never got to close the loop, so I wanted to check in briefly.`,
-    `If timing shifted or you had questions on budget, ownership, or deliverables, just reply with one line and I will send a clear scope and exact timeline.`,
+    `You reached out to us earlier about ${svc}. We never got to close the loop, so our team wanted to check in briefly.`,
+    `If timing shifted or you had questions on budget, ownership, or deliverables, just reply with one line and we will send a clear scope and exact timeline.`,
     `No hard pitch, you can also test our live builds first at vinebdigital.com/projects before deciding.`,
   ].join('\n\n');
 }

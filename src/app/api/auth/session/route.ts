@@ -7,6 +7,7 @@ import {
   verifySessionUser,
 } from '@/lib/auth';
 import { getAdminAuth, hasFirebaseAdminConfig } from '@/lib/firebase-admin';
+import { MAGIC_PROOF_COOKIE_NAME, verifyMagicProof } from '@/lib/magic-proof';
 import { checkRateLimit } from '@/lib/rate-limit';
 import { getClientIp, sessionCreateSchema, verifySameOrigin } from '@/lib/validate';
 
@@ -69,15 +70,23 @@ export async function POST(request: NextRequest) {
   }
 
   const { idToken, turnstileToken, scope } = parsed.data;
+  const magicProofCookie = request.cookies.get(MAGIC_PROOF_COOKIE_NAME)?.value;
   try {
-    const turnstileOk = await verifyTurnstileIfConfigured(turnstileToken, ip);
-    if (!turnstileOk) {
-      return NextResponse.json({ error: 'CAPTCHA_FAILED' }, { status: 400 });
-    }
-
     const auth = getAdminAuth();
     const decoded = await auth.verifyIdToken(idToken, true);
     const role = (typeof decoded.role === 'string' ? decoded.role : 'client') as string;
+
+    const hasValidMagicProof =
+      scope === 'portal' &&
+      role === 'client' &&
+      verifyMagicProof(magicProofCookie, decoded.uid);
+
+    if (!hasValidMagicProof) {
+      const turnstileOk = await verifyTurnstileIfConfigured(turnstileToken, ip);
+      if (!turnstileOk) {
+        return NextResponse.json({ error: 'CAPTCHA_FAILED' }, { status: 400 });
+      }
+    }
 
     if (scope === 'admin' && !ADMIN_ROLES.includes(role as (typeof ADMIN_ROLES)[number])) {
       return NextResponse.json({ error: 'INVALID_CREDENTIALS' }, { status: 401 });
@@ -99,6 +108,18 @@ export async function POST(request: NextRequest) {
       path: '/',
       maxAge: Math.floor(SESSION_DURATION_MS / 1000),
     });
+
+    if (magicProofCookie) {
+      response.cookies.set({
+        name: MAGIC_PROOF_COOKIE_NAME,
+        value: '',
+        httpOnly: true,
+        secure: process.env.NODE_ENV === 'production',
+        sameSite: 'lax',
+        path: '/',
+        maxAge: 0,
+      });
+    }
 
     return response;
   } catch (err) {
