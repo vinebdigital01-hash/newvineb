@@ -138,17 +138,18 @@ export default function HeroSection() {
       }
     );
 
-    // Desktop only: expand center grid track promptly so cards sit cleanly between H1 columns without overlapping text
+    // Desktop only: start headline words together, then smoothly open the center slot in sync as the card deck drops from above (1.28s-2.58s)
     const mm = gsap.matchMedia();
     mm.add("(min-width: 1024px)", () => {
       if (!gapRef.current) return;
       gsap.fromTo(
         gapRef.current,
-        { width: () => (window.innerWidth >= 1280 ? 236 : 204) },
+        { width: 0 },
         {
-          width: () => (window.innerWidth >= 1280 ? 236 : 204),
-          duration: 0.25,
-          ease: "power2.out",
+          width: () => (window.innerWidth >= 1280 ? 248 : 210),
+          duration: 1.0,
+          ease: "power3.inOut",
+          delay: 1.05,
         }
       );
     });
@@ -179,7 +180,7 @@ export default function HeroSection() {
               <p className="text-center font-mono text-[11px] sm:text-xs uppercase tracking-[0.18em] text-[#38BDF8] mb-3 sm:mb-4">
                 Website Development · Shopify · Local SEO · Delhi NCR
               </p>
-              <div className="grid grid-cols-1 lg:grid-cols-[1fr_auto_1fr] items-center justify-items-center lg:justify-items-stretch lg:gap-x-6 xl:gap-x-8 w-full">
+              <div className="grid grid-cols-1 lg:grid-cols-[1fr_auto_1fr] items-center justify-items-center lg:justify-items-stretch lg:gap-x-2.5 xl:gap-x-3 w-full">
                 <h1 className="hero-title-main contents">
                   <div className="flex flex-wrap justify-center gap-x-2.5 sm:gap-x-4 lg:contents text-[34px] sm:text-[48px] md:text-[60px] lg:text-[clamp(38px,4.4vw,76px)] leading-[1.12] font-bold tracking-tight">
                     <span className="w split-left lg:col-start-1 lg:row-start-1 lg:text-right lg:whitespace-nowrap inline-block relative z-30" data-i="1">
@@ -203,7 +204,7 @@ export default function HeroSection() {
                 <div
                   ref={gapRef}
                   aria-hidden="true"
-                  className="hero-card-gap lg:col-start-2 lg:row-start-1 lg:row-span-2 flex items-center justify-center my-4 sm:my-6 lg:my-0 lg:w-[204px] xl:w-[236px] lg:overflow-visible z-10 pointer-events-none"
+                  className="hero-card-gap lg:col-start-2 lg:row-start-1 lg:row-span-2 flex items-center justify-center my-4 sm:my-6 lg:my-0 lg:w-0 lg:overflow-visible z-10 pointer-events-none"
                 >
                   <div className="homeHeader__mediaCards relative shrink-0 pointer-events-none" ref={cardsRef}>
                     {cardItems.map((img, idx) => (
