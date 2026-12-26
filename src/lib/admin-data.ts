@@ -58,6 +58,7 @@ export interface AdminProject {
   stagingUrl?: string;
   previewImageUrl?: string;
   walkthroughVideoUrl?: string;
+  lastWeeklyPulseAt?: string;
   updatedAt?: string;
 }
 
@@ -272,6 +273,7 @@ export async function getAdminProjects(): Promise<AdminProject[]> {
     previewImageUrl: typeof d.previewImageUrl === 'string' ? d.previewImageUrl : undefined,
     walkthroughVideoUrl:
       typeof d.walkthroughVideoUrl === 'string' ? d.walkthroughVideoUrl : undefined,
+    lastWeeklyPulseAt: toIso(d.lastWeeklyPulseAt),
     updatedAt: toIso(d.updatedAt),
   }));
 }

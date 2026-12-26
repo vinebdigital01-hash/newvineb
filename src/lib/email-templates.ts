@@ -498,3 +498,174 @@ export function buildMagicLinkEmail(params: {
 
   return { subject, html, text };
 }
+
+export interface WeeklyPulseEmailParams {
+  recipientName: string;
+  companyName: string;
+  projectName: string;
+  stage: string;
+  progressPct: number;
+  progressNote?: string;
+  completedDeliverables: string[];
+  remainingDeliverables: string[];
+  pendingInvoicesCount: number;
+  pendingProposalsCount: number;
+  pendingTasksCount: number;
+  openRevisionsCount: number;
+  portalProjectUrl: string;
+  weekLabel: string;
+}
+
+export function buildWeeklyPulseEmail(params: WeeklyPulseEmailParams): {
+  subject: string;
+  html: string;
+  text: string;
+} {
+  const pct = Math.max(0, Math.min(100, Math.round(params.progressPct)));
+  const remainingPct = Math.max(0, 100 - pct);
+  const doneList = params.completedDeliverables.slice(0, 6);
+  const nextList = params.remainingDeliverables.slice(0, 6);
+  const pendingItems: string[] = [];
+  if (params.pendingInvoicesCount > 0) {
+    pendingItems.push(`${params.pendingInvoicesCount} invoice(s) awaiting payment`);
+  }
+  if (params.pendingProposalsCount > 0) {
+    pendingItems.push(`${params.pendingProposalsCount} proposal(s) awaiting e-signature`);
+  }
+  if (params.pendingTasksCount > 0) {
+    pendingItems.push(`${params.pendingTasksCount} task approval(s) pending`);
+  }
+  if (params.openRevisionsCount > 0) {
+    pendingItems.push(`${params.openRevisionsCount} revision(s) in progress`);
+  }
+
+  const subject = `Weekly Pulse (${params.weekLabel}): ${params.projectName} is ${pct}% complete`;
+
+  const doneHtml =
+    doneList.length > 0
+      ? `<ul style="margin:6px 0 0 0;padding-left:18px;">${doneList
+          .map(
+            (item) =>
+              `<li style="margin:0 0 4px 0;font-size:13px;line-height:1.5;color:#1E293B;">${escapeHtml(item)}</li>`
+          )
+          .join('')}</ul>`
+      : `<p style="margin:6px 0 0 0;font-size:13px;color:#64748B;">Progress is logged live inside your portal.</p>`;
+
+  const nextHtml =
+    nextList.length > 0
+      ? `<ul style="margin:6px 0 0 0;padding-left:18px;">${nextList
+          .map(
+            (item) =>
+              `<li style="margin:0 0 4px 0;font-size:13px;line-height:1.5;color:#1E293B;">${escapeHtml(item)}</li>`
+          )
+          .join('')}</ul>`
+      : `<p style="margin:6px 0 0 0;font-size:13px;color:#059669;">No remaining deliverables listed.</p>`;
+
+  const pendingHtml =
+    pendingItems.length > 0
+      ? `<div style="margin:16px 0;padding:12px 14px;background-color:#FFFBEB;border-left:3px solid #D97706;border-radius:6px;font-size:13px;line-height:1.55;color:#78350F;">
+           <strong style="display:block;font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:#B45309;margin-bottom:4px;">Pending Actions on Your Side</strong>
+           ${pendingItems.map((p) => escapeHtml(p)).join(' &middot; ')}
+         </div>`
+      : '';
+
+  const noteHtml = params.progressNote?.trim()
+    ? `<div style="margin:14px 0;padding:12px 14px;background-color:#F0F9FF;border-left:3px solid #0891B2;border-radius:6px;font-size:13px;line-height:1.55;color:#0F172A;">
+         <strong style="display:block;font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:#0369A1;margin-bottom:4px;">This Week's Note</strong>
+         ${escapeHtml(params.progressNote.trim())}
+       </div>`
+    : '';
+
+  const bodyHtml = `
+    <p style="margin:0 0 14px 0;font-size:15px;line-height:1.6;color:#1E293B;">
+      Hi ${escapeHtml(params.recipientName)},
+    </p>
+    <p style="margin:0 0 14px 0;font-size:15px;line-height:1.6;color:#1E293B;">
+      Here is your quick Friday pulse for <strong>${escapeHtml(params.projectName)}</strong> (${escapeHtml(params.companyName)}), so you always know exactly where delivery stands without chasing updates.
+    </p>
+    ${renderLedgerRows([
+      { label: 'Current Stage', value: params.stage },
+      { label: 'Completed Work', value: `${pct}%`, highlight: true },
+      { label: 'Remaining Work', value: `${remainingPct}%` },
+    ])}
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:10px 0 18px 0;">
+      <tr>
+        <td style="background-color:#E2E8F0;border-radius:999px;height:8px;overflow:hidden;">
+          <div style="width:${pct}%;height:8px;background-color:#0891B2;border-radius:999px;"></div>
+        </td>
+      </tr>
+    </table>
+    ${noteHtml}
+    <p style="margin:16px 0 4px 0;font-size:11px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:#059669;">
+      Completed So Far (${params.completedDeliverables.length})
+    </p>
+    ${doneHtml}
+    <p style="margin:16px 0 4px 0;font-size:11px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:#0369A1;">
+      Next Focus / Remaining (${params.remainingDeliverables.length})
+    </p>
+    ${nextHtml}
+    ${pendingHtml}
+  `;
+
+  const html = renderEmailShell({
+    preheader: `${params.projectName} weekly pulse: ${pct}% done (${params.stage}), ${remainingPct}% remaining.`,
+    eyebrow: `Weekly Pulse · ${params.weekLabel}`,
+    headline: `${params.projectName}: ${pct}% Complete`,
+    bodyHtml,
+    ctaLabel: 'Open Live Project Workspace',
+    ctaHref: params.portalProjectUrl,
+    secondaryNote: 'Reply to this email or open your Project Chat inside the portal if you have any feedback or priority shifts for next week.',
+    footerReason: `Weekly project pulse sent by Vine B Digital for ${params.companyName}.`,
+    showReviewLinks: pct > 70,
+  });
+
+  const text = [
+    `Hi ${params.recipientName},`,
+    ``,
+    `Weekly Pulse (${params.weekLabel}) for ${params.projectName} (${params.companyName}):`,
+    `Stage: ${params.stage} | Completed: ${pct}% | Remaining: ${remainingPct}%`,
+    params.progressNote?.trim() ? `Note: ${params.progressNote.trim()}` : '',
+    doneList.length > 0 ? `Completed: ${doneList.join(', ')}` : '',
+    nextList.length > 0 ? `Next Focus: ${nextList.join(', ')}` : '',
+    pendingItems.length > 0 ? `Pending Actions: ${pendingItems.join(', ')}` : '',
+    ``,
+    `Open Live Workspace: ${params.portalProjectUrl}`,
+    ``,
+    `Vine B Digital Team | +91 97174 66626 | hello@vinebdigital.com`,
+  ]
+    .filter(Boolean)
+    .join('\n');
+
+  return { subject, html, text };
+}
+
+export function buildWeeklyPulseWhatsAppText(params: WeeklyPulseEmailParams): string {
+  const pct = Math.max(0, Math.min(100, Math.round(params.progressPct)));
+  const remainingPct = Math.max(0, 100 - pct);
+  const doneLine =
+    params.completedDeliverables.length > 0
+      ? `Done: ${params.completedDeliverables.slice(0, 3).join(', ')}`
+      : '';
+  const nextLine =
+    params.remainingDeliverables.length > 0
+      ? `Next: ${params.remainingDeliverables.slice(0, 3).join(', ')}`
+      : '';
+  const pendingParts: string[] = [];
+  if (params.pendingInvoicesCount > 0) pendingParts.push(`${params.pendingInvoicesCount} invoice(s) due`);
+  if (params.pendingProposalsCount > 0) pendingParts.push(`${params.pendingProposalsCount} proposal(s) to sign`);
+  if (params.pendingTasksCount > 0) pendingParts.push(`${params.pendingTasksCount} approval(s)`);
+  if (params.openRevisionsCount > 0) pendingParts.push(`${params.openRevisionsCount} revision(s) open`);
+
+  return [
+    `Hi ${params.recipientName}, here is your Friday Weekly Pulse for *${params.projectName}* (${params.weekLabel}):`,
+    `Stage: ${params.stage} | Progress: ${pct}% done (${remainingPct}% remaining)`,
+    params.progressNote?.trim() ? `Update: ${params.progressNote.trim()}` : '',
+    doneLine,
+    nextLine,
+    pendingParts.length > 0 ? `Pending on your side: ${pendingParts.join(', ')}` : '',
+    `Live workspace: ${params.portalProjectUrl}`,
+    `- Vine B Digital Team`,
+  ]
+    .filter(Boolean)
+    .join('\n');
+}

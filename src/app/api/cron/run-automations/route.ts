@@ -11,6 +11,7 @@ import {
   buildGhostLeadFollowUpEmail,
   buildPaymentDripEmail,
 } from '@/lib/email-templates';
+import { isFridayIst, runWeeklyPulseDigest } from '@/lib/weekly-pulse';
 
 function toMillis(val: unknown): number | null {
   if (!val) return null;
@@ -43,6 +44,7 @@ async function runAutomations(triggeredBy: string) {
     let projectDripsSent = 0;
     let dripsSent = 0;
     let pendingUtrsNotified = 0;
+    let weeklyPulsesSent = 0;
     const errors: string[] = [];
 
     const [invoicesSnap, companiesSnap, pendingPaymentsSnap, leadsSnap, projectsSnap] =
@@ -290,6 +292,14 @@ async function runAutomations(triggeredBy: string) {
       }
     }
 
+    if (isFridayIst(nowMs)) {
+      const pulseRes = await runWeeklyPulseDigest({ onlyScheduledEligible: true });
+      weeklyPulsesSent = pulseRes.sentCount;
+      if (pulseRes.errors.length > 0) {
+        errors.push(...pulseRes.errors);
+      }
+    }
+
     if (pendingPaymentsSnap.size > 0) {
       const tg = await sendTelegramAlert(
         `Daily Digest: ${pendingPaymentsSnap.size} payment UTR(s) waiting for verification at https://vinebdigital.com/admin/payments`
@@ -305,6 +315,7 @@ async function runAutomations(triggeredBy: string) {
       remindersSent,
       projectDripsSent,
       dripsSent,
+      weeklyPulsesSent,
       pendingUtrsNotified,
       errors,
       runAt: FieldValue.serverTimestamp(),
@@ -318,6 +329,7 @@ async function runAutomations(triggeredBy: string) {
       remindersSent,
       projectDripsSent,
       dripsSent,
+      weeklyPulsesSent,
       pendingUtrsNotified,
       errors,
     };

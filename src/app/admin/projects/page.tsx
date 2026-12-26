@@ -13,6 +13,7 @@ import { AdminExportButtons } from '@/components/admin/AdminExportButtons';
 import { AdminProjectAddonsManager } from '@/components/admin/AdminProjectAddonsManager';
 import { AdminProjectProgressEditor } from '@/components/admin/AdminProjectProgressEditor';
 import { AdminRevisionsManager } from '@/components/admin/AdminRevisionsManager';
+import { AdminWeeklyPulsePanel } from '@/components/admin/AdminWeeklyPulsePanel';
 import { formatInr } from '@/lib/portal-data';
 
 export default async function AdminProjectsPage() {
@@ -94,6 +95,9 @@ export default async function AdminProjectsPage() {
               rightAlignCols={showMoney ? [3, 4, 5, 6] : [3]}
               landscape
             />
+            <a href="#weekly-pulse-section" className="rounded-lg border border-white/10 bg-[#0B0F1A] px-3 py-1.5 text-[#7DD3FC] hover:border-[#22D3EE]">
+              Weekly Pulse
+            </a>
             <a href="#revisions-section" className="rounded-lg border border-white/10 bg-[#0B0F1A] px-3 py-1.5 text-[#CBD5E1] hover:border-[#22D3EE]">
               Revisions ({revisions.filter((r) => r.status === 'pending').length} pending)
             </a>
@@ -156,6 +160,8 @@ export default async function AdminProjectsPage() {
             })
           )}
         </div>
+
+        <AdminWeeklyPulsePanel projects={projects} companies={companies} />
 
         <div id="revisions-section" className="scroll-mt-20">
           <AdminRevisionsManager revisions={revisions} />
