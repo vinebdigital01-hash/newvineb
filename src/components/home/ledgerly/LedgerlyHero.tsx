@@ -6,9 +6,18 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useGSAP } from '@gsap/react';
 import { TrendingUp, Star, ShieldCheck, Zap } from 'lucide-react';
+import dynamic from 'next/dynamic';
 import { MacBookMockup } from './dashboard-showcase/MacBookMockup';
-import { ClientCommandCenter } from './dashboard-showcase/ClientCommandCenter';
 import { ViewportVideo } from '@/components/ui/ViewportVideo';
+import { LazyMount } from '@/components/ui/LazyMount';
+
+const ClientCommandCenter = dynamic(
+  () =>
+    import('./dashboard-showcase/ClientCommandCenter').then(
+      (mod) => mod.ClientCommandCenter
+    ),
+  { ssr: false }
+);
 
 if (typeof window !== 'undefined') {
   gsap.registerPlugin(ScrollTrigger);
@@ -107,7 +116,13 @@ export default function LedgerlyHero() {
         {/* MacBook Dashboard Mockup */}
         <div className="relative w-full mx-auto z-30">
           <MacBookMockup>
-            <ClientCommandCenter />
+            <LazyMount
+              className="w-full h-full"
+              rootMargin="350px"
+              fallback={<div className="w-full h-full bg-[#F5F5F7]" />}
+            >
+              <ClientCommandCenter />
+            </LazyMount>
           </MacBookMockup>
         </div>
       </div>

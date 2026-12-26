@@ -9,5 +9,4 @@ export { default as PricingSection } from './PricingSection'
 export { default as FAQSection } from './FAQSection'
 export { default as FinalCTASection } from './FinalCTASection'
 export { default as GlobalPresenceSection } from "./GlobalPresenceSection";
-export { DashboardShowcaseSection } from "./dashboard-showcase/DashboardShowcaseSection";
 export { default as ProvenFrameworkSection } from "./ProvenFrameworkSection";

@@ -1,6 +1,15 @@
 'use client';
 
-import React, { useState, useRef, useEffect } from 'react';
+import React, { useState, useRef, useEffect, useSyncExternalStore } from 'react';
+
+const subscribeReducedMotion = (cb: () => void) => {
+  const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+  mq.addEventListener('change', cb);
+  return () => mq.removeEventListener('change', cb);
+};
+const getReducedMotionSnapshot = () =>
+  window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const getReducedMotionServerSnapshot = () => false;
 import Link from 'next/link';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Target, ArrowRight, Wifi, TrendingUp, Layers } from 'lucide-react';
@@ -79,7 +88,11 @@ export default function ProvenFrameworkSection() {
     setTilt({ rx: 0, ry: 0 });
   };
 
-  const isReduced = typeof window !== 'undefined' ? window.matchMedia('(prefers-reduced-motion: reduce)').matches : false;
+  const isReduced = useSyncExternalStore(
+    subscribeReducedMotion,
+    getReducedMotionSnapshot,
+    getReducedMotionServerSnapshot
+  );
 
   return (
     <section className="bg-[#F8FAFC] py-10 md:py-16 overflow-hidden border-b border-slate-200/70" ref={sectionRef}>
@@ -490,7 +503,7 @@ function AuditScreen({ inView, isReduced }: { inView: boolean, isReduced: boolea
                 <Target className="w-3.5 h-3.5 text-[#38BDF8]" />
               </div>
               <div className="flex-1 min-w-0">
-                <h5 className="text-[12px] font-semibold text-[#f1f5f9] tracking-[-0.01em] whitespace-nowrap overflow-hidden text-ellipsis">{item.title}</h5>
+                <p className="text-[12px] font-semibold text-[#f1f5f9] tracking-[-0.01em] whitespace-nowrap overflow-hidden text-ellipsis">{item.title}</p>
                 <p className="text-[10px] text-slate-400 mt-[2px] whitespace-nowrap overflow-hidden text-ellipsis">{item.subtitle}</p>
               </div>
               <div className="flex items-center gap-[5px] shrink-0">
@@ -608,7 +621,7 @@ function LiveScreen({ onOpenDashboard }: { onOpenDashboard: () => void }) {
           /> 
           Live campaign status
         </div>
-        <h5 className="text-[15.5px] font-bold text-white tracking-[-0.01em] mb-[6px]">ROAS is up 3.4x this week</h5>
+        <p className="text-[15.5px] font-bold text-white tracking-[-0.01em] mb-[6px]">ROAS is up 3.4x this week</p>
         <p className="text-[11.5px] text-slate-300 leading-[1.4] mb-[12px]">Ad spend efficiency has improved since the new landing page deployment.</p>
         <button
           type="button"

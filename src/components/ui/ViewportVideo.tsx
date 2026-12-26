@@ -34,7 +34,7 @@ export function ViewportVideo({
           video.pause();
         }
       },
-      { rootMargin: "600px", threshold: 0.01 }
+      { rootMargin: "80px", threshold: 0.01 }
     );
 
     observer.observe(video);

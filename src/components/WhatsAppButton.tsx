@@ -4,7 +4,7 @@ import React from 'react';
 import { usePathname } from 'next/navigation';
 import { MessageCircle } from 'lucide-react';
 import { getWhatsAppUrl } from '@/lib/site-config';
-import { trackEvent } from '@/lib/firebase';
+import { trackEvent } from '@/lib/telemetry';
 
 /**
  * Floating WhatsApp action positioned cleanly above MobileBottomNav (80px) on mobile

@@ -13,8 +13,10 @@ export default function SmoothScroll({ children }: { children: React.ReactNode }
     const prefersReducedMotion = window.matchMedia(
       "(prefers-reduced-motion: reduce)"
     ).matches;
+    const isTouchMobile =
+      window.matchMedia("(pointer: coarse)").matches && window.innerWidth < 1024;
 
-    if (prefersReducedMotion) {
+    if (prefersReducedMotion || isTouchMobile) {
       ScrollTrigger.refresh();
       return;
     }
@@ -37,19 +39,16 @@ export default function SmoothScroll({ children }: { children: React.ReactNode }
     gsap.ticker.add(tick);
     gsap.ticker.lagSmoothing(500, 33);
 
-    // Debounced ScrollTrigger refresh after fonts/images settle
+    // Single debounced ScrollTrigger refresh after page load settles
     let refreshTimer: number | undefined;
     const scheduleRefresh = () => {
       window.clearTimeout(refreshTimer);
-      refreshTimer = window.setTimeout(() => ScrollTrigger.refresh(), 250);
+      refreshTimer = window.setTimeout(() => ScrollTrigger.refresh(), 300);
     };
 
-    window.addEventListener("load", scheduleRefresh);
-    document.fonts?.ready.then(scheduleRefresh);
-    const initialTimer = window.setTimeout(scheduleRefresh, 500);
+    window.addEventListener("load", scheduleRefresh, { once: true });
 
     return () => {
-      window.clearTimeout(initialTimer);
       window.clearTimeout(refreshTimer);
       window.removeEventListener("load", scheduleRefresh);
       gsap.ticker.remove(tick);

@@ -19,7 +19,7 @@ import {
   getTelUrl,
   getMailtoUrl,
 } from "@/lib/site-config";
-import { trackEvent } from "@/lib/firebase";
+import { trackEvent } from "@/lib/telemetry";
 import GuidedProjectFunnel from "@/components/GuidedProjectFunnel";
 import { openDpdpConsentModal } from "@/components/ConsentBanner";
 
@@ -219,11 +219,11 @@ export default function Footer() {
                       {SITE_CONFIG.email}
                     </a>
                   </p>
-                  <p className="font-mono text-xs text-slate-500 pt-1">
+                  <p className="font-mono text-xs text-slate-400 pt-1">
                     {SITE_CONFIG.entityType} · {SITE_CONFIG.udyamNumber}
                   </p>
                   <p className="text-xs text-slate-400 pt-1 flex flex-wrap items-center gap-x-2 gap-y-1">
-                    <span className="text-slate-500">Verified on:</span>
+                    <span className="text-slate-400">Verified on:</span>
                     <a
                       href={SITE_CONFIG.clutchUrl}
                       target="_blank"

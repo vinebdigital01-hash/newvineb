@@ -6,6 +6,7 @@ import { BookingModalProvider } from "@/components/BookingModalContext";
 import WhatsAppButton from "@/components/WhatsAppButton";
 import AnalyticsScripts from "@/components/AnalyticsScripts";
 import ConsentBanner from "@/components/ConsentBanner";
+import WebMcpBridge from "@/components/WebMcpBridge";
 import { AgencyStructuredData } from "@/components/StructuredData";
 
 export default function MarketingLayout({
@@ -17,6 +18,7 @@ export default function MarketingLayout({
     <>
       <AgencyStructuredData />
       <AnalyticsScripts />
+      <WebMcpBridge />
       <BookingModalProvider>
         <Header />
         <SmoothScroll>

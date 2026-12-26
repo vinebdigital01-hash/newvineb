@@ -2,7 +2,7 @@
 
 import React, { createContext, useContext, useCallback } from 'react';
 import { useRouter } from 'next/navigation';
-import { trackEvent } from '@/lib/firebase';
+import { trackEvent } from '@/lib/telemetry';
 import { getServiceSlug } from '@/lib/agency-knowledge';
 
 type BookingMode = 'calendar' | 'brief';

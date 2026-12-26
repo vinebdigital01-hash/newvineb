@@ -44,7 +44,7 @@ export function DashboardSidebar({ activeTab, setActiveTab }: SidebarProps) {
           <span className="w-2.5 h-2.5 rounded-full bg-[#28C840]" />
         </div>
         <div className="px-5 py-4 flex items-center gap-3">
-          <img src="/vineb-logo.webp" alt="Vine B Digital" width={36} height={20} className="h-5 w-auto shrink-0 drop-shadow-[0_0_8px_rgba(34,211,238,0.3)]" />
+          <img src="/vineb-logo.webp" alt="Vine B Digital" width={36} height={20} loading="lazy" decoding="async" className="h-5 w-auto shrink-0 drop-shadow-[0_0_8px_rgba(34,211,238,0.3)]" />
           <span className="text-white font-semibold tracking-tight text-sm lg:text-base">Vine B Digital</span>
         </div>
 
@@ -105,7 +105,7 @@ export function DashboardSidebar({ activeTab, setActiveTab }: SidebarProps) {
             <div className="w-8 h-8 rounded-lg bg-[#22D3EE]/15 text-[#22D3EE] flex items-center justify-center mb-3">
               <Calendar className="w-4 h-4" />
             </div>
-            <h4 className="text-white text-sm font-semibold mb-1">Book 45-Min Audit</h4>
+            <p className="text-white text-sm font-semibold mb-1">Book 45-Min Audit</p>
             <p className="text-xs text-slate-400">Get your live growth roadmap</p>
           </button>
         </div>

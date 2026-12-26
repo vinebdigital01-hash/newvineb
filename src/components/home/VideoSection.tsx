@@ -37,7 +37,7 @@ export default function VideoSection() {
           video.pause();
         }
       },
-      { rootMargin: '600px', threshold: 0.01 }
+      { rootMargin: '80px', threshold: 0.01 }
     );
     observer.observe(video);
     return () => observer.disconnect();
@@ -142,13 +142,6 @@ export default function VideoSection() {
 
     // Mobile & Tablet (< 1024px): complete morph cleanly into #image-palced without riding over the Services badge
     mm.add('(max-width: 1023px)', () => createMorphTimeline('top 60%', 'bottom 30%'));
-
-    // Refresh measurements once webfonts finish loading so #image-palced bounding box is exact
-    if (typeof document !== 'undefined' && document.fonts?.ready) {
-      document.fonts.ready.then(() => {
-        ScrollTrigger.refresh();
-      });
-    }
 
     return () => mm.revert();
   }, { scope: container });

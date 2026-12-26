@@ -33,7 +33,7 @@ function ActiveProjectsContent({ onAction }: { onAction: (source: string) => voi
     <div className="p-3.5 sm:p-6 md:p-8 max-w-[1200px] mx-auto animate-in fade-in duration-300">
       <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
         <div>
-          <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-slate-900">Active Projects</h1>
+          <h3 className="text-xl sm:text-2xl font-bold tracking-tight text-slate-900">Active Projects</h3>
           <p className="text-xs sm:text-sm text-slate-500 mt-1">{projects.length} projects across {new Set(projects.map(p => p.client)).size} clients</p>
         </div>
         <button type="button" onClick={() => onAction('dashboard_new_project')} className="px-3.5 py-2 bg-gradient-to-r from-[#2563EB] to-[#0891B2] text-white text-xs sm:text-sm font-medium rounded-lg hover:brightness-110 transition-all whitespace-nowrap cursor-pointer">+ New Project</button>
@@ -77,7 +77,7 @@ function CampaignROASContent() {
     <div className="p-3.5 sm:p-6 md:p-8 max-w-[1200px] mx-auto animate-in fade-in duration-300">
       <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
         <div>
-          <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-slate-900">VINEB ADS Verified Spend</h1>
+          <h3 className="text-xl sm:text-2xl font-bold tracking-tight text-slate-900">VINEB ADS Verified Spend</h3>
           <p className="text-xs sm:text-sm text-slate-500 mt-1">Real Meta Ads campaign data · Total account spend ₹39,797.90</p>
         </div>
         <div className="flex items-center gap-3">
@@ -134,7 +134,7 @@ function TrafficAnalyticsContent() {
     <div className="p-3.5 sm:p-6 md:p-8 max-w-[1200px] mx-auto animate-in fade-in duration-300">
       <div className="flex items-center justify-between mb-6">
         <div>
-          <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-slate-900">Traffic Analytics</h1>
+          <h3 className="text-xl sm:text-2xl font-bold tracking-tight text-slate-900">Traffic Analytics</h3>
           <p className="text-xs sm:text-sm text-slate-500 mt-1">45,220 total sessions this month</p>
         </div>
       </div>
@@ -203,7 +203,7 @@ function FunnelTestsContent({ onAction }: { onAction: (source: string) => void }
     <div className="p-3.5 sm:p-6 md:p-8 max-w-[1200px] mx-auto animate-in fade-in duration-300">
       <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
         <div>
-          <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-slate-900">Funnel Tests</h1>
+          <h3 className="text-xl sm:text-2xl font-bold tracking-tight text-slate-900">Funnel Tests</h3>
           <p className="text-xs sm:text-sm text-slate-500 mt-1">A/B tests and conversion experiments</p>
         </div>
         <button type="button" onClick={() => onAction('dashboard_new_test')} className="px-3.5 py-2 bg-gradient-to-r from-[#2563EB] to-[#0891B2] text-white text-xs sm:text-sm font-medium rounded-lg hover:brightness-110 transition-all whitespace-nowrap cursor-pointer">+ New Test</button>
@@ -240,7 +240,7 @@ function ReportsContent({ onAction }: { onAction: (source: string) => void }) {
     <div className="p-3.5 sm:p-6 md:p-8 max-w-[1200px] mx-auto animate-in fade-in duration-300">
       <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
         <div>
-          <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-slate-900">Reports</h1>
+          <h3 className="text-xl sm:text-2xl font-bold tracking-tight text-slate-900">Reports</h3>
           <p className="text-xs sm:text-sm text-slate-500 mt-1">Generated reports and performance summaries</p>
         </div>
         <button type="button" onClick={() => onAction('dashboard_generate_report')} className="px-3.5 py-2 bg-gradient-to-r from-[#2563EB] to-[#0891B2] text-white text-xs sm:text-sm font-medium rounded-lg hover:brightness-110 transition-all whitespace-nowrap cursor-pointer">+ Request Custom Audit</button>
@@ -281,7 +281,7 @@ function TeamContent({ onAction }: { onAction: (source: string) => void }) {
     <div className="p-3.5 sm:p-6 md:p-8 max-w-[1200px] mx-auto animate-in fade-in duration-300">
       <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
         <div>
-          <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-slate-900">Team</h1>
+          <h3 className="text-xl sm:text-2xl font-bold tracking-tight text-slate-900">Team</h3>
           <p className="text-xs sm:text-sm text-slate-500 mt-1">{team.length} members · {team.filter(t => t.status === "Online").length} online</p>
         </div>
         <button type="button" onClick={() => onAction('dashboard_book_team_call')} className="px-3.5 py-2 bg-gradient-to-r from-[#2563EB] to-[#0891B2] text-white text-xs sm:text-sm font-medium rounded-lg hover:brightness-110 transition-all whitespace-nowrap cursor-pointer">Schedule Strategy Call</button>
@@ -443,7 +443,7 @@ export function DashboardContent({ activeTab }: DashboardContentProps) {
           <div className="h-full flex flex-col">
             <div className="p-6 border-b border-black/5 flex items-center justify-between">
               <h3 className="text-lg font-bold text-slate-900">{drilldownStat} Drilldown</h3>
-              <button onClick={() => setDrilldownStat(null)} className="p-2 text-slate-400 hover:text-slate-600 hover:bg-slate-100 rounded-full transition-colors">
+              <button type="button" aria-label="Close drilldown panel" onClick={() => setDrilldownStat(null)} className="p-2 text-slate-500 hover:text-slate-700 hover:bg-slate-100 rounded-full transition-colors">
                 <X className="w-5 h-5" />
               </button>
             </div>

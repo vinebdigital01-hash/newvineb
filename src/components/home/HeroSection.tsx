@@ -219,7 +219,8 @@ export default function HeroSection() {
                           height={232}
                           sizes="(max-width: 640px) 128px, (max-width: 1279px) 150px, 180px"
                           src={img.src}
-                          priority={idx < 2}
+                          priority={idx >= cardItems.length - 2}
+                          loading={idx >= cardItems.length - 2 ? undefined : "lazy"}
                         />
                       </div>
                     ))}
@@ -268,7 +269,7 @@ export default function HeroSection() {
                       </div>
                     </div>
                   </div>
-                  <p className="mt-5 text-center font-mono text-[11px] uppercase tracking-[0.18em] text-white/45">
+                  <p className="mt-5 text-center font-mono text-[11px] uppercase tracking-[0.18em] text-white/60">
                     Ghaziabad · Noida · Delhi · Gurugram &amp; Worldwide
                   </p>
                   <div className="mt-5 pt-4 border-t border-white/[0.08] max-w-4xl mx-auto flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-[11px] sm:text-xs font-mono text-white/75">

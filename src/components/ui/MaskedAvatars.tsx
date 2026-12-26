@@ -204,6 +204,10 @@ export function MaskedAvatars({
                                         <img
                                             src={person.avatar}
                                             alt={person.name}
+                                            width={size}
+                                            height={size}
+                                            loading="lazy"
+                                            decoding="async"
                                             className={cn(
                                                 "absolute inset-0 w-full h-full object-contain p-[11px]",
                                                 person.invert && "invert brightness-110"

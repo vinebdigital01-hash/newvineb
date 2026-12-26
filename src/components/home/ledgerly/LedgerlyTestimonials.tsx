@@ -98,7 +98,7 @@ export default function LedgerlyTestimonials() {
                 className="bg-white p-6 sm:p-8 md:p-10 rounded-2xl border border-slate-200/80 shadow-[0_8px_30px_rgba(15,23,42,0.04)] w-[290px] sm:w-[360px] md:w-[440px] flex-shrink-0 flex flex-col justify-between"
               >
                 <div>
-                  <div className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#0284C7] font-semibold mb-4">
+                  <div className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#0369A1] font-semibold mb-4">
                     {item.deliverable}
                   </div>
                   <p className="text-base sm:text-lg text-[#0F172A] leading-relaxed mb-8">

@@ -16,7 +16,7 @@ import {
 } from 'lucide-react';
 import { SITE_CONFIG, SERVICE_OPTIONS, getWhatsAppUrl } from '@/lib/site-config';
 import { SHOWCASE_ITEMS } from '@/lib/demos';
-import { submitLead, trackEvent } from '@/lib/firebase';
+import { submitLead, trackEvent } from '@/lib/telemetry';
 import TurnstileWidget from '@/components/TurnstileWidget';
 
 const MARKET_OPTIONS = [
@@ -556,6 +556,11 @@ export default function GuidedProjectFunnel({
           <form
             onSubmit={(e) => e.preventDefault()}
             className="min-h-[290px] w-full max-w-full min-w-0 flex flex-col justify-between"
+            {...({
+              toolname: 'submitProjectBrief',
+              tooldescription:
+                'Guided project inquiry form for Vine B Digital websites, Shopify stores, Custom CRM, Local SEO, and paid ads in Delhi NCR & Ghaziabad.',
+            } as Record<string, string>)}
           >
             <AnimatePresence mode="wait" custom={direction}>
               <motion.div

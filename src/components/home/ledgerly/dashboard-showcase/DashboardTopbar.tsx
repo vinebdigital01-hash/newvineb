@@ -55,13 +55,17 @@ export function DashboardTopbar({ activeTab, toggleSidebar }: TopbarProps) {
           <input 
             type="text" 
             placeholder="Search..." 
-            className="w-36 md:w-44 lg:w-56 h-8 pl-8 pr-3 bg-zinc-100/80 hover:bg-zinc-100 focus:bg-white border border-zinc-200/70 focus:border-zinc-400 rounded-lg text-xs text-zinc-900 placeholder:text-zinc-400 focus:outline-none transition-all"
+            aria-label="Search dashboard"
+            className="w-36 md:w-44 lg:w-56 h-8 pl-8 pr-3 bg-zinc-100/80 hover:bg-zinc-100 focus:bg-white border border-zinc-200/70 focus:border-zinc-400 rounded-lg text-xs text-zinc-900 placeholder:text-zinc-500 focus:outline-none transition-all"
           />
         </div>
 
         {/* Notifications */}
         <div className="relative" ref={notifRef}>
           <button 
+            type="button"
+            aria-label="Open notifications"
+            aria-expanded={showNotifications}
             onClick={() => setShowNotifications(!showNotifications)}
             className={cn(
               "p-2 rounded-full transition-colors relative",
@@ -101,6 +105,9 @@ export function DashboardTopbar({ activeTab, toggleSidebar }: TopbarProps) {
         {/* Profile */}
         <div className="relative" ref={profileRef}>
           <button 
+            type="button"
+            aria-label="Open account menu"
+            aria-expanded={showProfile}
             onClick={() => setShowProfile(!showProfile)}
             className="w-8 h-8 rounded-full bg-gradient-to-br from-[#2563EB] to-[#0891B2] text-white flex items-center justify-center font-semibold text-xs hover:ring-2 hover:ring-[#22D3EE]/40 transition-all shadow-sm"
           >

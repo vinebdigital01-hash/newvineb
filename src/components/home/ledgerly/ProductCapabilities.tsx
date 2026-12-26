@@ -177,7 +177,7 @@ export default function ProductCapabilities() {
                     onClick={() => jumpToDiscipline(i)}
                     className={cn(
                       'relative pb-1.5 text-left transition-colors duration-300 cursor-pointer text-[12px] sm:text-[13px] font-medium tracking-tight flex items-center gap-1.5 sm:gap-2 whitespace-nowrap',
-                      isActive ? 'text-white' : 'text-white/40 hover:text-white/75'
+                      isActive ? 'text-white' : 'text-white/60 hover:text-white/85'
                     )}
                   >
                     <span className={cn("font-mono text-[10px] tabular-nums", isActive ? "text-[#22D3EE]" : "opacity-70")}>{item.num}</span>
@@ -205,10 +205,10 @@ export default function ProductCapabilities() {
                 className="w-full flex flex-col justify-start lg:justify-center will-change-[transform,opacity] absolute inset-x-0 top-0 lg:inset-y-0 lg:left-10 lg:right-0 pt-1 lg:pt-0"
               >
                 <div className="flex items-baseline gap-3 sm:gap-4 mb-2 sm:mb-4">
-                  <span className="font-mono text-[11px] sm:text-xs tracking-widest text-white/45 tabular-nums">
+                  <span className="font-mono text-[11px] sm:text-xs tracking-widest text-white/60 tabular-nums">
                     {item.num} / 03
                   </span>
-                  <span className="text-[11px] sm:text-xs uppercase tracking-[0.14em] text-white/50 font-medium">
+                  <span className="text-[11px] sm:text-xs uppercase tracking-[0.14em] text-white/65 font-medium">
                     {item.navLabel}
                   </span>
                 </div>
@@ -225,7 +225,7 @@ export default function ProductCapabilities() {
                 <div className="grid grid-cols-3 gap-3 sm:gap-8 pt-3.5 sm:pt-6 mt-3.5 sm:mt-8 border-t border-white/15">
                   {item.specs.map((spec) => (
                     <div key={spec.label} className="min-w-0">
-                      <div className="text-[10px] sm:text-[11px] uppercase tracking-[0.1em] text-white/45 mb-0.5 sm:mb-1 truncate">
+                      <div className="text-[10px] sm:text-[11px] uppercase tracking-[0.1em] text-white/60 mb-0.5 sm:mb-1 truncate">
                         {spec.label}
                       </div>
                       <div className="text-[12px] sm:text-[14px] xl:text-[15px] font-medium text-white tracking-tight leading-snug">

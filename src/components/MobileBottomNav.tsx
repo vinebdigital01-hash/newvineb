@@ -75,13 +75,13 @@ export default function MobileBottomNav() {
             </span>
           </Link>
 
-          <Link href="/about-us" className="flex flex-col items-center gap-1.5 w-12">
+          <Link href="/about-us" aria-label="About Vine B Digital" className="flex flex-col items-center gap-1.5 w-12">
             <Menu
               className={`w-6 h-6 ${activeTab === 'more' ? 'text-[#22D3EE]' : 'text-slate-400'}`}
               strokeWidth={activeTab === 'more' ? 2.5 : 2}
             />
             <span className={`text-[11px] font-semibold ${activeTab === 'more' ? 'text-[#22D3EE]' : 'text-slate-400'}`}>
-              More
+              About
             </span>
           </Link>
         </div>

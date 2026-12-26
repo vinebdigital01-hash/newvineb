@@ -3,7 +3,7 @@
 import React from 'react';
 import { Phone, Mail, MapPin, MessageCircle, ArrowUpRight } from 'lucide-react';
 import { SITE_CONFIG, getWhatsAppUrl, getTelUrl, getMailtoUrl } from '@/lib/site-config';
-import { trackEvent } from '@/lib/firebase';
+import { trackEvent } from '@/lib/telemetry';
 
 export default function ContactDirectColumn({ className = '' }: { className?: string } = {}) {
   return (

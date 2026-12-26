@@ -49,7 +49,7 @@ export default function FinalCTASection() {
     >
       <div className="container mx-auto px-6 sm:px-8 lg:px-12 relative z-10 mb-14 sm:mb-20">
         <div className="cta-content flex flex-col items-center justify-center max-w-4xl mx-auto text-center space-y-6 sm:space-y-8">
-          <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#0284C7] font-semibold">
+          <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#0369A1] font-semibold">
             Delhi NCR · India &amp; Worldwide
           </p>
 
@@ -104,15 +104,15 @@ export default function FinalCTASection() {
 
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6 text-left">
           <div>
-            <span className="font-mono text-[11px] text-white/45">01 · ARCHITECTURE</span>
+            <span className="font-mono text-[11px] text-white/60">01 · ARCHITECTURE</span>
             <p className="text-sm font-medium text-white mt-1">Mobile Core Web Vitals &amp; Conversion Leak Check</p>
           </div>
           <div>
-            <span className="font-mono text-[11px] text-white/45">02 · LOCAL SEO / MAPS</span>
+            <span className="font-mono text-[11px] text-white/60">02 · LOCAL SEO / MAPS</span>
             <p className="text-sm font-medium text-white mt-1">Google Business Profile &amp; NCR Keyword Gap</p>
           </div>
           <div>
-            <span className="font-mono text-[11px] text-white/45">03 · ACQUISITION</span>
+            <span className="font-mono text-[11px] text-white/60">03 · ACQUISITION</span>
             <p className="text-sm font-medium text-white mt-1">90-Day Roadmap &amp; Transparent Scope Estimate</p>
           </div>
         </div>

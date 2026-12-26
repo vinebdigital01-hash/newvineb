@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
+import Image from "next/image";
 import { useRouter } from "next/navigation";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -37,8 +38,8 @@ export function CircularGallery({
   const wrapperRef = useRef<HTMLDivElement>(null);
   const router = useRouter();
 
-  // Tripled ribbon guarantees full edge-to-edge density even on 1920px+ ultrawides
-  const ribbon = [...items, ...items, ...items];
+  // Doubled ribbon keeps edge-to-edge density on 1920px+ ultrawides with fewer DOM nodes
+  const ribbon = [...items, ...items];
   const cardRefs = useRef<(HTMLDivElement | null)[]>([]);
 
   const targetOffsetRef = useRef(0);
@@ -306,13 +307,14 @@ export function CircularGallery({
               className="relative w-full overflow-hidden rounded-[20px] sm:rounded-[24px] bg-[#0B0F1A] shadow-[0_26px_70px_rgba(0,0,0,0.6)] ring-1 ring-white/15 group-hover:ring-[#22D3EE]/55 transition-all duration-300"
               style={{ height: cardDims.height }}
             >
-              <img
+              <Image
                 src={item.image}
                 alt={item.text}
+                fill
+                sizes="(max-width: 640px) 216px, (max-width: 1023px) 264px, 340px"
                 draggable={false}
                 loading="lazy"
-                decoding="async"
-                className="w-full h-full object-cover pointer-events-none select-none transition-transform duration-500 group-hover:scale-[1.04]"
+                className="object-cover pointer-events-none select-none transition-transform duration-500 group-hover:scale-[1.04]"
               />
               <div
                 aria-hidden="true"

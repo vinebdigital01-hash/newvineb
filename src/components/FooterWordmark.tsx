@@ -3,8 +3,17 @@
 import { useEffect, useRef, useState } from "react";
 
 const WORDMARK_TEXT = "VINE B DIGITAL";
-const FONT_SPEC = '600 96px "Unbounded"';
-const FONT_FAMILY = '"Unbounded", "Plus Jakarta Sans", Inter, system-ui, sans-serif';
+const FALLBACK_FONT_FAMILY = '"Unbounded", "Plus Jakarta Sans", Inter, system-ui, sans-serif';
+
+function resolveWordmarkFontFamily(): string {
+  if (typeof window === "undefined") return FALLBACK_FONT_FAMILY;
+  const fromVar = getComputedStyle(document.documentElement)
+    .getPropertyValue("--font-unbounded")
+    .trim();
+  return fromVar
+    ? `${fromVar}, "Plus Jakarta Sans", Inter, system-ui, sans-serif`
+    : FALLBACK_FONT_FAMILY;
+}
 
 const WHEEL_DEADZONE = 65;
 const WHEEL_FULL_PULL = 220;
@@ -46,9 +55,16 @@ export default function FooterWordmark() {
   const touchStartedAtBottomRef = useRef(false);
   const wakeAnimRef = useRef<(() => void) | null>(null);
 
+  const hasInitializedCanvasRef = useRef(false);
+  const initCanvasRef = useRef<(() => void) | null>(null);
+
   useEffect(() => {
     progressRef.current = progress;
     if (progress > 0.01) {
+      if (!hasInitializedCanvasRef.current) {
+        hasInitializedCanvasRef.current = true;
+        initCanvasRef.current?.();
+      }
       wakeAnimRef.current?.();
     }
   }, [progress]);
@@ -243,8 +259,9 @@ export default function FooterWordmark() {
       off.height = Math.max(1, Math.round(h));
       offCtx.clearRect(0, 0, off.width, off.height);
 
+      const activeFontFamily = resolveWordmarkFontFamily();
       const applyFont = (px: number) => {
-        offCtx.font = `600 ${px}px ${FONT_FAMILY}`;
+        offCtx.font = `600 ${px}px ${activeFontFamily}`;
         if ("letterSpacing" in offCtx) {
           (offCtx as CanvasRenderingContext2D & { letterSpacing: string }).letterSpacing =
             `${(px * 0.045).toFixed(2)}px`;
@@ -463,20 +480,27 @@ export default function FooterWordmark() {
     };
     wakeAnimRef.current = startLoop;
 
-    buildDots();
-    const fontPromises: Promise<unknown>[] = [];
-    if (document.fonts?.load) {
-      fontPromises.push(document.fonts.load(FONT_SPEC, WORDMARK_TEXT).catch(() => null));
-    }
-    if (document.fonts?.ready) {
-      fontPromises.push(document.fonts.ready);
-    }
-    Promise.all(fontPromises).then(() => {
-      if (!disposed) {
-        buildDots();
-        if (progressRef.current > 0.01) startLoop();
+    let initialized = false;
+    const ensureInitialized = () => {
+      if (initialized || disposed) return;
+      initialized = true;
+      buildDots();
+      const fontPromises: Promise<unknown>[] = [];
+      if (document.fonts?.load) {
+        const fontSpec = `600 96px ${resolveWordmarkFontFamily().split(",")[0].trim()}`;
+        fontPromises.push(document.fonts.load(fontSpec, WORDMARK_TEXT).catch(() => null));
       }
-    });
+      if (document.fonts?.ready) {
+        fontPromises.push(document.fonts.ready);
+      }
+      Promise.all(fontPromises).then(() => {
+        if (!disposed) {
+          buildDots();
+          if (progressRef.current > 0.01) startLoop();
+        }
+      });
+    };
+    initCanvasRef.current = ensureInitialized;
 
     const onMove = (e: PointerEvent) => {
       const rect = canvas.getBoundingClientRect();
@@ -491,16 +515,20 @@ export default function FooterWordmark() {
     };
 
     const ro = new ResizeObserver(() => {
-      if (!disposed) buildDots();
+      if (!disposed && initialized) buildDots();
     });
     ro.observe(container);
     canvas.addEventListener("pointermove", onMove, { passive: true });
     canvas.addEventListener("pointerleave", onLeave, { passive: true });
 
-    if (progressRef.current > 0.01) startLoop();
+    if (progressRef.current > 0.01) {
+      ensureInitialized();
+      startLoop();
+    }
 
     return () => {
       disposed = true;
+      initCanvasRef.current = null;
       wakeAnimRef.current = null;
       if (rafId !== null) window.cancelAnimationFrame(rafId);
       ro.disconnect();

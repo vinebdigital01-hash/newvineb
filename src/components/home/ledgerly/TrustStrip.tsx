@@ -1,9 +1,7 @@
 'use client';
 
-import React, { useRef } from 'react';
+import React from 'react';
 import Link from 'next/link';
-import gsap from 'gsap';
-import { useGSAP } from '@gsap/react';
 import { GOOGLE_MAPS_CASE_STUDIES } from '@/lib/case-studies';
 
 const capabilitiesStrip = [
@@ -18,21 +16,20 @@ const capabilitiesStrip = [
 ];
 
 export default function TrustStrip() {
-  const trackRef = useRef<HTMLDivElement>(null);
-
-  useGSAP(() => {
-    if (trackRef.current) {
-      gsap.to(trackRef.current, {
-        xPercent: -50,
-        repeat: -1,
-        duration: 24,
-        ease: 'none',
-      });
-    }
-  }, []);
-
   return (
     <section className="pt-20 pb-12 overflow-hidden bg-[#F8FAFC] border-b border-slate-200/70">
+      <style dangerouslySetInnerHTML={{ __html: `
+        @keyframes trust-strip-scroll {
+          from { transform: translate3d(0, 0, 0); }
+          to { transform: translate3d(-50%, 0, 0); }
+        }
+        .trust-strip-track {
+          animation: trust-strip-scroll 24s linear infinite;
+        }
+        @media (prefers-reduced-motion: reduce) {
+          .trust-strip-track { animation: none; }
+        }
+      ` }} />
       <div className="container mx-auto px-6 sm:px-8 lg:px-12 mb-8 text-center">
         <p className="text-xs sm:text-sm text-slate-500 uppercase tracking-[0.2em] font-mono">
           Engineering &amp; Acquisition Stack Built for High-Growth NCR &amp; D2C Brands
@@ -43,7 +40,7 @@ export default function TrustStrip() {
         className="w-full"
         style={{ WebkitMaskImage: 'linear-gradient(to right, transparent, black 12%, black 88%, transparent)' }}
       >
-        <div ref={trackRef} className="flex w-max will-change-transform">
+        <div className="trust-strip-track flex w-max will-change-transform">
           {[0, 1].map((dup) => (
             <div key={dup} className="flex items-center">
               {capabilitiesStrip.map((item, i) => (
@@ -63,7 +60,7 @@ export default function TrustStrip() {
       <div className="container mx-auto px-6 sm:px-8 lg:px-12 mt-10 pt-8 border-t border-slate-200">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-5">
           <div className="max-w-2xl">
-            <p className="text-[11px] font-mono uppercase tracking-[0.18em] text-[#0284C7] mb-1.5">
+            <p className="text-[11px] font-mono uppercase tracking-[0.18em] text-[#0369A1] mb-1.5">
               Verified Google Maps Optimization
             </p>
             <p className="text-sm text-slate-600 leading-relaxed">
@@ -72,7 +69,7 @@ export default function TrustStrip() {
           </div>
           <Link
             href="/case-studies/google-maps-optimization"
-            className="text-xs sm:text-sm font-semibold text-[#0284C7] hover:underline whitespace-nowrap"
+            className="text-xs sm:text-sm font-semibold text-[#0369A1] hover:underline whitespace-nowrap"
           >
             See all Google Maps case studies -&gt;
           </Link>
@@ -88,7 +85,7 @@ export default function TrustStrip() {
                 {study.industry} · {study.optimizedYear}
               </p>
               <p className="text-sm font-bold text-slate-900 mt-1">{study.clientName}</p>
-              <p className="text-xs text-[#0284C7] font-medium mt-1">
+              <p className="text-xs text-[#0369A1] font-medium mt-1">
                 {study.phoneApproved ? 'Full GBP + Approved Phones' : 'Full GBP Optimization'}
               </p>
             </Link>
