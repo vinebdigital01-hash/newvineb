@@ -101,6 +101,7 @@ const SERVICE_SEO_OVERRIDES: Record<string, ServiceSeoOverride> = {
       'Clean CI/CD deployment, automated backups & 100% cloud/Git ownership handover',
     ],
     relatedLinks: [
+      { label: 'Custom Web App & MVP Validation Architecture', href: '/blog/custom-web-app-mvp-validation-nextjs-system-architecture-delhi-ncr' },
       { label: 'Custom Web Apps & Client Portals Guide', href: '/blog/custom-web-app-client-portal-delhi-ncr' },
       { label: 'Next.js Architecture & System Design', href: '/blog/nextjs-system-design-website-development-delhi-ncr' },
       { label: 'Custom CRM & WhatsApp Automation', href: '/blog/custom-crm-whatsapp-automation-delhi-ncr' },
