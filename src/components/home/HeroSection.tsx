@@ -270,6 +270,27 @@ export default function HeroSection() {
                   <p className="mt-5 text-center font-mono text-[11px] uppercase tracking-[0.18em] text-white/45">
                     Ghaziabad · Noida · Delhi · Gurugram &amp; Worldwide
                   </p>
+                  <div className="mt-5 pt-4 border-t border-white/[0.08] max-w-4xl mx-auto flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-[11px] sm:text-xs font-mono text-white/75">
+                    <Link href="/start/website-development" className="hover:text-[#38BDF8] transition-colors">
+                      Website <span className="text-white font-semibold">₹14,999</span>
+                    </Link>
+                    <span aria-hidden="true" className="text-white/20 hidden sm:inline">·</span>
+                    <Link href="/start/shopify-ecommerce" className="hover:text-[#38BDF8] transition-colors">
+                      Shopify <span className="text-white font-semibold">₹24,999</span>
+                    </Link>
+                    <span aria-hidden="true" className="text-white/20 hidden sm:inline">·</span>
+                    <Link href="/start/crm-development" className="hover:text-[#38BDF8] transition-colors">
+                      CRM <span className="text-white font-semibold">₹25,000</span>
+                    </Link>
+                    <span aria-hidden="true" className="text-white/20 hidden sm:inline">·</span>
+                    <Link href="/locations/ghaziabad" className="hover:text-[#38BDF8] transition-colors">
+                      Patel Nagar, Ghaziabad
+                    </Link>
+                    <span aria-hidden="true" className="text-white/20 hidden sm:inline">·</span>
+                    <Link href="/projects" className="text-[#38BDF8] hover:text-white transition-colors">
+                      100% Ownership · 15 Live Demos →
+                    </Link>
+                  </div>
                 </div>
               </div>
             </div>

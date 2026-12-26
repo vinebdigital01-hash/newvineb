@@ -272,7 +272,7 @@ export function ArticleStructuredData({ article }: { article: BlogPostEntry }) {
         description: article.description,
         image: [imageUrl],
         datePublished: article.publishedDate,
-        dateModified: article.publishedDate,
+        dateModified: article.updatedDate ?? article.publishedDate,
         articleSection: article.category,
         inLanguage: 'en-IN',
         mainEntityOfPage: articleUrl,

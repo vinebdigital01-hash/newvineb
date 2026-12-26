@@ -18,10 +18,11 @@ import { generateSEO } from '@/lib/seo';
 import { EXECUTIVE_LEADERSHIP, TEAM_DIVISIONS } from '@/lib/team-hierarchy';
 
 export const metadata: Metadata = generateSEO({
-  title: 'About Vine B Digital | Website Development Company in Ghaziabad (2027)',
+  title: 'Vine B Digital Ghaziabad: Office, Team & Pricing',
   description:
-    'Vine B Digital is an MSME registered website development company in Patel Nagar, Ghaziabad, led by Neeraj Kumar. Visit our office. Websites from ₹14,999, live in 7 to 14 days, 100% ownership.',
+    'Meet Neeraj Kumar & team at Patel Nagar 2nd, Ghaziabad (UDYAM-UP-29-0208780). 100% client ownership, live demos & INR pricing upfront.',
   path: '/about-us',
+  skipBrandSuffix: true,
 });
 
 const PRINCIPLES = [

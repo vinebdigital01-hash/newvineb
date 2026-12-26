@@ -42,6 +42,8 @@ export async function generateMetadata({
     image: post.image,
     type: 'article',
     publishedTime: post.publishedDate,
+    modifiedTime: post.updatedDate ?? post.publishedDate,
+    skipBrandSuffix: post.skipBrandSuffix,
   });
 }
 
@@ -69,6 +71,9 @@ export default async function BlogPost({ params }: { params: Promise<{ slug: str
   ];
 
   const pageUrl = `${SITE_CONFIG.domain}/blog/${article.slug}`;
+  const articleImageUrl = article.image.startsWith('http')
+    ? article.image
+    : `${SITE_CONFIG.domain}${article.image}`;
   const articleGraph = {
     '@context': 'https://schema.org',
     '@graph': [
@@ -77,14 +82,20 @@ export default async function BlogPost({ params }: { params: Promise<{ slug: str
         '@id': `${pageUrl}#article`,
         headline: article.title,
         description: article.description,
+        image: [articleImageUrl],
         datePublished: article.publishedDate,
-        dateModified: article.publishedDate,
+        dateModified: article.updatedDate ?? article.publishedDate,
         author: {
           '@type': 'Person',
           name: SITE_CONFIG.founderName,
           url: `${SITE_CONFIG.domain}/about-us`,
+          sameAs: [SITE_CONFIG.founderLinkedIn],
         },
         publisher: { '@id': `${SITE_CONFIG.domain}/#organization` },
+        speakable: {
+          '@type': 'SpeakableSpecification',
+          cssSelector: ['h1', '.geo-summary'],
+        },
         mainEntityOfPage: {
           '@type': 'WebPage',
           '@id': pageUrl,

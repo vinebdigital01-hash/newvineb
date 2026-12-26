@@ -4,19 +4,13 @@ import { ArrowRight, CheckCircle2, MapPin, MessageCircle, Calculator } from 'luc
 import { generateSEO } from '@/lib/seo';
 import { SITE_CONFIG, getWhatsAppUrl } from '@/lib/site-config';
 
-const GHAZIABAD_DESCRIPTION =
-  'Vine B Digital is an MSME registered website development company in Patel Nagar, Ghaziabad. Business websites from ₹14,999, Shopify stores from ₹24,999, custom web apps from ₹45,000. Live in 7 to 14 days, 100% ownership.';
-
-const baseMeta = generateSEO({
-  title: 'Website Development Company in Ghaziabad | Websites from ₹14,999 | Vine B Digital',
-  description: GHAZIABAD_DESCRIPTION,
+export const metadata: Metadata = generateSEO({
+  title: 'Website Development Ghaziabad: From ₹14,999 | Vine B',
+  description:
+    'Patel Nagar, Ghaziabad MSME agency. Business websites ₹14,999 (7-14 days), Shopify ₹24,999, CRM ₹25,000, SEO ₹9,999/mo. 100% ownership.',
   path: '/locations/ghaziabad',
+  skipBrandSuffix: true,
 });
-
-export const metadata: Metadata = {
-  ...baseMeta,
-  description: GHAZIABAD_DESCRIPTION,
-};
 
 const GHAZIABAD_FAQS = [
   {
@@ -89,9 +83,14 @@ export default function GhaziabadLocationPage() {
         '@type': 'WebPage',
         '@id': `${pageUrl}#webpage`,
         url: pageUrl,
-        name: 'Website Development Company in Ghaziabad | Websites from ₹14,999 | Vine B Digital',
+        name: 'Website Development Ghaziabad: From ₹14,999 | Vine B',
         isPartOf: { '@id': `${SITE_CONFIG.domain}/#website` },
         breadcrumb: { '@id': `${pageUrl}#breadcrumb` },
+        about: { '@id': `${SITE_CONFIG.domain}/#localbusiness` },
+        speakable: {
+          '@type': 'SpeakableSpecification',
+          cssSelector: ['h1', 'header p'],
+        },
       },
       {
         '@type': 'BreadcrumbList',
@@ -102,50 +101,11 @@ export default function GhaziabadLocationPage() {
         ],
       },
       {
-        '@type': 'LocalBusiness',
-        '@id': `${pageUrl}#localservice`,
-        parentOrganization: { '@id': `${SITE_CONFIG.domain}/#localbusiness` },
-        name: SITE_CONFIG.brandName,
-        description:
-          'Website development company in Ghaziabad building business websites, Shopify stores, custom CRM systems and custom web apps for businesses in Ghaziabad, Noida, Gurugram and Delhi NCR.',
-        url: pageUrl,
-        telephone: '+91 97174 66626',
-        email: 'hello@vinebdigital.com',
-        priceRange: '₹9,999 to ₹45,000+',
-        sameAs: [...SITE_CONFIG.sameAs],
-        address: {
-          '@type': 'PostalAddress',
-          streetAddress: 'G, Ravidas Nagar, Patel Nagar 2nd',
-          addressLocality: 'Ghaziabad',
-          addressRegion: 'UP',
-          postalCode: '201001',
-          addressCountry: 'IN',
-        },
-        openingHoursSpecification: [
-          {
-            '@type': 'OpeningHoursSpecification',
-            dayOfWeek: [
-              'Monday',
-              'Tuesday',
-              'Wednesday',
-              'Thursday',
-              'Friday',
-              'Saturday',
-            ],
-            opens: '10:00',
-            closes: '19:30',
-          },
-        ],
-        geo: {
-          '@type': 'GeoCoordinates',
-          latitude: SITE_CONFIG.address.coordinates.lat,
-          longitude: SITE_CONFIG.address.coordinates.lng,
-        },
-        identifier: {
-          '@type': 'PropertyValue',
-          name: 'Udyam Registration Number',
-          value: SITE_CONFIG.udyamNumber,
-        },
+        '@type': 'Service',
+        '@id': `${pageUrl}#service`,
+        name: 'Website Development in Ghaziabad',
+        serviceType: 'Website Development',
+        provider: { '@id': `${SITE_CONFIG.domain}/#localbusiness` },
         areaServed: [
           'Ghaziabad',
           'Indirapuram',
@@ -160,14 +120,6 @@ export default function GhaziabadLocationPage() {
           'Gurugram',
           'Faridabad',
         ],
-      },
-      {
-        '@type': 'Service',
-        '@id': `${pageUrl}#service`,
-        name: 'Website Development in Ghaziabad',
-        serviceType: 'Website Development',
-        provider: { '@id': `${SITE_CONFIG.domain}/#localbusiness` },
-        areaServed: 'Ghaziabad',
         url: pageUrl,
         offers: {
           '@type': 'Offer',

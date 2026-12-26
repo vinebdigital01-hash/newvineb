@@ -6,10 +6,11 @@ import { SITE_CONFIG } from '@/lib/site-config';
 import FlipkartSettlementCalculatorClient from '@/components/FlipkartSettlementCalculatorClient';
 
 export const metadata: Metadata = generateSEO({
-  title: 'Flipkart Settlement Calculator, Price Daalo, Bank Me Kitna Aayega Dekho (2027)',
+  title: 'Flipkart Settlement Calculator (2027): Bank Payout & Profit',
   description:
-    'Flipkart par bechne se pehle hisaab karo. Commission, fixed fee, logistics, GST, TCS, TDS aur return ke baad bank settlement aur profit dekho.',
+    'Free Flipkart calculator: commission (0% under ₹1,000), fixed fee, shipping, GST, TCS/TDS, RTO & break-even price. Export PDF, no login.',
   path: '/tools/flipkart-settlement-calculator',
+  skipBrandSuffix: true,
   keywords: [
     'flipkart settlement calculator',
     'flipkart seller calculator',
@@ -81,6 +82,10 @@ export default function FlipkartSettlementCalculatorPage() {
         isPartOf: { '@id': `${SITE_CONFIG.domain}/#website` },
         breadcrumb: { '@id': `${pageUrl}#breadcrumb` },
         mainEntity: { '@id': `${pageUrl}#webapp` },
+        speakable: {
+          '@type': 'SpeakableSpecification',
+          cssSelector: ['h1', '.geo-summary'],
+        },
         author: {
           '@type': 'Person',
           name: SITE_CONFIG.founderName,

@@ -11,6 +11,7 @@ interface SEOProps {
   modifiedTime?: string;
   keywords?: string[];
   noIndex?: boolean;
+  skipBrandSuffix?: boolean;
 }
 
 /**
@@ -39,13 +40,15 @@ export function generateSEO({
   modifiedTime,
   keywords = [],
   noIndex = false,
+  skipBrandSuffix = false,
 }: SEOProps): Metadata {
   const safeDescription = clampMetaDescription(description, 150);
   const cleanPath = path.startsWith('/') || path === '' ? path : `/${path}`;
   const url = `${SITE_CONFIG.domain}${cleanPath}`;
-  const fullTitle = title.includes(SITE_CONFIG.brandName)
-    ? title
-    : `${title} | ${SITE_CONFIG.brandName}`;
+  const fullTitle =
+    skipBrandSuffix || title.includes(SITE_CONFIG.brandName)
+      ? title
+      : `${title} | ${SITE_CONFIG.brandName}`;
 
   const absoluteImage = image.startsWith('http')
     ? image

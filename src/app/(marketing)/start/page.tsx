@@ -9,10 +9,11 @@ import { SITE_CONFIG } from '@/lib/site-config';
 import { PUBLIC_SERVICES } from '@/lib/agency-knowledge';
 
 export const metadata: Metadata = generateSEO({
-  title: 'Start a Website, Shopify or CRM Project (From ₹14,999) | Vine B Digital',
+  title: 'Get Website, Shopify or CRM Quote (From ₹14,999)',
   description:
-    '2027 INR pricing: Website ₹14,999, Shopify ₹24,999, CRM ₹25,000, Web App ₹45,000+. Fill our project brief, test 15 demos & get a written quote.',
+    'Compare transparent INR scopes: Website ₹14,999, Shopify ₹24,999, CRM ₹25,000, Web App ₹45,000+. 2-minute brief, zero spam.',
   path: '/start',
+  skipBrandSuffix: true,
 });
 
 export default function StartFunnelPage() {
