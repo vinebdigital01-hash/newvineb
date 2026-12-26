@@ -12,6 +12,7 @@ import {
   getAdminServiceAddons,
   getAdminTickets,
 } from '@/lib/admin-data';
+import { computeClientHealthScores } from '@/lib/client-health';
 import { formatInr, formatRelativeTime } from '@/lib/portal-data';
 import { AdminShell } from '@/components/admin/AdminShell';
 import { AdminStatCard } from '@/components/admin/AdminStatCard';
@@ -40,6 +41,18 @@ export default async function AdminDashboardPage() {
   const dueInr = invoices
     .filter((i) => i.status !== 'paid' && i.status !== 'cancelled')
     .reduce((sum, i) => sum + Math.max(0, i.total - (i.paidAmount || 0)), 0);
+
+  const healthScores = computeClientHealthScores({
+    companies,
+    projects,
+    invoices,
+    tickets,
+    revisions,
+    includeFinancials: showMoney,
+  });
+  const healthyCount = healthScores.filter((h) => h.tier === 'healthy').length;
+  const watchCount = healthScores.filter((h) => h.tier === 'watch').length;
+  const atRiskCount = healthScores.filter((h) => h.tier === 'at_risk').length;
 
   return (
     <AdminShell userName={user.name || user.email} userRole={user.role}>
@@ -108,6 +121,99 @@ export default async function AdminDashboardPage() {
             <AdminStatCard label="Open Support" value={openTickets} hint="Assigned queue" />
           )}
         </div>
+
+        {/* Client Health Score & Churn Early Warning */}
+        <section className="rounded-2xl bg-[#0B0F1A] border border-white/8 p-5 space-y-4">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <p className="text-[11px] font-mono uppercase tracking-[0.12em] text-[#22D3EE]">
+                Churn Early Warning
+              </p>
+              <h2 className="text-sm font-semibold text-white mt-0.5">
+                Client Health Score (0 to 100)
+              </h2>
+            </div>
+            <div className="flex flex-wrap items-center gap-2 text-[10px] font-mono uppercase">
+              <span className="rounded-full bg-emerald-500/15 border border-emerald-500/30 px-2.5 py-0.5 text-emerald-300">
+                {healthyCount} Healthy
+              </span>
+              <span className="rounded-full bg-amber-500/15 border border-amber-500/30 px-2.5 py-0.5 text-amber-300">
+                {watchCount} Watch
+              </span>
+              <span className="rounded-full bg-red-500/15 border border-red-500/30 px-2.5 py-0.5 text-red-300">
+                {atRiskCount} At Risk
+              </span>
+            </div>
+          </div>
+
+          {healthScores.length === 0 ? (
+            <p className="text-xs text-[#64748B]">No onboarded clients yet.</p>
+          ) : (
+            <div className="divide-y divide-white/8">
+              {healthScores.slice(0, 8).map((item) => {
+                const badgeClass =
+                  item.tier === 'healthy'
+                    ? 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30'
+                    : item.tier === 'watch'
+                      ? 'bg-amber-500/15 text-amber-300 border-amber-500/30'
+                      : 'bg-red-500/15 text-red-300 border-red-500/30';
+                const barClass =
+                  item.tier === 'healthy'
+                    ? 'bg-emerald-500'
+                    : item.tier === 'watch'
+                      ? 'bg-amber-400'
+                      : 'bg-red-500';
+                const label =
+                  item.tier === 'healthy'
+                    ? 'Healthy'
+                    : item.tier === 'watch'
+                      ? 'Watch'
+                      : 'At Risk';
+                return (
+                  <div
+                    key={item.companyId}
+                    className="py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+                  >
+                    <div className="min-w-0 flex-1 space-y-1">
+                      <div className="flex flex-wrap items-center gap-2">
+                        <p className="text-xs font-semibold text-white truncate">
+                          {item.companyName}
+                        </p>
+                        <span
+                          className={`rounded-full border px-2 py-0.5 text-[10px] font-mono uppercase ${badgeClass}`}
+                        >
+                          {label}
+                        </span>
+                      </div>
+                      <p className="text-[11px] text-[#94A3B8]">
+                        {item.reasons.join(' · ')}
+                      </p>
+                    </div>
+                    <div className="flex items-center gap-3 shrink-0">
+                      <div className="flex items-center gap-2">
+                        <div className="w-20 h-1.5 rounded-full bg-white/10 overflow-hidden">
+                          <div
+                            className={`h-full rounded-full ${barClass}`}
+                            style={{ width: `${item.score}%` }}
+                          />
+                        </div>
+                        <span className="w-8 text-right text-xs font-mono font-bold tabular-nums text-white">
+                          {item.score}
+                        </span>
+                      </div>
+                      <Link
+                        href={item.actionHref}
+                        className="rounded-lg border border-white/10 bg-white/[0.03] hover:border-[#22D3EE] px-2.5 py-1 text-[11px] font-medium text-[#CBD5E1] whitespace-nowrap"
+                      >
+                        {item.actionLabel}
+                      </Link>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          )}
+        </section>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
           <section className="rounded-2xl bg-[#0B0F1A] border border-white/8 p-5 space-y-4">

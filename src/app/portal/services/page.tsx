@@ -9,6 +9,7 @@ import {
   getPortalServices,
 } from '@/lib/portal-data';
 import { PortalShell } from '@/components/portal/PortalShell';
+import { QuickBuyStoreClient } from '@/components/portal/QuickBuyStoreClient';
 import { StatusPill } from '@/components/ui/StatusPill';
 import { EmptyState } from '@/components/ui/EmptyState';
 
@@ -120,6 +121,7 @@ export default async function PortalServicesPage() {
             </div>
           </section>
         )}
+        <QuickBuyStoreClient />
       </div>
     </PortalShell>
   );

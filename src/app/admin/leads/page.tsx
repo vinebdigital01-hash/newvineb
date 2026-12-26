@@ -1,7 +1,9 @@
 import { redirect } from 'next/navigation';
 import { requireAdminSession } from '@/lib/auth';
-import { canAccessAdminSection, getAdminLeads } from '@/lib/admin-data';
+import { canAccessAdminSection, getAdminCompanies, getAdminLeads } from '@/lib/admin-data';
+import { getAdminClientLeads } from '@/lib/tier-data';
 import { AdminShell } from '@/components/admin/AdminShell';
+import { AdminClientLeadsPanel } from '@/components/admin/AdminClientLeadsPanel';
 import { AdminExportButtons } from '@/components/admin/AdminExportButtons';
 import { GhostedLeadsFollowUpPanel } from '@/components/admin/GhostedLeadsFollowUpPanel';
 import { LeadsKanban } from '@/components/admin/LeadsKanban';
@@ -13,7 +15,11 @@ export default async function AdminLeadsPage() {
     redirect('/admin/dashboard');
   }
 
-  const leads = await getAdminLeads();
+  const [leads, companies, clientLeads] = await Promise.all([
+    getAdminLeads(),
+    getAdminCompanies(),
+    getAdminClientLeads(),
+  ]);
 
   return (
     <AdminShell userName={user.name || user.email} userRole={user.role}>
@@ -65,6 +71,7 @@ export default async function AdminLeadsPage() {
         <div id="ghosted-followup" className="scroll-mt-20">
           <GhostedLeadsFollowUpPanel leads={leads} />
         </div>
+        <AdminClientLeadsPanel companies={companies} initialClientLeads={clientLeads} />
       </div>
     </AdminShell>
   );

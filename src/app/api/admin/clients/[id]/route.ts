@@ -36,6 +36,9 @@ const TENANT_COLLECTIONS = [
   'notifications',
   'invites',
   'proofing_pins',
+  'project_share_links',
+  'client_leads',
+  'geo_reports',
 ] as const;
 
 async function deleteRefsInBatches(
@@ -127,6 +130,15 @@ export async function DELETE(
         }
       }
     }
+  }
+
+  const referralsSnap = await db
+    .collection('referrals')
+    .where('referrerCompanyId', '==', id)
+    .limit(200)
+    .get();
+  for (const doc of referralsSnap.docs) {
+    refsToDelete.push(doc.ref);
   }
 
   // Optionally revoke & delete portal client Auth logins (NEVER deletes staff/admin accounts)

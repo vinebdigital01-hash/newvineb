@@ -13,8 +13,10 @@ import {
   ChevronDown,
   Download,
   FileCheck,
+  FileSpreadsheet,
   FileText,
   FolderKanban,
+  Gift,
   KeyRound,
   LayoutDashboard,
   LifeBuoy,
@@ -22,6 +24,7 @@ import {
   MoreHorizontal,
   Receipt,
   Settings,
+  Users,
   X,
 } from 'lucide-react';
 import LogoutButton from '@/components/auth/LogoutButton';
@@ -64,13 +67,16 @@ const PRIMARY_NAV = [
 ];
 
 const MORE_NAV = [
+  { href: '/portal/leads', label: 'Lead Inbox', icon: Users },
   { href: '/portal/proposals', label: 'Proposals', icon: FileCheck },
   { href: '/portal/tasks', label: 'Tasks & Approvals', icon: CheckSquare },
   { href: '/portal/documents', label: 'Documents', icon: FileText },
   { href: '/portal/meetings', label: 'Meetings', icon: Calendar },
   { href: '/portal/support', label: 'Support', icon: LifeBuoy },
   { href: '/portal/vault', label: 'Credential Vault', icon: KeyRound },
-  { href: '/portal/reports', label: 'SEO & GA4 Reports', icon: LineChart },
+  { href: '/portal/reports', label: 'SEO & GEO Reports', icon: LineChart },
+  { href: '/portal/marketplace-tracker', label: 'Profit Tracker', icon: FileSpreadsheet },
+  { href: '/portal/referrals', label: 'Referral Wallet', icon: Gift },
   { href: '/portal/settings', label: 'Settings', icon: Settings },
 ];
 

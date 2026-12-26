@@ -6,7 +6,9 @@ import { canAccessAdminSection, getAdminCompanies } from '@/lib/admin-data';
 import { formatIstDate } from '@/lib/portal-data';
 import { AdminShell } from '@/components/admin/AdminShell';
 import { AdminExportButtons } from '@/components/admin/AdminExportButtons';
+import { AdminReferralsPanel } from '@/components/admin/AdminReferralsPanel';
 import { RemoveClientButton } from '@/components/admin/RemoveClientButton';
+import { getAdminReferrals } from '@/lib/tier-data';
 
 export default async function AdminClientsPage() {
   const user = await requireAdminSession();
@@ -14,8 +16,12 @@ export default async function AdminClientsPage() {
     redirect('/admin/dashboard');
   }
 
-  const companies = await getAdminCompanies();
+  const [companies, referrals] = await Promise.all([
+    getAdminCompanies(),
+    getAdminReferrals(),
+  ]);
   const isOwner = user.role === 'owner';
+  const canEditReferrals = user.role === 'owner' || user.role === 'sales';
 
   return (
     <AdminShell userName={user.name || user.email} userRole={user.role}>
@@ -112,6 +118,8 @@ export default async function AdminClientsPage() {
             </tbody>
           </table>
         </div>
+
+        <AdminReferralsPanel referrals={referrals} canEdit={canEditReferrals} />
       </div>
     </AdminShell>
   );

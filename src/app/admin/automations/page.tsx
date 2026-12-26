@@ -13,6 +13,8 @@ import {
   RunAutomationsButton,
   SendClientUpdateForm,
 } from '@/components/admin/AdminAutomationsClient';
+import { AdminWhatsAppSender } from '@/components/admin/AdminWhatsAppSender';
+import { getAdminWhatsAppLogs } from '@/lib/tier-data';
 
 function StatusChip({ label, active }: { label: string; active: boolean }) {
   return (
@@ -37,10 +39,11 @@ export default async function AdminAutomationsPage() {
     redirect('/admin/dashboard');
   }
 
-  const [logs, emailLogs, companies] = await Promise.all([
+  const [logs, emailLogs, companies, waLogs] = await Promise.all([
     getAdminAutomationLogs(),
     getAdminEmailLogs(),
     getAdminCompanies(),
+    getAdminWhatsAppLogs(),
   ]);
 
   const resendReady = Boolean(process.env.RESEND_API_KEY);
@@ -50,6 +53,7 @@ export default async function AdminAutomationsPage() {
   const whatsappReady = Boolean(
     process.env.WHATSAPP_CLOUD_TOKEN && process.env.WHATSAPP_PHONE_NUMBER_ID
   );
+  const razorpayReady = Boolean(process.env.RAZORPAY_WEBHOOK_SECRET);
   const cronReady = Boolean(process.env.CRON_SECRET);
 
   return (
@@ -66,12 +70,15 @@ export default async function AdminAutomationsPage() {
         </div>
 
         {/* Channel Status */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
           <StatusChip label="Resend Email + Drip" active={resendReady} />
           <StatusChip label="Telegram Bot Alerts" active={telegramReady} />
           <StatusChip label="Daily Cron Secret" active={cronReady} />
           <StatusChip label="WhatsApp Cloud API" active={whatsappReady} />
+          <StatusChip label="Razorpay AutoPay" active={razorpayReady} />
         </div>
+
+        <AdminWhatsAppSender configured={whatsappReady} />
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">
           <SendClientUpdateForm
@@ -193,6 +200,42 @@ export default async function AdminAutomationsPage() {
                           {e.status}
                         </span>
                       </td>
+                    </tr>
+                  ))
+                )}
+              </tbody>
+            </table>
+          </div>
+        </div>
+        {/* WhatsApp Delivery Log */}
+        <div className="rounded-2xl bg-[#0B0F1A] border border-white/8 overflow-hidden">
+          <div className="px-5 py-4 border-b border-white/8">
+            <h2 className="text-sm font-semibold text-white">WhatsApp Template Log (whatsapp_log)</h2>
+          </div>
+          <div className="overflow-x-auto">
+            <table className="w-full text-left border-collapse text-xs">
+              <thead>
+                <tr className="border-b border-white/8 font-mono uppercase text-[10px] text-[#64748B]">
+                  <th className="py-3 px-4">Sent At</th>
+                  <th className="py-3 px-4">Phone</th>
+                  <th className="py-3 px-4">Template</th>
+                  <th className="py-3 px-4">Status</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-white/8">
+                {waLogs.length === 0 ? (
+                  <tr>
+                    <td colSpan={4} className="py-6 text-center text-[#64748B]">
+                      No WhatsApp templates logged yet.
+                    </td>
+                  </tr>
+                ) : (
+                  waLogs.map((w) => (
+                    <tr key={w.id}>
+                      <td className="py-2.5 px-4 font-mono text-[#94A3B8]">{formatIstDate(w.createdAt)}</td>
+                      <td className="py-2.5 px-4 font-mono text-white">{w.toPhone}</td>
+                      <td className="py-2.5 px-4 font-mono text-[#22D3EE]">{w.templateName}</td>
+                      <td className="py-2.5 px-4 font-mono uppercase text-[10px] text-[#CBD5E1]">{w.status}</td>
                     </tr>
                   ))
                 )}

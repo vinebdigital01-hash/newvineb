@@ -13,6 +13,7 @@ import { AdminExportButtons } from '@/components/admin/AdminExportButtons';
 import { AdminProjectAddonsManager } from '@/components/admin/AdminProjectAddonsManager';
 import { AdminProjectProgressEditor } from '@/components/admin/AdminProjectProgressEditor';
 import { AdminRevisionsManager } from '@/components/admin/AdminRevisionsManager';
+import { AdminShareLinkButton } from '@/components/admin/AdminShareLinkButton';
 import { AdminWeeklyPulsePanel } from '@/components/admin/AdminWeeklyPulsePanel';
 import { formatInr } from '@/lib/portal-data';
 
@@ -143,6 +144,7 @@ export default async function AdminProjectsPage() {
                     )}
                   </div>
                   <AdminProjectProgressEditor project={p} />
+                  <AdminShareLinkButton projectId={p.id} />
                   {projAddons.length > 0 && (
                     <div className="pt-2 border-t border-white/8 flex flex-wrap gap-1.5">
                       {projAddons.map((a) => (

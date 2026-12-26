@@ -12,6 +12,8 @@ import { AdminShell } from '@/components/admin/AdminShell';
 import { AdminStatCard } from '@/components/admin/AdminStatCard';
 import { AdminInsightsCharts } from '@/components/admin/AdminInsightsCharts';
 import { AdminInsightsAiPanel } from '@/components/admin/AdminInsightsAiPanel';
+import { AdminGeoReportsPanel } from '@/components/admin/AdminGeoReportsPanel';
+import { getAdminGeoReports } from '@/lib/tier-data';
 
 export default async function AdminInsightsPage() {
   const user = await requireAdminSession();
@@ -19,10 +21,11 @@ export default async function AdminInsightsPage() {
     redirect('/admin/dashboard');
   }
 
-  const [leads, companies, invoices] = await Promise.all([
+  const [leads, companies, invoices, geoReports] = await Promise.all([
     getAdminLeads(),
     getAdminCompanies(),
     getAdminInvoices(),
+    getAdminGeoReports(),
   ]);
 
   const paidInr = invoices
@@ -84,6 +87,11 @@ export default async function AdminInsightsPage() {
             overdueCount: invoices.filter((i) => i.status === 'overdue').length,
           }}
           companies={companies.map((c) => ({ id: c.id, name: c.name }))}
+        />
+
+        <AdminGeoReportsPanel
+          companies={companies.map((c) => ({ id: c.id, name: c.name }))}
+          initialReports={geoReports}
         />
 
         <div className="rounded-2xl bg-[#0B0F1A] border border-white/8 p-6 space-y-4">
