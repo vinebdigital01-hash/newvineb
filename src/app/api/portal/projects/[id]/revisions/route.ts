@@ -1,6 +1,7 @@
 import { NextResponse, type NextRequest } from 'next/server';
 import { FieldValue } from 'firebase-admin/firestore';
 import { z } from 'zod';
+import { checkRevisionScopeWithAi } from '@/lib/ai/gemini';
 import { verifySessionUser } from '@/lib/auth';
 import { getAdminDb, hasFirebaseAdminConfig } from '@/lib/firebase-admin';
 import { sendTelegramAlert } from '@/lib/notifications';
@@ -81,6 +82,31 @@ export async function POST(
   const actorName = user.name || user.email;
   const now = FieldValue.serverTimestamp();
 
+  // Internal AI scope-creep check against signed/latest company proposal
+  let proposalText = '';
+  try {
+    const propSnap = await db
+      .collection('proposals')
+      .where('companyId', '==', user.companyId)
+      .limit(5)
+      .get();
+    const chosen =
+      propSnap.docs.find((doc) => doc.data()?.status === 'signed') || propSnap.docs[0];
+    const sections = chosen?.data()?.sections;
+    if (Array.isArray(sections)) {
+      proposalText = sections
+        .map((s: { heading?: string; body?: string }) => `${s.heading || ''}: ${s.body || ''}`)
+        .join('\n');
+    }
+  } catch {
+    proposalText = '';
+  }
+  const scopeCheck = await checkRevisionScopeWithAi({
+    projectName,
+    proposalText,
+    ...parsed.data,
+  });
+
   const revRef = await db.collection('project_revisions').add({
     projectId: id,
     projectName,
@@ -90,6 +116,7 @@ export async function POST(
     expectedOutcome: parsed.data.expectedOutcome,
     howItShouldWork: parsed.data.howItShouldWork,
     justification: parsed.data.justification,
+    scopeCheck,
     status: 'pending',
     adminNote: null,
     submittedByUid: user.uid,

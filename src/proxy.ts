@@ -3,7 +3,7 @@ import type { NextRequest } from 'next/server';
 
 const SESSION_COOKIE_NAME = '__session';
 
-const PUBLIC_PORTAL_ROUTES = new Set(['/portal/login', '/portal/invite']);
+const PUBLIC_PORTAL_ROUTES = new Set(['/portal/login', '/portal/invite', '/portal/magic']);
 const PUBLIC_ADMIN_ROUTES = new Set(['/admin/login']);
 
 export function proxy(request: NextRequest) {

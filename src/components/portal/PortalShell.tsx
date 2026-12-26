@@ -25,6 +25,7 @@ import {
   X,
 } from 'lucide-react';
 import LogoutButton from '@/components/auth/LogoutButton';
+import { PortalOnboardingTour } from '@/components/portal/PortalOnboardingTour';
 import { cn } from '@/lib/utils';
 
 const LEGAL_MODAL_COPY: Record<string, { title: string; path: string; body: string }> = {
@@ -156,6 +157,7 @@ export function PortalShell({
                 <Link
                   key={item.href}
                   href={item.href}
+                  data-tour={item.label.toLowerCase()}
                   className={cn(
                     'px-3.5 py-2 rounded-xl text-sm font-medium transition-colors',
                     active
@@ -172,6 +174,7 @@ export function PortalShell({
               <DropdownMenu.Trigger asChild>
                 <button
                   type="button"
+                  data-tour="more"
                   className={cn(
                     'inline-flex items-center gap-1 px-3.5 py-2 rounded-xl text-sm font-medium transition-colors',
                     isMoreActive
@@ -227,8 +230,10 @@ export function PortalShell({
                 Install App
               </button>
             )}
+            <PortalOnboardingTour />
             <Link
               href="/portal/notifications"
+              data-tour="notifications"
               aria-label="Notifications"
               className="relative w-10 h-10 rounded-xl border border-[#E2E8F0] hover:border-[#0891B2] flex items-center justify-center text-[#475569] transition-colors"
             >
@@ -331,6 +336,7 @@ export function PortalShell({
             <Link
               key={item.href}
               href={item.href}
+              data-tour={item.label.toLowerCase()}
               className={cn(
                 'flex flex-col items-center justify-center min-h-[44px] rounded-xl text-[11px] font-medium gap-0.5',
                 active ? 'text-[#0891B2] bg-cyan-50/70' : 'text-[#64748B]'
@@ -346,6 +352,7 @@ export function PortalShell({
           <Drawer.Trigger asChild>
             <button
               type="button"
+              data-tour="more"
               className={cn(
                 'flex flex-col items-center justify-center min-h-[44px] rounded-xl text-[11px] font-medium gap-0.5',
                 isMoreActive ? 'text-[#0891B2] bg-cyan-50/70' : 'text-[#64748B]'

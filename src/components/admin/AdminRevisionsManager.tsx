@@ -65,7 +65,29 @@ function RevisionRow({ rev }: { rev: AdminProjectRevision }) {
               Revision #{rev.revisionNumber}
             </span>
             <StatusPill status={rev.status} />
+            {rev.scopeCheck && rev.scopeCheck.verdict !== 'unchecked' && (
+              <span
+                className={`rounded-full border px-2 py-0.5 text-[10px] font-mono font-semibold ${
+                  rev.scopeCheck.verdict === 'in_scope'
+                    ? 'bg-emerald-500/15 border-emerald-500/35 text-emerald-300'
+                    : rev.scopeCheck.verdict === 'out_of_scope'
+                      ? 'bg-red-500/15 border-red-500/35 text-red-300'
+                      : 'bg-amber-500/15 border-amber-500/35 text-amber-300'
+                }`}
+              >
+                {rev.scopeCheck.verdict === 'in_scope'
+                  ? 'In Scope'
+                  : rev.scopeCheck.verdict === 'out_of_scope'
+                    ? `Out of Scope${rev.scopeCheck.suggestedAddonInr ? ` (~INR ${rev.scopeCheck.suggestedAddonInr.toLocaleString('en-IN')})` : ''}`
+                    : 'Needs Scope Check'}
+              </span>
+            )}
           </div>
+          {rev.scopeCheck?.reason && rev.scopeCheck.verdict !== 'unchecked' && (
+            <p className="text-[11px] text-[#94A3B8] mt-1">
+              <strong className="text-[#CBD5E1]">Scope Guard:</strong> {rev.scopeCheck.reason}
+            </p>
+          )}
           <h3 className="text-sm font-semibold text-white mt-1">
             {rev.projectName || 'Ongoing Project'}
           </h3>

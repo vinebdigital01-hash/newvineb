@@ -430,3 +430,44 @@ export function buildGhostLeadWhatsAppText(params: {
   const target = params.companyName ? `${params.serviceWanted} (${params.companyName})` : params.serviceWanted;
   return `Hi ${params.leadName}, Neeraj here from Vine B Digital (Ghaziabad). You had reached out earlier regarding ${target}. Are you still planning this, or did the timeline shift? Happy to share a quick demo or exact quote if useful. Live work: https://vinebdigital.com/projects`;
 }
+
+export function buildMagicLinkEmail(params: {
+  recipientName?: string;
+  magicUrl: string;
+}): { subject: string; html: string; text: string } {
+  const greeting = params.recipientName?.trim() || 'there';
+  const subject = 'Your one-tap sign-in link for Vine B Digital Client Portal';
+  const bodyHtml = `
+    <p style="margin:0 0 14px 0;font-size:15px;line-height:1.6;color:#1E293B;">
+      Hi ${escapeHtml(greeting)},
+    </p>
+    <p style="margin:0 0 16px 0;font-size:15px;line-height:1.6;color:#1E293B;">
+      Click the button below to sign directly into your Vine B Digital Client Portal without entering a password.
+    </p>
+    <p style="margin:0 0 12px 0;font-size:13px;line-height:1.55;color:#475569;">
+      This single-use link expires in <strong>15 minutes</strong>. If you did not request this email, you can safely ignore it.
+    </p>
+  `;
+
+  const html = renderEmailShell({
+    preheader: 'One-tap passwordless sign-in to your Vine B Digital Client Portal (expires in 15 min).',
+    eyebrow: 'Secure Sign-In',
+    headline: 'Open your Client Portal',
+    bodyHtml,
+    ctaLabel: 'Sign In to Client Portal',
+    ctaHref: params.magicUrl,
+    secondaryNote: 'For your security, this link works once and cannot be reused after signing in.',
+    footerReason: 'You received this because a passwordless sign-in link was requested for your portal email.',
+  });
+
+  const text = [
+    `Hi ${greeting},`,
+    ``,
+    `Sign in directly to your Vine B Digital Client Portal (single-use link, expires in 15 minutes):`,
+    params.magicUrl,
+    ``,
+    `If you did not request this, ignore this email.`,
+  ].join('\n');
+
+  return { subject, html, text };
+}

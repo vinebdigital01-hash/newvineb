@@ -1,8 +1,18 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { AlertCircle, ChevronDown, ChevronUp, Loader2, RefreshCw, Send } from 'lucide-react';
+import {
+  AlertCircle,
+  ChevronDown,
+  ChevronUp,
+  Loader2,
+  Mic,
+  MicOff,
+  RefreshCw,
+  Send,
+  Sparkles,
+} from 'lucide-react';
 import { toast } from 'sonner';
 import type { PortalProjectRevision } from '@/lib/portal-data';
 import { formatIstDate } from '@/lib/portal-format';
@@ -33,7 +43,104 @@ export function ProjectRevisionsPanel({
   const [expectedOutcome, setExpectedOutcome] = useState('');
   const [howItShouldWork, setHowItShouldWork] = useState('');
   const [justification, setJustification] = useState('');
+  const [voiceNote, setVoiceNote] = useState('');
+  const [voiceLang, setVoiceLang] = useState<'en-IN' | 'hi-IN'>('en-IN');
+  const [listening, setListening] = useState(false);
+  const [parsingVoice, setParsingVoice] = useState(false);
   const [submitting, setSubmitting] = useState(false);
+  const recognitionRef = useRef<{ stop: () => void } | null>(null);
+
+  function toggleVoiceMic() {
+    if (listening) {
+      recognitionRef.current?.stop();
+      setListening(false);
+      return;
+    }
+    const w = window as unknown as {
+      SpeechRecognition?: new () => {
+        lang: string;
+        continuous: boolean;
+        interimResults: boolean;
+        onresult: ((e: { results: ArrayLike<{ 0: { transcript: string } }> }) => void) | null;
+        onerror: (() => void) | null;
+        onend: (() => void) | null;
+        start: () => void;
+        stop: () => void;
+      };
+      webkitSpeechRecognition?: new () => {
+        lang: string;
+        continuous: boolean;
+        interimResults: boolean;
+        onresult: ((e: { results: ArrayLike<{ 0: { transcript: string } }> }) => void) | null;
+        onerror: (() => void) | null;
+        onend: (() => void) | null;
+        start: () => void;
+        stop: () => void;
+      };
+    };
+    const SpeechRec = w.SpeechRecognition || w.webkitSpeechRecognition;
+    if (!SpeechRec) {
+      toast.error('Voice mic is supported in Chrome / Edge / Android. You can also type or paste your note below.');
+      return;
+    }
+    const rec = new SpeechRec();
+    rec.lang = voiceLang;
+    rec.continuous = true;
+    rec.interimResults = false;
+    rec.onresult = (event) => {
+      let chunk = '';
+      for (let i = 0; i < event.results.length; i++) {
+        chunk += `${event.results[i][0].transcript} `;
+      }
+      setVoiceNote(chunk.trim());
+    };
+    rec.onerror = () => {
+      setListening(false);
+      toast.error('Mic access denied or stopped.');
+    };
+    rec.onend = () => {
+      setListening(false);
+    };
+    recognitionRef.current = rec;
+    setListening(true);
+    rec.start();
+  }
+
+  async function autoFillFromVoice() {
+    if (voiceNote.trim().length < 6) {
+      toast.error('Speak or type at least a short sentence first.');
+      return;
+    }
+    setParsingVoice(true);
+    try {
+      const res = await fetch(
+        `/api/portal/projects/${encodeURIComponent(projectId)}/revisions/voice-parse`,
+        {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ transcript: voiceNote.trim() }),
+        }
+      );
+      const data = await res.json();
+      if (!res.ok || !data.fields) {
+        toast.error(data.message || data.error || 'Could not structure voice note.');
+        return;
+      }
+      setWhereProblem(data.fields.whereProblem || '');
+      setExpectedOutcome(data.fields.expectedOutcome || '');
+      setHowItShouldWork(data.fields.howItShouldWork || '');
+      setJustification(data.fields.justification || '');
+      toast.success(
+        data.fields.source === 'gemini'
+          ? 'AI filled all 4 fields from your note. Review & submit!'
+          : 'Auto-filled draft fields from your note. Polish if needed & submit!'
+      );
+    } catch {
+      toast.error('Network error while structuring voice note.');
+    } finally {
+      setParsingVoice(false);
+    }
+  }
 
   const remaining = Math.max(0, maxRevisions - revisionsUsed);
   const limitReached = revisionsUsed >= maxRevisions;
@@ -143,6 +250,58 @@ export function ProjectRevisionsPanel({
                   Submit Revision #{revisionsUsed + 1} of {maxRevisions}
                 </p>
                 <span className="text-[11px] font-mono text-[#64748B]">All 4 fields required</span>
+              </div>
+
+              {/* Hinglish Voice-to-Structured-Revision Helper */}
+              <div className="rounded-xl bg-cyan-50/70 border border-cyan-200 p-3 space-y-2">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <p className="text-[11px] font-semibold text-[#0369A1] inline-flex items-center gap-1.5">
+                    <Sparkles className="w-3.5 h-3.5" /> Speak in Hinglish (Auto-fills all 4 fields)
+                  </p>
+                  <div className="inline-flex items-center gap-1.5">
+                    <select
+                      aria-label="Voice language"
+                      value={voiceLang}
+                      onChange={(e) => setVoiceLang(e.target.value as 'en-IN' | 'hi-IN')}
+                      className="h-7 rounded-md border border-cyan-200 bg-white px-2 text-[10px] font-mono text-[#0F172A]"
+                    >
+                      <option value="en-IN">Hinglish (en-IN)</option>
+                      <option value="hi-IN">Hindi (hi-IN)</option>
+                    </select>
+                    <button
+                      type="button"
+                      onClick={toggleVoiceMic}
+                      className={`inline-flex items-center gap-1 rounded-lg px-2.5 py-1 text-[11px] font-semibold transition ${
+                        listening
+                          ? 'bg-red-600 text-white animate-pulse'
+                          : 'bg-[#0891B2] text-white hover:brightness-105'
+                      }`}
+                    >
+                      {listening ? <MicOff className="w-3.5 h-3.5" /> : <Mic className="w-3.5 h-3.5" />}
+                      {listening ? 'Stop Mic' : 'Speak'}
+                    </button>
+                  </div>
+                </div>
+                <textarea
+                  rows={2}
+                  value={voiceNote}
+                  onChange={(e) => setVoiceNote(e.target.value)}
+                  placeholder='Example: "Mobile pe homepage title cut raha hai, neeche laao kyunki Instagram ads se users aa rahe hain"'
+                  className="w-full rounded-lg border border-cyan-200 bg-white p-2 text-xs text-[#0F172A] focus:border-[#0891B2] focus:outline-none"
+                />
+                <button
+                  type="button"
+                  disabled={parsingVoice || voiceNote.trim().length < 6}
+                  onClick={() => void autoFillFromVoice()}
+                  className="inline-flex items-center gap-1.5 rounded-lg bg-[#0F172A] hover:bg-[#1E293B] px-3 py-1.5 text-[11px] font-semibold text-white disabled:opacity-40"
+                >
+                  {parsingVoice ? (
+                    <Loader2 className="w-3 h-3 animate-spin" />
+                  ) : (
+                    <Sparkles className="w-3 h-3 text-[#22D3EE]" />
+                  )}
+                  Auto-Fill 4 Fields
+                </button>
               </div>
 
               <div className="space-y-1">

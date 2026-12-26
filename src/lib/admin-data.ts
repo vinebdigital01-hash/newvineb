@@ -74,6 +74,11 @@ export interface AdminProjectRevision {
   status: 'pending' | 'in-progress' | 'completed' | 'declined';
   adminNote?: string;
   submittedByName?: string;
+  scopeCheck?: {
+    verdict: 'in_scope' | 'needs_review' | 'out_of_scope' | 'unchecked';
+    reason: string;
+    suggestedAddonInr?: number;
+  };
   createdAt?: string;
 }
 
@@ -290,6 +295,21 @@ export async function getAdminProjectRevisions(): Promise<AdminProjectRevision[]
       : 'pending') as AdminProjectRevision['status'],
     adminNote: typeof d.adminNote === 'string' ? d.adminNote : undefined,
     submittedByName: typeof d.submittedByName === 'string' ? d.submittedByName : undefined,
+    scopeCheck:
+      d.scopeCheck && typeof d.scopeCheck === 'object'
+        ? {
+            verdict: (['in_scope', 'needs_review', 'out_of_scope', 'unchecked'].includes(
+              String((d.scopeCheck as Record<string, unknown>).verdict)
+            )
+              ? String((d.scopeCheck as Record<string, unknown>).verdict)
+              : 'needs_review') as 'in_scope' | 'needs_review' | 'out_of_scope' | 'unchecked',
+            reason: String((d.scopeCheck as Record<string, unknown>).reason || ''),
+            suggestedAddonInr:
+              typeof (d.scopeCheck as Record<string, unknown>).suggestedAddonInr === 'number'
+                ? Number((d.scopeCheck as Record<string, unknown>).suggestedAddonInr)
+                : undefined,
+          }
+        : undefined,
     createdAt: toIso(d.createdAt),
   }));
   return items.sort((a, b) => (b.createdAt || '').localeCompare(a.createdAt || ''));
