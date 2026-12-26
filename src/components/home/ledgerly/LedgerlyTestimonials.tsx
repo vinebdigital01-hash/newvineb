@@ -109,6 +109,7 @@ export default function LedgerlyTestimonials() {
                   <div className="w-12 h-[1px] bg-slate-200 mb-4" />
                   <Link
                     href={item.href}
+                    tabIndex={i >= highlights.length ? -1 : undefined}
                     className="inline-flex items-center gap-1 font-semibold text-[#1D4ED8] hover:text-[#2563EB] text-sm sm:text-base hover:underline"
                   >
                     {item.metric} <ArrowUpRight className="w-3.5 h-3.5" />
