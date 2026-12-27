@@ -126,7 +126,9 @@ const SERVICE_SEO_OVERRIDES: Record<string, ServiceSeoOverride> = {
       'Server-side Meta CAPI QualifiedLead & ClosedWon conversion feedback',
     ],
     relatedLinks: [
+      { label: 'SaaS CRM vs Custom CRM 18-Month TCO & Architecture', href: '/blog/saas-crm-vs-custom-crm-tco-architecture-delhi-ncr' },
       { label: 'Custom CRM & WhatsApp Automation Guide', href: '/blog/custom-crm-whatsapp-automation-delhi-ncr' },
+      { label: 'B2B Google OCI, Meta CAPI & WhatsApp Lead Filter', href: '/blog/b2b-google-ads-meta-oci-capi-whatsapp-delhi-ncr' },
       { label: 'ROI & Lead-Leakage Calculator', href: '/tools/roi-calculator' },
     ],
   },
