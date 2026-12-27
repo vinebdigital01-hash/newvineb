@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { ArrowRight, ChevronDown, Info } from 'lucide-react';
+import { ArrowRight, Info } from 'lucide-react';
+import FaqAccordionSection from '@/components/FaqAccordionSection';
 import { generateSEO } from '@/lib/seo';
 import { SITE_CONFIG } from '@/lib/site-config';
 import { MeeshoCalculatorClient } from '@/components/MeeshoCalculatorClient';
@@ -281,33 +282,15 @@ export default function MeeshoProfitCalculatorPage() {
           </div>
         </section>
 
-        {/* Dropdown FAQs (Matches FAQPage Schema) */}
-        <section className="print:hidden space-y-5 border-t border-white/[0.08] pt-12">
-          <div className="max-w-2xl space-y-1.5">
-            <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#38BDF8]">
-              FAQ · Hinglish Answers
-            </p>
-            <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-white">
-              Aksar pooche jaane wale sawaal
-            </h2>
-          </div>
-          <div className="space-y-3">
-            {MEESHO_TOOL_FAQS.map((faq) => (
-              <details
-                key={faq.question}
-                className="group rounded-2xl border border-white/[0.1] bg-[#101218] overflow-hidden"
-              >
-                <summary className="list-none cursor-pointer px-5 sm:px-6 py-4 flex items-center justify-between gap-4 text-sm sm:text-base font-semibold text-white hover:bg-white/[0.03] transition-colors">
-                  <span>{faq.question}</span>
-                  <ChevronDown className="w-4 h-4 text-[#8E95A2] shrink-0 transition-transform duration-200 group-open:rotate-180" />
-                </summary>
-                <div className="px-5 sm:px-6 pb-5 pt-1 text-sm text-[#CBD5E1] leading-relaxed border-t border-white/[0.06]">
-                  {faq.answer}
-                </div>
-              </details>
-            ))}
-          </div>
-        </section>
+        {/* Dropdown FAQs (Matches FAQPage Schema & Canonical Accordion Format) */}
+        <FaqAccordionSection
+          id="faq"
+          eyebrow="Aksar Pooche Jaane Wale Sawal"
+          title="Meesho Seller FAQs"
+          subtitle="Meesho commission, return buffer, shipping aur GST rules par aksar pooche jaane wale sawal. 27 Dec 2026 tak ke updates par based."
+          faqs={MEESHO_TOOL_FAQS}
+          className="print:hidden border-t border-white/[0.08] pt-12"
+        />
 
         {/* Cross-links */}
         <section className="print:hidden border-t border-white/[0.08] pt-8 flex flex-wrap gap-3 text-xs">

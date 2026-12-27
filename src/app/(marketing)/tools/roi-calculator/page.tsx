@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { generateSEO } from '@/lib/seo';
 import { SITE_CONFIG } from '@/lib/site-config';
 import RoiCalculatorClient from '@/components/RoiCalculatorClient';
+import FaqAccordionSection from '@/components/FaqAccordionSection';
 
 export const metadata: Metadata = generateSEO({
   title: 'CRM, Website & Shopify COD ROI Calculator',
@@ -175,18 +176,14 @@ export default function RoiCalculatorPage() {
           </p>
         </section>
 
-        <section className="space-y-4">
-          <h2 className="text-2xl font-bold tracking-tight">Frequently Asked Questions</h2>
-          {ROI_FAQS.map((faq) => (
-            <div
-              key={faq.question}
-              className="rounded-2xl bg-[#0B0E14] border border-white/10 p-6 space-y-2"
-            >
-              <h3 className="text-base sm:text-lg font-semibold text-white">{faq.question}</h3>
-              <p className="text-sm text-white/70 leading-relaxed">{faq.answer}</p>
-            </div>
-          ))}
-        </section>
+        <FaqAccordionSection
+          id="faq"
+          eyebrow="Frequently Asked Questions"
+          title="ROI Calculator FAQs"
+          subtitle="Clear answers on accuracy, assumptions, lead leakage, and Shopify COD return costs."
+          faqs={ROI_FAQS}
+          className="border-t border-white/10 pt-12"
+        />
       </div>
     </div>
   );

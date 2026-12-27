@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import FaqAccordionSection from '@/components/FaqAccordionSection';
 import {
   ArrowRight,
   ArrowUpRight,
@@ -480,22 +481,14 @@ export default function NoidaLocationPage() {
         </section>
 
         {/* FAQs */}
-        <section className="mb-14">
-          <h2 className="text-2xl sm:text-3xl font-bold tracking-tight mb-6">
-            Frequently Asked Questions
-          </h2>
-          <div className="space-y-4">
-            {NOIDA_FAQS.map((faq) => (
-              <div
-                key={faq.question}
-                className="rounded-2xl bg-[#0B0E14] border border-white/10 p-6 space-y-2"
-              >
-                <h3 className="text-base sm:text-lg font-semibold text-white">{faq.question}</h3>
-                <p className="text-sm text-white/70 leading-relaxed">{faq.answer}</p>
-              </div>
-            ))}
-          </div>
-        </section>
+        <FaqAccordionSection
+          id="faq"
+          eyebrow="Frequently Asked Questions"
+          title="Noida Web & CRM FAQs"
+          subtitle="Clear answers on Noida project scope, pricing, timelines, and asset ownership."
+          faqs={NOIDA_FAQS}
+          className="border-t border-white/12 pt-14 mb-14"
+        />
       </div>
     </div>
   );

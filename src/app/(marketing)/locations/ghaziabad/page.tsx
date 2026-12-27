@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ArrowRight, CheckCircle2, MapPin, MessageCircle, Calculator } from 'lucide-react';
 import { generateSEO } from '@/lib/seo';
+import FaqAccordionSection from '@/components/FaqAccordionSection';
 import { SITE_CONFIG, getWhatsAppUrl } from '@/lib/site-config';
 
 export const metadata: Metadata = generateSEO({
@@ -548,22 +549,14 @@ export default function GhaziabadLocationPage() {
         </section>
 
         {/* FAQs */}
-        <section className="mb-14">
-          <h2 className="text-2xl sm:text-3xl font-bold tracking-tight mb-6">
-            Frequently Asked Questions
-          </h2>
-          <div className="space-y-4">
-            {GHAZIABAD_FAQS.map((faq) => (
-              <div
-                key={faq.question}
-                className="rounded-2xl bg-[#0B0E14] border border-white/10 p-6 space-y-2"
-              >
-                <h3 className="text-base sm:text-lg font-semibold text-white">{faq.question}</h3>
-                <p className="text-sm text-white/70 leading-relaxed">{faq.answer}</p>
-              </div>
-            ))}
-          </div>
-        </section>
+        <FaqAccordionSection
+          id="faq"
+          eyebrow="Frequently Asked Questions"
+          title="Ghaziabad Web Development FAQs"
+          subtitle="Clear answers on website cost, timelines, WhatsApp integration, and asset ownership."
+          faqs={GHAZIABAD_FAQS}
+          className="border-t border-white/12 pt-14 mb-14"
+        />
       </div>
     </div>
   );

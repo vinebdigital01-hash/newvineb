@@ -1,6 +1,7 @@
 import React from 'react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import FaqAccordionSection from '@/components/FaqAccordionSection';
 import { ArrowRight } from 'lucide-react';
 import GuidedProjectFunnel from '@/components/GuidedProjectFunnel';
 import ContactDirectColumn from '@/components/ContactDirectColumn';
@@ -159,27 +160,13 @@ export default function StrategyCallPage() {
           </div>
         </div>
 
-        <section className="border-t border-white/12 pt-14 space-y-6">
-          <div className="max-w-2xl">
-            <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#38BDF8] mb-2">
-              Pre-Call Expectations
-            </p>
-            <h2 className="text-2xl sm:text-3xl font-bold tracking-tight">
-              Frequently Asked Questions
-            </h2>
-          </div>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-            {CALL_FAQS.map((faq) => (
-              <div
-                key={faq.question}
-                className="rounded-2xl bg-[#0B0E14] border border-white/10 p-6 space-y-2"
-              >
-                <h3 className="text-base font-semibold text-white">{faq.question}</h3>
-                <p className="text-sm text-white/70 leading-relaxed">{faq.answer}</p>
-              </div>
-            ))}
-          </div>
-        </section>
+        <FaqAccordionSection
+          id="faq"
+          eyebrow="Pre-Call Expectations"
+          title="Frequently Asked Questions"
+          faqs={CALL_FAQS}
+          className="border-t border-white/12 pt-14"
+        />
       </div>
     </div>
   );

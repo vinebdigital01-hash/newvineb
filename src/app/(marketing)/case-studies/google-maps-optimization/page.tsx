@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import FaqAccordionSection from '@/components/FaqAccordionSection';
 import { ArrowRight, ArrowUpRight, CheckCircle2, MapPin, MessageCircle } from 'lucide-react';
 import { generateSEO } from '@/lib/seo';
 import { GOOGLE_MAPS_CASE_STUDIES } from '@/lib/case-studies';
@@ -191,19 +192,13 @@ export default function GoogleMapsCaseStudiesHubPage() {
           </div>
         </section>
 
-        <section className="mb-16">
-          <h2 className="text-2xl sm:text-3xl font-bold tracking-tight mb-6">
-            Frequently Asked Questions
-          </h2>
-          <div className="space-y-4">
-            {HUB_FAQS.map((faq) => (
-              <div key={faq.question} className="rounded-2xl bg-[#0B0E14] border border-white/10 p-6 space-y-2">
-                <h3 className="text-base sm:text-lg font-semibold text-white">{faq.question}</h3>
-                <p className="text-sm text-white/70 leading-relaxed">{faq.answer}</p>
-              </div>
-            ))}
-          </div>
-        </section>
+        <FaqAccordionSection
+          id="faq"
+          eyebrow="Frequently Asked Questions"
+          title="Google Maps Optimization FAQs"
+          faqs={HUB_FAQS}
+          className="border-t border-white/12 pt-14 mb-16"
+        />
 
         <section className="rounded-2xl bg-[#0B0E14] border border-[#2563EB]/30 p-8 flex flex-col md:flex-row md:items-center justify-between gap-6">
           <div>

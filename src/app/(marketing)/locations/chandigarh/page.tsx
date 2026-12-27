@@ -10,6 +10,7 @@ import {
 } from 'lucide-react';
 import GuidedProjectFunnel from '@/components/GuidedProjectFunnel';
 import ContactDirectColumn from '@/components/ContactDirectColumn';
+import FaqAccordionSection from '@/components/FaqAccordionSection';
 import { generateSEO } from '@/lib/seo';
 import { SITE_CONFIG, getWhatsAppUrl } from '@/lib/site-config';
 
@@ -370,27 +371,14 @@ export default function ChandigarhLocationPage() {
         </section>
 
         {/* FAQs */}
-        <section className="space-y-6 border-t border-white/12 pt-14">
-          <div className="max-w-2xl">
-            <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#38BDF8] mb-2">
-              Honest Answers
-            </p>
-            <h2 className="text-2xl sm:text-3xl font-bold tracking-tight">
-              Frequently Asked Questions
-            </h2>
-          </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-            {CHANDIGARH_FAQS.map((faq) => (
-              <div
-                key={faq.question}
-                className="rounded-2xl bg-[#0B0E14] border border-white/10 p-6 space-y-2"
-              >
-                <h3 className="text-base font-semibold text-white">{faq.question}</h3>
-                <p className="text-sm text-white/70 leading-relaxed">{faq.answer}</p>
-              </div>
-            ))}
-          </div>
-        </section>
+        <FaqAccordionSection
+          id="faq"
+          eyebrow="Honest Answers"
+          title="Frequently Asked Questions"
+          subtitle="Remote workflow, pricing, ownership, and Tricity Google Business Profile policies."
+          faqs={CHANDIGARH_FAQS}
+          className="border-t border-white/12 pt-14"
+        />
 
         {/* Contact & Funnel */}
         <section className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start border-t border-white/12 pt-14">

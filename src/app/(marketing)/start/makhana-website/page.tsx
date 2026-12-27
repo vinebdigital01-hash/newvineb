@@ -13,6 +13,7 @@ import {
 import GuidedProjectFunnel from '@/components/GuidedProjectFunnel';
 import ContactDirectColumn from '@/components/ContactDirectColumn';
 import { BreadcrumbStructuredData, FAQStructuredData } from '@/components/StructuredData';
+import FaqAccordionSection from '@/components/FaqAccordionSection';
 import { generateSEO } from '@/lib/seo';
 import { SITE_CONFIG, getWhatsAppUrl } from '@/lib/site-config';
 
@@ -481,27 +482,13 @@ export default function MakhanaWebsitePage() {
         </div>
 
         {/* FAQs */}
-        <section className="border-t border-white/12 pt-14 space-y-6 mb-14">
-          <div className="max-w-3xl">
-            <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#38BDF8] mb-2">
-              Frequently Asked Questions
-            </p>
-            <h2 className="text-2xl sm:text-3xl font-bold tracking-tight">
-              FSSAI, Blinkit Readiness, Timeline &amp; Ownership
-            </h2>
-          </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-            {MAKHANA_FAQS.map((faq) => (
-              <div
-                key={faq.question}
-                className="rounded-2xl bg-[#0B0E14] border border-white/10 p-6 space-y-2"
-              >
-                <h3 className="text-base font-semibold text-white">{faq.question}</h3>
-                <p className="text-sm text-white/70 leading-relaxed">{faq.answer}</p>
-              </div>
-            ))}
-          </div>
-        </section>
+        <FaqAccordionSection
+          id="faq"
+          eyebrow="Frequently Asked Questions"
+          title="FSSAI, Blinkit Readiness, Timeline & Ownership"
+          faqs={MAKHANA_FAQS}
+          className="border-t border-white/12 pt-14 mb-14"
+        />
 
         {/* Final Call to Action */}
         <section className="rounded-2xl bg-[#0B0E14] border border-[#25D366]/35 p-8 text-center space-y-4">

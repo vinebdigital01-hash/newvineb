@@ -1,6 +1,7 @@
 import React from 'react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import FaqAccordionSection from '@/components/FaqAccordionSection';
 import {
   ArrowRight,
   ArrowUpRight,
@@ -498,22 +499,13 @@ export default function RealEstateGhaziabadCaseStudyPage() {
         </section>
 
         {/* FAQs */}
-        <section className="mb-16 space-y-6">
-          <h2 className="text-2xl sm:text-3xl font-bold tracking-tight">
-            Frequently Asked Questions (Ghaziabad Real Estate Web Design)
-          </h2>
-          <div className="space-y-4">
-            {REAL_ESTATE_FAQS.map((faq) => (
-              <div
-                key={faq.question}
-                className="rounded-2xl bg-[#0B0E14] border border-white/10 p-6 space-y-2"
-              >
-                <h3 className="text-base sm:text-lg font-semibold text-white">{faq.question}</h3>
-                <p className="text-sm text-white/70 leading-relaxed">{faq.answer}</p>
-              </div>
-            ))}
-          </div>
-        </section>
+        <FaqAccordionSection
+          id="faq"
+          eyebrow="Frequently Asked Questions"
+          title="Ghaziabad Real Estate Web Design FAQs"
+          faqs={REAL_ESTATE_FAQS}
+          className="border-t border-white/12 pt-14 mb-16"
+        />
 
         {/* Final CTA */}
         <section className="rounded-2xl bg-gradient-to-br from-[#0F172A] to-[#0B0E14] border border-[#38BDF8]/30 p-8 sm:p-10 flex flex-col md:flex-row md:items-center justify-between gap-6">

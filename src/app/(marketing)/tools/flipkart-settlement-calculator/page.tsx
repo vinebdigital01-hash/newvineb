@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { ChevronDown } from 'lucide-react';
+import FaqAccordionSection from '@/components/FaqAccordionSection';
 import { generateSEO } from '@/lib/seo';
 import { SITE_CONFIG } from '@/lib/site-config';
 import FlipkartSettlementCalculatorClient from '@/components/FlipkartSettlementCalculatorClient';
@@ -470,38 +470,13 @@ export default function FlipkartSettlementCalculatorPage() {
           </section>
 
           {/* Visible Accessible FAQ Accordion Dropdowns matching FAQPage JSON-LD (Works 100% Without JS) */}
-          <section id="faq" className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-start">
-            <div className="lg:col-span-4 space-y-2">
-              <p className="text-[11px] font-mono uppercase tracking-[0.12em] text-[#8B929E]">
-                Aksar Pooche Jaane Wale Sawal
-              </p>
-              <h2 className="text-2xl sm:text-3xl font-bold tracking-[-0.025em] text-[#F4F6F8] leading-tight">
-                Flipkart Seller FAQs
-              </h2>
-              <p className="text-sm text-[#9DA4B2] leading-relaxed">
-                Flipkart seller calculator aur settlement rules par aksar pooche jaane wale sawal. Ye sab rules 26 Dec 2026 tak ke updates par based hain.
-              </p>
-            </div>
-            <div className="lg:col-span-8 rounded-2xl bg-[#101218] border border-white/[0.08] divide-y divide-white/[0.08] overflow-hidden">
-              {FLIPKART_FAQS.map((faq, idx) => (
-                <details
-                  key={faq.question}
-                  open={idx === 0}
-                  className="group"
-                >
-                  <summary className="flex items-center justify-between gap-4 px-5 sm:px-6 py-4 sm:py-5 cursor-pointer list-none select-none text-sm sm:text-base font-semibold text-[#F5F5F2] hover:bg-white/[0.025] transition-colors [&::-webkit-details-marker]:hidden">
-                    <span>{faq.question}</span>
-                    <span className="shrink-0 w-7 h-7 rounded-full border border-white/[0.12] flex items-center justify-center text-[#A3ABB9] group-open:bg-[#F5F5F2] group-open:text-[#0E1015] group-open:border-[#F5F5F2] transition-all duration-200">
-                      <ChevronDown className="w-4 h-4 transition-transform duration-200 group-open:rotate-180" strokeWidth={1.75} />
-                    </span>
-                  </summary>
-                  <div className="px-5 sm:px-6 pb-5 pt-0 text-sm text-[#A5ACB8] leading-relaxed border-t border-white/[0.04]">
-                    <p className="pt-3 max-w-[68ch]">{faq.answer}</p>
-                  </div>
-                </details>
-              ))}
-            </div>
-          </section>
+          <FaqAccordionSection
+            id="faq"
+            eyebrow="Aksar Pooche Jaane Wale Sawal"
+            title="Flipkart Seller FAQs"
+            subtitle="Flipkart seller calculator aur settlement rules par aksar pooche jaane wale sawal. Ye sab rules 26 Dec 2026 tak ke updates par based hain."
+            faqs={FLIPKART_FAQS}
+          />
 
           {/* Internal Links */}
           <nav aria-label="Related Seller Guides" className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
