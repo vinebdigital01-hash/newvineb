@@ -4,7 +4,7 @@ import React, { useRef } from 'react';
 import Link from 'next/link';
 import gsap from 'gsap';
 import { useGSAP } from '@gsap/react';
-import { ArrowUpRight, Star } from 'lucide-react';
+import { ArrowUpRight, MapPin } from 'lucide-react';
 import { SITE_CONFIG } from '@/lib/site-config';
 
 const highlights = [
@@ -73,12 +73,8 @@ export default function LedgerlyTestimonials() {
             rel="noopener noreferrer"
             className="inline-flex flex-wrap items-center justify-center gap-2.5 px-4 py-2 rounded-full bg-white border border-slate-200 shadow-sm hover:border-[#2563EB]/40 transition-colors text-sm font-semibold text-[#0F172A]"
           >
-            <span className="inline-flex items-center gap-0.5 text-amber-500" aria-label="4.8 out of 5 stars">
-              {Array.from({ length: 5 }).map((_, idx) => (
-                <Star key={idx} className="w-4 h-4 fill-amber-400 text-amber-400" />
-              ))}
-            </span>
-            <span>4.8 / 5 on Google Reviews</span>
+            <MapPin className="w-4 h-4 text-[#1D4ED8]" />
+            <span>View our Google Business Profile &amp; Reviews</span>
             <ArrowUpRight className="w-4 h-4 text-[#1D4ED8]" />
           </a>
         </div>

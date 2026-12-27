@@ -317,6 +317,10 @@ export default function Footer() {
                           ["Google Maps Case Studies", "/case-studies/google-maps-optimization"],
                           ["Makhana Website Demo", "/projects/makhana"],
                           ["Makhana Launch Kit", "/start/makhana-website"],
+                          ["UP Medical Store Website", "/start/medical-store-website"],
+                          ["Free Seller & ROI Tools", "/tools"],
+                          ["Flipkart Settlement Calculator", "/tools/flipkart-settlement-calculator"],
+                          ["Meesho Profit Calculator", "/tools/meesho-profit-calculator"],
                           ["ROI Calculator Tool", "/tools/roi-calculator"],
                         ].map(([label, href]) => (
                           <li key={href} className="nav-item">
@@ -334,11 +338,11 @@ export default function Footer() {
 
                   <div className="widgets">
                     <div className="text-[14px] font-semibold leading-[20px] mb-[16px] sm:mb-[24px] underline underline-offset-2 text-[#E7E7E7]">
-                      NCR Coverage
+                      Areas We Serve
                     </div>
-                    <nav aria-label="Delhi NCR Service Areas">
+                    <nav aria-label="Delhi NCR and Chandigarh Tricity Service Areas">
                       <ul className="main-navigation flex flex-col gap-[4px] sm:gap-[8px]">
-                        {["Ghaziabad", "Noida", "New Delhi", "Gurugram", "Faridabad"].map((city) => (
+                        {["Ghaziabad", "Noida", "New Delhi", "Gurugram", "Faridabad", "Chandigarh"].map((city) => (
                           <li key={city} className="nav-item">
                             <Link
                               className="inline-block px-0 sm:px-[12px] lg:px-[16px] text-[#929292] py-[8px] sm:py-[10px] text-[15px] sm:text-[16px] hover:text-[var(--brand-accent)]"
@@ -351,6 +355,8 @@ export default function Footer() {
                                   ? "/locations/gurugram"
                                   : city === "New Delhi"
                                   ? "/locations/delhi"
+                                  : city === "Chandigarh"
+                                  ? "/locations/chandigarh"
                                   : "/locations/faridabad"
                               }
                             >

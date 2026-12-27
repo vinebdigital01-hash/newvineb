@@ -46,7 +46,9 @@ const SERVICE_SEO_OVERRIDES: Record<string, ServiceSeoOverride> = {
       'Meta Pixel + CAPI, Google Merchant Center feed & Enhanced Conversions setup',
     ],
     relatedLinks: [
+      { label: 'Shopify Development & E-Commerce Growth', href: '/blog/shopify-development-agency-delhi-ncr-ecommerce-growth' },
       { label: 'Shopify COD RTO Reduction Guide', href: '/blog/shopify-cod-rto-reduction-whatsapp-india' },
+      { label: 'Flipkart Net Settlement Calculator (Free)', href: '/tools/flipkart-settlement-calculator' },
       { label: 'Shopify & Website Cost Guide (NCR)', href: '/blog/website-development-cost-delhi-ncr' },
       { label: 'Google PMax vs Meta Advantage+ D2C', href: '/blog/google-pmax-vs-meta-advantage-plus-d2c-roas-india' },
       { label: 'Inspect Live E-Commerce Demos', href: '/projects/category/ecommerce' },
@@ -73,6 +75,8 @@ const SERVICE_SEO_OVERRIDES: Record<string, ServiceSeoOverride> = {
       '100% Git repository, domain, cloud hosting & source code ownership from day one',
     ],
     relatedLinks: [
+      { label: 'UP Medical Store Website & FSDA Order Guide', href: '/blog/up-medical-store-website-fsda-order' },
+      { label: 'Sahibabad Factory Website Cost & RFQ Guide', href: '/blog/factory-website-cost-sahibabad-ghaziabad' },
       { label: 'Next.js Web Development & System Design', href: '/blog/nextjs-system-design-website-development-delhi-ncr' },
       { label: 'K-12 School & Coaching Admissions Playbook', href: '/blog/school-coaching-admissions-website-seo-delhi-ncr' },
       { label: 'Ghaziabad Real Estate Case Study', href: '/case-studies/real-estate-website-ghaziabad' },
@@ -173,6 +177,8 @@ const SERVICE_SEO_OVERRIDES: Record<string, ServiceSeoOverride> = {
       'Consistent Name, Address, Phone (NAP) & LocalBusiness JSON-LD across city hubs',
     ],
     relatedLinks: [
+      { label: 'GBP Reinstatement & Local Link Building (NCR)', href: '/blog/google-business-profile-reinstatement-local-link-building-delhi-ncr' },
+      { label: 'Local Citations & Digital PR for AI Search', href: '/blog/local-citations-digital-pr-google-maps-geo-search-delhi-ncr' },
       { label: '4 Documented Google Maps Case Studies', href: '/case-studies/google-maps-optimization' },
       { label: 'GBP Local 3-Pack Greater Noida & Faridabad', href: '/blog/google-business-profile-greater-noida-faridabad' },
     ],
@@ -195,6 +201,7 @@ const SERVICE_SEO_OVERRIDES: Record<string, ServiceSeoOverride> = {
       'Meta CAPI & Google Enhanced Conversions event instrumentation',
     ],
     relatedLinks: [
+      { label: 'Landing Page CRO, Paid Ads & Weekly Attribution Audit', href: '/blog/conversion-rate-optimization-paid-ads-weekly-attribution-delhi-ncr' },
       { label: '5-Minute Landing Page CRO Audit', href: '/blog/cro-landing-page-audit-delhi-ncr' },
       { label: 'ROI & Lead-Leakage Calculator', href: '/tools/roi-calculator' },
     ],
@@ -219,6 +226,7 @@ const SERVICE_SEO_OVERRIDES: Record<string, ServiceSeoOverride> = {
       'PMax brand-exclusion guardrails, Meta ASC caps & weekly CPQL scorecard',
     ],
     relatedLinks: [
+      { label: 'Landing Page CRO, Paid Ads & Weekly Attribution Audit', href: '/blog/conversion-rate-optimization-paid-ads-weekly-attribution-delhi-ncr' },
       { label: 'Server-Side GTM, GA4 & Meta CAPI India', href: '/blog/server-side-gtm-ga4-meta-capi-india' },
       { label: 'B2B Google OCI, Meta CAPI & WhatsApp Lead Filter', href: '/blog/b2b-google-ads-meta-oci-capi-whatsapp-delhi-ncr' },
       { label: 'Meta Click-to-WhatsApp vs Google Search Ads', href: '/blog/meta-whatsapp-vs-google-ads-capi-delhi-ncr' },

@@ -753,7 +753,7 @@ export function MeeshoCalculatorClient() {
                   </h1>
                 </div>
                 <div className="text-right text-[10px] font-mono text-[#525866] leading-relaxed">
-                  <p>vinebdigital.com/blog/meesho-selling-price-kaise-nikale</p>
+                  <p>vinebdigital.com/tools/meesho-profit-calculator</p>
                   <p>Indicative Seller Calculation</p>
                 </div>
               </div>

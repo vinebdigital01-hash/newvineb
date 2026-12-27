@@ -143,6 +143,12 @@ export default function StrategyCallPage() {
             >
               View Transparent INR Pricing <ArrowRight className="w-4 h-4 text-[#38BDF8]" />
             </Link>
+            <Link
+              href="/tools/flipkart-settlement-calculator"
+              className="inline-flex items-center gap-2 border border-white/15 hover:border-[#38BDF8]/60 text-white px-4 py-2.5 rounded-xl transition-colors"
+            >
+              Flipkart Settlement Calculator <ArrowRight className="w-4 h-4 text-[#38BDF8]" />
+            </Link>
           </div>
         </header>
 

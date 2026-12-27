@@ -1387,6 +1387,15 @@ export default function FlipkartSettlementCalculatorClient() {
                   <MessageCircle className="w-3.5 h-3.5" strokeWidth={1.75} />
                   Mera Flipkart hisaab dekhna hai
                 </a>
+                <a
+                  href={getWhatsAppUrl('Flipkart SKU sheet margin check: I want to send my SKU sheet.')}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-full inline-flex items-center justify-center gap-2 rounded-xl border border-white/[0.14] hover:border-white/35 bg-transparent px-4 py-2 text-[11px] font-semibold text-[#E5E7EB] transition-colors"
+                >
+                  <MessageCircle className="w-3.5 h-3.5" strokeWidth={1.75} />
+                  Send your SKU sheet (Free check)
+                </a>
                 <Link
                   href="/start/marketplace-management"
                   className="block text-center text-[11px] font-medium text-[#A3ABB9] hover:text-white transition-colors"

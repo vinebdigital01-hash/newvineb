@@ -263,6 +263,12 @@ export default function ServicesPage() {
                 ROI Calculator
               </Link>
               <Link
+                href="/tools/flipkart-settlement-calculator"
+                className="text-[#38BDF8] hover:underline underline-offset-4"
+              >
+                Flipkart Calculator
+              </Link>
+              <Link
                 href="/contact-us/call"
                 className="text-white/75 hover:text-white underline underline-offset-4"
               >

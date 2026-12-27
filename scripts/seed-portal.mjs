@@ -47,9 +47,14 @@ async function main() {
   const projectId = process.env.FIREBASE_PROJECT_ID || process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID;
   const clientEmail = process.env.FIREBASE_ADMIN_CLIENT_EMAIL;
   const privateKey = process.env.FIREBASE_ADMIN_PRIVATE_KEY?.replace(/\\n/g, '\n');
+  const seedClientPassword = process.env.SEED_CLIENT_PASSWORD;
+  const seedOwnerPassword = process.env.SEED_OWNER_PASSWORD;
 
   if (!projectId || !clientEmail || !privateKey) {
     throw new Error('Missing FIREBASE_PROJECT_ID / FIREBASE_ADMIN_CLIENT_EMAIL / FIREBASE_ADMIN_PRIVATE_KEY');
+  }
+  if (!seedClientPassword || seedClientPassword.length < 10 || !seedOwnerPassword || seedOwnerPassword.length < 10) {
+    throw new Error('Missing SEED_CLIENT_PASSWORD or SEED_OWNER_PASSWORD (min 10 chars each). Set via env vars; never hardcode passwords.');
   }
 
   const app =
@@ -76,7 +81,7 @@ async function main() {
 
   await ensureUser(auth, db, {
     email: 'demo-client@vinebdigital.com',
-    password: 'VineBClient@2026',
+    password: seedClientPassword,
     name: 'Dr. Rohan Sharma',
     role: 'client',
     companyId,
@@ -84,7 +89,7 @@ async function main() {
 
   await ensureUser(auth, db, {
     email: 'neeraj@vinebdigital.com',
-    password: 'VineBOwner@2026',
+    password: seedOwnerPassword,
     name: 'Neeraj Kumar',
     role: 'owner',
   });
@@ -152,9 +157,9 @@ async function main() {
     { merge: true }
   );
 
-  console.log('Seeded demo portal + owner accounts successfully:');
-  console.log('Client Login (/portal/login): demo-client@vinebdigital.com / VineBClient@2026');
-  console.log('Owner Login  (/admin/login):  neeraj@vinebdigital.com / VineBOwner@2026');
+  console.log('Seeded demo portal + owner accounts successfully (passwords read from env vars).');
+  console.log('Client Login (/portal/login): demo-client@vinebdigital.com');
+  console.log('Owner Login  (/admin/login):  neeraj@vinebdigital.com');
 }
 
 main().catch((err) => {

@@ -25,17 +25,17 @@ const starDistribution = [
 
 export function GMBView({ onStatClick }: GMBViewProps) {
   const statCards: KpiStatItem[] = [
-    { label: "Google Rating", value: "4.9 / 5", delta: "+0.1", sub: "Verified reviews", isPositive: true, accent: true },
-    { label: "Total Reviews", value: "230", delta: "+28", sub: "This month", isPositive: true },
-    { label: "Map Ranking", value: "#1", delta: "+2", sub: "Local 3-Pack", isPositive: true },
-    { label: "Profile Views", value: "14.2k", delta: "+12%", sub: "Search & Maps", isPositive: true },
+    { label: "Google Rating", value: "4.9 / 5", delta: "Sample", sub: "Sample data", isPositive: true, accent: true },
+    { label: "Total Reviews", value: "230", delta: "Sample", sub: "Sample data", isPositive: true },
+    { label: "Map Ranking", value: "#1", delta: "Sample", sub: "Sample layout", isPositive: true },
+    { label: "Profile Views", value: "14.2k", delta: "Sample", sub: "Sample data", isPositive: true },
   ];
 
   return (
     <div className="space-y-4 sm:space-y-6">
-      <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-slate-100/90 border border-slate-200/80 px-3.5 py-2 text-[11px] text-slate-600">
-        <span className="font-semibold text-slate-800">Illustrative Profile View</span>
-        <span>Sample GBP reporting layout shown in client portals.</span>
+      <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-amber-50 border border-amber-200/80 px-3.5 py-2 text-[11px] text-amber-900">
+        <span className="font-semibold">Sample data</span>
+        <span>Illustrative GBP reporting layout shown inside client portals (not live agency totals).</span>
       </div>
       <KpiStatGrid items={statCards} onStatClick={onStatClick} />
 

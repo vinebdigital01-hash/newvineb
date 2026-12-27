@@ -53,6 +53,9 @@ export const SITE_CONFIG = {
     'Gurugram',
     'Faridabad',
     'Greater Noida',
+    'Chandigarh',
+    'Mohali',
+    'Panchkula',
   ],
   measurementId: 'G-S0KSWJM8X1',
 } as const;

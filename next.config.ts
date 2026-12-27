@@ -19,6 +19,11 @@ const nextConfig: NextConfig = {
         destination: "/projects/category/realestate",
         permanent: true,
       },
+      {
+        source: "/blog/digital-marketing-agency-ghaziabad-delhi-ncr",
+        destination: "/locations/ghaziabad",
+        permanent: true,
+      },
     ];
   },
   async headers() {
