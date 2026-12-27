@@ -277,6 +277,125 @@ export const BLOG_POSTS: BlogPostEntry[] = [
       "Keep off-the-shelf SaaS CRMs for standard sub-10-user teams, but once per-seat renewals (Rs 5,04,000 to Rs 9,00,000+ over 18 months for 20 seats), BSP middleware subscriptions, Tally sync limits, and CSV export risks compound, a milestone-built Next.js and PostgreSQL CRM (from Rs 25,000) or custom web portal (from Rs 45,000+) delivers direct Meta WhatsApp Cloud API rates and 100% asset ownership."
   },
   {
+    "slug": "digital-marketing-agency-ghaziabad-delhi-ncr",
+    "title": "Digital Marketing Agency in Ghaziabad, Scaling MSMEs Across Delhi NCR",
+    "seoTitle": "Digital Marketing Agency Ghaziabad",
+    "description": "Scale your Ghaziabad and Delhi NCR business with Vine B Digital. Transparent MSME-registered services from Rs 9,999/mo for SEO, leads, and web systems.",
+    "category": "Digital Growth & SEO",
+    "readTime": "8 min read",
+    "publishedDate": "2026-12-27",
+    "market": "Ghaziabad, Noida, Delhi NCR & India",
+    "image": "/images/services/performance-marketing-card.jpg",
+    "featured": true,
+    "author": "Neeraj Kumar, Founder at Vine B Digital",
+    "lead": "Looking for a results-driven digital marketing agency in Ghaziabad or Delhi NCR? Vine B Digital provides MSME-registered (UDYAM-UP-29-0208780) engineering, SEO, and paid growth starting from Rs 9,999/mo. We combine high-performance web architecture with transparent Google and Meta funnels to drive revenue, not just vanity metrics.",
+    "sections": [
+      {
+        "heading": "Why Ghaziabad MSMEs Need Specialized Local Digital Marketing",
+        "body": "Ghaziabad and industrial hubs like Sahibabad and Mohan Nagar house thousands of manufacturers, traders, and service providers. Competing across Delhi NCR requires more than basic social media posting. You need targeted search engine dominance, high-speed lead capture websites, and robust CRM workflows.",
+        "paragraphs": [
+          "Many local businesses waste marketing budgets on generic agencies that focus solely on impressions. At Vine B Digital, founded by Neeraj Kumar, we tie every campaign to verifiable pipeline value, leveraging server-side tracking and localized GEO optimization."
+        ],
+        "bullets": [
+          "Targeted local SEO to capture high-intent buyers in Ghaziabad and Noida",
+          "Performance marketing setup with Google Ads and Meta CAPI integration",
+          "Next.js web development ensuring lightning-fast Core Web Vitals",
+          "MSME-registered agency delivering transparent execution and real-time reporting"
+        ],
+        "table": {
+          "headers": [
+            "Service Offering",
+            "Core Focus",
+            "Entry Investment"
+          ],
+          "rows": [
+            [
+              "Website Development",
+              "Next.js & Mobile-First UX",
+              "From Rs 14,999"
+            ],
+            [
+              "SEO & GBP Retainers",
+              "Local 3-Pack & Organic Rankings",
+              "From Rs 9,999 / month"
+            ],
+            [
+              "Performance Marketing",
+              "Google & Meta Lead Gen",
+              "From Rs 12,000 / month"
+            ],
+            [
+              "Custom CRM Automation",
+              "WhatsApp & Tally Workflows",
+              "From Rs 25,000"
+            ]
+          ]
+        }
+      },
+      {
+        "heading": "Our Core Growth Pillars for Delhi NCR Businesses",
+        "body": "Sustainable business growth relies on an interconnected digital ecosystem. When your website loads instantly, your Google Business Profile ranks in the local 3-pack, and your ad campaigns feed into a custom WhatsApp CRM, customer acquisition becomes predictable.",
+        "paragraphs": [
+          "We build systems designed for conversion. Whether you operate a manufacturing plant in Sahibabad or an e-commerce brand in Noida, our technical audits and structured data implementations give you an unfair advantage over competitors."
+        ],
+        "bullets": [
+          "Technical SEO audits resolving indexation and schema bottlenecks",
+          "Server-side GTM and GA4 attribution to combat iOS privacy restrictions",
+          "Conversion rate optimization (CRO) tailored for mobile-first Indian buyers",
+          "Direct API integrations connecting ad leads directly to your sales team"
+        ]
+      },
+      {
+        "heading": "Transparent Pricing and MSME-Backed Trust",
+        "body": "As an MSME-registered entity (UDYAM-UP-29-0208780), Vine B Digital stands for complete pricing transparency and accountability. No hidden lock-ins, no inflated retainers, and zero guesswork.",
+        "paragraphs": [
+          "Our entry packages are structured to help growing businesses scale profitably. Review our clear investment tiers and choose the exact growth engine your enterprise needs."
+        ],
+        "bullets": [
+          "Website development packages starting from Rs 14,999",
+          "E-commerce Shopify setups starting from Rs 24,999",
+          "Dedicated SEO and local map retainers starting from Rs 9,999/month",
+          "Full support from strategy formulation to deployment"
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Where is Vine B Digital located and what regions do you serve?",
+        "answer": "We are based in Ghaziabad and actively serve clients across Delhi NCR including Noida, Greater Noida, Gurugram, Delhi, Faridabad, and pan-India remote partners."
+      },
+      {
+        "question": "What is the starting price for digital marketing and SEO services?",
+        "answer": "Our SEO and Google Business Profile retainers start at Rs 9,999/month, while performance marketing retainers start at Rs 12,000/month with zero hidden overheads."
+      },
+      {
+        "question": "Are you a registered digital agency?",
+        "answer": "Yes, Vine B Digital is an MSME-registered enterprise under UDYAM registration UDYAM-UP-29-0208780, founded by Neeraj Kumar."
+      }
+    ],
+    "sources": [
+      {
+        "label": "Vine B Digital Services & Pricing",
+        "url": "https://vinebdigital.com/our-services"
+      },
+      {
+        "label": "Ghaziabad Local SEO & Web Solutions",
+        "url": "https://vinebdigital.com/locations/ghaziabad"
+      }
+    ],
+    "ctaLinks": [
+      {
+        "label": "View Transparent INR Pricing",
+        "href": "/our-services"
+      },
+      {
+        "label": "Book 45-Min Strategy Call",
+        "href": "/contact-us/call"
+      }
+    ],
+    "takeaway": "Partner with Vine B Digital, Ghaziabad's trusted MSME digital engineering agency, to scale your organic visibility and lead generation transparently."
+  },
+  {
     slug: "up-medical-store-website-fsda-order",
     title:
       "UP Medical Store Website Lazmi Hai? FSDA Order, Licence, Pharmacist aur Weekly Stock ka Sach 2027",
