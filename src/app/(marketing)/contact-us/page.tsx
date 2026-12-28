@@ -5,10 +5,11 @@ import GuidedProjectFunnel from '@/components/GuidedProjectFunnel';
 import ContactDirectColumn from '@/components/ContactDirectColumn';
 
 export const metadata: Metadata = generateSEO({
-  title: 'Contact Us & Guided Project Funnel',
+  title: 'Contact Vine B Digital Ghaziabad | WhatsApp & Quote',
   description:
-    'Configure your website, e-commerce, SEO, Google Business Profile, or ad growth brief and book a 45-minute strategy call with Vine B Digital in Delhi NCR.',
+    'Get a written INR quote or call +91 97174 66626. Patel Nagar 2nd, Ghaziabad office (UDYAM-UP-29-0208780). Free 45-min strategy call.',
   path: '/contact-us',
+  skipBrandSuffix: true,
 });
 
 export default function Contact() {

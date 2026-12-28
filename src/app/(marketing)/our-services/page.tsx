@@ -9,10 +9,11 @@ import { ServiceOrderButton } from '@/components/ServiceOrderButton';
 import FaqAccordionSection from '@/components/FaqAccordionSection';
 
 export const metadata: Metadata = generateSEO({
-  title: 'Services, Live Demos & INR Pricing',
+  title: 'Website ₹14,999, Shopify ₹24,999, CRM ₹25,000 | Vine B',
   description:
-    'Explore transparent INR pricing paired with live interactive demos for Website Development (from ₹14,999), Shopify & E-Commerce (from ₹24,999), SEO & Google Business Profile (from ₹9,999/mo), and Performance Ads.',
+    'Compare INR pricing & 15 live demos: Websites ₹14,999, Shopify ₹24,999, Custom CRM ₹25,000, Web Apps ₹45,000+, SEO ₹9,999/mo. 100% ownership.',
   path: '/our-services',
+  skipBrandSuffix: true,
 });
 
 export default function ServicesPage() {

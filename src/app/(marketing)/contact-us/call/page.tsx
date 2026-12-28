@@ -9,10 +9,11 @@ import { generateSEO } from '@/lib/seo';
 import { SITE_CONFIG } from '@/lib/site-config';
 
 export const metadata: Metadata = generateSEO({
-  title: 'Book a 45-Min Strategy Call | Vine B Digital',
+  title: 'Book Free 45-Min Website, CRM & Ads Call | Vine B',
   description:
-    'Reserve a dedicated 45-minute live audit, demo walkthrough, and itemized INR architecture call directly with Vine B Digital via Cal.id.',
+    'Book a free 45-min audit with Vine B Digital. Review live demos, speed & INR pricing for your website, Shopify store, CRM or SEO.',
   path: '/contact-us/call',
+  skipBrandSuffix: true,
 });
 
 const CALL_FAQS = [

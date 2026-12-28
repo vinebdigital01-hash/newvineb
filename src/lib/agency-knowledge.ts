@@ -283,6 +283,10 @@ export function buildLlmsIndexMarkdown(): string {
 - [Services & INR Pricing Packages](${base}/our-services): Transparent INR catalog: Custom CRM Development (from ₹25,000), Custom Web Apps & System Design (from ₹45,000+), Website Development (from ₹14,999), E-Commerce & Shopify (from ₹24,999), SEO & GMB Retainers (from ₹9,999/mo), Performance Ads Management (from ₹12,000/mo), Marketplace Growth, and Sales Funnels.
 - [Selected Work & Live Interactive Demos](${base}/projects): Interactive Desktop/Mobile live preview stage featuring 15 verified clients & demos.
 - [Makhana Website Launch Kit (₹14,999–₹24,999)](${base}/start/makhana-website): WhatsApp-first makhana selling website with flavour/pack selector, GBP setup, and live demo at /projects/makhana.
+- [UP Medical Store Website & Counter QR (₹4,999–₹14,999)](${base}/start/medical-store-website): Public retail pharmacy website displaying licence, pharmacist details, weekly stock list (no login), and printable counter QR poster. Not FSDA; domain in store name.
+- [Immigration Consultant & IELTS Websites (₹14,999–₹24,999)](${base}/start/immigration-consultant-website): Licence-first websites for licensed immigration consultants, travel agents, and IELTS institutes with branch tabs and WhatsApp routing.
+- [Coaching Institute Websites (₹14,999–₹24,999)](${base}/start/coaching-institute-website): Course batch schedules, educator profiles, demo class WhatsApp booking, and optional lead tracking CRM.
+- [Clinic & Dentist Websites (₹14,999–₹24,999)](${base}/start/clinic-website): Doctor qualifications, treatment menus, OPD timings, and preferred-slot WhatsApp appointment requests.
 - [Google Maps Optimization Case Studies](${base}/case-studies/google-maps-optimization): Documented GBP case studies across Fashion4rock, SK Chevron, M/S Bhumika Kitchen Center, and Gauraa Creation.
 - [Real Estate Website Case Study (Ghaziabad)](${base}/case-studies/real-estate-website-ghaziabad): Full technical case study of Maa Kali Property Solution (Crossings Republik & NH-24, Ghaziabad).
 - [Ghaziabad Agency Hub](${base}/locations/ghaziabad): Patel Nagar HQ page covering Indirapuram, Vaishali, Vasundhara, Raj Nagar Extension, Kaushambi, and Sahibabad.
@@ -290,8 +294,11 @@ export function buildLlmsIndexMarkdown(): string {
 - [Gurugram Agency Hub](${base}/locations/gurugram): DLF Cyber City, Golf Course Road, Udyog Vihar, and Sohna Road custom web apps, CRMs, and D2C builds.
 - [New Delhi Agency Hub](${base}/locations/delhi): South Delhi, Connaught Place, Okhla, and East Delhi websites, Shopify stores, and SEO retainers.
 - [Faridabad Agency Hub](${base}/locations/faridabad): Mathura Road, NIT Faridabad, Sector 15, and Neharpar B2B websites, CRMs, and marketplace growth.
+- [Chandigarh, Mohali & Panchkula Hub](${base}/locations/chandigarh): Remote-delivered business, immigration, coaching, and clinic websites for Chandigarh Tricity (Ghaziabad HQ, no fake local office address).
+- [Free Seller & Business ROI Tools Hub](${base}/tools): Index of all free no-login calculators built for Indian sellers and growing teams.
 - [CRM, Website & Shopify COD ROI Calculator](${base}/tools/roi-calculator): Interactive payback and lead-leakage estimator (estimates only).
 - [Flipkart Net Settlement Calculator](${base}/tools/flipkart-settlement-calculator): Free Hinglish calculator for Flipkart bank settlement, Marketplace Fee, Customer Logistics Fee, 18% GST ITC, TCS 0.5%, TDS 0.1%, return/RTO losses, break-even price (with Rs 1,000 commission jump alert), and reverse pricing (rates checked 26 Dec 2026).
+- [Meesho Profit Calculator](${base}/tools/meesho-profit-calculator): Free Hinglish Meesho selling price and profit calculator with 0% commission, packing, shipping, return buffer estimator, 100-order return simulator, and A4 PDF slip (rates checked 27 Dec 2026).
 - [Start Your Project Guided Funnel](${base}/start): 3-step guided project estimator & onboarding funnel without popups.
 - [Book a 45-Min Strategy Call](${base}/contact-us/call): Dedicated scheduling route for direct discovery & architecture calls.
 - [About ${SITE_CONFIG.brandName}](${base}/about-us): Agency background, based in Ghaziabad (${SITE_CONFIG.udyamNumber}), founder Neeraj Kumar, and client ownership standards.

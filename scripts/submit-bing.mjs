@@ -31,7 +31,16 @@ const PRIORITY_PATHS = [
   '/locations/gurugram',
   '/locations/delhi',
   '/locations/faridabad',
+  '/locations/chandigarh',
+  '/start/medical-store-website',
+  '/start/immigration-consultant-website',
+  '/start/coaching-institute-website',
+  '/start/clinic-website',
+  '/tools',
+  '/tools/flipkart-settlement-calculator',
+  '/tools/meesho-profit-calculator',
   '/tools/roi-calculator',
+  '/blog/shopify-b2b-wholesale-portal-erp-sync-delhi-ncr',
   '/contact-us',
 ];
 

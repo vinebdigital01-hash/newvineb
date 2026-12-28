@@ -2162,14 +2162,14 @@ export const BLOG_POSTS: BlogPostEntry[] = [
     title:
       "Meesho Par Seller Account Kaise Banaye? Bina GST, 0% Commission Aur Asli Kharcha (2027)",
     seoTitle:
-      "Meesho Seller Account Kaise Banaye (Bina GST, 0% Comm)",
+      "Meesho Seller Account Kaise Banaye (2027 Free + Bina GST)",
     skipBrandSuffix: true,
     description:
-      "Bina GST Enrolment ID se free account, 7 setup steps, 0% commission ka sach, shipping 18% GST & 7th-day payout rule Hinglish me.",
+      "2027 me Meesho par free seller account: bina GST Enrolment ID, documents list, 7 steps, 0% commission sach, shipping GST & 7-day payout.",
     category: "Marketplace & E-Commerce",
     readTime: "8 min read",
     publishedDate: "2026-12-22",
-    updatedDate: "2026-12-26",
+    updatedDate: "2026-12-28",
     market: "India (Small Businesses, Home Sellers & Brands)",
     image: "/images/services/marketplace-buybox.jpg",
     featured: true,
@@ -4096,14 +4096,14 @@ export const BLOG_POSTS: BlogPostEntry[] = [
     slug: "meesho-selling-price-kaise-nikale",
     title:
       "Meesho Pe Selling Price Kaise Nikalein? Sahi Formula, Live Calculator aur Complete Guide (2027)",
-    seoTitle: "Meesho Selling Price Calculator + PDF (2027 Hinglish)",
+    seoTitle: "Meesho Selling Price Kaise Nikale? Formula + Example 2027",
     skipBrandSuffix: true,
     description:
-      "Free live Meesho calculator: packing, return buffer, GST, ads & 100-order loss simulator. Export clean PDF summary, zero signup.",
+      "Meesho selling price nikalne ka exact formula, Rs 300 ke 3 worked examples, return loss buffer & GST math. Free calculator link inside.",
     category: "Meesho Seller Guide",
     readTime: "7 min read",
     publishedDate: "2026-12-14",
-    updatedDate: "2026-12-26",
+    updatedDate: "2026-12-28",
     market: "India / Delhi NCR",
     image: "/bento_product_design_1784821374070.jpg",
     featured: true,
@@ -4400,14 +4400,14 @@ export const BLOG_POSTS: BlogPostEntry[] = [
   {
     slug: "how-to-sell-makhana-on-blinkit",
     title: "How to Sell Makhana on Blinkit (2027): Documents, Process and Mistakes",
-    seoTitle: "Sell Makhana on Blinkit (2027): Docs, Fees & Table",
+    seoTitle: "How to Sell Makhana on Blinkit (2027): Docs & Approval",
     skipBrandSuffix: true,
     description:
-      "FSSAI, GSTIN, APOB document table, seller onboarding steps, commission range & packing rules to list packed makhana on Blinkit safely.",
+      "Step-by-step Blinkit seller checklist for makhana brands: FSSAI, GSTIN, APOB, margins, packaging rules & common rejection mistakes (2027).",
     category: "Quick Commerce & D2C",
     readTime: "8 min read",
     publishedDate: "2026-12-13",
-    updatedDate: "2026-12-26",
+    updatedDate: "2026-12-28",
     market: "Bihar & Pan-India Food Brands",
     image: "/bento_commerce_1784821385431.jpg",
     featured: true,

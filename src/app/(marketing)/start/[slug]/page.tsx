@@ -51,6 +51,8 @@ const SERVICE_SEO_OVERRIDES: Record<string, ServiceSeoOverride> = {
       { label: 'Shopify Development & E-Commerce Growth', href: '/blog/shopify-development-agency-delhi-ncr-ecommerce-growth' },
       { label: 'Shopify COD RTO Reduction Guide', href: '/blog/shopify-cod-rto-reduction-whatsapp-india' },
       { label: 'Flipkart Net Settlement Calculator (Free)', href: '/tools/flipkart-settlement-calculator' },
+      { label: 'Meesho Profit Calculator (Free)', href: '/tools/meesho-profit-calculator' },
+      { label: 'All Free Seller & ROI Tools', href: '/tools' },
       { label: 'Shopify & Website Cost Guide (NCR)', href: '/blog/website-development-cost-delhi-ncr' },
       { label: 'Google PMax vs Meta Advantage+ D2C', href: '/blog/google-pmax-vs-meta-advantage-plus-d2c-roas-india' },
       { label: 'Inspect Live E-Commerce Demos', href: '/projects/category/ecommerce' },
@@ -181,7 +183,7 @@ const SERVICE_SEO_OVERRIDES: Record<string, ServiceSeoOverride> = {
     ],
     relatedLinks: [
       { label: 'GBP Reinstatement & Local Link Building (NCR)', href: '/blog/google-business-profile-reinstatement-local-link-building-delhi-ncr' },
-      { label: 'Local Citations & Digital PR for AI Search', href: '/blog/local-citations-digital-pr-google-maps-geo-search-delhi-ncr' },
+      { label: 'Local Citations & Digital PR for AI Search', href: '/blog/local-citations-digital-pr-google-maps-ai-search-delhi-ncr' },
       { label: '4 Documented Google Maps Case Studies', href: '/case-studies/google-maps-optimization' },
       { label: 'GBP Local 3-Pack Greater Noida & Faridabad', href: '/blog/google-business-profile-greater-noida-faridabad' },
     ],
@@ -256,6 +258,8 @@ const SERVICE_SEO_OVERRIDES: Record<string, ServiceSeoOverride> = {
     ],
     relatedLinks: [
       { label: 'Flipkart Net Settlement Calculator (Free)', href: '/tools/flipkart-settlement-calculator' },
+      { label: 'Meesho Profit Calculator (Free)', href: '/tools/meesho-profit-calculator' },
+      { label: 'All Free Seller & ROI Tools', href: '/tools' },
       { label: 'Amazon, Flipkart, Blinkit & ONDC Seller Margins', href: '/blog/amazon-flipkart-blinkit-ondc-seller-margins-noida-delhi-ncr' },
       { label: 'Meesho Selling Price Calculator & Guide', href: '/blog/meesho-selling-price-kaise-nikale' },
       { label: 'Amazon, Flipkart & Shopify Hybrid Playbook', href: '/blog/amazon-flipkart-shopify-hybrid-delhi-ncr' },
