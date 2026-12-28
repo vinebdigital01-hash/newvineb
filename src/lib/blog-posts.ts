@@ -54,6 +54,224 @@ export interface BlogPostEntry {
 
 export const BLOG_POSTS: BlogPostEntry[] = [
   {
+    slug: "shopify-b2b-wholesale-portal-erp-sync-delhi-ncr",
+    title:
+      "Shopify B2B Wholesale Portals, GST Net-Terms & Tally Sync in Delhi NCR (2027 Guide)",
+    seoTitle: "Shopify B2B Wholesale Portal & Tally Sync Delhi NCR",
+    description:
+      "Compare Shopify Standard, Shopify Plus B2B ($2,300/mo), hybrid Shopify + WhatsApp CRM, and custom Next.js wholesale portals in Delhi NCR with GST & Tally sync.",
+    category: "Shopify & B2B Commerce",
+    readTime: "9 min read",
+    publishedDate: "2026-12-28",
+    updatedDate: "2026-12-28",
+    market: "Noida, Gurugram, Ghaziabad, Faridabad & New Delhi B2B / D2C",
+    image: "/images/services/ecommerce-storefront.jpg",
+    featured: true,
+    author:
+      "Neeraj Kumar, Founder & Growth Strategist at Vine B Digital (UDYAM-UP-29-0208780), Ghaziabad, Delhi NCR",
+    schemaType: "Article",
+    serviceSchema: {
+      name: "Shopify B2B & Custom Wholesale Portal Development",
+      price: 24999,
+      priceCurrency: "INR",
+      areaServed: [
+        "Delhi NCR",
+        "Noida",
+        "Gurugram",
+        "Ghaziabad",
+        "Faridabad",
+        "New Delhi",
+        "India",
+      ],
+    },
+    lead:
+      "Delhi NCR manufacturers and scaling D2C brands can choose between Shopify Standard B2B catalogs (capped at 3 catalogs), Shopify Plus B2B (from $2,300 USD/mo), a hybrid Shopify storefront with a custom WhatsApp CRM (from ₹24,999 + ₹25,000), or a custom Next.js wholesale portal with Tally stock sync (from ₹45,000+) and 100% ownership.",
+    sections: [
+      {
+        heading:
+          "1. Why Delhi NCR Manufacturers & D2C Brands Outgrow WhatsApp PDF Wholesale",
+        body: "Across Noida Sector 62-63, Sahibabad, Faridabad, Udyog Vihar, and Okhla, most B2B wholesale teams still collect distributor orders through WhatsApp messages, phone calls, and emailed PDF rate cards. While that works for 5 to 10 loyal dealers, manual ordering breaks once SKU counts, D2C demand, and marketplace dispatches scale together.",
+        paragraphs: [
+          "Through our Strategy Leadership and Engineering & E-Commerce discovery reviews, three operational leaks appear repeatedly: field reps quoting outdated slab prices, finance teams spotting overdue credit balances only after dispatch, and D2C Shopify stores overselling SKUs already committed to wholesale dealers or quick-commerce dark-store purchase orders.",
+          "Meanwhile, keeping D2C storefronts, B2B distributor allocations, and marketplace inventory reconciled inside one clean system prevents costly stockouts and cancellation penalties across both channels."
+        ],
+        bullets: [
+          "Price-slab leakage: Junior reps apply wrong distributor discounts or miss minimum order quantity (MOQ) carton rules.",
+          "Credit-limit blind spots: Dispatches leave the warehouse before Tally overdue receivable flags are checked.",
+          "Multi-channel inventory clashes: Unsynced Excel stock sheets cause out-of-stock penalties on marketplaces and delayed D2C deliveries."
+        ]
+      },
+      {
+        heading:
+          "2. Shopify Standard B2B vs. Shopify Plus vs. Custom Next.js Wholesale Portal",
+        body: "Choosing the right B2B stack in Delhi NCR comes down to dealer count, catalog complexity, Indian GST invoicing requirements, and 18-month total cost of ownership rather than defaulting to enterprise SaaS.",
+        paragraphs: [
+          "Official Shopify pricing shows that Shopify Plus starts at $2,300 USD/month on a 3-year term or $2,500 USD/month on a 1-year term (FACT, shopify.com pricing). While core B2B features exist on Shopify Standard plans (Basic, Grow, Advanced), Standard plans cap native B2B catalogs at 3, lack native partial-payment split deposits alongside Net Terms, and restrict Checkout Extensibility. Furthermore, Shopify natively handles basic CGST/SGST vs IGST address splits, but does not generate India Rule 46-compliant GST tax invoices or mandatory IRN/QR e-invoices (required above Rs 5 crore aggregate turnover) without third-party apps or ERP integration."
+        ],
+        table: {
+          headers: [
+            "Architecture Option",
+            "Best Fit in Delhi NCR",
+            "Catalogs, Net Terms & India GST",
+            "Tally / WMS Sync & Ownership",
+            "Starting Investment"
+          ],
+          rows: [
+            [
+              "Hybrid Shopify + WhatsApp CRM",
+              "D2C brands adding 10-40 wholesale buyers or trade inquiries",
+              "Up to 3 Shopify B2B catalogs or tagged inquiry-to-quote workflow + GST invoicing app",
+              "Webhook sync to CRM & Tally CSV/XML export; full storefront & CRM ownership",
+              "From ₹24,999 (Shopify) + ₹25,000 (CRM)"
+            ],
+            [
+              "Custom Next.js Wholesale Portal",
+              "Manufacturers & distributors with 30-500+ dealers, custom slabs & credit holds",
+              "Unlimited role-based price slabs, carton MOQs, GSTIN checks, split deposits & Rule 46/Tally billing",
+              "Direct PostgreSQL/API bridge with Tally XML/CSV & multi-warehouse stock; 100% repo IP",
+              "From ₹45,000+ (4-8 weeks milestone)"
+            ],
+            [
+              "Shopify Plus B2B",
+              "High-GMV global & omnichannel D2C brands already standardized on Shopify Plus",
+              "Unlimited native B2B catalogs, split deposits, Checkout Extensibility & Shopify Flow",
+              "Native B2B APIs + third-party GST/ERP connectors; $2,300-$2,500 USD/mo SaaS fee",
+              "Custom enterprise quote (plus Shopify Plus fee)"
+            ]
+          ]
+        },
+        note: "Decision boundary: If you handle fewer than 20 wholesale orders a month with fixed rate cards, avoid heavy custom portal engineering first. Start with a fast Shopify storefront (/start/shopify-ecommerce) and structured lead workflow before scaling into a custom portal."
+      },
+      {
+        heading:
+          "3. Core Architecture for Indian B2B Ordering: GSTIN, Tally Sync & WhatsApp Alerts",
+        body: "Whether you deploy a hybrid Shopify workflow or a custom Next.js dealer portal, Indian B2B buyers expect frictionless mobile reordering paired with strict GST and credit-limit accuracy.",
+        paragraphs: [
+          "On the front end, mobile-first Next.js App Router interfaces keep catalog filtering and quick-reorder grids responsive on 4G connections, meeting Google web.dev Core Web Vitals thresholds (LCP <= 2.5s, INP <= 200ms, CLS <= 0.1) (FACT, web.dev). You can inspect how Vine B Digital structures high-intent catalog navigation and interactive commercial flows across /projects/fashion4rock, /projects/ethnicstore, /projects/mall, /projects/leadgenius, and /projects/leadfind.",
+          "On the back end, connecting directly to Meta's official WhatsApp Cloud API lets your portal send instant order confirmations, proforma PDFs, LR/tracking numbers, and payment reminders at Meta's official India utility rate (Rs 0.1150 per delivered utility template, excl. 18% GST, with 1,000 free monthly service replies) (FACT, developers.facebook.com) without per-seat BSP software markups."
+        ],
+        bullets: [
+          "GSTIN, HSN & Rule 46 readiness: Capture dealer GSTIN, billing/shipping state codes (CGST/SGST vs IGST), and HSN-mapped tax totals for clean Tally or IRP e-invoice generation.",
+          "Credit-limit & ageing guardrails: Sync Tally receivable ageing flags so dealers past their Net-30 window see a clear settlement prompt before new dispatches release.",
+          "Multi-channel stock reservation: Partition available warehouse inventory across Shopify D2C, B2B distributor allocations, and marketplace orders.",
+          "DPDP Act & OWASP A01 RBAC isolation: Enforce server-side Role-Based Access Control so one distributor or sales executive can never view or export another account's pricing or ledger history."
+        ]
+      },
+      {
+        heading:
+          "4. How to Roll Out a B2B Portal in 30 Days Without Losing Distributor Orders",
+        body: "Traditional distributors across Ghaziabad, Faridabad, and Old/East Delhi rarely switch to a complex password-protected dashboard overnight. A phased rollout protects existing revenue while moving repeat reorders online.",
+        bullets: [
+          "Week 1 (SKU & Slab Audit): Lock your top fastest-moving SKUs, carton MOQ rules, and 3-tier dealer price lists alongside Tally ledger codes.",
+          "Week 2-3 (Portal & WhatsApp OTP Staging): Build the mobile quick-reorder grid, OTP/magic-link login (no forgotten passwords), and automated WhatsApp order confirmation.",
+          "Week 4 (10-Dealer Pilot): Onboard 10 high-frequency NCR dealers first, remove reorder friction from real usage, and verify Tally invoice sync with your accounts team before scaling pan-India."
+        ],
+        note: "Before committing engineering budget, model your current manual follow-up hours and sales-leakage payback using our free ROI Calculator (/tools/roi-calculator) or compare marketplace margin deductions on /tools/flipkart-settlement-calculator."
+      },
+      {
+        heading: "5. Transparent INR Investment Tiers & 100% Asset Ownership",
+        body: "Vine B Digital operates through dedicated Engineering & E-Commerce, Search, Local & Paid Media, and Strategy Leadership divisions in Patel Nagar 2nd, Ghaziabad (UDYAM-UP-29-0208780). Every build ships with clear INR milestone billing and 100% client ownership of domains, Git repositories, databases, and ad accounts.",
+        table: {
+          headers: [
+            "Service Scope",
+            "Starting INR",
+            "Billing & Timeline",
+            "Primary Outcome"
+          ],
+          rows: [
+            [
+              "Shopify & E-Commerce Storefront (/start/shopify-ecommerce)",
+              "₹24,999",
+              "One-Time Build (2-4 Weeks)",
+              "Fast D2C/B2B-ready store with UPI/card/COD checkout & shipping sync"
+            ],
+            [
+              "Custom CRM & WhatsApp Pipeline (/start/crm-development)",
+              "₹25,000",
+              "Milestone Project (2-4 Weeks)",
+              "Role-isolated lead & dealer follow-up pipeline with WhatsApp Cloud API"
+            ],
+            [
+              "Custom Web App / Dealer Portal (/start/custom-web-apps)",
+              "₹45,000+",
+              "Milestone Project (4-8 Weeks)",
+              "Next.js + PostgreSQL B2B portal with tiered slabs, credit holds & Tally sync"
+            ],
+            [
+              "SEO & GEO Growth Retainer (/start/seo)",
+              "₹9,999/mo",
+              "Monthly Retainer",
+              "Technical SEO, NCR city visibility & AI search citations for B2B buyers"
+            ]
+          ]
+        }
+      }
+    ],
+    faqs: [
+      {
+        question: "Do I need Shopify Plus to run B2B wholesale ordering in India?",
+        answer:
+          "Shopify Standard plans include basic B2B tools capped at 3 catalogs without native partial-payment split deposits, while Shopify Plus (starting at $2,300 USD/mo on a 3-year term) unlocks unlimited B2B catalogs, split deposits, and Checkout Extensibility. Many Delhi NCR manufacturers with 20 to 300 dealers achieve stronger 18-month ROI using a custom Next.js wholesale portal (from ₹45,000+) or a hybrid Shopify + WhatsApp CRM workflow (from ₹24,999 + ₹25,000)."
+      },
+      {
+        question: "Does Shopify generate Indian GST Rule 46 invoices and e-invoices natively?",
+        answer:
+          "Shopify handles state vs interstate CGST/SGST and IGST tax splits, but does not natively generate India Rule 46-compliant GST invoices or IRP e-invoice IRN/QR codes (mandated past Rs 5 crore turnover). You need a dedicated Shopify GST app or a Tally Prime sync workflow."
+      },
+      {
+        question: "Can a custom Next.js wholesale portal sync with Tally Prime?",
+        answer:
+          "Yes. Custom web apps built by Vine B Digital support structured Tally XML/CSV export and scheduled or API-bridged stock and receivable ageing sync so sales teams and dealers see accurate balances before dispatch."
+      },
+      {
+        question: "How much does a B2B dealer portal or Shopify wholesale store cost at Vine B Digital?",
+        answer:
+          "Shopify storefronts start at ₹24,999 (2-4 weeks), Custom CRM and WhatsApp pipelines start at ₹25,000 (2-4 weeks), and Custom Next.js B2B web apps or dealer portals start at ₹45,000+ (4-8 weeks) with written milestone scope confirmed upfront."
+      },
+      {
+        question: "How do traditional distributors adapt to an online B2B portal?",
+        answer:
+          "We design mobile-first quick-reorder grids with WhatsApp OTP login and one-tap repeat-order buttons, paired with instant WhatsApp Cloud API invoice and LR updates so ordering online is faster than calling a sales rep."
+      },
+      {
+        question: "Will we own the source code, database, and domain?",
+        answer:
+          "Yes, 100%. Every client retains full administrative ownership of their domain, GitHub repository, PostgreSQL/cloud database, Shopify admin, and payment gateway accounts from day one."
+      }
+    ],
+    sources: [
+      {
+        label: "Shopify Plus Pricing & B2B Plans Overview",
+        url: "https://www.shopify.com/pricing"
+      },
+      {
+        label: "Shopify B2B Ecommerce Platform Overview",
+        url: "https://www.shopify.com/enterprise/b2b-ecommerce"
+      },
+      {
+        label: "Meta WhatsApp Business Platform Pricing (India)",
+        url: "https://developers.facebook.com/docs/whatsapp/pricing/"
+      },
+      {
+        label: "web.dev Core Web Vitals Standards",
+        url: "https://web.dev/articles/vitals"
+      },
+      {
+        label: "MeitY Digital Personal Data Protection (DPDP) Overview",
+        url: "https://www.meity.gov.in/data-protection-framework"
+      }
+    ],
+    ctaLinks: [
+      { label: "Shopify & E-Commerce (₹24,999+)", href: "/start/shopify-ecommerce" },
+      { label: "Custom Web Apps & Portals (₹45,000+)", href: "/start/custom-web-apps" },
+      { label: "Custom CRM & WhatsApp (₹25,000+)", href: "/start/crm-development" },
+      { label: "ROI & Payback Calculator", href: "/tools/roi-calculator" },
+      { label: "Book 45-Min Strategy Call", href: "/contact-us/call" }
+    ],
+    takeaway:
+      "Match your B2B architecture to dealer scale: use hybrid Shopify + WhatsApp CRM (from ₹24,999 + ₹25,000) for smaller wholesale channels, or build an owned Next.js dealer portal (from ₹45,000+) with Tally sync, Rule 46 GST readiness, MOQ slabs, and RBAC security when scaling across Delhi NCR and pan-India."
+  },
+  {
     slug: "saas-crm-vs-custom-crm-tco-architecture-delhi-ncr",
     title:
       "SaaS CRM vs Custom CRM Development in Delhi NCR: 18-Month TCO, Tally Sync & System Architecture (2027)",

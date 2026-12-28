@@ -46,6 +46,8 @@ const SERVICE_SEO_OVERRIDES: Record<string, ServiceSeoOverride> = {
       'Meta Pixel + CAPI, Google Merchant Center feed & Enhanced Conversions setup',
     ],
     relatedLinks: [
+      { label: 'Shopify B2B Wholesale Portals, Net-Terms & Tally Sync', href: '/blog/shopify-b2b-wholesale-portal-erp-sync-delhi-ncr' },
+      { label: 'Shopify Technical SEO, Speed & 1-Tap UPI Checkout', href: '/blog/shopify-technical-seo-speed-upi-checkout-delhi-ncr' },
       { label: 'Shopify Development & E-Commerce Growth', href: '/blog/shopify-development-agency-delhi-ncr-ecommerce-growth' },
       { label: 'Shopify COD RTO Reduction Guide', href: '/blog/shopify-cod-rto-reduction-whatsapp-india' },
       { label: 'Flipkart Net Settlement Calculator (Free)', href: '/tools/flipkart-settlement-calculator' },
@@ -105,6 +107,7 @@ const SERVICE_SEO_OVERRIDES: Record<string, ServiceSeoOverride> = {
       'Clean CI/CD deployment, automated backups & 100% cloud/Git ownership handover',
     ],
     relatedLinks: [
+      { label: 'Shopify B2B Wholesale Portals & Tally Sync (NCR)', href: '/blog/shopify-b2b-wholesale-portal-erp-sync-delhi-ncr' },
       { label: 'Custom Web App & MVP Validation Architecture', href: '/blog/custom-web-app-mvp-validation-nextjs-system-architecture-delhi-ncr' },
       { label: 'Custom Web Apps & Client Portals Guide', href: '/blog/custom-web-app-client-portal-delhi-ncr' },
       { label: 'Next.js Architecture & System Design', href: '/blog/nextjs-system-design-website-development-delhi-ncr' },
