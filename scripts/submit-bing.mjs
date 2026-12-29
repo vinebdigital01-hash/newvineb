@@ -40,6 +40,7 @@ const PRIORITY_PATHS = [
   '/tools/flipkart-settlement-calculator',
   '/tools/meesho-profit-calculator',
   '/tools/roi-calculator',
+  '/blog/website-development-agency-evaluation-checklist-delhi-ncr',
   '/blog/shopify-b2b-wholesale-portal-erp-sync-delhi-ncr',
   '/contact-us',
 ];

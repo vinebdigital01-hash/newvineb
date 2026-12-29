@@ -54,6 +54,228 @@ export interface BlogPostEntry {
 
 export const BLOG_POSTS: BlogPostEntry[] = [
   {
+    slug: "website-development-agency-evaluation-checklist-delhi-ncr",
+    title:
+      "Website Development Agency Evaluation Checklist in Delhi NCR: Speed, Ownership & Lead Funnels (2027)",
+    seoTitle: "Website Agency Checklist Delhi NCR (2027)",
+    description:
+      "Evaluate a website development company in Delhi NCR on Core Web Vitals, 100% code and domain ownership, GA4 attribution, and WhatsApp lead routing.",
+    category: "Web Engineering & Technical SEO",
+    readTime: "9 min read",
+    publishedDate: "2026-12-29",
+    updatedDate: "2026-12-29",
+    market: "New Delhi, Noida, Gurugram, Ghaziabad & Faridabad (Delhi NCR)",
+    image: "/images/services/website-development-card.jpg",
+    featured: true,
+    author:
+      "Neeraj Kumar, Founder & Growth Strategist at Vine B Digital (UDYAM-UP-29-0208780)",
+    schemaType: "Article",
+    serviceSchema: {
+      name: "Next.js Website Development & Lead Funnel Engineering",
+      price: 14999,
+      priceCurrency: "INR",
+      areaServed: [
+        "Delhi NCR",
+        "New Delhi",
+        "Noida",
+        "Gurugram",
+        "Ghaziabad",
+        "Faridabad",
+        "India",
+      ],
+    },
+    lead:
+      "To evaluate a website development company in Delhi NCR, verify four non-negotiables before paying an advance: mobile Core Web Vitals passing web.dev 75th-percentile thresholds (LCP <= 2.5s, INP <= 200ms, CLS <= 0.1), 100% domain and GitHub code ownership, clean GA4 and WhatsApp lead routing, and transparent INR milestone scopes from ₹14,999 to ₹45,000+.",
+    sections: [
+      {
+        heading:
+          "1. Why Delhi NCR Businesses Outgrow Brochure Websites After Launch",
+        body: "Founders across New Delhi, Noida, Gurugram, Ghaziabad, and Faridabad rarely lose leads because their product lacks demand. Most websites fail within 6 to 12 months because agencies deliver static brochure templates without mobile speed engineering, canonical SEO structure, or verified lead routing.",
+        paragraphs: [
+          "During technical audits across Delhi NCR service firms, clinics, real estate desks, and B2B manufacturers, Vine B Digital's Engineering & E-Commerce, Search, Local & Paid Media, and Strategy Leadership divisions consistently see the same three operational gaps: bloated page-builder themes stalling on 4G mobile data, agencies holding domains or cloud hosting in vendor accounts, and contact forms disconnected from WhatsApp or Google Analytics Key Events.",
+          "Before signing an RFP or paying a project deposit, buyers should inspect live technical deliverables rather than agency slide decks or generic portfolio screenshots."
+        ],
+        bullets: [
+          "Mobile speed drag: Heavy multi-plugin templates ship megabytes of render-blocking scripts, pushing mobile bounce rates higher before paid search or organic visitors reach your CTA.",
+          "Asset and credential lock-in: Agencies that register domains, hosting, or GA4 properties under personal emails force costly rebuilds when teams switch vendors.",
+          "Unverified conversion tracking: Counting page_view or scroll events as conversions in GA4 distorts ad bidding and hides how many real WhatsApp chats or calls your site generated."
+        ]
+      },
+      {
+        heading:
+          "2. Technical SEO & Core Web Vitals Scorecard (Verify Before Signing)",
+        body: "Google Search Central confirms that Core Web Vitals, crawlable server-rendered HTML, and accurate structured data matching visible page text form the baseline for both traditional search rankings and Google AI features. Use the four-check scorecard below to audit any agency's own website and live client demos.",
+        paragraphs: [
+          "According to web.dev Core Web Vitals standards, pages are evaluated at the 75th percentile of real-world mobile and desktop visits against three thresholds: Largest Contentful Paint (LCP) at or below 2.5 seconds, Interaction to Next Paint (INP) at or below 200 milliseconds, and Cumulative Layout Shift (CLS) at or below 0.1 (FACT, web.dev).",
+          "On modern Next.js App Router architectures, server-rendered HTML, automatic image optimization via next/image, self-hosted fonts via next/font, and single-canonical metadata prevent the duplicate www vs apex URL splits and layout shifts that commonly hurt template sites."
+        ],
+        table: {
+          headers: [
+            "Evaluation Dimension",
+            "Pass Standard (Verify Live)",
+            "Common Agency Red Flag",
+            "2-Minute Buyer Check"
+          ],
+          rows: [
+            [
+              "Core Web Vitals (web.dev)",
+              "LCP <= 2.5s, INP <= 200ms, CLS <= 0.1 at 75th percentile",
+              "Slow 4s+ mobile LCP from unoptimized sliders and heavy CSS/JS bundles",
+              "Run PageSpeed Insights mobile test on the agency's own site and live demos"
+            ],
+            [
+              "HTML & AI Search Readiness",
+              "Pre-rendered HTML headings, clean metadata, and schema matching visible text",
+              "Client-side-only loading screens or FAQ/Service schema absent from HTML",
+              "View Page Source (Ctrl+U) and confirm H1, pricing, and FAQs appear in raw HTML"
+            ],
+            [
+              "Canonical & Redirect Hygiene",
+              "Single canonical host (HTTP 301/308 from www to apex or vice versa)",
+              "Both www and non-www URLs indexed separately, splitting PageRank",
+              "Inspect canonical tag and test HTTP redirect response for www and http URLs"
+            ],
+            [
+              "Spam & Form Security",
+              "Cloudflare Turnstile or server-side validation plus rate limiting",
+              "Unprotected forms flooded with bot spam or blocked by puzzle CAPTCHAs",
+              "Submit a test inquiry and verify clean validation without broken redirects"
+            ]
+          ]
+        },
+        note: "Pair strong build foundations with ongoing technical governance on /start/seo and transparent scope boundaries on /our-services."
+      },
+      {
+        heading:
+          "3. The 100% Ownership & Security Checklist (Domain, Git, Cloud & Data)",
+        body: "A website development partner should build your digital asset inside accounts controlled by your company from day one. Put these six ownership clauses directly into your written scope before kickoff.",
+        bullets: [
+          "Domain registrar ownership: Registered in your business email and legal entity name, never held inside a developer's reseller panel.",
+          "Source code repository: Full GitHub or Git repository transfer with clean commit history and zero obfuscated proprietary runtime locks.",
+          "Hosting and database control: Production deployment (such as Vercel, AWS, or managed PostgreSQL) billed under your organization account.",
+          "Analytics and search verification: Admin role assigned to your founder email in Google Analytics 4, Google Search Console, and Bing Webmaster Tools.",
+          "Lead-event hygiene: Only genuine inquiry actions (form submit, WhatsApp click, phone click, booking confirmation) marked as GA4 Key Events.",
+          "Role-based access and DPDP readiness: Admin/sales portals enforce server-side authentication and clear privacy consent notices on every lead form."
+        ]
+      },
+      {
+        heading:
+          "4. Conversion & Lead-Routing Architecture: Inspect Interactive /projects Demos",
+        body: "Design aesthetics matter only when paired with clear buyer routing. Instead of judging static mockups, test interactive builds on /projects across desktop and mobile viewports to verify how navigation, WhatsApp pre-fills, and inquiry qualification behave under real taps.",
+        paragraphs: [
+          "For B2B services and high-ticket consulting teams across Gurugram, Noida, and New Delhi, interactive flows such as /projects/leadfind, /projects/leadgenius, and /projects/neoxagency demonstrate how structured value propositions, proof blocks, and dual WhatsApp plus calendar booking handoffs eliminate cold drop-offs.",
+          "For sector-specific buyers, inspect /projects/greenhomes and /projects/maakaliproperties (real estate inquiry routing), /projects/school (admissions funnels), /projects/tourtravel (itinerary quote capture), /projects/mall (commercial retail discovery), and /projects/fashion4rock, /projects/ethnicstore, and /projects/makhana (fast D2C and WhatsApp-first ordering)."
+        ],
+        note: "Before finalizing engineering budget, quantify how missed follow-ups or slow mobile pages affect monthly pipeline in our free ROI & Lead-Leakage Calculator at /tools/roi-calculator."
+      },
+      {
+        heading:
+          "5. Transparent INR Investment Tiers & When to Choose Website vs CRM vs Web App",
+        body: "Right-sizing your build prevents both over-engineering early and outgrowing a basic template too soon. Below are Vine B Digital's published INR starting tiers from /our-services, delivered with written milestone scopes and zero hidden maintenance lock-ins.",
+        paragraphs: [
+          "If your immediate bottleneck is a slow site or missing service landing pages, start with a Website Development or Sales Funnel build (from ₹14,999, 7 to 14 business days). When manual Excel follow-ups cause inquiry leakage, connect forms and Meta's official WhatsApp Cloud API (Rs 0.1150 per delivered utility template in India, excl. 18% GST, with 1,000 free monthly service conversations, per developers.facebook.com) into a Custom CRM (from ₹25,000). Multi-role dealer portals, booking engines, and internal operational dashboards step up to Custom Web Apps & System Design (from ₹45,000+)."
+        ],
+        table: {
+          headers: [
+            "Build Tier",
+            "Starting INR",
+            "Delivery Window",
+            "Best Fit in Delhi NCR"
+          ],
+          rows: [
+            [
+              "Business Website or Sales Funnel (/start/website-development)",
+              "₹14,999",
+              "7-14 Business Days",
+              "Service firms, clinics, B2B manufacturers, and local NCR brands needing speed + leads"
+            ],
+            [
+              "Shopify & E-Commerce Store (/start/shopify-ecommerce)",
+              "₹24,999",
+              "2-4 Weeks",
+              "D2C brands needing fast mobile merchandising, UPI/COD checkout, and shipping sync"
+            ],
+            [
+              "Custom CRM & WhatsApp Pipeline (/start/crm-development)",
+              "₹25,000",
+              "2-4 Weeks",
+              "Teams replacing scattered Excel sheets with automated WhatsApp + role-isolated tracking"
+            ],
+            [
+              "Custom Web App & System Design (/start/custom-web-apps)",
+              "₹45,000+",
+              "4-8 Weeks",
+              "SaaS MVPs, dealer/client portals, inventory systems, and custom workflow dashboards"
+            ],
+            [
+              "SEO & Google Business Profile Sprint (/start/seo)",
+              "₹9,999/mo",
+              "Monthly Retainer",
+              "Compounding Delhi NCR organic search, Google Maps 3-Pack, and AI citation visibility"
+            ]
+          ]
+        }
+      }
+    ],
+    faqs: [
+      {
+        question: "How much does website development cost at a Delhi NCR agency?",
+        answer:
+          "At Vine B Digital, custom Next.js business websites and sales funnels start at ₹14,999 (7 to 14 business days), Shopify and e-commerce stores start at ₹24,999 (2 to 4 weeks), custom WhatsApp CRMs start at ₹25,000, and custom web applications start at ₹45,000+, all quoted in writing before kickoff."
+      },
+      {
+        question: "What Core Web Vitals scores should a new business website pass?",
+        answer:
+          "Per web.dev standards, a healthy site should pass at the 75th percentile of mobile and desktop visits with Largest Contentful Paint (LCP) at or below 2.5 seconds, Interaction to Next Paint (INP) at or below 200 milliseconds, and Cumulative Layout Shift (CLS) at or below 0.1."
+      },
+      {
+        question: "How can I make sure my agency does not lock me out of my domain or code?",
+        answer:
+          "Require in writing before payment that the domain registrar account, GitHub source repository, cloud hosting billing, Google Analytics 4, and Google Search Console are created under or transferred to your company email with full administrative rights."
+      },
+      {
+        question: "Should we start with a ₹14,999 website or a ₹45,000+ custom web app?",
+        answer:
+          "Choose a ₹14,999 business website or sales funnel if your main goal is fast service positioning, SEO visibility, and WhatsApp or calendar lead capture. Choose a ₹25,000 custom CRM or ₹45,000+ web application when your team needs multi-user login portals, custom pricing calculators, or ERP/Tally workflow automation."
+      },
+      {
+        question: "Can we test Vine B Digital's live work before booking a call?",
+        answer:
+          "Yes. Visit vinebdigital.com/projects to test 15 live client and interactive industry builds on desktop and mobile, or run your pipeline math on /tools/roi-calculator before scheduling a 45-minute strategy call at /contact-us/call."
+      }
+    ],
+    sources: [
+      {
+        label: "web.dev - Core Web Vitals Thresholds & Field Standards",
+        url: "https://web.dev/articles/vitals"
+      },
+      {
+        label: "Google Search Central - AI Features & Your Website",
+        url: "https://developers.google.com/search/docs/appearance/ai-features"
+      },
+      {
+        label: "Next.js Documentation - App Router, Image & Font Optimization",
+        url: "https://nextjs.org/docs"
+      },
+      {
+        label: "Meta WhatsApp Business Platform Pricing (India)",
+        url: "https://developers.facebook.com/docs/whatsapp/pricing/"
+      },
+      {
+        label: "Vine B Digital - Interactive Demos, Services & INR Pricing",
+        url: "https://vinebdigital.com/our-services"
+      }
+    ],
+    ctaLinks: [
+      { label: "Inspect 15 Live Demos", href: "/projects" },
+      { label: "Start Website Build (₹14,999+)", href: "/start/website-development" },
+      { label: "Calculate Pipeline ROI", href: "/tools/roi-calculator" },
+      { label: "Book 45-Min Strategy Call", href: "/contact-us/call" }
+    ],
+    takeaway:
+      "Before hiring any website development agency in Delhi NCR, test their live builds against web.dev Core Web Vitals (LCP <= 2.5s, INP <= 200ms, CLS <= 0.1), require 100% domain, GitHub, and GA4 ownership in writing, and match your INR investment (₹14,999 website to ₹45,000+ web app) to verified lead routing."
+  },
+  {
     slug: "shopify-b2b-wholesale-portal-erp-sync-delhi-ncr",
     title:
       "Shopify B2B Wholesale Portals, GST Net-Terms & Tally Sync in Delhi NCR (2027 Guide)",
