@@ -44,6 +44,10 @@ export async function generateMetadata({
     publishedTime: post.publishedDate,
     modifiedTime: post.updatedDate ?? post.publishedDate,
     skipBrandSuffix: post.skipBrandSuffix,
+    keywords: post.keywords,
+    ogTitle: post.ogTitle,
+    ogDescription: post.ogDescription,
+    imageAlt: post.imageAlt,
   });
 }
 
@@ -83,6 +87,8 @@ export default async function BlogPost({ params }: { params: Promise<{ slug: str
         headline: article.title,
         description: article.description,
         image: [articleImageUrl],
+        ...(article.inLanguage ? { inLanguage: article.inLanguage } : {}),
+        ...(article.about ? { about: article.about } : {}),
         datePublished: article.publishedDate,
         dateModified: article.updatedDate ?? article.publishedDate,
         author: {

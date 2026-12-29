@@ -42,6 +42,7 @@ const PRIORITY_PATHS = [
   '/tools/roi-calculator',
   '/blog/website-development-agency-evaluation-checklist-delhi-ncr',
   '/blog/shopify-b2b-wholesale-portal-erp-sync-delhi-ncr',
+  '/blog/blinkit-25000-listing-activation-fee-per-sku-hisaab',
   '/contact-us',
 ];
 

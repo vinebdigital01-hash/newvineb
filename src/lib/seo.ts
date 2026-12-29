@@ -12,6 +12,9 @@ interface SEOProps {
   keywords?: string[];
   noIndex?: boolean;
   skipBrandSuffix?: boolean;
+  ogTitle?: string;
+  ogDescription?: string;
+  imageAlt?: string;
 }
 
 /**
@@ -41,6 +44,9 @@ export function generateSEO({
   keywords = [],
   noIndex = false,
   skipBrandSuffix = false,
+  ogTitle,
+  ogDescription,
+  imageAlt,
 }: SEOProps): Metadata {
   const safeDescription = clampMetaDescription(description, 150);
   const cleanPath = path.startsWith('/') || path === '' ? path : `/${path}`;
@@ -75,19 +81,19 @@ export function generateSEO({
       },
     },
     openGraph: {
-      title: fullTitle,
-      description: safeDescription,
+      title: ogTitle ?? fullTitle,
+      description: ogDescription ?? safeDescription,
       url,
       siteName: SITE_CONFIG.brandName,
       type,
       locale: 'en_IN',
-      images: [{ url: absoluteImage, width: 1200, height: 630, alt: fullTitle }],
+      images: [{ url: absoluteImage, width: 1200, height: 630, alt: imageAlt ?? fullTitle }],
       ...(publishedTime && { publishedTime }),
       ...(modifiedTime && { modifiedTime }),
     },
     twitter: {
       card: 'summary_large_image',
-      title: fullTitle,
+      title: ogTitle ?? fullTitle,
       description: safeDescription,
       images: [absoluteImage],
     },
