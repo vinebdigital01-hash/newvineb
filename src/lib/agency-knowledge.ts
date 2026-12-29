@@ -388,8 +388,12 @@ ${servicesBlock}
 ## 3. Verified Client Builds & Live Interactive Demos
 ${projectsBlock}
 
-## 4. Billing, Refund & Digital Delivery Summary
-- **Free Seller Tool:** [Flipkart Net Settlement Calculator](${base}/tools/flipkart-settlement-calculator) - Free Hinglish calculator (checked 26 Dec 2026) covering 0% commission below Rs 1,000 & all Fashion, Marketplace Fee, Customer Logistics Fee, 18% GST ITC, TCS 0.5%, TDS 0.1%, customer return & RTO loss, break-even price, reverse pricing, and WhatsApp/PDF export.
+## 4. Free Tools, Billing, Refund & Digital Delivery Summary
+- **Free Tools Hub:** [Free Seller & Business ROI Calculators](${base}/tools) - No-login interactive utilities built for Indian sellers and growing sales teams.
+- **Free Seller Tool (Flipkart):** [Flipkart Net Settlement Calculator](${base}/tools/flipkart-settlement-calculator) - Free Hinglish calculator (checked 26 Dec 2026) covering 0% commission below Rs 1,000 & all Fashion, Marketplace Fee, Customer Logistics Fee, 18% GST ITC, TCS 0.5%, TDS 0.1%, customer return & RTO loss, break-even price, reverse pricing, and WhatsApp/PDF export.
+- **Free Seller Tool (Meesho):** [Meesho Profit Calculator](${base}/tools/meesho-profit-calculator) - Free Hinglish selling price & profit calculator (checked 27 Dec 2026) covering 0% commission, packing, ads, shipping, return buffer estimator, 100-order simulator, and A4 PDF slip.
+- **Free Business Tool (ROI):** [CRM, Website & Shopify COD ROI Calculator](${base}/tools/roi-calculator) - Estimates lead leakage, CRM/website payback months, and COD RTO savings from user-entered numbers.
+- **Vertical & Tricity Service Pages:** [UP Medical Store Website](${base}/start/medical-store-website) (₹4,999–₹14,999), [Chandigarh, Mohali & Panchkula Hub](${base}/locations/chandigarh) (remote from Ghaziabad HQ, no local address), [Immigration & IELTS Websites](${base}/start/immigration-consultant-website), [Coaching Institute Websites](${base}/start/coaching-institute-website), [Clinic & Dentist Websites](${base}/start/clinic-website).
 - **Payment Terms:** Starter fixed packages (upfront/milestone); Custom builds 50% advance + 50% upon delivery; Monthly retainers billed per 30-day cycle with formal INR invoices.
 - **Refund SLA:** Approved refunds processed back to original payment method within 5–7 working days ([Full Policy](${base}/refund-and-cancellation)).
 - **Delivery Mode:** 100% digital delivery (staging links, code repositories, credentials & reports via email; zero physical shipping) ([Full Policy](${base}/service-delivery-policy)).

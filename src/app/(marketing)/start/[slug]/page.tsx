@@ -81,6 +81,8 @@ const SERVICE_SEO_OVERRIDES: Record<string, ServiceSeoOverride> = {
     relatedLinks: [
       { label: 'UP Medical Store Website & FSDA Order Guide', href: '/blog/up-medical-store-website-fsda-order' },
       { label: 'Sahibabad Factory Website Cost & RFQ Guide', href: '/blog/factory-website-cost-sahibabad-ghaziabad' },
+      { label: 'B2B SaaS Next.js Redesign (Gurugram & Noida)', href: '/blog/b2b-saas-website-redesign-nextjs-gurugram-noida' },
+      { label: 'WordPress to Next.js Migration (Delhi NCR)', href: '/blog/wordpress-to-nextjs-migration-delhi-ncr' },
       { label: 'Next.js Web Development & System Design', href: '/blog/nextjs-system-design-website-development-delhi-ncr' },
       { label: 'K-12 School & Coaching Admissions Playbook', href: '/blog/school-coaching-admissions-website-seo-delhi-ncr' },
       { label: 'Ghaziabad Real Estate Case Study', href: '/case-studies/real-estate-website-ghaziabad' },
@@ -136,6 +138,7 @@ const SERVICE_SEO_OVERRIDES: Record<string, ServiceSeoOverride> = {
     ],
     relatedLinks: [
       { label: 'SaaS CRM vs Custom CRM 18-Month TCO & Architecture', href: '/blog/saas-crm-vs-custom-crm-tco-architecture-delhi-ncr' },
+      { label: 'Dealer Portal, Tally & WhatsApp MVP Validation', href: '/blog/dealer-portal-tally-whatsapp-mvp-validation-delhi-ncr' },
       { label: 'Custom CRM & WhatsApp Automation Guide', href: '/blog/custom-crm-whatsapp-automation-delhi-ncr' },
       { label: 'B2B Google OCI, Meta CAPI & WhatsApp Lead Filter', href: '/blog/b2b-google-ads-meta-oci-capi-whatsapp-delhi-ncr' },
       { label: 'ROI & Lead-Leakage Calculator', href: '/tools/roi-calculator' },

@@ -37,7 +37,7 @@ export const metadata: Metadata = {
   ...generateSEO({
     title: "Vine B Digital | Website Development & SEO Agency Delhi NCR",
     description:
-      "Delhi NCR & Ghaziabad digital agency for custom websites, Shopify stores, Local SEO & Google Business Profile, Meta & Google Ads, and marketplaces.",
+      "Websites ₹14,999, Shopify ₹24,999, Custom CRM ₹25,000, Web Apps ₹45,000+ & SEO ₹9,999/mo. Test 15 live demos. Ghaziabad HQ, 100% ownership.",
     path: "/",
   }),
   other: {

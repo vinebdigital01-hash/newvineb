@@ -166,6 +166,17 @@ export default async function ProjectDetailPage({
                 >
                   {`Start a Build Like ${item.name}`} <ArrowRight className="w-4 h-4" />
                 </Link>
+                <a
+                  href={getWhatsAppUrl(
+                    `Hi Vine B Digital, I saw the /projects/${item.id} (${item.name}) preview and want a quote for a similar build.`
+                  )}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 bg-[#25D366] hover:brightness-105 text-[#06080F] font-semibold text-sm px-5 py-3 rounded-xl transition-all"
+                >
+                  <MessageCircle className="w-4 h-4" />
+                  WhatsApp Quote
+                </a>
                 <Link
                   href="/contact-us/call"
                   className="inline-flex items-center gap-1.5 border border-white/15 hover:border-white/35 text-white text-sm font-medium px-5 py-3 rounded-xl transition-colors"
