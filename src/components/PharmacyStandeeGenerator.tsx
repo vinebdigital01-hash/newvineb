@@ -309,7 +309,7 @@ export function PharmacyStandeeGenerator() {
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
         {/* Controls Column */}
-        <div className="lg:col-span-5 rounded-2xl bg-[#0B0E14] border border-white/10 p-5 sm:p-6 space-y-5 print:hidden">
+        <div className="lg:col-span-5 min-w-0 rounded-2xl bg-[#0B0E14] border border-white/10 p-5 sm:p-6 space-y-5 print:hidden">
           <div className="space-y-1">
             <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#38BDF8]">
               100% Browser-Only · Zero Uploads
@@ -574,7 +574,7 @@ export function PharmacyStandeeGenerator() {
         </div>
 
         {/* Live Preview & Print Column */}
-        <div className="lg:col-span-7 space-y-4">
+        <div className="lg:col-span-7 min-w-0 space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-[#0B0E14] border border-white/10 p-4 print:hidden">
             <div className="text-xs text-white/70">
               <strong className="text-white">Live {paper} Print Preview</strong> - High-contrast
@@ -609,7 +609,7 @@ export function PharmacyStandeeGenerator() {
           {/* Printable Swiss-Apothecary White Standee */}
           <div
             id="standee-print-area"
-            className={`mx-auto bg-white text-[#0F172A] rounded-2xl border-2 border-[#0F172A] shadow-2xl overflow-hidden ${
+            className={`mx-auto w-full min-w-0 bg-white text-[#0F172A] rounded-2xl border-2 border-[#0F172A] shadow-2xl overflow-hidden ${
               isA5 ? 'max-w-[460px]' : 'max-w-[680px]'
             }`}
           >
@@ -660,7 +660,7 @@ export function PharmacyStandeeGenerator() {
               <div className="flex flex-col items-center gap-2.5">
                 <div
                   className={`rounded-2xl bg-white border-2 border-[#0F172A] p-3 flex items-center justify-center ${
-                    isA5 ? 'w-44 h-44' : 'w-60 h-60'
+                    isA5 ? 'w-40 h-40 sm:w-44 sm:h-44' : 'w-48 h-48 sm:w-60 sm:h-60'
                   }`}
                 >
                   {shopQrDataUrl ? (
@@ -798,7 +798,7 @@ export function PharmacyStandeeGenerator() {
                 District Drug Inspector.
               </span>
               {showCredit && (
-                <span className="font-mono text-slate-500">
+                <span className="font-mono text-slate-500 break-all">
                   vinebdigital.com/tools/pharmacy-counter-qr-standee
                 </span>
               )}
