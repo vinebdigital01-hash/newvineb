@@ -60,6 +60,393 @@ export interface BlogPostEntry {
 
 export const BLOG_POSTS: BlogPostEntry[] = [
   {
+    slug: "up-fsda-medical-store-website-niyam-hindi",
+    title:
+      "UP FSDA मेडिकल स्टोर वेबसाइट नियम 2026-27: लाइसेंस, फार्मासिस्ट, स्टॉक अपडेट और QR का पूरा सच (हिंदी गाइड)",
+    seoTitle: "UP FSDA मेडिकल स्टोर वेबसाइट नियम हिंदी (2027)",
+    skipBrandSuffix: true,
+    description:
+      "उत्तर प्रदेश में मेडिकल स्टोर और अस्पताल फ़ार्मेसी वेबसाइट, Form 20/21 लाइसेंस, UPPC फार्मासिस्ट, साप्ताहिक स्टॉक और काउंटर QR की पूरी जानकारी सरल हिंदी में।",
+    ogTitle: "UP FSDA मेडिकल स्टोर वेबसाइट नियम 2026-27 (हिंदी गाइड)",
+    ogDescription:
+      "लाइसेंस, फार्मासिस्ट सहमति फोटो, साप्ताहिक स्टॉक अपडेट, रिटेल बनाम अस्पताल अंतर और खुद के .in डोमेन की पूरी जानकारी।",
+    imageAlt:
+      "उत्तर प्रदेश मेडिकल स्टोर वेबसाइट नियम, फॉर्म 20 और 21 लाइसेंस, फार्मासिस्ट और काउंटर QR गाइड",
+    about: [
+      "UP FSDA medical store website rules in Hindi",
+      "Uttar Pradesh pharmacy counter QR code",
+      "Form 20 and Form 21 public disclosure",
+    ],
+    keywords: [
+      "यूपी मेडिकल स्टोर वेबसाइट नियम",
+      "UP FSDA मेडिकल स्टोर वेबसाइट 2026",
+      "मेडिकल स्टोर वेबसाइट कैसे बनाएं हिंदी",
+      "फार्मेसी काउंटर QR कोड नियम UP",
+      "मेडिकल स्टोर वेबसाइट खर्च उत्तर प्रदेश",
+      "अस्पताल फार्मेसी PTR PTC लिस्ट UP",
+    ],
+    category: "Pharmacy Compliance & Web Guides",
+    readTime: "8 min read",
+    publishedDate: "2026-12-30",
+    updatedDate: "2026-12-30",
+    market: "Uttar Pradesh (Ghaziabad, Noida, Lucknow, Kanpur, Agra, Varanasi, Amroha, Sonbhadra)",
+    image: "/images/services/website-development-card.jpg",
+    author: "Neeraj Kumar, Founder at Vine B Digital (UDYAM-UP-29-0208780)",
+    schemaType: "Article",
+    inLanguage: "hi-IN",
+    serviceSchema: {
+      name: "UP Medical Store & Hospital Pharmacy Website Setup",
+      price: 4999,
+      priceCurrency: "INR",
+      areaServed: ["Ghaziabad", "Uttar Pradesh"],
+    },
+    lead:
+      "समाचार रिपोर्टों के अनुसार यूपी FSDA के 1 अक्टूबर 2026 के आदेश (1 नवंबर 2026 से लागू बताया गया) में उत्तर प्रदेश के रिटेल मेडिकल स्टोर और अस्पताल फ़ार्मेसी के लिए बिना लॉगिन खुलने वाली सार्वजनिक वेबसाइट और बिलिंग काउंटर QR कोड की बात की गई है। चूंकि दिसंबर 2026 के अंत तक किसी सरकारी पोर्टल पर हस्ताक्षरित सर्कुलर का मूल पाठ उपलब्ध नहीं है, इसलिए अपने जिले के औषधि निरीक्षक (Drug Inspector) से अंतिम नियम जरूर पुष्टि करें।",
+    sections: [
+      {
+        heading: "1. वेबसाइट पर क्या-क्या दिखाना जरूरी बताया गया है?",
+        body: "सार्वजनिक रिपोर्टों के मुताबिक रिटेल मेडिकल स्टोर (Form 20 और Form 21) के लिए एक सीधी खुलने वाली वेबसाइट होनी चाहिए, जिसमें ग्राहक या अधिकारी को कोई OTP, लॉगिन या ऐप डाउनलोड न करना पड़े।",
+        bullets: [
+          "दुकान का नाम बिल्कुल वैसा ही जैसा ड्रग लाइसेंस पर छपा है (स्पेलिंग में कोई फर्क नहीं)।",
+          "Form 20 और Form 21 लाइसेंस नंबर, लाइसेंस धारक का नाम और लाइसेंस वाला पूरा पता।",
+          "पंजीकृत फार्मासिस्ट का नाम, UP Pharmacy Council (UPPC) रजिस्ट्रेशन नंबर और उनकी लिखित सहमति से फोटो।",
+          "हर हफ्ते कम से कम एक बार अपडेट होने वाली दवा स्टॉक सूची, साफ Update Date के साथ।",
+          "बिलिंग काउंटर पर बड़ा QR कोड और उसके नीचे साफ अक्षरों में वेबसाइट का पूरा पता।",
+        ],
+        note: "ध्यान दें: Vine B Digital एक निजी MSME पंजीकृत वेब एजेंसी (UDYAM-UP-29-0208780) है। हम सरकारी संस्था नहीं हैं और कोई भी एजेंसी 'FSDA Approved' होने का दावा नहीं कर सकती।",
+      },
+      {
+        heading: "2. रिटेल मेडिकल स्टोर और अस्पताल फ़ार्मेसी में क्या अंतर है?",
+        body: "अस्पताल के अंदर चलने वाली (Indoor) फ़ार्मेसी और सामान्य रिटेल मेडिकल स्टोर के लिए रिपोर्ट की गई शर्तों में सबसे बड़ा अंतर खरीद/बिक्री मूल्य सूची और 24x7 फार्मासिस्ट शिफ्ट का है।",
+        table: {
+          headers: ["जानकारी", "रिटेल मेडिकल स्टोर (Form 20/21)", "अस्पताल फ़ार्मेसी (Indoor)"],
+          rows: [
+            ["लाइसेंस और दुकान का पता", "सार्वजनिक पेज पर बिना लॉगिन", "सार्वजनिक पेज पर बिना लॉगिन"],
+            ["फार्मासिस्ट विवरण", "नियुक्त फार्मासिस्ट (सहमति फोटो)", "24x7 चलने पर शिफ्ट-वार रोस्टर"],
+            ["दवा का PTR / PTC मूल्य", "सारांशों में मतभेद; डिफॉल्ट रूप से बंद, विकल्प के साथ", "रिपोर्टों में स्पष्ट रूप से जरूरी बताया गया"],
+            ["साप्ताहिक स्टॉक अपडेट", "हां, तारीख सहित हर हफ्ते", "हां, तारीख और दरों सहित"],
+            ["ऑनलाइन दवा बिक्री", "अनिवार्य नहीं (सिर्फ जानकारी के लिए)", "अनिवार्य नहीं (सिर्फ जानकारी के लिए)"],
+          ],
+        },
+        paragraphs: [
+          "यदि आप अस्पताल या नर्सिंग होम फ़ार्मेसी चलाते हैं, तो अलग से हमारा PTR/PTC/MRP डेमो पेज देखें: /start/hospital-pharmacy-website।",
+        ],
+      },
+      {
+        heading: "3. क्या Facebook पेज, WhatsApp कैटलॉग या फ्री सब-डोमेन चलेगा?",
+        body: "नहीं। Facebook पेज या WhatsApp कैटलॉग एक सार्वजनिक ब्राउज़र वेबसाइट का विकल्प नहीं माना जाता, क्योंकि वहां स्ट्रक्चर्ड लाइसेंस विवरण, फार्मासिस्ट प्रोफाइल और तारीख सहित साप्ताहिक स्टॉक सूची बिना लॉगिन दिखना मुश्किल होता है।",
+        bullets: [
+          "हमेशा अपने स्टोर के नाम पर .in डोमेन रजिस्टर कराएं (जैसे sharmamedicos.in)।",
+          "सस्ते वेंडर सब-डोमेन (shop.vendor.in) पर वेंडर बदलते ही काउंटर पर लगा लैमिनेटेड QR बंद हो जाता है।",
+          "केवल रसीद (बिल) पर छोटा QR छापना पर्याप्त जोखिम-मुक्त नहीं है; काउंटर पर साफ दिखने वाला A4 या A5 स्टैंडी लगाएं।",
+          "निःशुल्क A4/A5 काउंटर QR और आधिकारिक CDSCO PvPI (1800-180-3024) स्लॉट वाला पोस्टर यहां बनाएं: /tools/pharmacy-counter-qr-standee।",
+        ],
+      },
+      {
+        heading: "4. साप्ताहिक स्टॉक अपडेट और खर्चे का सीधा हिसाब",
+        body: "हर दवा को हाथ से टाइप करने की जरूरत नहीं होती। Marg ERP, Busy, Vyapar या Excel से हफ्ते में एक दिन (जैसे सोमवार सुबह) स्टॉक फाइल एक्सपोर्ट करके वेबसाइट पर अपलोड कर दी जाती है। पूरा प्रोसेस आप हमारे Marg ERP गाइड (/blog/marg-erp-pharmacy-stock-export-website) में देख सकते हैं।",
+        bullets: [
+          "स्टार्टर रिटेल टेम्पलेट सेटअप: ₹4,999 से (/start/medical-store-website), वैकल्पिक मासिक अपडेट ₹499/महीना।",
+          "अस्पताल फ़ार्मेसी PTR/PTC + 24x7 रोस्टर + ऑथ वॉल्ट: ₹9,999 (/start/hospital-pharmacy-website), पहले साल का .in डोमेन आपके नाम।",
+          "फ्लैगशिप लोकल SEO + Google Business Profile + GEO: ₹14,999।",
+        ],
+      },
+      {
+        heading: "5. किन गलतियों से बचें (रिटेल और अस्पताल दोनों)",
+        body: "छोटी लापरवाही से निरीक्षण के दौरान अनावश्यक नोटिस या ब्रांड भरोसे को नुकसान हो सकता है:",
+        bullets: [
+          "फार्मासिस्ट की फोटो बिना लिखित सहमति के वेबसाइट पर कभी न लगाएं।",
+          "दुकान के नाम या Form 20/21 लाइसेंस नंबर में एक भी अक्षर की गलती न रखें।",
+          "PvPI (1800-180-3024) QR कोड को कभी दोबारा जनरेट न करें; केवल आधिकारिक IPC/CDSCO ग्राफिक को अलग बॉक्स में लगाएं।",
+          "बिना ई-फ़ार्मेसी अनुमति के ऑनलाइन प्रिस्क्रिप्शन कार्ट या पेमेंट चेकआउट न जोड़ें।",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: "क्या उत्तर प्रदेश में मेडिकल स्टोर वेबसाइट सच में जरूरी है?",
+        answer:
+          "समाचार रिपोर्टों के अनुसार यूपी FSDA के 1 अक्टूबर 2026 के आदेश में रिटेल और अस्पताल फ़ार्मेसी दोनों के लिए सार्वजनिक वेबसाइट और काउंटर QR की बात कही गई है। अंतिम पुष्टि अपने जिले के Drug Inspector से जरूर करें; यह लेख कानूनी सलाह नहीं है।",
+      },
+      {
+        question: "क्या वेबसाइट बनाने पर ऑनलाइन दवा बेचनी पड़ेगी?",
+        answer:
+          "नहीं। यह व्यवस्था केवल लाइसेंस, फार्मासिस्ट और साप्ताहिक दवा स्टॉक की सार्वजनिक जानकारी दिखाने के लिए है, ऑनलाइन बिक्री या होम डिलीवरी के लिए नहीं।",
+      },
+      {
+        question: "रिटेल मेडिकल स्टोर को PTR और PTC खरीद रेट दिखाना जरूरी है क्या?",
+        answer:
+          "इस पर अलग-अलग रिपोर्टों में मतभेद है। अधिकांश खबरें PTR/PTC को अस्पताल फ़ार्मेसी तक सीमित बताती हैं। सुरक्षित रहने के लिए रिटेल वेबसाइट में इसे डिफॉल्ट बंद रखें और यदि स्थानीय Drug Inspector कहें तो एडमिन विकल्प से चालू करें।",
+      },
+      {
+        question: "UP FSDA वेबसाइट QR और CDSCO PvPI QR क्या एक ही हैं?",
+        answer:
+          "नहीं। दुकान की वेबसाइट का QR आपका लाइसेंस, फार्मासिस्ट और स्टॉक दिखाता है। CDSCO PvPI QR (टोल-फ्री 1800-180-3024) दवा के दुष्प्रभाव की शिकायत के लिए अलग केंद्रीय नियम है। दोनों को अलग-अलग बॉक्स में रखें।",
+      },
+      {
+        question: "डोमेन किसके नाम पर होना चाहिए?",
+        answer:
+          "डोमेन हमेशा मेडिकल स्टोर मालिक या अस्पताल संस्था के अपने नाम पर होना चाहिए, ताकि काउंटर पर लगा लैमिनेटेड QR पोस्टर हमेशा काम करता रहे।",
+      },
+    ],
+    ctaLinks: [
+      { label: "रिटेल मेडिकल स्टोर वेबसाइट (/start/medical-store-website)", href: "/start/medical-store-website" },
+      { label: "अस्पताल फ़ार्मेसी PTR/PTC पेज", href: "/start/hospital-pharmacy-website" },
+      { label: "फ्री काउंटर QR व PvPI स्टैंडी टूल", href: "/tools/pharmacy-counter-qr-standee" },
+      { label: "Marg ERP स्टॉक एक्सपोर्ट गाइड", href: "/blog/marg-erp-pharmacy-stock-export-website" },
+    ],
+    takeaway:
+      "लैमिनेटेड QR टूटने और वेंडर लॉक-इन से बचने का सबसे सुरक्षित तरीका यही है: अपना खुद का .in डोमेन लें, बिना लॉगिन साप्ताहिक स्टॉक और सही Form 20/21 लाइसेंस दिखाएं, आधिकारिक PvPI QR अलग बॉक्स में लगाएं, और 'FSDA Approved' के झूठे दावों से दूर रहें।",
+  },
+  {
+    slug: "marg-erp-pharmacy-stock-export-website",
+    title:
+      "Marg ERP, Busy & Vyapar Se Weekly Pharmacy Stock CSV Export Karke Website Par Kaise Dalein (2027 Guide)",
+    seoTitle: "Marg ERP Pharmacy Stock CSV Website Guide | Vine B",
+    skipBrandSuffix: true,
+    description:
+      "60-second workflow to export weekly medicine stock CSV from Marg ERP 9+, Busy, or Vyapar, clean columns, combine duplicate batches, and publish with a date.",
+    ogTitle: "Marg ERP, Busy & Vyapar Weekly Stock Export to Website (60-Sec Guide)",
+    ogDescription:
+      "Download a clean sample CSV, map standard billing column aliases, remove total rows, and update your pharmacy website in under 2 minutes every week.",
+    imageAlt:
+      "Marg ERP 9+ weekly medicine stock Excel CSV export workflow for UP pharmacy websites",
+    about: [
+      "Marg ERP pharmacy stock CSV export",
+      "Weekly medicine stock website update",
+      "Pharmacy ERP column mapping",
+    ],
+    keywords: [
+      "Marg ERP stock export Excel CSV",
+      "Marg ERP se website par stock kaise dale",
+      "pharmacy website weekly stock update",
+      "Vyapar Busy medical store stock CSV",
+      "UP FSDA weekly stock list format",
+    ],
+    category: "Pharmacy Operations & Automation",
+    readTime: "7 min read",
+    publishedDate: "2026-12-30",
+    updatedDate: "2026-12-30",
+    market: "Uttar Pradesh & India (Retail Chemists & Hospital Pharmacies)",
+    image: "/images/services/system-design.jpg",
+    author: "Neeraj Kumar, Founder at Vine B Digital (UDYAM-UP-29-0208780)",
+    schemaType: "Article",
+    inLanguage: "en-IN",
+    serviceSchema: {
+      name: "ERP-Neutral Pharmacy Website & Weekly CSV Stock Setup",
+      price: 4999,
+      priceCurrency: "INR",
+      areaServed: ["Ghaziabad", "Uttar Pradesh", "India"],
+    },
+    lead:
+      "You never have to retype 3,000 medicines by hand or switch away from Marg ERP, Busy, or Vyapar to keep a pharmacy website updated every week. Export one filtered Excel/CSV sheet on a fixed weekday morning, keep six clean public columns, combine duplicate batches, and publish with a visible Last Updated date.",
+    sections: [
+      {
+        heading: "1. The 60-Second Weekly Routine in Marg ERP 9+",
+        body: "Pick one fixed weekly slot (for example, Monday at 10:00 AM before peak rush) so your public stock freshness stamp never turns stale past 7 days.",
+        bullets: [
+          "Open Marg ERP 9+ -> Stocks -> Filtered Stock -> set Stock Status to Available -> Accept.",
+          "Press Alt+P -> select Stock & Rates -> choose Excel / CSV export (menu labels vary slightly across older Marg releases; alternatively use Stocks -> Current Stock -> Report Icon -> Save CSV).",
+          "Save the file with today's date (example: stock-2026-12-30.csv) in a dedicated Weekly Stock folder.",
+          "Remove shop-name title lines above the table header and delete the bottom Grand Total / Sub-Total row before uploading.",
+          "Keep a dated screenshot or copy of the uploaded file for your own audit records.",
+        ],
+        note: "Tip: Never upload supplier invoices, patient names, mobile numbers, or confidential bank fields into a public website CSV. Only share non-personal medicine availability columns (plus PTR/PTC only where required for hospital pharmacies).",
+      },
+      {
+        heading: "2. Standard Column Mapping Across Marg, Busy, Vyapar & Tally",
+        body: "Different Indian billing apps name identical columns differently. Clean importers scan the top 25 rows to locate real headers and recognize these common aliases automatically:",
+        table: {
+          headers: ["Public Website Field", "Common Billing Export Headers", "Public Visibility Rule"],
+          rows: [
+            ["Medicine Name", "Item Name, Product Name, Particulars, Description", "Required (retail & hospital)"],
+            ["Pack", "Packing, Unit, Strip Size", "Recommended for clarity"],
+            ["Manufacturer", "Company, Mfr, Brand Maker", "Recommended (required on hospital rate lists)"],
+            ["Quantity / Status", "Qty, Closing Stock, Cl. Qty, Balance", "Convert to Available / Low Stock / Out of Stock"],
+            ["PTR (Purchase Rate)", "P.Rate, Purchase Rate, Cost, PTR", "Hospital pharmacies; off by default for retail"],
+            ["PTC / MRP", "Sale Rate, Selling Price, PTC, MRP", "Hospital pharmacies; optional retail display"],
+          ],
+        },
+        paragraphs: [
+          "If your store stocks the same medicine across 3 batches (say Batch A: 20 strips, Batch B: 15 strips, Batch C: 5 strips), sum the batch quantities into one clean public row (40 strips / Available) so patients see accurate availability instead of duplicate clutter.",
+          "Need a clean reference format? Download our synthetic sample file right here: /downloads/sample-pharmacy-stock-marg.csv (pure demo rows, zero real client data).",
+        ],
+      },
+      {
+        heading: "3. Why ERP-Neutral CSV Beats Billing-App Lock-In",
+        body: "Some low-cost software vendors tie automatic stock updates to switching your entire shop counter into their new billing app. For busy UP medical stores and hospitals running Marg ERP or Busy for 10+ years, retraining cashiers and migrating GST records just for a public webpage creates unnecessary risk.",
+        bullets: [
+          "Zero counter disruption: staff keep generating GST bills in the software they already know.",
+          "Fast mobile loading: exporting a clean flat CSV -> gzipped JSON snapshot lets counter QR scans open in under a second on congested 4G/5G phones without hammering a live database.",
+          "WhatsApp fallback for non-technical counters: smaller stores can forward the weekly CSV directly over WhatsApp for scheduled publishing rather than wrestling with dashboards.",
+        ],
+      },
+      {
+        heading: "4. Five Pre-Upload Checks (Takes 15 Seconds)",
+        body: "Before publishing your weekly stock file online, verify these five quick items:",
+        bullets: [
+          "No blank medicine names, formula errors (#REF! / #N/A), or summary Total rows left at the bottom.",
+          "Duplicate multi-batch SKUs combined so patients do not see conflicting Available and Out of Stock rows.",
+          "Zero customer names, doctor phone numbers, or purchase invoice numbers inside the file.",
+          "Visible 'Stock Last Updated' date refreshed to the exact upload date.",
+          "Test 2 medicine searches on your own phone over mobile data right after upload.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: "Do I have to change my Marg ERP, Busy, or Vyapar billing software?",
+        answer:
+          "No. A clean pharmacy transparency website works alongside your existing billing software using a weekly Excel or CSV export.",
+      },
+      {
+        question: "What if my small medical store does not use billing software yet?",
+        answer:
+          "You can maintain a simple Google Sheet or Excel template listing medicine name, pack, and availability (Available / Low Stock / Out of Stock), updated once a week with a clear date stamp.",
+      },
+      {
+        question: "How should multi-batch stock lines be handled on the public website?",
+        answer:
+          "Combine duplicate rows matching the same medicine and pack by summing available quantities into a single public availability status so the stock search stays fast and easy for patients to read.",
+      },
+      {
+        question: "Where can I download a sample CSV layout to show my billing staff?",
+        answer:
+          "Use our clean synthetic sample CSV at /downloads/sample-pharmacy-stock-marg.csv (demo rows only). Share it with your counter operator or Marg dealer as a reference format.",
+      },
+    ],
+    ctaLinks: [
+      { label: "Download Sample Marg Stock CSV", href: "/downloads/sample-pharmacy-stock-marg.csv" },
+      { label: "UP Medical Store Website Packages", href: "/start/medical-store-website" },
+      { label: "Hospital Pharmacy PTR/PTC Portal", href: "/start/hospital-pharmacy-website" },
+      { label: "Partner Program for Marg/Vyapar Dealers (15%)", href: "/partners/pharmacy-website-referral" },
+    ],
+    takeaway:
+      "Treat weekly stock updates like a 2-minute Monday ritual: export Available stock from Marg/Busy/Vyapar, strip personal data and total rows, combine batches, refresh the update date, and never switch away from working billing software just to get a webpage.",
+  },
+  {
+    slug: "own-domain-vs-1999-subdomain-pharmacy-website",
+    title:
+      "Own .in Domain vs. ₹1,999 Shared Subdomain for UP Pharmacy Websites: What Happens When You Switch Vendors? (2027)",
+    seoTitle: "Own Domain vs Subdomain Pharmacy Website UP | Vine B",
+    skipBrandSuffix: true,
+    description:
+      "Factual cost and risk comparison for UP medical stores: vendor subdomain portals (store.vendor.in) vs owning your own .in domain before laminating counter QR codes.",
+    ogTitle: "Own .in Domain vs. Shared Subdomain for UP Medical Stores (2027)",
+    ogDescription:
+      "What breaks when you switch vendors on a shared subdomain, true Year-1 and Year-2 renewal math, Google Maps ownership, and how to lock your counter QR forever.",
+    imageAlt:
+      "Comparison between custom owned .in domain and shared vendor subdomain for UP pharmacy QR codes",
+    about: [
+      "Custom domain vs subdomain pharmacy website",
+      "UP medical store QR code lock-in risk",
+      "Medical store website pricing math",
+    ],
+    keywords: [
+      "pharmacy website domain vs subdomain",
+      "1999 medical store website catch",
+      "UP FSDA website vendor lock-in",
+      "own domain medical store website India",
+      "laminated counter QR code domain renewal",
+    ],
+    category: "Pharmacy Buyer Guide & SEO",
+    readTime: "7 min read",
+    publishedDate: "2026-12-30",
+    updatedDate: "2026-12-30",
+    market: "Uttar Pradesh (Retail Chemists & Hospital Pharmacies)",
+    image: "/images/services/local-seo-google-maps-card.jpg",
+    author: "Neeraj Kumar, Founder at Vine B Digital (UDYAM-UP-29-0208780)",
+    schemaType: "Article",
+    inLanguage: "en-IN",
+    serviceSchema: {
+      name: "Client-Owned UP Medical Store & Pharmacy Website",
+      price: 4999,
+      priceCurrency: "INR",
+      areaServed: ["Ghaziabad", "Uttar Pradesh"],
+    },
+    lead:
+      "Before printing and laminating a billing-counter QR standee, check who legally owns the web address printed under that QR. A ₹1,999 shared subdomain (yourstore.vendor.in) looks cheap on Day 1, but if you leave that vendor or their pricing jumps next year, every laminated poster, visiting card, and Google Maps link can break instantly.",
+    sections: [
+      {
+        heading: "1. What Actually Breaks When You Leave a Shared Subdomain",
+        body: "When a pharmacy runs on someone else's root domain (for example, sharmamedicos.someplatform.in), the vendor holds total control over DNS, uptime, pricing renewals, and whether your page stays online.",
+        bullets: [
+          "Dead laminated counter QRs: Once the vendor disconnects your subdomain, every poster at your OPD/billing counter returns an error page until you redesign, reprint, and re-laminate.",
+          "Lost Google Search & Maps trust: Any reviews, local citations, or patient bookmarks pointing to that vendor subdomain never transfer to your new website later.",
+          "Zero exit portability: You cannot point a vendor's subdomain to another developer's server without the vendor's permission.",
+          "Recurring fee creep: Some low-entry plans charge extra per month for manual stock uploads or steep Year-2 renewals once your printed QR is locked to their address.",
+        ],
+      },
+      {
+        heading: "2. Side-by-Side Comparison: Subdomain vs. Owned .in Domain",
+        body: "Here is the practical difference across ownership, renewal transparency, SEO, and inspection readiness (generic category comparison; exact vendor terms vary).",
+        table: {
+          headers: ["Factor", "Shared Vendor Subdomain", "Your Own .in Domain (Store Name)"],
+          rows: [
+            ["Legal Domain Owner", "The SaaS/vendor company", "Your store or hospital (NIXI e-KYC in your name)"],
+            ["If you switch developers", "URL breaks; reprint counter QRs", "Point DNS to new host; QR keeps working forever"],
+            ["Add-on manual stock update cost", "Often ₹300 to ₹500/mo extra (+₹3,600 to ₹6,000/yr)", "Self-upload CSV free or optional transparent plan"],
+            ["Google Maps & Local SEO equity", "Builds authority on vendor domain", "100% compounds on your own pharmacy brand"],
+            ["Printed Trust & Brand Recall", "Long vendor URL on signboard/bills", "Short, credible address (yourstore.in)"],
+            ["Year-2 Renewal Control", "Tied to vendor subscription slab", "Direct registrar renewal (~₹900 to ₹1,061/yr with GST)"],
+          ],
+        },
+        note: "Always complete NIXI's mandatory e-KYC verification when registering any .in domain so the domain is not suspended within 7 days, and verify your own email/phone appear on the registrar account.",
+      },
+      {
+        heading: "3. Real Year-1 & Year-2 Cost Math (No Hidden Add-Ons)",
+        body: "Advertised ₹1,999 to ₹2,999 entry quotes often omit weekly stock updates, custom domain registration, or hospital PTR/PTC modules. Adding ₹500/month for manual stock uploads onto a ₹2,999 base quietly pushes Year-1 spend to ₹8,999 - with zero ownership of the domain or source code.",
+        bullets: [
+          "Compare total Year-1 + Year-2 cash outflow before signing anything.",
+          "Ask in writing: 'Whose email and legal name will appear on the domain registrar account?'",
+          "Ask whether you can self-upload a Marg/Vyapar CSV export at no extra per-upload fee.",
+          "Confirm your website loads cleanly over mobile data (4G/5G) without login walls or popups.",
+        ],
+      },
+      {
+        heading: "4. Five Questions to Ask Any Pharmacy Website Vendor Before Paying",
+        body: "Use this quick checklist during your phone or WhatsApp call with any vendor or agency:",
+        bullets: [
+          "Will the .in domain be registered in my legal name with full registrar login access?",
+          "Is the weekly stock upload self-serve via CSV/Excel, or charged monthly?",
+          "Do you keep PTR/PTC hidden by default on retail stores (and available cleanly for hospitals)?",
+          "Do you keep the official CDSCO PvPI (1800-180-3024) QR separate from my website QR?",
+          "Do you clearly state you are a private agency (not 'FSDA approved') with a written refund/delivery policy?",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: "Is a shared subdomain illegal under UP FSDA reports?",
+        answer:
+          "Public news summaries focus on open, login-free access to licence, pharmacist, and weekly stock information rather than banning subdomains outright. However, owning your own .in domain prevents vendor lock-in, broken counter QR codes, and lost Google Maps authority if you switch providers.",
+      },
+      {
+        question: "How much does a .in domain cost directly in India?",
+        answer:
+          "At NIXI-accredited Indian registrars accepting UPI and GST invoices, .in domains typically cost around ₹549 to ₹899 in Year 1 plus 18% GST (~₹648 to ₹1,061) and renew around ₹899 to ₹1,061/year at actuals.",
+      },
+      {
+        question: "Can I move my website later if I own my .in domain?",
+        answer:
+          "Yes. Because DNS control stays in your own registrar account, any developer can host your updated website on that same domain while every laminated billing-counter QR poster keeps scanning normally.",
+      },
+      {
+        question: "What if I am a freelance developer or agency building pharmacy sites for clients?",
+        answer:
+          "Register every client's .in domain in the client's name and avoid tying multiple pharmacies to your agency subdomain. You can also partner with Vine B Digital for 15% referral fulfilment (/partners/pharmacy-website-referral) or request early access to our self-hosted template (/templates/up-fsda-pharmacy-website).",
+      },
+    ],
+    ctaLinks: [
+      { label: "UP Medical Store Website (Own Domain)", href: "/start/medical-store-website" },
+      { label: "Hospital Pharmacy PTR/PTC Website", href: "/start/hospital-pharmacy-website" },
+      { label: "Free Printable Counter QR Standee Tool", href: "/tools/pharmacy-counter-qr-standee" },
+      { label: "Self-Hosted Agency Template (Early Access)", href: "/templates/up-fsda-pharmacy-website" },
+    ],
+    takeaway:
+      "A pharmacy's web address goes onto laminated counter standees, signboards, and Google Maps. Own your .in domain in your store name on Day 1 so low entry prices never turn into permanent vendor lock-in.",
+  },
+  {
     slug: "whatsapp-business-api-lead-qualification-noida-gurugram",
     title:
       "WhatsApp Business API Lead Qualification, 72-Hour CTWA Window & CRM Integration for Noida & Gurugram Teams (2027)",

@@ -6,6 +6,7 @@ import {
   Clock,
   MessageCircle,
   Package,
+  QrCode,
   TrendingUp,
 } from 'lucide-react';
 import { generateSEO } from '@/lib/seo';
@@ -59,6 +60,16 @@ const LIVE_TOOLS = [
     highlights: ['Lead leakage math', 'Payback month range', 'COD RTO estimator'],
     cta: 'Open ROI Calculator',
     Icon: TrendingUp,
+  },
+  {
+    href: '/tools/pharmacy-counter-qr-standee',
+    badge: 'Pharmacy · Updated 30 Dec 2026',
+    title: 'UP Pharmacy Counter QR & PvPI Standee',
+    description:
+      'Generate a printable A4 or A5 English/Hindi billing-counter poster with your store website QR code and a visually separated upload slot for the official CDSCO PvPI 1800-180-3024 graphic.',
+    highlights: ['A4 / A5 print ready', 'EN + Hindi toggle', 'Local-only (no upload)'],
+    cta: 'Open Standee Generator',
+    Icon: QrCode,
   },
 ] as const;
 
@@ -146,7 +157,7 @@ export default function FreeToolsIndexPage() {
           </p>
         </header>
 
-        <section className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <section className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {LIVE_TOOLS.map(({ href, badge, title, description, highlights, cta, Icon }) => (
             <Link
               key={href}
