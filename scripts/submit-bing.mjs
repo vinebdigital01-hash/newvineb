@@ -51,6 +51,7 @@ const PRIORITY_PATHS = [
   '/blog/up-fsda-medical-store-website-niyam-hindi',
   '/blog/marg-erp-pharmacy-stock-export-website',
   '/blog/own-domain-vs-1999-subdomain-pharmacy-website',
+  '/blog/multi-city-local-seo-city-pages-google-maps-delhi-ncr',
   '/contact-us',
 ];
 
