@@ -24,18 +24,18 @@ export interface MaskedAvatarsProps {
 }
 
 const defaultAvatars: Avatar[] = [
-    { avatar: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/figma/figma-original.svg", name: "Figma" },
-    { avatar: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/wordpress/wordpress-plain.svg", name: "WordPress", invert: true },
-    { avatar: "https://cdn.simpleicons.org/shopify/95BF47", name: "Shopify" },
-    { avatar: "https://img.icons8.com/color/96/amazon.png", name: "Amazon" },
-    { avatar: "https://uxwing.com/wp-content/themes/uxwing/download/brands-and-social-media/flipkart-icon.svg", name: "Flipkart" },
-    { avatar: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/google/google-original.svg", name: "Google" },
-    { avatar: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/react/react-original.svg", name: "React" },
-    { avatar: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/mongodb/mongodb-original.svg", name: "MERN" },
-    { avatar: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/firebase/firebase-plain.svg", name: "Firebase" },
-    { avatar: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/html5/html5-original.svg", name: "HTML" },
-    { avatar: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/css3/css3-original.svg", name: "CSS" },
-    { avatar: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/javascript/javascript-original.svg", name: "JavaScript" },
+    { avatar: "/images/icons/figma.svg", name: "Figma" },
+    { avatar: "/images/icons/wordpress.svg", name: "WordPress", invert: true },
+    { avatar: "/images/icons/shopify.svg", name: "Shopify" },
+    { avatar: "/images/icons/amazon.png", name: "Amazon" },
+    { avatar: "/images/icons/flipkart.svg", name: "Flipkart" },
+    { avatar: "/images/icons/google.svg", name: "Google" },
+    { avatar: "/images/icons/react.svg", name: "React" },
+    { avatar: "/images/icons/mongodb.svg", name: "MERN" },
+    { avatar: "/images/icons/firebase.svg", name: "Firebase" },
+    { avatar: "/images/icons/html5.svg", name: "HTML" },
+    { avatar: "/images/icons/css3.svg", name: "CSS" },
+    { avatar: "/images/icons/javascript.svg", name: "JavaScript" },
 ]
 
 export function MaskedAvatars({

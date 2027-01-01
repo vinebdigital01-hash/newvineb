@@ -3,7 +3,7 @@ import { NextResponse, type NextRequest } from 'next/server';
 import { FieldValue, Timestamp } from 'firebase-admin/firestore';
 import { z } from 'zod';
 import { requireRole } from '@/lib/auth';
-import { getAdminDb } from '@/lib/firebase-admin';
+import { getAdminDb, hasFirebaseAdminConfig } from '@/lib/firebase-admin';
 import { createPortalNotification, sendResendEmail } from '@/lib/notifications';
 import { buildWelcomeOnboardingEmail } from '@/lib/email-templates';
 import { SITE_CONFIG } from '@/lib/site-config';
@@ -75,6 +75,9 @@ function fmtInr(n: number): string {
 export async function POST(request: NextRequest) {
   if (!verifySameOrigin(request)) {
     return NextResponse.json({ error: 'INVALID_ORIGIN' }, { status: 403 });
+  }
+  if (!hasFirebaseAdminConfig()) {
+    return NextResponse.json({ error: 'SERVICE_UNAVAILABLE' }, { status: 503 });
   }
 
   let user;

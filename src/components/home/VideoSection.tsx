@@ -1,6 +1,5 @@
 "use client";
-import React, { useRef } from 'react';
-import Image from 'next/image';
+import React, { useRef, useEffect } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useGSAP } from '@gsap/react';
@@ -17,14 +16,36 @@ function getTargetPillSize() {
 
 export default function VideoSection() {
   const container = useRef<HTMLElement>(null);
+  const videoRef = useRef<HTMLVideoElement>(null);
   const revealRef = useRef<HTMLDivElement>(null);
   const figureRef = useRef<HTMLElement>(null);
   const blueOverlayRef = useRef<HTMLDivElement>(null);
 
+  // Pause video automatically when scrolled out of viewport
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          if (!video.src && video.dataset.src) {
+            video.src = video.dataset.src;
+            video.load();
+          }
+          video.play()?.catch(() => {});
+        } else {
+          video.pause();
+        }
+      },
+      { rootMargin: '80px', threshold: 0.01 }
+    );
+    observer.observe(video);
+    return () => observer.disconnect();
+  }, []);
+
   useGSAP(() => {
     const mm = gsap.matchMedia();
 
-    // Smooth opacity fade on revealRef (avoid transform/scale on ancestor so figureRef measurement never shifts by 32px)
     if (revealRef.current) {
       gsap.fromTo(
         revealRef.current,
@@ -94,6 +115,15 @@ export default function VideoSection() {
         0
       )
         .to(
+          '.mute-btn',
+          {
+            duration: 0.65,
+            opacity: 0,
+            ease: 'power1.inOut',
+          },
+          0
+        )
+        .to(
           blueOverlayRef.current,
           {
             duration: 0.45,
@@ -106,14 +136,17 @@ export default function VideoSection() {
       return () => tl.kill();
     };
 
-    // Desktop (>= 1024px)
     mm.add('(min-width: 1024px)', () => createMorphTimeline('top top', 'bottom top'));
-
-    // Mobile & Tablet (< 1024px): complete morph cleanly into #image-palced without riding over the Services badge
     mm.add('(max-width: 1023px)', () => createMorphTimeline('top 60%', 'bottom 30%'));
 
     return () => mm.revert();
   }, { scope: container });
+
+  const toggleMute = () => {
+    if (videoRef.current) {
+      videoRef.current.muted = !videoRef.current.muted;
+    }
+  };
 
   return (
     <section ref={container} className="video-images-section bg-transparent pointer-events-none text-white w-full relative z-10">
@@ -122,21 +155,36 @@ export default function VideoSection() {
           <figure
             ref={figureRef}
             style={{ willChange: 'transform' }}
-            className="video-figure relative w-full lg:w-[90vw] aspect-[2.15/1] sm:aspect-[2.3/1] lg:aspect-[2.46/1] rounded-[20px] sm:rounded-[24px] overflow-hidden mx-auto m-0 bg-[#0B0E14] border border-white/10 flex items-center justify-center"
+            className="video-figure relative w-full lg:w-[90vw] aspect-[2.15/1] sm:aspect-[2.3/1] lg:aspect-[2.46/1] rounded-[20px] sm:rounded-[24px] overflow-hidden mx-auto m-0 bg-[#1a1a1a] flex items-center justify-center"
           >
-            <Image
-              src="/images/services/system-design.jpg"
-              alt="Vine B Digital full-stack web engineering, CRM, and e-commerce system showcase"
-              fill
-              sizes="(max-width: 1024px) 100vw, 90vw"
-              className="object-cover"
+            <video
+              ref={videoRef}
+              loop
+              muted
+              playsInline
+              preload="metadata"
+              poster="/images/services/system-design.jpg"
+              className="absolute top-0 left-0 w-full h-full object-cover"
+              data-src="/videos/showcase-reel.mp4"
             />
 
-            {/* Subtle cyan pill frame ring that appears as showcase shrinks into slot */}
+            {/* Subtle cyan pill frame ring that appears as video shrinks into slot */}
             <div
               ref={blueOverlayRef}
               className="pointer-events-none absolute inset-0 w-full h-full opacity-0 rounded-[240px] ring-2 ring-[#22D3EE]/85 bg-[#06080F]/20 z-20"
             />
+
+            <button
+              onClick={toggleMute}
+              className="mute-btn absolute bottom-3 right-3 sm:bottom-4 sm:right-4 lg:bottom-[36px] lg:right-[36px] z-50 bg-gradient-to-br from-[#2563EB] to-[#22D3EE] text-white w-[38px] h-[38px] sm:w-[48px] sm:h-[48px] lg:w-[120px] lg:h-[120px] rounded-full flex items-center justify-center transition-transform hover:scale-110 shadow-[0_8px_30px_rgba(37,99,235,0.4)] cursor-pointer"
+              aria-label="Toggle mute"
+            >
+              <svg width="20" height="20" viewBox="0 0 24 24" className="lg:!w-[50px] lg:!h-[50px]" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M16.5 12C16.5 10.23 15.5 8.71 14 7.97V10.18L16.45 12.63C16.48 12.43 16.5 12.22 16.5 12Z" fill="white"></path>
+                <path d="M19 12C19 12.94 18.8 13.82 18.46 14.64L19.97 16.15C20.63 14.91 21 13.5 21 12C21 7.72 18 4.14 14 3.23V5.29C16.89 6.15 19 8.83 19 12Z" fill="white"></path>
+                <path d="M4.27 3L3 4.27L7.73 9H3V15H7L12 20V13.27L16.25 17.52C15.58 18.04 14.83 18.46 14 18.7V20.77C15.38 20.45 16.63 19.82 17.68 18.96L19.73 21L21 19.73L12 10.73L4.27 3ZM12 4L9.91 6.09L12 8.18V4Z" fill="white"></path>
+              </svg>
+            </button>
           </figure>
         </div>
       </div>

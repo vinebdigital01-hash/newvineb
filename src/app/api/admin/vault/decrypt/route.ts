@@ -3,7 +3,7 @@ import { z } from 'zod';
 import { FieldValue } from 'firebase-admin/firestore';
 import { requireRole } from '@/lib/auth';
 import { decryptSecret } from '@/lib/crypto';
-import { getAdminDb } from '@/lib/firebase-admin';
+import { getAdminDb, hasFirebaseAdminConfig } from '@/lib/firebase-admin';
 import { checkRateLimit } from '@/lib/rate-limit';
 import { verifySameOrigin } from '@/lib/validate';
 
@@ -14,6 +14,9 @@ const DecryptSchema = z.object({
 export async function POST(req: NextRequest) {
   if (!verifySameOrigin(req)) {
     return NextResponse.json({ error: 'INVALID_ORIGIN' }, { status: 403 });
+  }
+  if (!hasFirebaseAdminConfig()) {
+    return NextResponse.json({ error: 'SERVICE_UNAVAILABLE' }, { status: 503 });
   }
   let owner;
   try {
