@@ -6,9 +6,19 @@ const ROUTE_LABELS: Record<string, string> = {
   '/projects': '15 Live Builds & Demos',
   '/contact-us': 'Contact Us',
   '/contact-us/call': 'Book 45-Min Strategy Call',
+  '/tools': 'All Free Tools & Calculators',
   '/tools/roi-calculator': 'ROI & Lead-Leakage Calculator',
   '/tools/flipkart-settlement-calculator': 'Flipkart Net Settlement Calculator',
+  '/tools/meesho-profit-calculator': 'Meesho Profit Calculator',
+  '/tools/pharmacy-counter-qr-standee': 'Free Pharmacy Counter QR Standee Tool',
   '/locations/ghaziabad': 'Ghaziabad Office & Services',
+  '/locations/noida': 'Noida Digital & Web Hub',
+  '/locations/gurugram': 'Gurugram Web & CRM Hub',
+  '/locations/delhi': 'New Delhi Agency Hub',
+  '/locations/faridabad': 'Faridabad B2B & Web Hub',
+  '/locations/chandigarh': 'Chandigarh Tricity Hub',
+  '/partners/pharmacy-website-referral': 'Pharmacy Referral Partner (15%)',
+  '/templates/up-fsda-pharmacy-website': 'UP Pharmacy Website Template',
   '/start': 'Start Your Project',
   '/start/website-development': 'Website Development',
   '/start/shopify-ecommerce': 'Shopify & E-Commerce',
@@ -20,6 +30,11 @@ const ROUTE_LABELS: Record<string, string> = {
   '/start/marketplace-management': 'Amazon, Flipkart & Meesho Growth',
   '/start/sales-funnels': 'Sales Funnels & Automation',
   '/start/makhana-website': 'Makhana Brand Launch Kit',
+  '/start/medical-store-website': 'UP Medical Store Website',
+  '/start/hospital-pharmacy-website': 'Hospital Pharmacy PTR/PTC Website',
+  '/start/clinic-website': 'Clinic & Dentist Websites',
+  '/start/coaching-institute-website': 'Coaching Institute Websites',
+  '/start/immigration-consultant-website': 'Immigration & IELTS Websites',
   '/projects/makhana': 'Makhana Store Demo',
   '/projects/fashion4rock': 'Fashion4Rock Store Demo',
   '/projects/ethnicstore': 'EthnicStore Demo',
@@ -47,13 +62,18 @@ function formatRouteLabel(route: string): string {
     .join(' ');
 }
 
-const INTERNAL_ROUTE_RE =
-  /(\/(?:projects|start|blog|tools|case-studies|locations|our-services|contact-us)(?:\/[a-z0-9-]+)*)/g;
+const COMBINED_TOKEN_RE =
+  /(\[[^\]]+\]\((?:https?:\/\/[^\s)]+|\/[a-z0-9\-/]*)\)|\/(?:projects|start|blog|tools|case-studies|locations|partners|templates|our-services|contact-us)(?:\/[a-z0-9-]+)*)/g;
+const MARKDOWN_LINK_RE = /^\[([^\]]+)\]\((https?:\/\/[^\s)]+|\/[a-z0-9\-/]*)\)$/;
 const INTERNAL_ROUTE_EXACT_RE =
-  /^\/(?:projects|start|blog|tools|case-studies|locations|our-services|contact-us)(?:\/[a-z0-9-]+)*$/;
+  /^\/(?:projects|start|blog|tools|case-studies|locations|partners|templates|our-services|contact-us)(?:\/[a-z0-9-]+)*$/;
+
+export function stripMarkdownLinks(text: string): string {
+  return text.replace(/\[([^\]]+)\]\((?:https?:\/\/[^\s)]+|\/[a-z0-9\-/]*)\)/g, '$1');
+}
 
 export function RichBlogText({ text }: { text: string }) {
-  const parts = text.split(INTERNAL_ROUTE_RE);
+  const parts = text.split(COMBINED_TOKEN_RE);
   if (parts.length === 1) {
     return <>{text}</>;
   }
@@ -61,6 +81,33 @@ export function RichBlogText({ text }: { text: string }) {
   return (
     <>
       {parts.map((part, idx) => {
+        const mdMatch = part.match(MARKDOWN_LINK_RE);
+        if (mdMatch) {
+          const [, label, href] = mdMatch;
+          if (href.startsWith('/')) {
+            return (
+              <Link
+                key={idx}
+                href={href}
+                className="text-[#38BDF8] underline underline-offset-4 hover:text-white transition-colors"
+              >
+                {label}
+              </Link>
+            );
+          }
+          return (
+            <a
+              key={idx}
+              href={href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-[#38BDF8] underline underline-offset-4 hover:text-white transition-colors"
+            >
+              {label}
+            </a>
+          );
+        }
+
         if (INTERNAL_ROUTE_EXACT_RE.test(part)) {
           return (
             <Link

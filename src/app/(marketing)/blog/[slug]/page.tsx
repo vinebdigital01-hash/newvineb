@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import Image from 'next/image';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { ArrowLeft, ArrowRight, ArrowUpRight, Calendar, ExternalLink } from 'lucide-react';
@@ -6,7 +7,7 @@ import { generateSEO } from '@/lib/seo';
 import { BLOG_POSTS, getBlogPostBySlug } from '@/lib/blog-posts';
 import { SITE_CONFIG } from '@/lib/site-config';
 import { MeeshoCalculatorClient } from '@/components/MeeshoCalculatorClient';
-import { RichBlogText } from '@/components/RichBlogText';
+import { RichBlogText, stripMarkdownLinks } from '@/components/RichBlogText';
 import {
   BlogFaqAccordion,
   BlogReadingProgress,
@@ -67,7 +68,7 @@ export default async function BlogPost({ params }: { params: Promise<{ slug: str
   const tocItems: TocItem[] = [
     ...article.sections.map((sec, idx) => ({
       id: `section-${idx + 1}`,
-      label: sec.heading,
+      label: stripMarkdownLinks(sec.heading),
     })),
     ...(article.faqs && article.faqs.length > 0
       ? [{ id: 'faq-section', label: 'Frequently Asked Questions' }]
@@ -91,12 +92,19 @@ export default async function BlogPost({ params }: { params: Promise<{ slug: str
         ...(article.about ? { about: article.about } : {}),
         datePublished: article.publishedDate,
         dateModified: article.updatedDate ?? article.publishedDate,
-        author: {
-          '@type': 'Person',
-          name: SITE_CONFIG.founderName,
-          url: `${SITE_CONFIG.domain}/about-us`,
-          sameAs: [SITE_CONFIG.founderLinkedIn],
-        },
+        author:
+          article.authorType === 'Organization'
+            ? {
+                '@type': 'Organization',
+                name: article.author || SITE_CONFIG.brandName,
+                url: SITE_CONFIG.domain,
+              }
+            : {
+                '@type': 'Person',
+                name: SITE_CONFIG.founderName,
+                url: `${SITE_CONFIG.domain}/about-us`,
+                sameAs: [SITE_CONFIG.founderLinkedIn],
+              },
         publisher: { '@id': `${SITE_CONFIG.domain}/#localbusiness` },
         speakable: {
           '@type': 'SpeakableSpecification',
@@ -225,7 +233,7 @@ export default async function BlogPost({ params }: { params: Promise<{ slug: str
 
           <div className="flex flex-wrap items-center gap-3 pt-1">
             <span className="w-8 h-8 rounded-full bg-white text-[#06080F] font-mono text-xs font-bold inline-flex items-center justify-center shrink-0">
-              NK
+              {article.authorType === 'Organization' ? 'VB' : 'NK'}
             </span>
             <div className="text-xs sm:text-sm min-w-0">
               <p className="font-medium text-white">
@@ -246,6 +254,20 @@ export default async function BlogPost({ params }: { params: Promise<{ slug: str
               <BlogTableOfContents items={tocItems} />
             </div>
 
+            {/* Optional Opt-In Cover Image (only rendered when article.showCoverImage is true) */}
+            {article.showCoverImage && (
+              <div className="mb-8 overflow-hidden rounded-2xl border border-white/12 bg-[#0B0E14]">
+                <Image
+                  src={article.image}
+                  alt={article.imageAlt ?? article.title}
+                  width={1344}
+                  height={756}
+                  priority
+                  className="w-full h-auto object-cover"
+                />
+              </div>
+            )}
+
             {/* Answer-First Short Executive Capsule (Zero Filler Cover Image Above Content) */}
             <div className="geo-summary rounded-r-xl border-l-2 border-[#38BDF8] bg-[#0B0E14] p-5 sm:p-8 mb-10 space-y-2 max-w-full">
               <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#38BDF8] block">
@@ -254,6 +276,11 @@ export default async function BlogPost({ params }: { params: Promise<{ slug: str
               <p className="text-base sm:text-xl leading-relaxed text-[#E2E8F0] font-normal">
                 <RichBlogText text={article.lead} />
               </p>
+              {article.leadExtra && (
+                <p className="text-[16px] sm:text-[17px] leading-[1.8] text-[#CBD5E1] pt-2">
+                  <RichBlogText text={article.leadExtra} />
+                </p>
+              )}
             </div>
 
             {/* Article Body */}
@@ -273,13 +300,15 @@ export default async function BlogPost({ params }: { params: Promise<{ slug: str
                       Section {String(idx + 1).padStart(2, '0')}
                     </span>
                     <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-white leading-snug break-words">
-                      {section.heading}
+                      <RichBlogText text={section.heading} />
                     </h2>
                   </div>
 
-                  <p className="text-[16px] sm:text-[17px] text-[#CBD5E1] leading-[1.8]">
-                    <RichBlogText text={section.body} />
-                  </p>
+                  {section.body && (
+                    <p className="text-[16px] sm:text-[17px] text-[#CBD5E1] leading-[1.8]">
+                      <RichBlogText text={section.body} />
+                    </p>
+                  )}
 
                   {section.paragraphs &&
                     section.paragraphs.map((para, pIdx) => (
@@ -289,6 +318,23 @@ export default async function BlogPost({ params }: { params: Promise<{ slug: str
                       >
                         <RichBlogText text={para} />
                       </p>
+                    ))}
+
+                  {section.subsections &&
+                    section.subsections.map((sub) => (
+                      <div key={sub.heading} className="space-y-2.5 pt-2">
+                        <h3 className="text-lg sm:text-xl font-semibold text-white leading-snug">
+                          <RichBlogText text={sub.heading} />
+                        </h3>
+                        {sub.paragraphs.map((para, spIdx) => (
+                          <p
+                            key={spIdx}
+                            className="text-[16px] sm:text-[17px] text-[#CBD5E1] leading-[1.8]"
+                          >
+                            <RichBlogText text={para} />
+                          </p>
+                        ))}
+                      </div>
                     ))}
 
                   {section.bullets && section.bullets.length > 0 && (
@@ -390,14 +436,16 @@ export default async function BlogPost({ params }: { params: Promise<{ slug: str
               )}
 
               {/* Bottom Key Takeaway */}
-              <blockquote className="geo-takeaway rounded-xl border border-white/12 bg-[#0B0E14] p-6 sm:p-7 space-y-2">
-                <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#38BDF8] block">
-                  Bottom Line
-                </span>
-                <p className="text-base sm:text-lg font-medium text-white leading-relaxed">
-                  {article.takeaway}
-                </p>
-              </blockquote>
+              {!article.hideTakeaway && article.takeaway && (
+                <blockquote className="geo-takeaway rounded-xl border border-white/12 bg-[#0B0E14] p-6 sm:p-7 space-y-2">
+                  <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#38BDF8] block">
+                    Bottom Line
+                  </span>
+                  <p className="text-base sm:text-lg font-medium text-white leading-relaxed">
+                    {article.takeaway}
+                  </p>
+                </blockquote>
+              )}
 
               {/* Verified Official Primary Sources */}
               {article.sources && article.sources.length > 0 && (

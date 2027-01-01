@@ -27,6 +27,8 @@ export const SITE_CONFIG = {
   sameAs: [
     'https://clutch.co/profile/vine-b-digital',
     'https://www.goodfirms.co/company/vine-b-digital',
+    'https://themanifest.com/company/vine-b-digital-0',
+    'https://techbehemoths.com/company/vine-b-digital',
     'https://in.linkedin.com/company/vinebdigital',
     'https://www.instagram.com/vinebdigital/',
     'https://www.facebook.com/people/Vinebdigital',

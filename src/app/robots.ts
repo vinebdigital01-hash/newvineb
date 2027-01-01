@@ -10,6 +10,8 @@ const PUBLIC_ALLOWED_PATHS = [
   '/case-studies/',
   '/start',
   '/locations/',
+  '/partners/',
+  '/templates/',
   '/tools/',
   '/about-us',
   '/contact-us',

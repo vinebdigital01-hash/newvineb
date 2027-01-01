@@ -79,7 +79,9 @@ const SERVICE_SEO_OVERRIDES: Record<string, ServiceSeoOverride> = {
       '100% Git repository, domain, cloud hosting & source code ownership from day one',
     ],
     relatedLinks: [
+      { label: 'Website Development Agency Evaluation Checklist (NCR)', href: '/blog/website-development-agency-evaluation-checklist-delhi-ncr' },
       { label: 'UP Medical Store Website & FSDA Order Guide', href: '/blog/up-medical-store-website-fsda-order' },
+      { label: 'Hospital Pharmacy PTR/PTC Website (UP)', href: '/start/hospital-pharmacy-website' },
       { label: 'Sahibabad Factory Website Cost & RFQ Guide', href: '/blog/factory-website-cost-sahibabad-ghaziabad' },
       { label: 'B2B SaaS Next.js Redesign (Gurugram & Noida)', href: '/blog/b2b-saas-website-redesign-nextjs-gurugram-noida' },
       { label: 'WordPress to Next.js Migration (Delhi NCR)', href: '/blog/wordpress-to-nextjs-migration-delhi-ncr' },
@@ -137,6 +139,7 @@ const SERVICE_SEO_OVERRIDES: Record<string, ServiceSeoOverride> = {
       'Server-side Meta CAPI QualifiedLead & ClosedWon conversion feedback',
     ],
     relatedLinks: [
+      { label: 'WhatsApp API Lead Qualification & 72h CTWA Window', href: '/blog/whatsapp-business-api-lead-qualification-noida-gurugram' },
       { label: 'SaaS CRM vs Custom CRM 18-Month TCO & Architecture', href: '/blog/saas-crm-vs-custom-crm-tco-architecture-delhi-ncr' },
       { label: 'Dealer Portal, Tally & WhatsApp MVP Validation', href: '/blog/dealer-portal-tally-whatsapp-mvp-validation-delhi-ncr' },
       { label: 'Custom CRM & WhatsApp Automation Guide', href: '/blog/custom-crm-whatsapp-automation-delhi-ncr' },
@@ -162,6 +165,7 @@ const SERVICE_SEO_OVERRIDES: Record<string, ServiceSeoOverride> = {
       'Clean entity alignment across website, llms.txt, Google Maps & citations',
     ],
     relatedLinks: [
+      { label: 'Multi-City Local SEO & City Pages Without Doorway Spam', href: '/blog/multi-city-local-seo-city-pages-google-maps-delhi-ncr' },
       { label: 'Technical SEO, Schema & Core Web Vitals Architecture', href: '/blog/technical-seo-schema-core-web-vitals-delhi-ncr' },
       { label: 'GEO & AI Search Playbook (Delhi NCR)', href: '/blog/geo-ai-search-optimization-delhi-ncr' },
       { label: 'Google Maps Optimization Case Studies', href: '/case-studies/google-maps-optimization' },
@@ -185,6 +189,7 @@ const SERVICE_SEO_OVERRIDES: Record<string, ServiceSeoOverride> = {
       'Consistent Name, Address, Phone (NAP) & LocalBusiness JSON-LD across city hubs',
     ],
     relatedLinks: [
+      { label: 'Multi-City Local SEO & City Pages Without Doorway Spam', href: '/blog/multi-city-local-seo-city-pages-google-maps-delhi-ncr' },
       { label: 'GBP Reinstatement & Local Link Building (NCR)', href: '/blog/google-business-profile-reinstatement-local-link-building-delhi-ncr' },
       { label: 'Local Citations & Digital PR for AI Search', href: '/blog/local-citations-digital-pr-google-maps-ai-search-delhi-ncr' },
       { label: '4 Documented Google Maps Case Studies', href: '/case-studies/google-maps-optimization' },
