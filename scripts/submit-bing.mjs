@@ -52,6 +52,7 @@ const PRIORITY_PATHS = [
   '/blog/marg-erp-pharmacy-stock-export-website',
   '/blog/own-domain-vs-1999-subdomain-pharmacy-website',
   '/blog/multi-city-local-seo-city-pages-google-maps-delhi-ncr',
+  '/blog/cro-zero-click-traffic-recovery-delhi-ncr',
   '/contact-us',
 ];
 

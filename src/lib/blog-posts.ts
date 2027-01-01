@@ -60,6 +60,246 @@ export interface BlogPostEntry {
 
 export const BLOG_POSTS: BlogPostEntry[] = [
   {
+    slug: "cro-zero-click-traffic-recovery-delhi-ncr",
+    title:
+      "CRO & Zero-Click Traffic Recovery for Delhi NCR Service & D2C Websites (2027)",
+    seoTitle: "CRO & Zero-Click Traffic Recovery Delhi NCR (2027)",
+    description:
+      "How Delhi NCR service and D2C teams turn zero-click Search impressions and paid ad clicks into booked calls using snippet alignment, Core Web Vitals, clean GA4 Key Events, and WhatsApp routing.",
+    ogTitle:
+      "CRO & Zero-Click Traffic Recovery for Delhi NCR Service & D2C Websites (2027)",
+    ogDescription:
+      "Fix zero-click search impressions, sub-2.5s mobile landing speed, Google Ads Landing Page Experience, and inflated GA4 Key Events with transparent INR scopes from ₹14,999.",
+    imageAlt:
+      "Conversion rate optimization, zero-click search recovery, and GA4 revenue attribution for Delhi NCR websites",
+    about: [
+      "Conversion rate optimization (CRO) in Delhi NCR",
+      "Zero-click search impression and CTR recovery",
+      "GA4 Key Event hygiene and Google Ads Landing Page Experience",
+    ],
+    keywords: [
+      "cro agency delhi ncr",
+      "cro setup and upgradation services in delhi",
+      "landing page optimisation service for d2c brands india",
+      "zero click search traffic recovery seo",
+      "ga4 key events lead attribution audit india",
+      "google ads landing page experience core web vitals",
+    ],
+    category: "CRO, Paid Ads & Attribution",
+    readTime: "9 min read",
+    publishedDate: "2027-01-01",
+    updatedDate: "2027-01-01",
+    market: "Ghaziabad, Noida, Gurugram, New Delhi & Faridabad (Delhi NCR)",
+    image: "/images/services/revenue-attribution.jpg",
+    featured: true,
+    author:
+      "Neeraj Kumar, Founder & Growth Strategist at Vine B Digital (UDYAM-UP-29-0208780)",
+    schemaType: "Article",
+    serviceSchema: {
+      name: "Conversion Rate Optimization (CRO), Sales Funnels & Attribution Setup",
+      price: 14999,
+      priceCurrency: "INR",
+      areaServed: [
+        "Ghaziabad",
+        "Noida",
+        "Gurugram",
+        "New Delhi",
+        "Faridabad",
+        "Delhi NCR",
+      ],
+    },
+    lead:
+      "Delhi NCR service and D2C websites recover zero-click search impressions and paid ad leakage by fixing four bottlenecks: matching page titles and 40-60 word answer blocks to buyer intent, holding 75th-percentile Core Web Vitals (LCP at or below 2.5s), separating info guides from calculator/booking tools, and tracking only real lead events in GA4. Vine B Digital builds conversion funnels from ₹14,999 and WhatsApp CRMs from ₹25,000.",
+    sections: [
+      {
+        heading:
+          "1. Why Delhi NCR Pages Earn Impressions Without Clicks or Booked Calls",
+        body: "Across Search Console audits for Delhi NCR agencies, clinics, real estate advisors, and D2C brands, the most common wasted asset is not missing traffic. It is pages sitting in positions 4 to 20 (or commercial terms on pages 5 to 9) that earn impressions every week with 0% CTR, alongside paid clicks that bounce before submitting a brief.",
+        paragraphs: [
+          "Three structural leaks cause this zero-click and zero-lead stall. First, duplicate or competing URLs split Google's crawl signals, such as when www and apex root URLs or a general blog index compete against a dedicated service or city hub. Second, truncated or generic title tags fail to state the city, deliverable, or proof in the first 50 to 60 characters. Third, informational guides and interactive calculators often fight for the same query instead of handing visitors cleanly from a quick answer to a working tool or guided brief.",
+          "When our Search, Local & Paid Media and Engineering & E-Commerce divisions audit NCR sites, we evaluate impression-to-click and click-to-lead friction together rather than treating SEO and CRO as separate silos.",
+        ],
+        bullets: [
+          "Audit Search Console Pos 4-20 zero-click URLs first: Lifting CTR on pages already ranking on page 1 or top of page 2 produces faster qualified visits than chasing cold head terms.",
+          "Separate informational guides from tool and service intent: Route calculation queries to dedicated utilities like /tools/roi-calculator, /tools/meesho-profit-calculator, and /tools/flipkart-settlement-calculator while keeping editorial guides educational.",
+          "Eliminate host and protocol splits: Enforce 301/308 redirects so http and www traffic consolidate onto one canonical HTTPS host.",
+        ],
+      },
+      {
+        heading:
+          "2. Turning Zero-Click Organic Impressions into Clicks & AI Citations",
+        body: "Google Search Central documentation on Title Links and Snippets confirms that Google relies on clear, concise <title> tags and unique <meta name=\"description\"> summaries to decide how a result appears on the SERP, and may rewrite generic or stuffed titles.",
+        paragraphs: [
+          "Meanwhile, Google AI Overviews, ChatGPT Search, and Perplexity frequently answer top-of-funnel definitions directly on the results page. To earn both human clicks and AI citations on commercial NCR queries, structure every high-intent page around an Answer-First 40 to 60 word summary at the top, followed by concrete tables, interactive demos, and transparent INR pricing boundaries that a two-line SERP snippet cannot replace.",
+        ],
+        table: {
+          headers: [
+            "Zero-Click Bottleneck",
+            "Root Cause on the Page",
+            "CRO & GEO Recovery Fix",
+          ],
+          rows: [
+            [
+              "Truncated or doubled brand suffixes in SERP titles",
+              "Long titles exceeding pixel limits or repeating the brand name twice",
+              "Keep core SEO titles concise (under ~55-60 characters) with city, scope, and outcome upfront",
+            ],
+            [
+              "High impressions on a guide, zero clicks to the booking funnel",
+              "Meta description summarizes theory instead of naming the concrete asset or calculator",
+              "State the exact interactive utility, checklist, or INR scope floor inside the description and H2 flow",
+            ],
+            [
+              "AI Overview answers the basic question without a visit",
+              "Page only repeats generic definitions with no original workflow or local proof",
+              "Pair a 40-60 word BLUF answer with original architecture tables, /projects walkthroughs, and local NCR context",
+            ],
+            [
+              "Organic visitor lands and exits within seconds",
+              "No immediate above-the-fold next step matching the search query",
+              "Place one clear primary action (brief, calculator, or /contact-us/call) and WhatsApp option above the fold",
+            ],
+          ],
+        },
+        note: "When updating titles or meta descriptions on pages already ranking on page 1, run a controlled 28-day before-and-after window in Search Console before making secondary edits so CTR impact is isolated cleanly.",
+      },
+      {
+        heading:
+          "3. Paid Ads Landing Page Experience, Core Web Vitals & Mobile Friction",
+        body: "For advertisers running Google Search, Performance Max, or Meta Ads across Ghaziabad, Noida, Gurugram, and New Delhi, post-click conversion rate directly shapes media efficiency. Official Google Ads documentation defines Landing Page Experience as one of three core Quality Score components (alongside Expected CTR and Ad Relevance), evaluated over a 90-day comparison as Above average, Average, or Below average.",
+        paragraphs: [
+          "Google evaluates Landing Page Experience on relevance and original content, business transparency (visible contact, legal identity, and policies), ease of mobile navigation without intrusive popups, and page load speed. On Indian 4G mobile networks, bloated themes, unoptimized images, and blocking third-party scripts silently break that experience.",
+          "Under web.dev Core Web Vitals guidance, sites should target 75th-percentile Largest Contentful Paint (LCP) at or below 2.5 seconds, Interaction to Next Paint (INP) at or below 200 milliseconds, and Cumulative Layout Shift (CLS) at or below 0.1. In our Engineering & E-Commerce builds, you can inspect how clean Next.js conversion layouts eliminate clutter across /projects/neoxagency (B2B service brief routing), /projects/leadgenius (structured lead intake), /projects/fashion4rock (visual D2C merchandising), and /projects/makhana (WhatsApp plus prepaid order flow).",
+        ],
+        bullets: [
+          "Match ad copy to the landing H1: Dedicated Google Ads and Meta campaigns should land on service or offer routes like /start/sales-funnels or /start/performance-marketing rather than dumping all clicks onto a broad homepage.",
+          "Strip unnecessary form fields: Long 8-field intake forms create mobile drop-off; use guided qualification with structured budget bands (Under ₹25,000, ₹25,000 to ₹75,000, ₹75,000 to ₹2,00,000, ₹2,00,000+ / International USD) plus instant WhatsApp and Cal.id scheduling.",
+          "Offer prepaid UPI and WhatsApp confirmation on D2C checkouts: Reduce checkout friction and Cash-on-Delivery confirmation delays without forcing multi-page account creation.",
+        ],
+      },
+      {
+        heading:
+          "4. Fixing GA4 Key Event Inflation & Closed-Loop Attribution",
+        body: "Conversion optimization fails when analytics dashboards report hundreds of inflated conversions that never became inquiries or revenue. In Google Analytics 4 (GA4), Key Events power both Session Key Event Rate and User Key Event Rate metrics across Traffic Acquisition and Explorations.",
+        paragraphs: [
+          "A frequent configuration error occurs when routine engagement events such as page_view or scroll are left toggled on as Key Events in GA4 Admin (Data display -> Events). When that happens, 70 sessions can falsely show 500 Key Events, making it impossible to measure a baseline visitor-to-inquiry rate or compare landing page variants.",
+          "Simultaneously, paid-media accounts lose conversion signals when mobile buyers switch to UPI apps or experience browser tracking blocks. Official Meta Business documentation recommends pairing browser events with Meta Conversions API (CAPI) using shared event_id deduplication, while Google Ads advertisers should pair server-side tagging or Enhanced Conversions with CRM lead-stage validation.",
+        ],
+        bullets: [
+          "Audit GA4 Key Events immediately: Disable page_view, scroll, and passive engagement toggles; mark only true commercial actions (generate_lead, whatsapp_click, phone_click, and verified purchase) as Key Events.",
+          "Protect forms with bot verification: Enforce Cloudflare Turnstile and server-side validation on lead routes so automated spam never pollutes CRM counts or CAPI feedback.",
+          "Review a single Friday CRO scorecard: Compare Search Console query-page CTR, clean GA4 Session Key Event Rate by landing path, Cost Per Qualified Lead (CPQL), and booked strategy calls at /contact-us/call.",
+        ],
+      },
+      {
+        heading:
+          "5. Transparent INR Scopes & Full Ownership for CRO and Funnel Engineering",
+        body: "At Vine B Digital (G, Ravidas Nagar, Patel Nagar 2nd, Ghaziabad, UP 201001, UDYAM-UP-29-0208780), our Engineering & E-Commerce, Search, Local & Paid Media, and Strategy Leadership divisions ship conversion engineering and tracking fixes with written INR scopes and 100% client administrative ownership.",
+        table: {
+          headers: [
+            "CRO & Attribution Layer",
+            "Starting Investment (INR)",
+            "Deliverables & Client Ownership",
+          ],
+          rows: [
+            [
+              "Sales Funnels & Lead Automation (/start/sales-funnels)",
+              "₹14,999 (one-time)",
+              "Sub-2.5s Next.js landing page, Turnstile-verified intake, budget-band qualification, WhatsApp + Cal.id handoff, and full repo/domain ownership",
+            ],
+            [
+              "Performance Marketing & CAPI (/start/performance-marketing)",
+              "₹12,000 / month",
+              "Google Search & Meta Ads optimization, GA4 Key Event cleanup, Meta CAPI + Enhanced Conversions setup, and weekly CPQL reporting (ad spend paid directly to Meta/Google)",
+            ],
+            [
+              "SEO & GEO Growth Retainer (/start/seo)",
+              "₹9,999 / month",
+              "Zero-click title/snippet testing, canonical consolidation, Core Web Vitals checks, Answer-First GEO structuring, and Search Console reporting",
+            ],
+            [
+              "Custom WhatsApp CRM & Attribution Pipeline (/start/crm-development)",
+              "₹25,000 (one-time)",
+              "Unified ad, form, and WhatsApp lead routing with source UTM tracking, automated follow-up reminders, and 100% owned database",
+            ],
+            [
+              "Shopify & E-Commerce CRO Storefront (/start/shopify-ecommerce)",
+              "₹24,999 (one-time)",
+              "4G-fast storefront, prepaid UPI checkout optimization, COD WhatsApp verification, and clean purchase tracking",
+            ],
+          ],
+        },
+        note: "Inspect /our-services for complete deliverables, test /projects/neoxagency and /projects/leadgenius live, or estimate your lead-leakage payback in /tools/roi-calculator before scheduling a 45-minute call.",
+      },
+    ],
+    faqs: [
+      {
+        question:
+          "Why do Delhi NCR websites get Search Console impressions with zero clicks?",
+        answer:
+          "Pages commonly get impressions with zero clicks when title tags are truncated or lack local/commercial specificity, when www and apex URLs split canonical signals, or when an informational blog post ranks for a query where the user wants a calculator, demo, or direct INR scope.",
+      },
+      {
+        question:
+          "How does Landing Page Experience affect Google Ads costs and Quality Score?",
+        answer:
+          "Google Ads evaluates Landing Page Experience alongside Expected CTR and Ad Relevance on a 1 to 10 Quality Score scale. Slow mobile load times, weak message match with ad copy, hidden business details, or cluttered popups can lower your rating to Below average and reduce ad efficiency.",
+      },
+      {
+        question:
+          "Why should page_view and scroll never be marked as Key Events in GA4?",
+        answer:
+          "Marking passive events like page_view or scroll as Key Events inflates total Key Events and Session Key Event Rate, hiding which channels and landing pages actually produce form submissions, WhatsApp clicks, phone calls, or purchases.",
+      },
+      {
+        question:
+          "What Core Web Vitals targets should a conversion landing page meet in India?",
+        answer:
+          "Under web.dev guidelines, target 75th-percentile Largest Contentful Paint (LCP) at or below 2.5 seconds, Interaction to Next Paint (INP) at or below 200 milliseconds, and Cumulative Layout Shift (CLS) at or below 0.1 on mobile devices.",
+      },
+      {
+        question:
+          "How much does a conversion-focused landing funnel, GA4/CAPI setup, or WhatsApp CRM cost?",
+        answer:
+          "At Vine B Digital, dedicated Sales Funnels and Next.js websites start at ₹14,999 one-time, Performance Marketing with CAPI and attribution setup starts at ₹12,000/month, SEO/GEO retainers start at ₹9,999/month, Shopify storefronts start at ₹24,999, and Custom WhatsApp CRMs start at ₹25,000 with 100% client ownership.",
+      },
+    ],
+    sources: [
+      {
+        label: "Google Search Central: Influencing Title Links in Search Results",
+        url: "https://developers.google.com/search/docs/appearance/title-link",
+      },
+      {
+        label: "Google Search Central: Control Your Snippets in Search",
+        url: "https://developers.google.com/search/docs/appearance/snippet",
+      },
+      {
+        label: "Google Ads Help: About Landing Page Experience",
+        url: "https://support.google.com/google-ads/answer/2404197",
+      },
+      {
+        label: "web.dev: Core Web Vitals Thresholds (LCP, INP, CLS)",
+        url: "https://web.dev/articles/vitals",
+      },
+      {
+        label: "Google Analytics Help: About Key Events and Key Event Rate",
+        url: "https://support.google.com/analytics/answer/12966437",
+      },
+      {
+        label: "Meta Business Help: About Conversions API (CAPI)",
+        url: "https://www.facebook.com/business/help/2041148702652965",
+      },
+    ],
+    ctaLinks: [
+      { label: "Book 45-Min CRO & Attribution Audit", href: "/contact-us/call" },
+      { label: "Start Sales Funnel Build (₹14,999)", href: "/start/sales-funnels" },
+      { label: "Performance Marketing & CAPI (₹12,000/mo)", href: "/start/performance-marketing" },
+      { label: "Test Lead-Leakage ROI Calculator", href: "/tools/roi-calculator" },
+    ],
+    takeaway:
+      "Recovering zero-click impressions and wasted ad spend starts with one connected system: crisp SERP title and Answer-First clarity, sub-2.5s mobile landing pages aligned to ad promises, clean GA4 Key Events tracking only real leads, and instant WhatsApp or calendar routing.",
+  },
+  {
     slug: "multi-city-local-seo-city-pages-google-maps-delhi-ncr",
     title:
       "Multi-City Local SEO, City Landing Pages & Google Maps Authority in Delhi NCR: Ranking Without Doorway Spam (2027)",
