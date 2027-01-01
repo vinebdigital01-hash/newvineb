@@ -10,6 +10,7 @@ const ROUTE_LABELS: Record<string, string> = {
   '/tools/roi-calculator': 'ROI & Lead-Leakage Calculator',
   '/tools/flipkart-settlement-calculator': 'Flipkart Net Settlement Calculator',
   '/tools/meesho-profit-calculator': 'Meesho Profit Calculator',
+  '/tools/amazon-india-fee-calculator': 'Amazon India Fee Calculator',
   '/tools/pharmacy-counter-qr-standee': 'Free Pharmacy Counter QR Standee Tool',
   '/locations/ghaziabad': 'Ghaziabad Office & Services',
   '/locations/noida': 'Noida Digital & Web Hub',
@@ -17,6 +18,16 @@ const ROUTE_LABELS: Record<string, string> = {
   '/locations/delhi': 'New Delhi Agency Hub',
   '/locations/faridabad': 'Faridabad B2B & Web Hub',
   '/locations/chandigarh': 'Chandigarh Tricity Hub',
+  '/locations/panchkula': 'Panchkula Websites',
+  '/locations/kharar': 'Kharar & Sunny Enclave Websites',
+  '/locations/zirakpur': 'Zirakpur Websites & CRM',
+  '/locations/patiala': 'Patiala Websites & Shopify',
+  '/locations/meerut': 'Meerut B2B & Export Websites',
+  '/locations/dehradun': 'Dehradun Websites',
+  '/locations/ludhiana': 'Ludhiana Shopify & B2B Portals',
+  '/solutions/real-estate-crm-tricity': 'Tricity Real Estate CRM',
+  '/solutions/sports-goods-export-website-india': 'Sports Goods Export Websites',
+  '/solutions/clinic-dental-website-tricity': 'Tricity Clinic & Dental Websites',
   '/partners/pharmacy-website-referral': 'Pharmacy Referral Partner (15%)',
   '/templates/up-fsda-pharmacy-website': 'UP Pharmacy Website Template',
   '/start': 'Start Your Project',
@@ -63,10 +74,10 @@ function formatRouteLabel(route: string): string {
 }
 
 const COMBINED_TOKEN_RE =
-  /(\[[^\]]+\]\((?:https?:\/\/[^\s)]+|\/[a-z0-9\-/]*)\)|\/(?:projects|start|blog|tools|case-studies|locations|partners|templates|our-services|contact-us)(?:\/[a-z0-9-]+)*)/g;
+  /(\[[^\]]+\]\((?:https?:\/\/[^\s)]+|\/[a-z0-9\-/]*)\)|\/(?:projects|start|blog|tools|case-studies|locations|solutions|partners|templates|our-services|contact-us)(?:\/[a-z0-9-]+)*)/g;
 const MARKDOWN_LINK_RE = /^\[([^\]]+)\]\((https?:\/\/[^\s)]+|\/[a-z0-9\-/]*)\)$/;
 const INTERNAL_ROUTE_EXACT_RE =
-  /^\/(?:projects|start|blog|tools|case-studies|locations|partners|templates|our-services|contact-us)(?:\/[a-z0-9-]+)*$/;
+  /^\/(?:projects|start|blog|tools|case-studies|locations|solutions|partners|templates|our-services|contact-us)(?:\/[a-z0-9-]+)*$/;
 
 export function stripMarkdownLinks(text: string): string {
   return text.replace(/\[([^\]]+)\]\((?:https?:\/\/[^\s)]+|\/[a-z0-9\-/]*)\)/g, '$1');

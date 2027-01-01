@@ -37,7 +37,7 @@ const highlights = [
     summary:
       'Interactive industry demos across Real Estate listings, CBSE Schools, Boutique Travel Packages, Lead Audit Tools, and D2C Brands ready to test.',
     metric: 'Launch Interactive Stage',
-    deliverable: '12+ Live Builds & Demos',
+    deliverable: '15 Live Builds & Demos',
     href: '/projects',
   },
 ];

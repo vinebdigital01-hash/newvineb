@@ -165,7 +165,32 @@ export default function GlobalPresenceSection() {
             style={{ background: 'radial-gradient(circle, rgba(37,99,235,0.16) 0%, rgba(34,211,238,0.06) 40%, rgba(6,8,15,0) 70%)' }}
           />
           
-          <LazyMount className="w-full h-full" rootMargin="300px">
+          <LazyMount
+            className="w-full h-full"
+            rootMargin="300px"
+            fallback={
+              <div className="w-full h-full flex items-center justify-center p-6">
+                <div className="w-full max-w-md rounded-3xl border border-white/10 bg-[#0B0E14]/90 p-6 space-y-4">
+                  <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#22D3EE]">
+                    Active Client Hubs
+                  </p>
+                  <div className="divide-y divide-white/10">
+                    {sampleMarkers.map((hub) => (
+                      <button
+                        key={hub.label}
+                        type="button"
+                        onClick={() => setHoveredData(hub)}
+                        className="w-full py-3 flex items-center justify-between text-left hover:text-[#22D3EE] transition-colors cursor-pointer"
+                      >
+                        <span className="text-sm font-semibold text-white">{hub.label}</span>
+                        <span className="text-xs font-mono text-white/55">{hub.count}</span>
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            }
+          >
             <Globe3D
               markers={sampleMarkers.map(m => ({ lat: m.lat, lng: m.lng, label: m.label }))}
               config={{

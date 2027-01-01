@@ -79,6 +79,8 @@ export interface LeadSubmissionInput {
   message?: string;
   website?: string;
   source: string;
+  consentAccepted?: boolean;
+  consentTimestamp?: string;
   turnstileToken?: string;
 }
 

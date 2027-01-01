@@ -7,6 +7,7 @@ import {
   MessageCircle,
   Package,
   QrCode,
+  ShoppingCart,
   TrendingUp,
 } from 'lucide-react';
 import { generateSEO } from '@/lib/seo';
@@ -71,16 +72,22 @@ const LIVE_TOOLS = [
     cta: 'Open Standee Generator',
     Icon: QrCode,
   },
+  {
+    href: '/tools/amazon-india-fee-calculator',
+    badge: 'Marketplace · Updated 01 Jan 2027',
+    title: 'Amazon India Fee & Profit Calculator',
+    description:
+      'Editable browser-only calculator testing 0% referral fee under ₹1,000, closing fee, Easy Ship/FBA weight handling, 18% GST ITC, TCS 0.5%, TDS 0.1%, return buffer & ₹999 vs ₹1,049 jump alert.',
+    highlights: ['0% referral toggle', '₹999 vs ₹1,049 check', 'Zero server upload'],
+    cta: 'Open Amazon Calculator',
+    Icon: ShoppingCart,
+  },
 ] as const;
 
 const PLANNED_TOOLS = [
   {
     title: 'Meesho & Flipkart Shipping Label Cropper',
     note: 'Browser-only PDF cropping sorted by SKU with zero file upload to our server.',
-  },
-  {
-    title: 'Amazon India Referral & Fee Calculator',
-    note: 'Fee slab planning reflecting current under-₹1,000 zero referral fee categories, dated monthly.',
   },
 ] as const;
 

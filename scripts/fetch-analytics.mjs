@@ -228,7 +228,46 @@ async function fetchGscData(accessToken, sourceDate) {
     counts[cfg.file] = rows.length;
   }
 
-  return { ok: true, siteUrl: selectedSite, startDate, endDate, counts };
+  // Optional non-blocking Generative AI Performance report (GSC 2026 scope: "generativeAi")
+  let aiReport = { ok: false, skipped: true };
+  try {
+    const aiRes = await googleApi(endpoint, accessToken, {
+      method: 'POST',
+      body: JSON.stringify({
+        startDate,
+        endDate,
+        type: 'web',
+        scope: 'generativeAi',
+        dimensions: ['page'],
+        rowLimit: 250,
+      }),
+    });
+
+    if (aiRes.ok) {
+      const aiRows = (aiRes.data.rows || []).map((r) => ({
+        page: r.keys?.[0] ?? '',
+        clicks: r.clicks ?? 0,
+        impressions: r.impressions ?? 0,
+        ctr: Number(((r.ctr ?? 0) * 100).toFixed(2)),
+        start_date: startDate,
+        end_date: endDate,
+        source_date: sourceDate,
+      }));
+      writeCsv(
+        path.join(DATA_DIR, 'gsc-ai-pages.csv'),
+        ['page', 'clicks', 'impressions', 'ctr', 'start_date', 'end_date', 'source_date'],
+        aiRows
+      );
+      counts['gsc-ai-pages.csv'] = aiRows.length;
+      aiReport = { ok: true, rows: aiRows.length };
+    } else {
+      aiReport = { ok: false, status: aiRes.status, error: aiRes.data?.error?.message || 'Unsupported or empty' };
+    }
+  } catch (err) {
+    aiReport = { ok: false, error: err instanceof Error ? err.message : String(err) };
+  }
+
+  return { ok: true, siteUrl: selectedSite, startDate, endDate, counts, aiReport };
 }
 
 /**

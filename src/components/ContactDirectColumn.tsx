@@ -1,11 +1,13 @@
 'use client';
 
-import React from 'react';
+import React, { useState } from 'react';
 import { Phone, Mail, MapPin, MessageCircle, ArrowUpRight } from 'lucide-react';
 import { SITE_CONFIG, getWhatsAppUrl, getTelUrl, getMailtoUrl } from '@/lib/site-config';
 import { trackEvent } from '@/lib/telemetry';
 
 export default function ContactDirectColumn({ className = '' }: { className?: string } = {}) {
+  const [mapLoaded, setMapLoaded] = useState(false);
+
   return (
     <div className={`lg:col-span-5 space-y-8 ${className}`}>
       <div className="border-t border-white/15 pt-6 space-y-6">
@@ -76,14 +78,22 @@ export default function ContactDirectColumn({ className = '' }: { className?: st
       </div>
 
       {/* Embedded Google Map */}
-      <div className="rounded-2xl overflow-hidden border border-white/12 bg-[#0B0E14] h-[240px]">
+      <div className="relative rounded-2xl overflow-hidden border border-white/12 bg-[#0B0E14] h-[240px]">
+        {!mapLoaded && (
+          <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 p-4 text-center text-xs text-white/60 pointer-events-none">
+            <MapPin className="w-5 h-5 text-[#38BDF8]" />
+            <span>Patel Nagar 2nd, Ghaziabad (UP 201001)</span>
+            <span className="text-[11px] text-white/40">Map loads from Google Maps when available</span>
+          </div>
+        )}
         <iframe
           src={SITE_CONFIG.googleMapsEmbedUrl}
           title="Vine B Digital Ghaziabad Office Map"
           width="100%"
           height="100%"
           loading="lazy"
-          className="w-full h-full border-0 grayscale contrast-125 opacity-90 hover:grayscale-0 hover:opacity-100 transition-all duration-300"
+          onLoad={() => setMapLoaded(true)}
+          className="relative z-10 w-full h-full border-0 bg-white grayscale contrast-125 opacity-95 hover:grayscale-0 hover:opacity-100 transition-all duration-300"
           referrerPolicy="no-referrer-when-downgrade"
         />
       </div>

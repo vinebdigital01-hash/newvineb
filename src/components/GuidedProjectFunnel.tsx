@@ -25,6 +25,14 @@ const MARKET_OPTIONS = [
     hint: 'Ghaziabad, Noida, Gurugram, New Delhi & Faridabad',
   },
   {
+    value: 'Chandigarh Tricity / Punjab',
+    hint: 'Chandigarh, Panchkula, Mohali, Zirakpur, Kharar, Patiala & Ludhiana',
+  },
+  {
+    value: 'UP / Uttarakhand Corridor',
+    hint: 'Meerut, Dehradun, Lucknow, Kanpur & regional MSMEs',
+  },
+  {
     value: 'Pan-India (Mumbai, Bengaluru, etc.)',
     hint: 'National D2C stores, SaaS, or multi-city lead funnels',
   },
@@ -65,6 +73,8 @@ export interface GuidedProjectFunnelProps {
   initialDemoId?: string;
   initialMode?: 'brief' | 'calendar';
   variant?: 'full' | 'quick';
+  defaultCity?: string;
+  defaultMarket?: string;
 }
 
 /**
@@ -112,6 +122,8 @@ export default function GuidedProjectFunnel({
   initialDemoId = '',
   initialMode = 'brief',
   variant = 'full',
+  defaultCity = 'Ghaziabad / Delhi NCR',
+  defaultMarket = '',
 }: GuidedProjectFunnelProps) {
   const hasPrefilledService = Boolean(initialService.trim());
   const matchedService = resolveServiceOption(initialService);
@@ -130,7 +142,7 @@ export default function GuidedProjectFunnel({
 
   const [service, setService] = useState<string>(matchedService);
   const [demoId, setDemoId] = useState<string>(matchedDemo?.id || 'custom');
-  const [market, setMarket] = useState<string>(MARKET_OPTIONS[0].value);
+  const [market, setMarket] = useState<string>(defaultMarket || MARKET_OPTIONS[0].value);
   const [budget, setBudget] = useState<string>(BUDGET_BANDS[1].value);
   const [timeline, setTimeline] = useState<string>(TIMELINE_OPTIONS[1].value);
   const [website, setWebsite] = useState('');
@@ -139,8 +151,8 @@ export default function GuidedProjectFunnel({
   const [name, setName] = useState('');
   const [phone, setPhone] = useState('');
   const [email, setEmail] = useState('');
-  const [city, setCity] = useState('Ghaziabad / Delhi NCR');
-  const [consentChecked, setConsentChecked] = useState(true);
+  const [city, setCity] = useState(defaultCity);
+  const [consentChecked, setConsentChecked] = useState(false);
   const [turnstileToken, setTurnstileToken] = useState('');
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
@@ -255,6 +267,8 @@ export default function GuidedProjectFunnel({
         website: isQuick ? '' : website,
         message: structuredNotes,
         source: isQuick ? 'footer_quick_form' : 'guided_project_funnel',
+        consentAccepted: true,
+        consentTimestamp: new Date().toISOString(),
         turnstileToken,
       });
       setSubmitted(true);

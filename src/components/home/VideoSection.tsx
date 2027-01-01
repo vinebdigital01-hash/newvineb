@@ -166,7 +166,8 @@ export default function VideoSection() {
               loop
               muted
               playsInline
-              preload="none"
+              preload="metadata"
+              poster="/images/services/system-design.jpg"
               className="absolute top-0 left-0 w-full h-full object-cover"
               data-src="https://cdn.dribbble.com/uploads/39417/original/49dbf46eae15d227fc95a69cee31251e.mp4"
             />

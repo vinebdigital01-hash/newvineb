@@ -14,6 +14,8 @@ const leadSchema = z
     message: z.string().trim().max(2000).optional(),
     website: z.string().trim().max(240).optional(),
     source: z.string().trim().max(80).optional(),
+    consentAccepted: z.boolean().optional(),
+    consentTimestamp: z.string().trim().max(40).optional(),
     firestoreDocId: z
       .string()
       .trim()
@@ -92,6 +94,8 @@ async function persistViaFirestoreRest(payload: LeadPayload): Promise<string | u
       message: toStringField(payload.message),
       website: toStringField(payload.website),
       source: toStringField(payload.source || 'website'),
+      consentAccepted: { booleanValue: Boolean(payload.consentAccepted) },
+      consentTimestamp: toStringField(payload.consentTimestamp || ''),
       status: { stringValue: 'new' },
       clientTimestamp: { stringValue: new Date().toISOString() },
     },
