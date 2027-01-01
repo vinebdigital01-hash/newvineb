@@ -4,9 +4,9 @@ import StaggeredGrid, { BentoItem } from '@/components/ui/staggered-grid'
 import { Sparkles, Zap, Gauge, Target, Shield, MonitorPlay, Layers, Eye, Code, Flame } from 'lucide-react'
 
 const imagesData: string[] = [
-    "/bento_web_experience_1784821364703.jpg",
-    "/bento_product_design_1784821374070.jpg",
-    "/bento_commerce_1784821385431.jpg",
+    "/images/services/web-experience.jpg",
+    "/images/services/product-design.jpg",
+    "/images/services/ecommerce-showcase.jpg",
 ];
 
 // Core Deliverables (Central Bento Group)
@@ -17,7 +17,7 @@ const bentoItemsData: BentoItem[] = [
         subtitle: "WebGL, GSAP, & Award-winning Sites",
         description: "Engaging 3D websites.",
         icon: <MonitorPlay className="w-6 h-6" />,
-        image: "/bento_web_experience_1784821364703.jpg"
+        image: "/images/services/web-experience.jpg"
     },
     {
         id: 2,
@@ -25,7 +25,7 @@ const bentoItemsData: BentoItem[] = [
         subtitle: "SaaS Platforms & Mobile Apps",
         description: "Building SaaS products that scale.",
         icon: <Layers className="w-6 h-6" />,
-        image: "/bento_product_design_1784821374070.jpg"
+        image: "/images/services/product-design.jpg"
     },
     {
         id: 3,
@@ -33,7 +33,7 @@ const bentoItemsData: BentoItem[] = [
         subtitle: "Headless Shopify & Premium Webflow",
         description: "Premium eCommerce experiences.",
         icon: <Target className="w-6 h-6" />,
-        image: "/bento_commerce_1784821385431.jpg"
+        image: "/images/services/ecommerce-showcase.jpg"
     }
 ];
 

@@ -47,33 +47,54 @@ export async function POST(request: NextRequest) {
     }
 
     const inviteDoc = inviteSnap.docs[0];
-    const invite = inviteDoc.data() as {
-      email: string;
-      companyId: string;
-      role?: string;
-      expiresAt?: { toMillis?: () => number };
-    };
+    const claimed = await db.runTransaction(async (tx) => {
+      const freshSnap = await tx.get(inviteDoc.ref);
+      if (!freshSnap.exists) return null;
+      const data = freshSnap.data() as {
+        email: string;
+        companyId: string;
+        role?: string;
+        used?: boolean;
+        expiresAt?: { toMillis?: () => number };
+      };
+      if (data.used === true) return null;
+      if (data.expiresAt?.toMillis && data.expiresAt.toMillis() < Date.now()) {
+        return null;
+      }
+      tx.update(inviteDoc.ref, {
+        used: true,
+        claimingAt: FieldValue.serverTimestamp(),
+      });
+      return data;
+    });
 
-    if (invite.expiresAt?.toMillis && invite.expiresAt.toMillis() < Date.now()) {
+    if (!claimed) {
       return NextResponse.json({ error: 'INVALID_OR_EXPIRED_INVITE' }, { status: 400 });
     }
+
+    const invite = claimed;
 
     const auth = getAdminAuth();
     let userRecord;
     try {
-      userRecord = await auth.getUserByEmail(invite.email);
-      await auth.updateUser(userRecord.uid, {
-        password,
-        displayName: name || userRecord.displayName,
-        emailVerified: true,
-      });
-    } catch {
-      userRecord = await auth.createUser({
-        email: invite.email,
-        password,
-        displayName: name,
-        emailVerified: true,
-      });
+      try {
+        userRecord = await auth.getUserByEmail(invite.email);
+        await auth.updateUser(userRecord.uid, {
+          password,
+          displayName: name || userRecord.displayName,
+          emailVerified: true,
+        });
+      } catch {
+        userRecord = await auth.createUser({
+          email: invite.email,
+          password,
+          displayName: name,
+          emailVerified: true,
+        });
+      }
+    } catch (authErr) {
+      await inviteDoc.ref.update({ used: false }).catch(() => {});
+      throw authErr;
     }
 
     const assignedRole = invite.role || 'client';
@@ -95,7 +116,6 @@ export async function POST(request: NextRequest) {
     );
 
     await inviteDoc.ref.update({
-      used: true,
       acceptedAt: FieldValue.serverTimestamp(),
       acceptedByUid: userRecord.uid,
     });

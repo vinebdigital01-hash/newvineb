@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { z } from 'zod';
 import { FieldValue } from 'firebase-admin/firestore';
 import { verifySessionUser } from '@/lib/auth';
-import { getAdminDb } from '@/lib/firebase-admin';
+import { getAdminDb, hasFirebaseAdminConfig } from '@/lib/firebase-admin';
 import { verifySameOrigin } from '@/lib/validate';
 
 const CreatePinSchema = z.object({
@@ -18,6 +18,9 @@ const ResolvePinSchema = z.object({
 });
 
 export async function GET(req: NextRequest) {
+  if (!hasFirebaseAdminConfig()) {
+    return NextResponse.json({ error: 'SERVICE_UNAVAILABLE' }, { status: 503 });
+  }
   const user = await verifySessionUser();
   if (!user) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
@@ -62,6 +65,9 @@ export async function GET(req: NextRequest) {
 export async function POST(req: NextRequest) {
   if (!verifySameOrigin(req)) {
     return NextResponse.json({ error: 'INVALID_ORIGIN' }, { status: 403 });
+  }
+  if (!hasFirebaseAdminConfig()) {
+    return NextResponse.json({ error: 'SERVICE_UNAVAILABLE' }, { status: 503 });
   }
   const user = await verifySessionUser();
   if (!user) {
@@ -123,6 +129,9 @@ export async function PATCH(req: NextRequest) {
   if (!verifySameOrigin(req)) {
     return NextResponse.json({ error: 'INVALID_ORIGIN' }, { status: 403 });
   }
+  if (!hasFirebaseAdminConfig()) {
+    return NextResponse.json({ error: 'SERVICE_UNAVAILABLE' }, { status: 503 });
+  }
   const user = await verifySessionUser();
   if (!user) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
@@ -135,7 +144,18 @@ export async function PATCH(req: NextRequest) {
       return NextResponse.json({ error: 'Invalid payload.' }, { status: 400 });
     }
 
-    await getAdminDb().collection('proofing_pins').doc(parsed.data.pinId).update({
+    const db = getAdminDb();
+    const pinRef = db.collection('proofing_pins').doc(parsed.data.pinId);
+    const pinSnap = await pinRef.get();
+    if (!pinSnap.exists) {
+      return NextResponse.json({ error: 'Pin not found.' }, { status: 404 });
+    }
+    const pin = pinSnap.data() as Record<string, unknown>;
+    if (user.role === 'client' && String(pin.companyId || '') !== user.companyId) {
+      return NextResponse.json({ error: 'Forbidden' }, { status: 403 });
+    }
+
+    await pinRef.update({
       resolved: parsed.data.resolved,
       updatedAt: FieldValue.serverTimestamp(),
     });

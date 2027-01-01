@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from 'react';
 import { AlertTriangle, MessageCircle, RotateCcw } from 'lucide-react';
+import { CalculatorLeadBridge } from '@/components/CalculatorLeadBridge';
 import { getWhatsAppUrl } from '@/lib/site-config';
 
 type FulfillmentMode = 'easy-ship' | 'fba' | 'self-ship';
@@ -368,6 +369,14 @@ export function AmazonFeeCalculatorClient() {
           >
             <MessageCircle className="w-4 h-4" /> Send Profit Check on WhatsApp
           </a>
+
+          <CalculatorLeadBridge
+            source="amazon-calculator"
+            serviceTag="Amazon Seller Growth / Shopify D2C"
+            heading="Get a free margin & SKU review by our marketplace pod"
+            ctaLabel="Save & Send My Numbers for Free Review"
+            summaryText={`Amazon India | SP: ₹${sellingPrice} | Ref: ${calc.effectiveRefPct}% | Closing: ₹${closingFee} | Ship: ₹${weightHandlingFee} | ITC: ${claimGstItc ? 'Yes' : 'No'} | Bank: ${formatInr(calc.netBankPayout)} | Est Profit: ${formatInr(calc.netProfitPerUnit)}/unit (${calc.marginPct.toFixed(1)}%)`}
+          />
 
           <p className="text-[11px] text-white/55 leading-relaxed">
             Illustrative planning calculator only. Always confirm exact ASIN referral, closing, and

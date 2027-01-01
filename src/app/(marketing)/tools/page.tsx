@@ -3,10 +3,11 @@ import Link from 'next/link';
 import {
   ArrowRight,
   Calculator,
-  Clock,
+  FileSpreadsheet,
   MessageCircle,
   Package,
   QrCode,
+  Scissors,
   ShoppingCart,
   TrendingUp,
 } from 'lucide-react';
@@ -82,12 +83,25 @@ const LIVE_TOOLS = [
     cta: 'Open Amazon Calculator',
     Icon: ShoppingCart,
   },
-] as const;
-
-const PLANNED_TOOLS = [
   {
+    href: '/tools/pharmacy-stock-csv-validator',
+    badge: 'Pharmacy · Updated 01 Jan 2027',
+    title: 'Pharmacy Stock CSV Validator',
+    description:
+      'Clean Marg ERP, Vyapar & Busy pharmacy exports in your browser: auto-map columns, merge duplicate batches, flag expired stock or PTR > MRP typos & export clean CSV/JSON.',
+    highlights: ['Marg / Vyapar / Busy', 'Batch merge + expiry', 'Zero server upload'],
+    cta: 'Open CSV Validator',
+    Icon: FileSpreadsheet,
+  },
+  {
+    href: '/tools/meesho-label-cropper',
+    badge: 'Marketplace · Updated 01 Jan 2027',
     title: 'Meesho & Flipkart Shipping Label Cropper',
-    note: 'Browser-only PDF cropping sorted by SKU with zero file upload to our server.',
+    description:
+      'Trim A4 shipping label PDFs into 4x6 thermal labels right in your browser with batch page support, custom margin sliders, optional invoice splitting & zero server upload.',
+    highlights: ['A4 to 4x6 thermal', 'Batch PDFs + invoice split', 'Zero server upload'],
+    cta: 'Open Label Cropper',
+    Icon: Scissors,
   },
 ] as const;
 
@@ -200,34 +214,6 @@ export default function FreeToolsIndexPage() {
               </span>
             </Link>
           ))}
-        </section>
-
-        {/* Planned Next (Transparent Status, Zero Broken Links) */}
-        <section className="space-y-5 border-t border-white/10 pt-12">
-          <div className="max-w-2xl space-y-1.5">
-            <p className="font-mono text-xs uppercase tracking-[0.18em] text-white/50 flex items-center gap-1.5">
-              <Clock className="w-3.5 h-3.5" /> Planned Next (In Queue)
-            </p>
-            <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-white">
-              Upcoming free seller utilities
-            </h2>
-          </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-            {PLANNED_TOOLS.map((item) => (
-              <div
-                key={item.title}
-                className="rounded-2xl bg-[#0B0E14]/60 border border-dashed border-white/15 p-5 space-y-1.5"
-              >
-                <div className="flex items-center justify-between gap-2">
-                  <h3 className="text-base font-semibold text-white/85">{item.title}</h3>
-                  <span className="rounded-full bg-white/[0.06] px-2.5 py-0.5 text-[10px] font-mono text-white/60">
-                    Planned
-                  </span>
-                </div>
-                <p className="text-xs text-white/60 leading-relaxed">{item.note}</p>
-              </div>
-            ))}
-          </div>
         </section>
 
         {/* Services Bridge */}

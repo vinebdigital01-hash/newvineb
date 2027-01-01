@@ -75,7 +75,10 @@ export async function POST(request: NextRequest) {
         createdAt: FieldValue.serverTimestamp(),
       });
 
-    const origin = request.headers.get('origin') || 'https://vinebdigital.com';
+    const origin =
+      process.env.NODE_ENV === 'production'
+        ? 'https://vinebdigital.com'
+        : request.headers.get('origin') || 'https://vinebdigital.com';
     const magicUrl = `${origin}/portal/magic?token=${rawToken}`;
     const emailPayload = buildMagicLinkEmail({
       recipientName: userRecord.displayName || undefined,

@@ -2,7 +2,7 @@ import { NextResponse, type NextRequest } from 'next/server';
 import { FieldValue } from 'firebase-admin/firestore';
 import { z } from 'zod';
 import { requireRole } from '@/lib/auth';
-import { getAdminDb } from '@/lib/firebase-admin';
+import { getAdminDb, hasFirebaseAdminConfig } from '@/lib/firebase-admin';
 import { verifySameOrigin } from '@/lib/validate';
 
 const createProposalSchema = z
@@ -17,6 +17,9 @@ const createProposalSchema = z
 export async function POST(request: NextRequest) {
   if (!verifySameOrigin(request)) {
     return NextResponse.json({ error: 'INVALID_ORIGIN' }, { status: 403 });
+  }
+  if (!hasFirebaseAdminConfig()) {
+    return NextResponse.json({ error: 'SERVICE_UNAVAILABLE' }, { status: 503 });
   }
 
   let user;

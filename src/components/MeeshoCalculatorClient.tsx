@@ -12,6 +12,7 @@ import {
   Printer,
   RotateCcw,
 } from 'lucide-react';
+import { CalculatorLeadBridge } from '@/components/CalculatorLeadBridge';
 import { getWhatsAppUrl } from '@/lib/site-config';
 
 const DEFAULTS = {
@@ -621,6 +622,15 @@ export function MeeshoCalculatorClient() {
               </Link>
             </div>
           </div>
+        </div>
+        <div className="pt-2">
+          <CalculatorLeadBridge
+            source="meesho-calculator"
+            serviceTag="Meesho Seller Growth / Website"
+            heading="Apna Meesho calculation free review ke liye bhejo"
+            ctaLabel="Save & Send My Numbers for Free Review"
+            summaryText={`Meesho | Cost: ₹${productCost} | Packing: ₹${packingCost} | Return buf: ₹${returnCost} | Ads: ₹${adCost} | Shipping: ₹${shippingCost} | Target SP: ${fmtInr(calc.finalPrice)} | 20% Return Sim: ${fmtInr(sim20.totalProfit)}`}
+          />
         </div>
       </section>
 

@@ -8,7 +8,6 @@ import { useGSAP } from '@gsap/react';
 import { TrendingUp, Star, ShieldCheck, Zap } from 'lucide-react';
 import dynamic from 'next/dynamic';
 import { MacBookMockup } from './dashboard-showcase/MacBookMockup';
-import { ViewportVideo } from '@/components/ui/ViewportVideo';
 import { LazyMount } from '@/components/ui/LazyMount';
 
 const ClientCommandCenter = dynamic(
@@ -44,22 +43,23 @@ export default function LedgerlyHero() {
 
   return (
     <section ref={container} className="relative pt-14 pb-8 bg-[#F8FAFC] overflow-hidden font-sans border-t border-slate-200/70">
-      {/* Subtle architectural Azure/Cyan mist over top header */}
+      {/* Subtle architectural grid & directional wash (zero external CDN video) */}
       <div className="absolute inset-x-0 top-0 h-[520px] sm:h-[620px] lg:h-[680px] z-0 pointer-events-none">
-        <ViewportVideo
-          autoPlay
-          loop
-          muted
-          playsInline
-          className="w-full h-full object-cover opacity-35"
-        >
-          <source src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260714_113715_c7e0daa0-8bdd-4486-a2da-040901f8f0ea.mp4" type="video/mp4" />
-        </ViewportVideo>
+        <div
+          className="absolute inset-0 opacity-60"
+          style={{
+            backgroundImage:
+              'radial-gradient(rgba(15,23,42,0.09) 1px, transparent 1px)',
+            backgroundSize: '28px 28px',
+            maskImage: 'linear-gradient(to bottom, rgba(0,0,0,0.9), transparent 85%)',
+            WebkitMaskImage: 'linear-gradient(to bottom, rgba(0,0,0,0.9), transparent 85%)',
+          }}
+        />
         <div
           className="absolute inset-0"
           style={{
             background:
-              'radial-gradient(ellipse at 50% 0%, rgba(37,99,235,0.08) 0%, rgba(6,182,212,0.05) 38%, rgba(248,250,252,0.92) 72%), linear-gradient(to bottom, rgba(248,250,252,0.55), #F8FAFC 92%)',
+              'radial-gradient(ellipse at 50% 0%, rgba(37,99,235,0.07) 0%, rgba(6,182,212,0.04) 38%, rgba(248,250,252,0.9) 72%), linear-gradient(to bottom, rgba(248,250,252,0.35), #F8FAFC 94%)',
           }}
         />
       </div>

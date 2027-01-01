@@ -3,7 +3,7 @@ import { z } from 'zod';
 import { FieldValue } from 'firebase-admin/firestore';
 import { verifySessionUser } from '@/lib/auth';
 import { encryptSecret } from '@/lib/crypto';
-import { getAdminDb } from '@/lib/firebase-admin';
+import { getAdminDb, hasFirebaseAdminConfig } from '@/lib/firebase-admin';
 import { checkRateLimit } from '@/lib/rate-limit';
 import { verifySameOrigin } from '@/lib/validate';
 
@@ -23,6 +23,9 @@ function maskSecret(secret: string): string {
 export async function POST(req: NextRequest) {
   if (!verifySameOrigin(req)) {
     return NextResponse.json({ error: 'INVALID_ORIGIN' }, { status: 403 });
+  }
+  if (!hasFirebaseAdminConfig()) {
+    return NextResponse.json({ error: 'SERVICE_UNAVAILABLE' }, { status: 503 });
   }
   const user = await verifySessionUser();
   if (!user) {

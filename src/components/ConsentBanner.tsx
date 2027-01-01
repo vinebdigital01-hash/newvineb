@@ -71,33 +71,35 @@ export default function ConsentBanner() {
     <div
       role="dialog"
       aria-label="Cookie Preferences"
-      className="fixed bottom-[92px] md:bottom-5 left-4 right-4 sm:right-auto sm:max-w-[360px] z-[99985] rounded-xl bg-[#0B0E14]/95 border border-white/10 px-4 py-3.5 text-white shadow-[0_16px_40px_rgba(0,0,0,0.55)] backdrop-blur-md"
+      className="fixed bottom-[82px] md:bottom-5 left-3 right-3 sm:left-4 sm:right-auto sm:max-w-[360px] z-[99985] rounded-xl bg-[#0B0E14]/95 border border-white/10 px-3 py-2.5 sm:px-4 sm:py-3.5 text-white shadow-[0_16px_40px_rgba(0,0,0,0.55)] backdrop-blur-md"
     >
-      <p className="text-[12.5px] text-slate-300 leading-relaxed mb-3">
-        We use essential cookies for security and optional analytics to improve site performance.{' '}
-        <Link
-          href="/privacy-policy"
-          className="text-white underline underline-offset-2 hover:text-slate-200"
-        >
-          Privacy Policy
-        </Link>
-      </p>
+      <div className="flex flex-row sm:flex-col items-center sm:items-stretch justify-between gap-2.5 sm:gap-3">
+        <p className="text-[11.5px] sm:text-[12.5px] text-slate-300 leading-snug sm:leading-relaxed m-0">
+          Essential cookies &amp; optional analytics.{' '}
+          <Link
+            href="/privacy-policy"
+            className="text-white underline underline-offset-2 hover:text-slate-200 whitespace-nowrap"
+          >
+            Privacy Policy
+          </Link>
+        </p>
 
-      <div className="flex items-center justify-end gap-2">
-        <button
-          type="button"
-          onClick={() => applyChoice('denied')}
-          className="px-3 py-1.5 rounded-lg border border-white/15 hover:border-white/30 text-[12px] font-medium text-slate-300 hover:text-white transition-colors cursor-pointer"
-        >
-          Decline
-        </button>
-        <button
-          type="button"
-          onClick={() => applyChoice('granted')}
-          className="px-3.5 py-1.5 rounded-lg bg-white hover:bg-slate-200 text-[#06080F] text-[12px] font-semibold transition-colors cursor-pointer"
-        >
-          Accept
-        </button>
+        <div className="flex items-center justify-end gap-1.5 sm:gap-2 shrink-0">
+          <button
+            type="button"
+            onClick={() => applyChoice('denied')}
+            className="px-2.5 sm:px-3 py-1.5 rounded-lg border border-white/15 hover:border-white/30 text-[11.5px] sm:text-[12px] font-medium text-slate-300 hover:text-white transition-colors cursor-pointer"
+          >
+            Decline
+          </button>
+          <button
+            type="button"
+            onClick={() => applyChoice('granted')}
+            className="px-3 sm:px-3.5 py-1.5 rounded-lg bg-white hover:bg-slate-200 text-[#06080F] text-[11.5px] sm:text-[12px] font-semibold transition-colors cursor-pointer"
+          >
+            Accept
+          </button>
+        </div>
       </div>
     </div>
   );

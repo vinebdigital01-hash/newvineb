@@ -4,7 +4,6 @@ import React, { useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useGSAP } from '@gsap/react';
-import { ViewportVideo } from '@/components/ui/ViewportVideo';
 import { cn } from '@/lib/utils';
 
 if (typeof window !== 'undefined') {
@@ -133,24 +132,27 @@ export default function ProductCapabilities() {
       ref={sectionRef}
       className="relative bg-[#06080F] overflow-x-clip min-h-[100dvh] flex flex-col justify-end lg:justify-center pt-28 pb-[92px] md:pb-12 lg:py-0"
     >
-      {/* Background Video - source skylight & fish live at ~76% X before -scale-x-100 mirror */}
-      <div className="absolute inset-0 pointer-events-none z-0 overflow-hidden">
-        <ViewportVideo
-          autoPlay
-          loop
-          muted
-          playsInline
-          className="w-full h-full object-cover object-[76%_8%] lg:object-[78%_center] -scale-x-100"
-        >
-          <source
-            src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260622_204221_5339e40b-e73d-4ab0-9c65-79c18c66fd50.mp4"
-            type="video/mp4"
-          />
-        </ViewportVideo>
-        {/* Bottom-heavy gradient on mobile keeps upper skylight & fish vibrant while bottom copy stays crisp */}
-        <div className="absolute inset-0 bg-gradient-to-t from-[#06080F]/95 via-[#06080F]/55 via-45% to-transparent lg:via-[#06080F]/30 pointer-events-none" />
-        {/* Right-side soft dark veil solely for the specification typography legibility on desktop */}
-        <div className="hidden lg:block absolute inset-y-0 right-0 w-[62%] bg-gradient-to-l from-[#06080F]/90 via-[#06080F]/60 to-transparent pointer-events-none" />
+      {/* Self-hosted editorial atmosphere with architectural grid (zero third-party AI video CDN) */}
+      <div className="absolute inset-0 pointer-events-none z-0 overflow-hidden bg-[#06080F]">
+        <div
+          className="absolute inset-0 opacity-70"
+          style={{
+            background:
+              'radial-gradient(ellipse 60% 55% at 24% 28%, rgba(148,163,184,0.16) 0%, rgba(30,41,59,0.08) 42%, transparent 72%), radial-gradient(ellipse 50% 45% at 78% 76%, rgba(14,116,144,0.12) 0%, transparent 70%)',
+          }}
+        />
+        <div
+          className="absolute inset-0 opacity-[0.14]"
+          style={{
+            backgroundImage:
+              'linear-gradient(to right, rgba(226,232,240,0.45) 1px, transparent 1px), linear-gradient(to bottom, rgba(226,232,240,0.45) 1px, transparent 1px)',
+            backgroundSize: '72px 72px',
+            maskImage: 'radial-gradient(ellipse 75% 70% at 30% 40%, #000 0%, transparent 75%)',
+            WebkitMaskImage: 'radial-gradient(ellipse 75% 70% at 30% 40%, #000 0%, transparent 75%)',
+          }}
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#06080F] via-transparent to-[#06080F]/60 pointer-events-none" />
+        <div className="hidden lg:block absolute inset-y-0 right-0 w-[62%] bg-gradient-to-l from-[#06080F]/90 via-[#06080F]/55 to-transparent pointer-events-none" />
       </div>
 
       {/* Padded Container */}

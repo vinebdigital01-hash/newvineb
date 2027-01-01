@@ -87,7 +87,7 @@ export default function MarqueeSection() {
         <span>DRIVES</span>
         
         {/* Visual Element 2: Pill Shape with Right Arrow */}
-        <div className="w-[100px] h-[50px] md:w-[180px] md:h-[80px] lg:w-[240px] lg:h-[110px] rounded-full bg-gradient-to-r from-[#2563EB] to-[#22D3EE] inline-flex items-center justify-center flex-shrink-0 shadow-[0_0_30px_rgba(34,211,238,0.25)]">
+        <div className="w-[100px] h-[50px] md:w-[180px] md:h-[80px] lg:w-[240px] lg:h-[110px] rounded-full bg-gradient-to-r from-[#2563EB] to-[#22D3EE] inline-flex items-center justify-center flex-shrink-0 shadow-[0_8px_24px_rgba(15,23,42,0.35)]">
             <svg width="0.6em" height="0.6em" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
                 <path d="M5 12h14M12 5l7 7-7 7"/>
             </svg>
@@ -100,7 +100,7 @@ export default function MarqueeSection() {
         </span>
         
         {/* Visual Element 3: Pill Shape with Left Arrow */}
-        <div className="w-[100px] h-[50px] md:w-[180px] md:h-[80px] lg:w-[240px] lg:h-[110px] rounded-full bg-gradient-to-r from-[#22D3EE] to-[#2563EB] inline-flex items-center justify-center flex-shrink-0 shadow-[0_0_30px_rgba(34,211,238,0.25)]">
+        <div className="w-[100px] h-[50px] md:w-[180px] md:h-[80px] lg:w-[240px] lg:h-[110px] rounded-full bg-gradient-to-r from-[#22D3EE] to-[#2563EB] inline-flex items-center justify-center flex-shrink-0 shadow-[0_8px_24px_rgba(15,23,42,0.35)]">
             <svg width="0.6em" height="0.6em" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
                 <path d="M19 12H5M12 5l-7 7 7 7"/>
             </svg>

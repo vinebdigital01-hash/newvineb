@@ -70,6 +70,124 @@ export interface BlogPostEntry {
 
 export const BLOG_POSTS: BlogPostEntry[] = [
   {
+    slug: "how-to-verify-medical-store-licence-pvpi-up",
+    title:
+      "How Patients Can Verify a Medical Store Licence, Pharmacist & Report Adverse Drug Reactions (PvPI 1800-180-3024) in UP (2027)",
+    seoTitle: "Verify Medical Store Licence & PvPI in UP (2027)",
+    skipBrandSuffix: true,
+    description:
+      "Practical public guide for Uttar Pradesh patients: check Form 20/21 drug licence, registered pharmacist UPPC details, counter QR & PvPI 1800-180-3024.",
+    ogTitle: "How to Verify a Medical Store Licence & Use PvPI 1800-180-3024 in UP",
+    ogDescription:
+      "Step-by-step checklist for patients checking Form 20/21 licences, pharmacist registration, public stock lists, and adverse drug reaction reporting.",
+    imageAlt:
+      "Checklist to verify Form 20/21 medical store licence and CDSCO PvPI helpline in Uttar Pradesh",
+    about: [
+      "UP medical store drug licence verification",
+      "PvPI helpline 1800-180-3024",
+      "Form 20 and Form 21 retail pharmacy",
+    ],
+    keywords: [
+      "how to verify medical store licence up",
+      "form 20 21 drug licence check uttar pradesh",
+      "pvpi helpline 1800 180 3024",
+      "check registered pharmacist uppc",
+      "up fsda hospital pharmacy qr code",
+    ],
+    category: "Healthcare & Compliance Guides",
+    readTime: "6 min read",
+    publishedDate: "2027-01-01",
+    updatedDate: "2027-01-01",
+    market: "Uttar Pradesh, India",
+    image: "/images/services/system-design.jpg",
+    author: "Vine B Digital Team",
+    authorType: "Organization",
+    schemaType: "Article",
+    inLanguage: "en-IN",
+    lead:
+      "Before buying prescription medicines or checking hospital indoor-pharmacy prices in Uttar Pradesh, patients can inspect four simple public details: Form 20/21 retail drug licence display, registered pharmacist credentials, printed bill batch/expiry parity, and the official CDSCO PvPI toll-free helpline (1800-180-3024) for reporting suspected side effects.",
+    sections: [
+      {
+        heading: "1. Four Public Details to Check at Any UP Medical Store Counter",
+        body: "Licensed retail chemists and hospital indoor pharmacies in India operate under the Drugs and Cosmetics Act and Rules. Patients can quickly confirm basic transparency right at the counter:",
+        bullets: [
+          "Form 20 & Form 21 Licence Display: Store name and physical street address on the displayed licence must match the signboard and invoice.",
+          "Registered Pharmacist Presence: Check that the qualified pharmacist's name and UP Pharmacy Council (UPPC) registration details are displayed clearly.",
+          "No Login Wall on Public Stock QRs: Where a pharmacy displays a counter QR code for public stock or rate lists, scanning it should open directly on your phone browser without forcing OTPs, app installs, or marketing spam.",
+          "Batch, Expiry & MRP Parity on Your Bill: Match the batch number, expiry month, and MRP printed on the medicine strip against your GST/cash invoice before leaving the counter.",
+        ],
+      },
+      {
+        heading: "2. What PvPI (1800-180-3024) Actually Handles vs Local Drug Pricing Complaints",
+        body: "Many patients mix up adverse-reaction reporting with retail pricing disputes. Keeping them separate gets your issue to the right authority faster:",
+        table: {
+          headers: ["Issue Type", "Where to Report / Check", "Important Note"],
+          rows: [
+            [
+              "Suspected Adverse Drug Reaction (side effect)",
+              "CDSCO / IPC PvPI Toll-Free Helpline: 1800-180-3024",
+              "Share medicine name, batch, timing, and symptoms; consult your doctor first in any medical emergency.",
+            ],
+            [
+              "Counter Billing, MRP Overcharging, or Missing Bill",
+              "State Drug Control / District Drug Inspector office & NPPA pricing checks",
+              "Always preserve the physical strip, outer carton, and original printed invoice photo.",
+            ],
+            [
+              "Suspected Counterfeit / Sub-Standard Medicine",
+              "District Drug Inspector / UP FSDA official complaint channels",
+              "Do not discard the remaining strips or foil pack; officials require batch samples for lab testing.",
+            ],
+          ],
+        },
+        note: "Disclosure: Vine B Digital is an independent MSME-registered web agency (UDYAM-UP-29-0208780), not affiliated with UP FSDA, IPC, or CDSCO. Always confirm official complaint URLs and phone numbers on government portals.",
+      },
+      {
+        heading: "3. Why Own-Domain Websites Matter More Than Shared Subdomains for Patients",
+        body: "When a genuine medical store or hospital pharmacy hosts its public information on its own registered domain (for example, yourhospitalpharmacy.in), printed counter QR standees keep working cleanly for years even if the store upgrades software vendors later. Shared third-party subdomains can stop resolving the moment a store switches vendors.",
+      },
+      {
+        heading: "4. Free Browser-Only Utilities for UP Pharmacies & Hospital Admins",
+        body: "For pharmacy teams setting up transparent counter signage and clean stock exports, Vine B Digital maintains two free, no-login browser utilities (zero file uploads to our servers):",
+        bullets: [
+          "Free A4/A5 Counter QR & Official PvPI Standee Generator: /tools/pharmacy-counter-qr-standee (includes a visually separated upload slot for the official CDSCO PvPI graphic).",
+          "Free Marg / Vyapar / Busy Pharmacy Stock CSV Validator: /tools/pharmacy-stock-csv-validator (auto-maps columns, merges duplicate batches, and flags expired stock or PTR > MRP typos).",
+          "For custom pharmacy websites: retail stores at /start/medical-store-website and hospital indoor pharmacies at /start/hospital-pharmacy-website.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: "What is the official PvPI helpline number in India for medicine side effects?",
+        answer:
+          "The Pharmacovigilance Programme of India (PvPI), coordinated by IPC/CDSCO, operates the toll-free helpline 1800-180-3024 for reporting suspected adverse drug reactions. In urgent medical emergencies, contact your doctor or nearest hospital immediately.",
+      },
+      {
+        question: "Should a pharmacy's public stock QR code ask patients to log in or share OTPs?",
+        answer:
+          "No. A public transparency stock or price list should open directly in a mobile browser without login walls, OTP collection, or promotional popups.",
+      },
+      {
+        question: "Is Vine B Digital affiliated with UP FSDA or approved as an official vendor?",
+        answer:
+          "No. UP FSDA endorses zero private web vendors. Vine B Digital is an independent MSME-registered web agency building configurable own-domain websites and free browser utilities.",
+      },
+      {
+        question: "Which drug licence forms cover standard retail medical stores?",
+        answer:
+          "Standard retail medical stores in India typically operate under Form 20 (non-biological) and Form 21 (biological/special storage medicines), displaying store name, address, and registered pharmacist details.",
+      },
+    ],
+    ctaLinks: [
+      { label: "Free Counter QR & PvPI Standee Tool", href: "/tools/pharmacy-counter-qr-standee" },
+      { label: "Free Pharmacy Stock CSV Validator", href: "/tools/pharmacy-stock-csv-validator" },
+      { label: "UP Medical Store Website (₹4,999+)", href: "/start/medical-store-website" },
+      { label: "Hospital Pharmacy Portal (₹9,999+)", href: "/start/hospital-pharmacy-website" },
+    ],
+    takeaway:
+      "Always verify Form 20/21 store details, keep your printed medicine bill and strip batch number, and use PvPI 1800-180-3024 specifically for suspected adverse drug reactions.",
+  },
+  {
     slug: "website-development-cost-panchkula-zirakpur-kharar",
     title:
       "Website Development Cost in Panchkula, Zirakpur & Kharar (2027): ₹4,999 Templates vs ₹14,999 Custom Next.js vs Agencies",
@@ -1483,7 +1601,7 @@ export const BLOG_POSTS: BlogPostEntry[] = [
     publishedDate: "2026-12-29",
     updatedDate: "2026-12-29",
     market: "India (D2C Brands & Sellers)",
-    image: "/bento_commerce_1784821385431.jpg",
+    image: "/images/services/ecommerce-showcase.jpg",
     featured: true,
     author: "Vine B Digital",
     schemaType: "Article",
@@ -5884,7 +6002,7 @@ export const BLOG_POSTS: BlogPostEntry[] = [
     publishedDate: "2026-12-14",
     updatedDate: "2026-12-28",
     market: "India / Delhi NCR",
-    image: "/bento_product_design_1784821374070.jpg",
+    image: "/images/services/product-design.jpg",
     featured: true,
     author: "Vine B Digital (Neeraj Kumar)",
     interactiveWidget: "meesho-calculator",
@@ -6188,7 +6306,7 @@ export const BLOG_POSTS: BlogPostEntry[] = [
     publishedDate: "2026-12-13",
     updatedDate: "2026-12-28",
     market: "Bihar & Pan-India Food Brands",
-    image: "/bento_commerce_1784821385431.jpg",
+    image: "/images/services/ecommerce-showcase.jpg",
     featured: true,
     author:
       "Neeraj Kumar, Founder & Growth Strategist at Vine B Digital (UDYAM-UP-29-0208780), Ghaziabad, Delhi NCR",
@@ -7128,7 +7246,7 @@ export const BLOG_POSTS: BlogPostEntry[] = [
     readTime: "14 min read",
     publishedDate: "2026-12-07",
     market: "Delhi NCR & Pan-India",
-    image: "/bento_commerce_1784821385431.jpg",
+    image: "/images/services/ecommerce-showcase.jpg",
     featured: true,
     author: "Neeraj Kumar, Founder at Vine B Digital",
     lead: "Delhi NCR manufacturers and D2C brands maximize profit by pairing marketplaces with an owned store rather than picking one: keep high-velocity, under-₹1,000 single SKUs on Amazon India and Flipkart (where 0% referral tiers lower commission drag while holding ACOS near 15% to 20%), and route multi-pack combos, exclusive colorways, and first-party WhatsApp retention onto a ₹24,999+ Shopify storefront.",
@@ -7251,7 +7369,7 @@ export const BLOG_POSTS: BlogPostEntry[] = [
     readTime: "13 min read",
     publishedDate: "2026-12-07",
     market: "Greater Noida, Faridabad & Delhi NCR",
-    image: "/bento_product_design_1784821374070.jpg",
+    image: "/images/services/product-design.jpg",
     featured: true,
     author: "Neeraj Kumar, Founder at Vine B Digital",
     lead: "To rank in the Google Maps Local 3-Pack across Greater Noida and Faridabad without doorway spam or suspension risk, fix your primary category and services catalog first, link a fast conversion-ready website in competitive niches, run compliant direct-link WhatsApp review requests with zero gating or incentives, and track real call and WhatsApp conversions monthly.",
@@ -7385,7 +7503,7 @@ export const BLOG_POSTS: BlogPostEntry[] = [
     readTime: "14 min read",
     publishedDate: "2026-12-07",
     market: "Noida, Gurugram & Delhi NCR",
-    image: "/bento_web_experience_1784821364703.jpg",
+    image: "/images/services/web-experience.jpg",
     featured: true,
     author: "Neeraj Kumar, Founder at Vine B Digital",
     lead: "Replace Excel or Google Sheets with a custom Next.js web application when role-based permissions, custom pricing or GST logic, multi-team approvals, or rising per-seat SaaS bills slow down daily revenue. At Vine B Digital, milestone custom web apps start at ₹45,000 (4 to 8 weeks) with 100% source code, database, and cloud ownership.",
@@ -7535,7 +7653,7 @@ export const BLOG_POSTS: BlogPostEntry[] = [
     readTime: "17 min read",
     publishedDate: "2026-12-07",
     market: "India & Delhi NCR",
-    image: "/bento_commerce_1784821385431.jpg",
+    image: "/images/services/ecommerce-showcase.jpg",
     featured: true,
     author: "Neeraj, Founder at Vine B Digital",
     lead: "To cut Return to Origin (RTO) on a Shopify COD store in India, work in order: (1) fix checkout leaks by nudging prepaid, validating address and phone, and showing shipping and COD charges early; (2) send a WhatsApp Confirm/Cancel message within 2 minutes of every COD order, remind after 2 to 3 hours, auto-cancel after 12 to 24 hours, and call high-value or risky orders first; (3) give prepaid UPI buyers a tiered incentive that pushes harder on high-RTO pincodes; (4) keep the first screen light enough for 4G without losing an editorial look; and (5) move to a custom webhook pipeline or ₹25,000+ custom CRM once you pass roughly 100 orders a day with heavy COD, run a 4 to 5 app stack, or need custom rules.",
@@ -7734,7 +7852,7 @@ export const BLOG_POSTS: BlogPostEntry[] = [
     readTime: "10 min read",
     publishedDate: "2026-12-06",
     market: "Delhi NCR · CRM & System Design",
-    image: "/bento_product_design_1784821374070.jpg",
+    image: "/images/services/product-design.jpg",
     author: "Neeraj Kumar, Vine B Digital",
     lead: "A custom CRM with WhatsApp automation for a single Delhi NCR sales team starts at ₹25,000 and delivers in 2 to 4 weeks. Leave Excel or Google Sheets when your team handles 20 to 30+ leads a day, follow-ups slip, or you need source-wise ROI reports-and ensure the database, hosting, and Meta WhatsApp API credentials sit in your name from day one. Multi-department portals and approval workflows belong in a custom web app starting at ₹45,000+.",
     sections: [
@@ -7862,7 +7980,7 @@ export const BLOG_POSTS: BlogPostEntry[] = [
     readTime: "7 min read",
     publishedDate: "2026-12-05",
     market: "Delhi NCR · Engineering & System Design",
-    image: "/bento_web_experience_1784821364703.jpg",
+    image: "/images/services/web-experience.jpg",
     author: "Neeraj Kumar, Vine B Digital",
     lead: "Modern website development is no longer just assembling templates-it is system design. Whether you are hiring a web developer in Ghaziabad, Noida, Gurugram, or New Delhi for a fast business website, a custom portal, or a D2C storefront, your rendering strategy, API security, caching layer, and Core Web Vitals directly determine Google rankings and lead conversion.",
     sections: [
@@ -8035,7 +8153,7 @@ export const BLOG_POSTS: BlogPostEntry[] = [
     readTime: "8 min read",
     publishedDate: "2026-12-03",
     market: "Delhi NCR · AI Search Playbook",
-    image: "/bento_product_design_1784821374070.jpg",
+    image: "/images/services/product-design.jpg",
     author: "Neeraj Kumar, Vine B Digital",
     lead: "Generative Engine Optimization (GEO) is the engineering and content practice of making your business easy for ChatGPT Search, Perplexity, Gemini, and Google AI Overviews to verify and recommend. Across Delhi NCR, AI engines consistently skip vague websites with hidden pricing and instead cite brands with clean HTML, answer-first summaries, structured JSON-LD entities, active Google Business Profiles, and matching third-party directory citations.",
     sections: [
@@ -8386,7 +8504,7 @@ export const BLOG_POSTS: BlogPostEntry[] = [
     readTime: "7 min read",
     publishedDate: "2026-12-01",
     market: "Delhi NCR Playbook",
-    image: "/bento_product_design_1784821374070.jpg",
+    image: "/images/services/product-design.jpg",
     author: "Neeraj Kumar, Founder & Growth Strategist at Vine B Digital (UDYAM-UP-29-0208780)",
     lead: "Every agency in Delhi NCR claims to be 'AI-powered' right now, yet most simply spin generic blog drafts and auto-generated ad copy that burn Meta & Google Ads budgets without lifting qualified WhatsApp or call leads.",
     sections: [
@@ -8472,7 +8590,7 @@ export const BLOG_POSTS: BlogPostEntry[] = [
     readTime: "7 min read",
     publishedDate: "2026-11-25",
     market: "Delhi NCR Playbook",
-    image: "/bento_product_design_1784821374070.jpg",
+    image: "/images/services/product-design.jpg",
     author: "Neeraj Kumar, Founder & Growth Strategist at Vine B Digital (UDYAM-UP-29-0208780)",
     lead: "Ranking in the Google Maps Local 3-Pack brings high-intent local phone calls and showroom visits across Ghaziabad, Noida, and Gurugram.",
     sections: [
@@ -8554,7 +8672,7 @@ export const BLOG_POSTS: BlogPostEntry[] = [
     readTime: "6 min read",
     publishedDate: "2026-11-20",
     market: "India D2C Playbook",
-    image: "/bento_commerce_1784821385431.jpg",
+    image: "/images/services/ecommerce-showcase.jpg",
     author: "Neeraj Kumar, Founder & Growth Strategist at Vine B Digital (UDYAM-UP-29-0208780)",
     lead: "Acquiring first-time buyers on Meta Ads gets expensive when every cart checks out at single-unit AOV with high Cash-on-Delivery returns.",
     sections: [

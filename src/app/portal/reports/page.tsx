@@ -3,6 +3,7 @@ import { requirePortalSession } from '@/lib/auth';
 import { formatIstDate, getPortalCompany, getPortalReports } from '@/lib/portal-data';
 import { getPortalGeoReports } from '@/lib/tier-data';
 import { PortalShell } from '@/components/portal/PortalShell';
+import { PortalReportsCharts } from '@/components/portal/PortalReportsCharts';
 import { ExportReportPdfButton } from '@/components/portal/ExportReportPdfButton';
 import { EmptyState } from '@/components/ui/EmptyState';
 
@@ -34,6 +35,14 @@ export default async function PortalReportsPage() {
           />
         ) : (
           <div className="space-y-5">
+            <PortalReportsCharts
+              data={reports.map((r) => ({
+                month: r.month,
+                clicks: r.clicks ?? 0,
+                impressions: r.impressions ?? 0,
+                sessions: typeof r.sessions === 'number' ? r.sessions : 0,
+              }))}
+            />
             {reports.map((r) => (
               <div key={r.id} className="rounded-2xl bg-white border border-[#E2E8F0] p-6 space-y-4">
                 <div className="flex flex-wrap items-center justify-between gap-3">
