@@ -113,6 +113,7 @@ const SERVICE_SEO_OVERRIDES: Record<string, ServiceSeoOverride> = {
       'Clean CI/CD deployment, automated backups & 100% cloud/Git ownership handover',
     ],
     relatedLinks: [
+      { label: 'DPDP Client Portals, Next.js RBAC & API Security Audit', href: '/blog/dpdp-compliant-client-portals-nextjs-rbac-security-delhi-ncr' },
       { label: 'Shopify B2B Wholesale Portals & Tally Sync (NCR)', href: '/blog/shopify-b2b-wholesale-portal-erp-sync-delhi-ncr' },
       { label: 'Custom Web App & MVP Validation Architecture', href: '/blog/custom-web-app-mvp-validation-nextjs-system-architecture-delhi-ncr' },
       { label: 'Custom Web Apps & Client Portals Guide', href: '/blog/custom-web-app-client-portal-delhi-ncr' },
@@ -139,6 +140,7 @@ const SERVICE_SEO_OVERRIDES: Record<string, ServiceSeoOverride> = {
       'Server-side Meta CAPI QualifiedLead & ClosedWon conversion feedback',
     ],
     relatedLinks: [
+      { label: 'DPDP Client Portals, Next.js RBAC & API Security Audit', href: '/blog/dpdp-compliant-client-portals-nextjs-rbac-security-delhi-ncr' },
       { label: 'WhatsApp API Lead Qualification & 72h CTWA Window', href: '/blog/whatsapp-business-api-lead-qualification-noida-gurugram' },
       { label: 'SaaS CRM vs Custom CRM 18-Month TCO & Architecture', href: '/blog/saas-crm-vs-custom-crm-tco-architecture-delhi-ncr' },
       { label: 'Dealer Portal, Tally & WhatsApp MVP Validation', href: '/blog/dealer-portal-tally-whatsapp-mvp-validation-delhi-ncr' },

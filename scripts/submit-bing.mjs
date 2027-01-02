@@ -70,6 +70,7 @@ const PRIORITY_PATHS = [
   '/blog/own-domain-vs-1999-subdomain-pharmacy-website',
   '/blog/multi-city-local-seo-city-pages-google-maps-delhi-ncr',
   '/blog/cro-zero-click-traffic-recovery-delhi-ncr',
+  '/blog/dpdp-compliant-client-portals-nextjs-rbac-security-delhi-ncr',
   '/blog/website-development-cost-panchkula-zirakpur-kharar',
   '/blog/how-to-verify-medical-store-licence-pvpi-up',
   '/contact-us',

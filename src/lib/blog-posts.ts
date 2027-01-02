@@ -70,6 +70,223 @@ export interface BlogPostEntry {
 
 export const BLOG_POSTS: BlogPostEntry[] = [
   {
+    slug: "dpdp-compliant-client-portals-nextjs-rbac-security-delhi-ncr",
+    title:
+      "DPDP-Compliant Client Portals, Next.js RBAC & API Security Audit for Delhi NCR Businesses (2027)",
+    seoTitle: "DPDP Client Portals & Next.js Security",
+    description:
+      "Prepare NCR client portals & custom CRMs before India's May 13, 2027 DPDP deadline: Rule 3 consent, Next.js Data Access Layer RBAC & OWASP checks.",
+    ogTitle:
+      "DPDP-Compliant Client Portals, Next.js RBAC & API Security Audit (2027)",
+    ogDescription:
+      "Engineering blueprint for Delhi NCR B2B portals and custom CRMs: MeitY DPDP Rules 2025 deadlines, OWASP API1-API3 Next.js Server Action hardening, and transparent INR ownership.",
+    imageAlt:
+      "DPDP-compliant Next.js client portal architecture, RBAC authorization, and API security checklist for Delhi NCR businesses",
+    about: [
+      "DPDP Rules 2025 compliance in India (May 13, 2027 deadline)",
+      "Next.js App Router Data Access Layer and Server Action security",
+      "OWASP API Security Top 10 and role-based access control (RBAC)",
+      "Custom client portals and CRMs in Delhi NCR",
+    ],
+    keywords: [
+      "dpdp compliant client portal development india",
+      "custom b2b web application cost noida gurugram",
+      "nextjs react server components system architecture india",
+      "owasp api security nextjs server actions rbac",
+      "custom web application agency faridabad ghaziabad",
+    ],
+    category: "Custom Web Apps & Security",
+    readTime: "9 min read",
+    publishedDate: "2027-01-02",
+    updatedDate: "2027-01-02",
+    market: "Ghaziabad, Noida, Gurugram, New Delhi & Faridabad (Delhi NCR)",
+    image: "/images/services/system-design.jpg",
+    featured: true,
+    author:
+      "Neeraj Kumar, Founder & Growth Strategist at Vine B Digital (UDYAM-UP-29-0208780)",
+    schemaType: "Article",
+    inLanguage: "en-IN",
+    serviceSchema: {
+      name: "DPDP-Ready Custom Client Portals, CRMs & Next.js System Architecture",
+      price: 45000,
+      priceCurrency: "INR",
+      areaServed: [
+        "Ghaziabad",
+        "Noida",
+        "Gurugram",
+        "New Delhi",
+        "Faridabad",
+        "Delhi NCR",
+      ],
+    },
+    lead:
+      "Ahead of India's May 13, 2027 DPDP Rules 2025 enforcement deadline, Delhi NCR businesses building client portals, dealer dashboards, and CRMs need unbundled Rule 3 consent, server-only Data Access Layers, and OWASP object-level RBAC. Vine B Digital ships owned Next.js CRMs from ₹25,000 and full web apps from ₹45,000.",
+    sections: [
+      {
+        heading:
+          "1. Why May 13, 2027 DPDP Enforcement Changes How NCR Client Portals Are Engineered",
+        body: "For real estate groups in Noida and Gurugram, diagnostic clinics in New Delhi, and B2B distributors across Ghaziabad and Faridabad, client portals and custom CRMs are no longer simple Excel replacements. Under India's Digital Personal Data Protection (DPDP) Act, 2023 and the DPDP Rules, 2025 notified by MeitY in November 2025, personal lead, KYC, invoice, and patient records carry binding statutory safeguards.",
+        paragraphs: [
+          "MeitY structured the DPDP Rules, 2025 across three commencement phases: Phase 1 (November 13, 2025) operationalized definitions and the Data Protection Board of India (DPBI); Phase 2 (November 13, 2026) activated the Rule 4 Consent Manager framework; and Phase 3 (May 13, 2027) brings substantive business obligations, Data Principal rights, and security safeguards (Rules 3, 5 to 16, 22, and 23) into full effect.",
+          "Under Rule 3, every digital intake form, onboarding portal, or WhatsApp CRM entry point must present an itemized notice stating what personal data is collected, the specific processing purpose, and how users can withdraw consent or submit grievances. Under the DPDP Act, 2023, failing to maintain reasonable security safeguards to prevent personal data breaches exposes Data Fiduciaries to statutory penalties of up to ₹250 crore.",
+        ],
+        bullets: [
+          "Unbundle lead consent from generic terms: Separate primary inquiry or portal onboarding consent from optional promotional WhatsApp or email broadcasts.",
+          "Enforce data minimization and retention rules: Collect only fields required for the transaction and configure clear deletion or anonymization schedules for stale inquiries.",
+          "Prepare breach and grievance workflows: Publish an active grievance contact (such as our privacy notice model at /privacy-policy) and keep server audit logs ready for incident investigation.",
+        ],
+      },
+      {
+        heading:
+          "2. Mapping OWASP API Security Top 10 (2023) to Next.js Client Portals",
+        body: "Many custom portals built with Next.js App Router fail security reviews because teams treat Server Actions and internal API routes like private UI callbacks instead of public HTTP POST endpoints. Official Next.js security guidance and the OWASP API Security Top 10 (2023) highlight four failure modes that must be audited before production launch.",
+        table: {
+          headers: [
+            "OWASP API Risk (2023)",
+            "How Agency Portals Fail in Production",
+            "Next.js App Router Engineering Fix",
+          ],
+          rows: [
+            [
+              "API1:2023 Broken Object Level Authorization (BOLA / IDOR)",
+              "Portal fetches /api/invoices/1042 or accepts clientId from browser form state without checking session ownership",
+              "Enforce ownership verification inside a server-only Data Access Layer (DAL) using the verified server session user ID before returning any record",
+            ],
+            [
+              "API2:2023 Broken Authentication",
+              "Team relies exclusively on middleware.ts redirects or hides admin buttons in React while leaving underlying POST actions unverified",
+              "Verify session tokens inside every Server Action and Route Handler independently; never accept role or userId claims from client arguments",
+            ],
+            [
+              "API3:2023 Broken Object Property Level Authorization",
+              "Server Components pass full database objects as props to Client Components, leaking internal margins, tokens, or admin flags",
+              "Map database rows into strict Data Transfer Objects (DTOs) inside the DAL and strip disallowed write fields using strict Zod schemas",
+            ],
+            [
+              "API8:2023 Security Misconfiguration & Bundle Leaks",
+              "Database helpers imported into client files or sensitive tokens accidentally prefixed with NEXT_PUBLIC_",
+              "Add import 'server-only' to every DAL and vault module, enforce Origin checks, and apply rate limiting + Cloudflare Turnstile on public routes",
+            ],
+          ],
+        },
+        note: "When building client-facing utilities that parse sensitive business CSVs or QR data, keep processing strictly in the browser where zero server storage is needed, similar to our client-side /tools/pharmacy-stock-csv-validator workflow.",
+      },
+      {
+        heading:
+          "3. Saturday System Review: 6-Point Pre-Production & Backlog Audit",
+        body: "At Vine B Digital, our Engineering & E-Commerce, Search, Local & Paid Media, and Strategy Leadership divisions run a structured pre-production system review before handing over any custom portal or CRM. Whether you are auditing an existing vendor codebase or scoping a new build in Delhi NCR, verify all six checkpoints:",
+        bullets: [
+          "1. Server-Only Data Access Layer (DAL): Confirm database queries, Firebase Admin or PostgreSQL clients, and encryption helpers sit behind import 'server-only' so Next.js fails the build if a client bundle tries to import them.",
+          "2. Role-Isolated Executive Views: Sales executives should only view assigned leads and active quotation states, blocking bulk CSV exports or wholesale margin leakage seen in shared Google Sheets.",
+          "3. Strict Input Validation & Bot Protection: Validate every POST payload with Zod, enforce Cloudflare Turnstile on public lead/login endpoints, and rate-limit auth or OTP triggers.",
+          "4. Unbundled DPDP Consent & Timestamp Logging: Store explicit consent status, timestamp, and notice version alongside lead submissions across web forms and Meta WhatsApp Cloud API workflows (₹0.1150 per utility/authentication template, 1,000 free monthly service conversations, 18% GST excluded).",
+          "5. Core Web Vitals on 4G Mobile Dashboards: Field teams in Noida, Gurugram, and Ghaziabad open portals on mobile data; hold 75th-percentile web.dev targets (LCP at or below 2.5s, INP at or below 200ms, CLS at or below 0.1).",
+          "6. Clean Migration & 100% Ownership Handover: Run a weekend CSV dry-run before switching off spreadsheets, and verify full admin ownership of GitHub repositories, Vercel/cloud hosting, domains, and databases.",
+        ],
+        paragraphs: [
+          "Before writing custom software, validate demand using structured interactive demos and calculators. You can inspect how Vine B Digital structures focused conversion interfaces across /projects/leadgenius, /projects/leadfind, /projects/neoxagency, and /projects/maakaliproperties, or model lead-leakage payback inside /tools/roi-calculator before scoping a build.",
+        ],
+      },
+      {
+        heading:
+          "4. Custom Portal, CRM & Web App Ownership Tiers in Delhi NCR (INR)",
+        body: "Instead of locking growing sales or operations teams into rising per-seat SaaS renewals or opaque vendor retainers, Vine B Digital (G, Ravidas Nagar, Patel Nagar 2nd, Ghaziabad, UP 201001, UDYAM-UP-29-0208780) delivers fixed-milestone systems with transparent INR tiers and complete code ownership.",
+        table: {
+          headers: [
+            "System Scope & Route",
+            "Starting Investment (INR)",
+            "Timeline & Core Architecture Included",
+          ],
+          rows: [
+            [
+              "Business Website & Lead Funnel (/start/website-development)",
+              "₹14,999 (one-time)",
+              "7 to 14 business days; custom Next.js pages, Core Web Vitals tuning, Turnstile intake, and WhatsApp + Cal.id routing",
+            ],
+            [
+              "Shopify & E-Commerce Storefront (/start/shopify-ecommerce)",
+              "₹24,999 (one-time)",
+              "2 to 4 weeks; prepaid UPI checkout optimization, COD verification, shipping workflows, and direct store ownership",
+            ],
+            [
+              "Custom WhatsApp CRM Pipeline (/start/crm-development)",
+              "₹25,000 (milestone)",
+              "2 to 4 weeks; role-isolated lead pipeline, UTM attribution, WhatsApp alerts, and zero per-seat SaaS fees",
+            ],
+            [
+              "Custom Web Apps & Client Portals (/start/custom-web-apps)",
+              "₹45,000 (milestone)",
+              "4 to 8 weeks; Next.js DAL + RBAC architecture, PostgreSQL/Firestore modeling, PDF billing, APIs, and full repo handover",
+            ],
+          ],
+        },
+        note: "Project briefs qualify across clear budget bands (Under ₹25,000, ₹25,000 to ₹75,000, ₹75,000 to ₹2,00,000, and ₹2,00,000+ / International USD) so engineering architecture matches real operational complexity. Review /our-services or book /contact-us/call for a technical walkthrough.",
+      },
+    ],
+    faqs: [
+      {
+        question:
+          "What is the hard compliance deadline for India's DPDP Rules, 2025?",
+        answer:
+          "MeitY's phased timeline sets May 13, 2027 as the full operational enforcement date for substantive Data Fiduciary obligations, including Rule 3 itemized notices, Data Principal rights, and reasonable security safeguards.",
+      },
+      {
+        question:
+          "Are Next.js Server Actions automatically protected by middleware.ts?",
+        answer:
+          "No. Middleware only handles request-level routing or optimistic redirects and does not guarantee protection when Server Actions are invoked directly via HTTP POST requests. Every Server Action and Route Handler must authenticate the user and verify object-level authorization inside a server-only Data Access Layer.",
+      },
+      {
+        question:
+          "How does a custom client portal prevent sales lead or margin leakage?",
+        answer:
+          "Role-based access control (RBAC) restricts each executive to assigned records, removes bulk CSV export buttons for non-admins, shapes API responses into minimal Data Transfer Objects (DTOs), and logs sensitive updates on the server.",
+      },
+      {
+        question:
+          "How much does a DPDP-ready custom CRM or Next.js client portal cost in Delhi NCR?",
+        answer:
+          "At Vine B Digital, Custom CRM Development starts at ₹25,000 (2 to 4 weeks) and full Custom Web Apps & Client Portals start at ₹45,000 (4 to 8 weeks), including 100% client ownership of the Git repository, domain, and cloud database.",
+      },
+      {
+        question:
+          "Can we validate our portal or calculator idea before committing ₹45,000+?",
+        answer:
+          "Yes. Start by auditing manual spreadsheet bottlenecks, testing interactive conversion models like /projects/leadfind or /tools/roi-calculator, and confirming clear buyer demand before scoping a milestone Next.js build.",
+      },
+    ],
+    sources: [
+      {
+        label: "MeitY: Digital Personal Data Protection (DPDP) Act & Rules Framework",
+        url: "https://www.meity.gov.in",
+      },
+      {
+        label: "Next.js Docs: How to Think About Security in Next.js (DAL & server-only)",
+        url: "https://nextjs.org/docs/app/guides/data-security",
+      },
+      {
+        label: "OWASP: API Security Top 10 (2023)",
+        url: "https://owasp.org/API-Security/editions/2023/en/0x11-t10/",
+      },
+      {
+        label: "web.dev: Core Web Vitals Thresholds (LCP, INP, CLS)",
+        url: "https://web.dev/articles/vitals",
+      },
+      {
+        label: "Meta Business Platform: WhatsApp Pricing",
+        url: "https://developers.facebook.com/docs/whatsapp/pricing",
+      },
+    ],
+    ctaLinks: [
+      { label: "Start Custom Web App or Portal (₹45,000)", href: "/start/custom-web-apps" },
+      { label: "Custom WhatsApp CRM (₹25,000)", href: "/start/crm-development" },
+      { label: "Test Lead-Leakage ROI Calculator", href: "/tools/roi-calculator" },
+      { label: "Book 45-Min System Architecture Call", href: "/contact-us/call" },
+    ],
+    takeaway:
+      "Ahead of India's May 13, 2027 DPDP enforcement date, replacing shared spreadsheets with a Next.js client portal only pays off when security is engineered into the Data Access Layer: unbundled Rule 3 consent, server-only isolation, OWASP object-level RBAC, and 100% repository ownership.",
+  },
+  {
     slug: "how-to-verify-medical-store-licence-pvpi-up",
     title:
       "How Patients Can Verify a Medical Store Licence, Pharmacist & Report Adverse Drug Reactions (PvPI 1800-180-3024) in UP (2027)",
