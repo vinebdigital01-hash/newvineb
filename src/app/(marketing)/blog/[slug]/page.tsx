@@ -7,6 +7,8 @@ import { generateSEO } from '@/lib/seo';
 import { BLOG_POSTS, getBlogPostBySlug } from '@/lib/blog-posts';
 import { SITE_CONFIG } from '@/lib/site-config';
 import { MeeshoCalculatorClient } from '@/components/MeeshoCalculatorClient';
+import { OwnershipSelfCheck } from '@/components/rescue/OwnershipSelfCheck';
+import { WhatsAppRescueCta } from '@/components/rescue/WhatsAppRescueCta';
 import { RichBlogText, stripMarkdownLinks } from '@/components/RichBlogText';
 import {
   BlogFaqAccordion,
@@ -270,9 +272,16 @@ export default async function BlogPost({ params }: { params: Promise<{ slug: str
 
             {/* Answer-First Short Executive Capsule (Zero Filler Cover Image Above Content) */}
             <div className="geo-summary rounded-r-xl border-l-2 border-[#38BDF8] bg-[#0B0E14] p-5 sm:p-8 mb-10 space-y-2 max-w-full">
-              <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#38BDF8] block">
-                Executive Summary · Quick Answer
-              </span>
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#38BDF8] block">
+                  Executive Summary · Quick Answer
+                </span>
+                {article.lastVerified && (
+                  <span className="font-mono text-[10px] sm:text-[11px] text-white/55 border border-white/10 rounded-full px-2.5 py-0.5">
+                    Last Verified: {article.lastVerified}
+                  </span>
+                )}
+              </div>
               <p className="text-base sm:text-xl leading-relaxed text-[#E2E8F0] font-normal">
                 <RichBlogText text={article.lead} />
               </p>
@@ -287,6 +296,9 @@ export default async function BlogPost({ params }: { params: Promise<{ slug: str
             <div className="space-y-12 w-full max-w-full lg:max-w-[74ch] min-w-0">
               {article.interactiveWidget === 'meesho-calculator' && (
                 <MeeshoCalculatorClient />
+              )}
+              {article.interactiveWidget === 'ownership-self-check' && (
+                <OwnershipSelfCheck />
               )}
 
               {article.sections.map((section, idx) => (
@@ -469,6 +481,14 @@ export default async function BlogPost({ params }: { params: Promise<{ slug: str
                     ))}
                   </ul>
                 </section>
+              )}
+
+              {/* Optional Rescue WhatsApp Triage CTA (Only for rescue articles) */}
+              {article.rescueRefTag && (
+                <WhatsAppRescueCta
+                  refTag={article.rescueRefTag}
+                  tierHint={article.rescueTierHint}
+                />
               )}
 
               {/* Crisp Editorial Conversion Bar (Clean Solid Contrast, Zero Raw Path Strings) */}

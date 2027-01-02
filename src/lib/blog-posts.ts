@@ -51,8 +51,11 @@ export interface BlogPostEntry {
   faqs?: BlogFaqItem[];
   sources?: BlogSourceLink[];
   ctaLinks?: { label: string; href: string }[];
-  interactiveWidget?: 'meesho-calculator';
-  schemaType?: 'Article' | 'BlogPosting';
+  interactiveWidget?: 'meesho-calculator' | 'ownership-self-check';
+  lastVerified?: string;
+  rescueRefTag?: string;
+  rescueTierHint?: string;
+  schemaType?: 'Article' | 'BlogPosting' | 'TechArticle';
   inLanguage?: string;
   about?: string[];
   keywords?: string[];
@@ -69,6 +72,1380 @@ export interface BlogPostEntry {
 }
 
 export const BLOG_POSTS: BlogPostEntry[] = [
+  {
+    slug: "2027-india-ai-website-builder-3-year-rupee-cost-audit",
+    title:
+      "2027 India AI Website Builder 3-Year Rupee Cost Audit (9 Platforms, GST & Lock-In Data)",
+    seoTitle: "2027 India AI Website Builder 3-Yr Cost Audit (Data)",
+    skipBrandSuffix: true,
+    description:
+      "First-party 2027 rupee audit of 9 AI website builders at ₹93/USD + 18% GST: Lovable, v0+Vercel Pro, AI Studio, Antigravity, Wix, Durable, Hostinger & Framer.",
+    ogTitle: "2027 India AI Website Builder 3-Year Rupee Cost Audit",
+    ogDescription:
+      "Citable data audit for founders and journalists: 36-month INR TCO, Vercel Hobby commercial ban, Firebase Studio Mar 22 sunset, and CrUX Next.js vs WordPress data.",
+    imageAlt:
+      "2027 India AI website builder 3-year rupee cost audit table comparing 9 platforms at Rs 93 USD plus 18 percent GST",
+    about: [
+      "AI website builder pricing audit India 2027",
+      "3-year INR total cost of ownership",
+      "Ghaziabad MSME digital ownership context",
+      "HTTP Archive CrUX Core Web Vitals",
+    ],
+    keywords: [
+      "India AI website builder cost study 2027",
+      "AI website 3 year rupee cost audit",
+      "Lovable Durable v0 price India GST",
+      "owned Next.js vs AI subscription cost",
+    ],
+    category: "Website Rescue",
+    readTime: "7 min read",
+    publishedDate: "2027-01-02",
+    updatedDate: "2027-01-02",
+    lastVerified: "2 Jan 2027",
+    market: "India / Delhi NCR / Tricity",
+    image: "/images/services/product-design.jpg",
+    showCoverImage: false,
+    author: "Neeraj Kumar, Founder - Vine B Digital",
+    authorType: "Person",
+    schemaType: "Article",
+    inLanguage: "en-IN",
+    rescueRefTag: "AI-COST",
+    rescueTierHint: "₹6,999 Finishing Sprint / ₹14,999 Owned Next.js (₹17,999 3-Yr)",
+    lead:
+      "Auditing 9 major AI website builders against late-December 2026 / January 2027 official pricing (₹93/USD + 18% GST) shows subscription platforms costing Indian SMBs ₹22,798 to ₹86,913 over 36 months before extra debugging top-ups or 3.2x renewal cliffs. A client-owned ₹14,999 Next.js site plus ₹1,000/yr .in domain on ₹0 commercial static edge hosting totals ₹17,999 over 3 years.",
+    sections: [
+      {
+        heading: "1. Complete 9-Platform 3-Year Audit Table (Verified 2 Jan 2027)",
+        body:
+          "Methodology: USD plans converted at ₹93.0/USD + 18% GST where applicable; annual billing used where discounted; standard .in domain renewal estimated at ₹1,000/year when not bundled. Test custom scenarios in [AI Website Cost Calculator](/tools/ai-website-cost-calculator).",
+        table: {
+          headers: ["Platform", "Monthly (w/ GST)", "3-Yr Total (INR)", "Lock-In", "Primary 2027 Risk"],
+          rows: [
+            ["Owned Next.js (Vine B)", "₹14,999 once", "₹17,999", "Zero", "Optional VPS +₹3,600/yr if backend DB required."],
+            ["Hostinger AI (Premium 48-mo)", "₹176 promo", "₹8,458 (Yr 1-3)", "Medium-High", "Jumps 3.2x to ₹449/mo + GST after promo; DB cannot export."],
+            ["Wix Core (India Annual)", "₹590", "₹22,798", "High", "Classic zero export; Studio Two keeps Wix CDN/API deps."],
+            ["WordPress.com Business", "₹755", "₹30,184", "Low", "No India datacenter listed; 91% of 11,334 2025 WP vulns in plugins."],
+            ["Framer Basic", "₹1,097", "₹42,507", "Extreme", "No redirects/staging on Basic; zero standalone code export."],
+            ["Google AI Studio + Cloud Run", "₹1,800 est.", "₹68,751", "Low", "Custom domain needs paid Cloud Billing; $6+/day bill reports."],
+            ["Google Antigravity (AI Pro)", "₹2,194", "₹81,984", "Very Low", "Free .cloud.run needs Pro/Ultra + zero prior Cloud Billing."],
+            ["v0 + Vercel Pro (Commercial)", "₹2,195 (hosting)", "₹82,013", "Low", "Hobby bans commercial sites (503 DEPLOYMENT_PAUSED)."],
+            ["Lovable Pro (100 cr/mo)", "₹2,731", "₹85,305", "Low-Medium", "Pre-May 13 2026 CSR empty HTML; $15/50cr top-ups."],
+            ["Durable Launch", "₹2,414", "₹86,913", "Extreme", "Zero code export; client-side JS redirects only."],
+          ],
+        },
+        note:
+          "Published MSME baseline context: Ghaziabad accounts for 225,397 registered Udyam MSMEs (official UP Udyam reference data), highlighting why low-lock-in owned digital assets matter for Indian small businesses.",
+      },
+      {
+        heading: "2. Four Key 2026 to 2027 Platform Shifts Affecting Indian Owners",
+        body: "Major vendor changes announced between May 2026 and January 2027 directly drive Indian rescue and migration demand:",
+        bullets: [
+          "Firebase Studio Sunset (March 22, 2027): Permanent shutdown and workspace data deletion driving Q1 2027 migrations.",
+          "Vercel Hobby Commercial Enforcement (Oct 19, 2026 ToS): Commercial sites require Vercel Pro (~₹26,338/yr w/ GST) or commercial-permitted hosting like Cloudflare Pages.",
+          "Lovable SSR Shift (May 13, 2026): New projects moved to TanStack Start SSR, leaving older Vite CSR builds sending empty HTML to Googlebot unless migrated.",
+          "Wix Studio Two Beta (Nov 2, 2026): React export still retains Wix CDN/API dependencies and drops logins, analytics consent, and SEO redirects.",
+        ],
+      },
+      {
+        heading: "3. Honest Field Performance & Security Context",
+        body: "Balanced empirical benchmarks show why lean engineering matters more than framework buzzwords:",
+        bullets: [
+          "HTTP Archive CrUX (Sep to Oct 2026): WordPress mobile CWV pass rate 48.3% to 49.0% vs Next.js 35.7% to 37.2% (driven by bloated client-side JS hurting Next.js INP: 59.7% to 60.1% vs WordPress 90.0% to 90.3%). On desktop, Next.js leads (56.9% to 58.4% vs 53.7% to 54.0%).",
+          "Patchstack 2025 Security Data: 11,334 new WordPress vulnerabilities recorded; 91% in plugins, 9% in themes, and only 6 in core.",
+        ],
+      },
+      {
+        heading: "4. How Journalists & Researchers Can Cite This Audit",
+        body:
+          "Attribution: '2027 India AI Website Builder 3-Year Rupee Cost Audit, Vine B Digital (vinebdigital.com), verified January 2, 2027 at ₹93/USD + 18% GST.' All figures are transparently sourced from public vendor pricing pages and clearly labeled as planning estimates rather than guaranteed checkout quotes.",
+      },
+    ],
+    faqs: [
+      {
+        question: "Are GST and currency exchange included in this 2027 audit?",
+        answer:
+          "Yes. USD-billed SaaS plans use the late-December 2026 rate of ₹93/USD plus 18% GST. Indian-billed INR plans (Wix, Hostinger, WordPress.com) add 18% GST transparently.",
+      },
+      {
+        question: "Can journalists republish this comparison table?",
+        answer:
+          "Yes, with plain-text source attribution linking to https://vinebdigital.com/blog/2027-india-ai-website-builder-3-year-rupee-cost-audit and noting the January 2, 2027 verification date.",
+      },
+    ],
+    sources: [
+      { label: "Lovable Official Pricing", url: "https://lovable.dev/pricing" },
+      { label: "Vercel Terms of Service", url: "https://vercel.com/legal/terms" },
+      { label: "Firebase Studio Migration Docs", url: "https://firebase.google.com/docs/studio/migrating-project" },
+      { label: "HTTP Archive CrUX Data", url: "https://httparchive.org" },
+      { label: "Patchstack Security Report", url: "https://patchstack.com/whitepaper/state-of-wordpress-security-in-2026/" },
+    ],
+    ctaLinks: [
+      { label: "Interactive 3-Yr Cost Calculator", href: "/tools/ai-website-cost-calculator" },
+      { label: "Website Renewal Checker", href: "/tools/website-renewal-checker" },
+      { label: "AI Website Rescue Hub (₹6,999)", href: "/start/ai-website-rescue" },
+    ],
+    takeaway:
+      "At ₹93/USD + 18% GST, subscription AI builders routinely cost 3x to 5x more than a client-owned ₹14,999 Next.js site over 36 months. Always compare 3-year rupee ownership, export rights, and commercial ToS before committing.",
+  },
+  {
+    slug: "website-not-secure-ssl-kaise-thik-kare-business",
+    title:
+      "Aapki Business Website Par 'Not Secure' Dikha Raha Hai? 5 Asli Wajah Aur Free SSL Fix (2027)",
+    seoTitle: "Meri Website Par Not Secure Dikha Raha Hai? SSL Fix 2027",
+    skipBrandSuffix: true,
+    description:
+      "Business website par 'Not Secure' warning? Fix expired SSL, missing HTTP->HTTPS redirect, mixed content & Cloudflare proxy loops using ₹0 DV SSL (2027).",
+    ogTitle: "Website Par 'Not Secure' Warning? 5 Free SSL Fixes (2027)",
+    ogDescription:
+      "Business-owner Hinglish SSL guide (not Chrome browser noise): why standard DV SSL costs ₹0 (not ₹3,000/yr), mixed content DevTools check, and Razorpay impact.",
+    imageAlt:
+      "Business website Not Secure SSL error fix guide showing expired certificates, mixed content, and HTTPS 301 redirect",
+    about: [
+      "Website not secure SSL fix India",
+      "Mixed content HTTPS error fix",
+      "Free DV SSL vs paid SSL markup",
+      "Cloudflare SSL redirect loop fix",
+    ],
+    keywords: [
+      "website not secure kaise thik kare",
+      "meri website par not secure dikha raha hai",
+      "mixed content SSL fix hinglish",
+      "free SSL vs paid SSL India",
+    ],
+    category: "Website Rescue",
+    readTime: "7 min read",
+    publishedDate: "2027-01-02",
+    updatedDate: "2027-01-02",
+    lastVerified: "2 Jan 2027",
+    market: "India / Delhi NCR / Tricity",
+    image: "/images/services/system-design.jpg",
+    showCoverImage: false,
+    author: "Neeraj Kumar, Founder - Vine B Digital",
+    authorType: "Person",
+    schemaType: "Article",
+    inLanguage: "en-IN",
+    rescueRefTag: "SSL-FIX",
+    rescueTierHint: "₹6,999 SSL + HTTPS + Razorpay readiness sprint (5-hr cap)",
+    lead:
+      "Agar Chrome aapki business website par 'Not Secure' dikha raha hai (sirf aapke phone mein nahi, sabhi customers ke devices par), toh yeh server SSL/HTTPS issue hai. Standard DV SSL (Let's Encrypt / Cloudflare Free SSL) ₹0 hota hai. Expired certificate, missing HTTP->HTTPS 301 redirect, ya http:// mixed content fix karne se warning aur Razorpay checkout errors turant khatam ho jate hain.",
+    sections: [
+      {
+        heading: "1. Quick Clarifier: Browser Issue vs Website Server SSL Issue",
+        body:
+          "Ek alag phone par 4G mobile data se website kholo. Agar wahan bhi 'Not Secure' aa raha hai toh aapki website server par SSL problem hai (neeche ke 5 fixes). Sirf ek Wi-Fi/phone par dikhe toh device date/time ya local DNS issue hota hai.",
+      },
+      {
+        heading: "2. 5 Real Causes on Indian Business Websites",
+        body: "When every customer device shows 'Not Secure', check these five server-side root causes first:",
+        bullets: [
+          "1. Missing SSL Certificate: Naya domain connect hua par AutoSSL / Let's Encrypt run nahi hua.",
+          "2. Expired Certificate Auto-Renew: Registrar/cPanel SSL renew fail ho gaya (common after DNS changes).",
+          "3. Missing HTTP -> HTTPS 301 Redirect: `https://` kaam karta hai par `http://` open ho jata hai bina redirect ke.",
+          "4. Mixed Content (`http://` Assets): Page HTTPS par hai par koi logo, font, ya script `http://` URL se load ho rahi hai.",
+          "5. Wrong www/non-www CNAME or Cloudflare Flexible Loop: Cloudflare par 'Flexible' SSL mode + server redirect infinite loop bana deta hai (use 'Full (Strict)').",
+        ],
+      },
+      {
+        heading: "3. SSL Renewal Markup Warning: ₹0 vs ₹1,500 to ₹4,500/year",
+        body:
+          "Bahut se Indian SMBs ko har saal 'SSL Renewal ₹3,000' ka bill bheja jata hai. Standard DV SSL (Let's Encrypt, Cloudflare Free SSL, Vercel auto-SSL) bilkul ₹0 hota hai aur Razorpay + Google Ads + browsers ke liye poori tarah secure hai. Apna renewal bill [Website Renewal Checker](/tools/website-renewal-checker) par check karo.",
+      },
+      {
+        heading: "4. Step-by-Step Fix Across Hostinger, Cloudflare & Next.js",
+        body: "Apply the exact TLS and redirect configuration matching your live hosting stack:",
+        table: {
+          headers: ["Hosting Stack", "Exact Fix Steps"],
+          rows: [
+            ["Hostinger / cPanel", "Security -> SSL -> Install Let's Encrypt / AutoSSL -> Toggle 'Force HTTPS Redirect' ON."],
+            ["Cloudflare Free SSL", "SSL/TLS mode set to 'Full (Strict)' -> Edge Certificates -> 'Always Use HTTPS' + 'Automatic HTTPS Rewrites' ON."],
+            ["Vercel / Cloudflare Pages / Next.js", "Add apex & www domains in project settings -> Verify A/CNAME DNS -> Wait for automatic TLS cert issuance."],
+          ],
+        },
+        note:
+          "Mixed Content Debug Tip: Desktop Chrome mein `F12` -> `Console` tab kholo; red/yellow `Mixed Content: insecure resource` lines exact broken `http://` URL bata deti hain.",
+      },
+      {
+        heading: "5. Why 'Not Secure' Breaks Razorpay & Google Ads",
+        body:
+          "Payment gateways live API keys unlock nahi karte aur Google Ads destination URLs disapprove ho jate hain agar SSL expired ya mixed-content error de. Dono issues ek saath fix karne ke liye [Razorpay Verification Guide](/blog/razorpay-website-verification-rejected-fix-india) aur [AI Website Rescue Hub](/start/ai-website-rescue) dekho.",
+      },
+    ],
+    faqs: [
+      {
+        question: "SSL certificate lagane ke baad bhi 'Not Secure' kyun dikh raha hai?",
+        answer:
+          "Do main reasons: (1) Page par koi purani image/script `http://` URL se load ho rahi hai (Mixed Content), ya (2) `http://` version HTTPS par permanent 301 redirect nahi ho raha.",
+      },
+      {
+        question: "Kya Free SSL (Let's Encrypt / Cloudflare) business website aur Razorpay ke liye safe hai?",
+        answer:
+          "Haan, standard 256-bit TLS encryption ke saath Let's Encrypt / Cloudflare Free DV SSL business sites, contact forms, aur Razorpay checkout ke liye poori tarah accepted aur safe hai.",
+      },
+      {
+        question: "Mera developer SSL renewal ke ₹3,000 maang raha hai, kya yeh sahi hai?",
+        answer:
+          "Normal business websites ke liye standard DV SSL ₹0 hota hai. Paid charges sirf EV/OV certificates ya written ongoing maintenance/hosting SLA ke liye valid hote hain.",
+      },
+      {
+        question: "HTTP ko HTTPS par redirect karne se SEO par kya asar padta hai?",
+        answer:
+          "Positive. Google HTTPS ko ranking & trust signal manta hai aur 301 redirect purani HTTP equity ko canonical HTTPS URL par consolidate karta hai.",
+      },
+      {
+        question: "SSL fix hone mein kitna time lagta hai?",
+        answer:
+          "DNS sahi point hone par Let's Encrypt / Cloudflare / Vercel auto-SSL aksar 10 minute se 2 hours ke andar active ho jata hai.",
+      },
+    ],
+    sources: [
+      { label: "Let's Encrypt Official Documentation", url: "https://letsencrypt.org/docs/" },
+      { label: "Cloudflare SSL/TLS Full (Strict) Docs", url: "https://developers.cloudflare.com/ssl/origin-configuration/ssl-modes/full-strict/" },
+    ],
+    ctaLinks: [
+      { label: "Website Renewal Checker", href: "/tools/website-renewal-checker" },
+      { label: "Razorpay Rejection Fix Guide", href: "/blog/razorpay-website-verification-rejected-fix-india" },
+      { label: "AI Website Rescue Hub (₹6,999)", href: "/start/ai-website-rescue" },
+      { label: "Website Development (₹14,999)", href: "/start/website-development" },
+    ],
+    takeaway:
+      "Standard DV SSL ₹0 hai. Check 4G on another phone, turn on Force HTTPS + Full (Strict), fix any `http://` mixed-content asset in DevTools Console, and stop paying ₹3,000/yr SSL markups.",
+  },
+  {
+    slug: "wix-se-nextjs-wordpress-migration-india-guide",
+    title:
+      "Wix Website Ko Next.js Ya WordPress Par Shift Kaise Karein? Zero Ranking Loss & Real Cost (2027)",
+    seoTitle: "Wix Se Next.js / WordPress Migration India Cost (2027)",
+    skipBrandSuffix: true,
+    description:
+      "Wix to Next.js or WordPress migration guide for India (2027): Studio Two beta limits, 301 redirect matrix, wixstatic images, MX email safety & INR cost.",
+    ogTitle: "Wix Se Next.js / WordPress Migration Guide (India 2027)",
+    ogDescription:
+      "Honest blueprint for leaving Wix without losing Google rankings or business emails: Studio Two export limits, /post/ & /product-page/ 301 redirects, and ₹14,999 to ₹24,999 scope.",
+    imageAlt:
+      "Wix to Next.js and WordPress migration blueprint with 301 redirect mapping and MX email record safety",
+    about: [
+      "Wix to Next.js migration India",
+      "Wix Studio Two export limits",
+      "301 redirect migration checklist",
+      "Zero downtime DNS cutover",
+    ],
+    keywords: [
+      "Wix se Next.js migration India",
+      "Wix se WordPress shift kaise kare",
+      "Wix Studio Two code export limit",
+      "Wix migration cost India 2027",
+    ],
+    category: "Website Rescue",
+    readTime: "8 min read",
+    publishedDate: "2027-01-02",
+    updatedDate: "2027-01-02",
+    lastVerified: "2 Jan 2027",
+    market: "India / Delhi NCR / Tricity",
+    image: "/images/services/web-experience.jpg",
+    showCoverImage: false,
+    author: "Neeraj Kumar, Founder - Vine B Digital",
+    authorType: "Person",
+    schemaType: "Article",
+    inLanguage: "en-IN",
+    rescueRefTag: "WIX-MIGRATION",
+    rescueTierHint: "₹14,999 (<=8 pages, 14-hr cap) / ₹24,999 (9-25 pages or blog, 22-hr cap)",
+    lead:
+      "Wix se bahar nikalna '1-click code export' nahi, balki controlled rebuild + 301 redirect migration hota hai. Classic Wix Editor bilkul export nahi deta, aur November 2, 2026 ko aaya Wix Studio Two beta bhi React export ke baad Wix CDN media/APIs par dependent rehta hai aur SEO metadata ya member login chhod deta hai. Safe exit ke liye pre-move URL crawl, /post/ aur /product-page/ 301 rules, aur MX email record backup zaroori hai.",
+    sections: [
+      {
+        heading: "1. Wix Studio Two Beta (Nov 2026) Reality Check",
+        body:
+          "Studio Two announcement ke baad kai business owners sochte hain ki Wix website ko seedhe Hostinger par export karke daal denge. Asal technical limits yeh hain:",
+        bullets: [
+          "Classic Wix Editor: Zero HTML/CSS/JS export option. Text/images manually crawl/download karke naye stack mein move karne padte hain.",
+          "Wix Studio Two Beta (Nov 2, 2026): CLI React export milta hai, par exported app Wix CDN (`wixstatic.com`) aur Wix backend APIs par dependent rehti hai.",
+          "Missing in Export: Member logins localhost ke bahar break hote hain, consent-based analytics drop ho jate hain, aur SEO redirects / multilingual data export nahi hote.",
+        ],
+      },
+      {
+        heading: "2. Stay on Wix vs WordPress vs Next.js (India 2027)",
+        body:
+          "Shift karne se pehle apne editing workflow, budget, aur speed priority ko honestly compare karo:",
+        table: {
+          headers: ["Option", "India Cost Reality (w/ GST)", "SEO & Editing Reality", "Best Fit"],
+          rows: [
+            ["Stay on Wix (Core/Business)", "Core ₹500/mo, Business ₹900/mo + GST; Yr 2 .in ₹660 / .com ₹1,817.", "Rigid /post/ & /product-page/ slugs; Wix Redirect Manager stops on exit.", "Small DIY team wanting zero developer touch."],
+            ["Shift to WordPress (.org)", "Hosting ₹2,500 to ₹8,000/yr + build ₹14,999+; plugins need patching.", "Strong Yoast/Rank Math; Patchstack recorded 11,334 WP vulns in 2025 (91% plugins).", "Blogs publishing daily via multiple non-tech editors."],
+            ["Shift to Owned Next.js", "₹14,999 (<=8 pgs) / ₹24,999 (9-25 pgs) once + ~₹1,000/yr .in domain (₹0 static edge).", "Clean URLs, native 301/308 in next.config.ts, zero plugin attack surface.", "Service firms, B2B, real estate & speed-focused brands."],
+          ],
+        },
+      },
+      {
+        heading: "3. 5-Step Zero-Ranking-Loss Migration Blueprint",
+        body:
+          "Google ranking aur running business email (name@yourdomain.in) bachane ke liye exact yeh order follow karo:",
+        bullets: [
+          "Step 1 (Pre-Move Crawl): Wix live site ke saare URLs, `<title>`, `<meta description>`, H1, aur Wix Redirect Manager rules CSV mein export karo.",
+          "Step 2 (Exact 301/308 Map): Har `/post/:slug` aur `/product-page/:slug` ko naye clean URL par 1-to-1 permanent redirect (`next.config.ts` ya server config) mein map karo. Homepage par bulk redirect mat karo.",
+          "Step 3 (Extract Media Off wixstatic.com): Sabhi images download karke `/public/images/` mein clean SEO filenames aur WebP/AVIF format mein save karo taaki Wix cancel hone par images na tootein.",
+          "Step 4 (Protect MX / SPF / DKIM Records): DNS nameserver switch se pehle Google Workspace / Zoho Mail / Microsoft 365 ke saare MX, TXT, aur CNAME records exact copy karo.",
+          "Step 5 (14-Day GSC Watch): DNS cutover ke baad sitemap.xml resubmit karo aur 14 din Search Console 404/coverage errors monitor karo.",
+        ],
+        note:
+          "Already WordPress par ho? Hamara alag [WordPress to Next.js Migration Guide](/blog/wordpress-to-nextjs-migration-delhi-ncr) dekho (yeh guide strictly Wix exit ke liye hai).",
+      },
+      {
+        heading: "4. India Migration Cost Breakdown (2027)",
+        body:
+          "Agency quotes aksar ₹1,00,000+ tak jate hain. Hamara capped Tier 4 scope transparent hai:",
+        table: {
+          headers: ["Migration Tier", "Price (INR)", "Cap & Timeline", "Included"],
+          rows: [
+            ["Small Wix Exit (<=8 pages)", "₹14,999", "14 hrs max · 7 to 14 days", "Crawl, rebuild, 301 matrix, image extraction, MX safety, 14-day 404 watch."],
+            ["Full Wix / Blog Exit (9 to 25 pgs)", "₹24,999", "22 hrs max · 10 to 21 days", "Multi-page rebuild, blog/category migration, full redirects, GSC handoff."],
+            ["Complex Velo / Member App", "Custom Quote", "Scoped in writing", "Custom auth, booking logic, or >25-page/300-post databases."],
+          ],
+        },
+        paragraphs: [
+          "Exact 3-year rupee comparison dekhne ke liye [AI Website Cost Calculator](/tools/ai-website-cost-calculator) aur apna triage check karne ke liye [Fix vs Rebuild Calculator](/tools/fix-vs-rebuild-calculator) chalao. Renewal bill high aa raha ho toh [AI Website Rescue Hub](/start/ai-website-rescue) dekho.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: "Kya Wix ka code export karke Hostinger par daal sakte hain?",
+        answer:
+          "Classic Wix bilkul export nahi deta. Wix Studio Two beta (Nov 2026) React export deta hai, par woh Wix CDN images aur runtime APIs par dependent rehta hai aur SEO/login migration drop kar deta hai. Practical solution clean rebuild + 301 redirects hota hai.",
+      },
+      {
+        question: "Migration mein meri purani Google ranking aur business email safe rahenge?",
+        answer:
+          "Haan, agar pre-move URL crawl, 1-to-1 permanent 301/308 redirects, aur DNS cutover se pehle exact MX/SPF/DKIM email records copy kiye jayein. Short temporary crawl fluctuations normal hote hain, par proper mapping se ranking equity protect rehti hai.",
+      },
+      {
+        question: "Wix par kharida hua domain kaise transfer ya repoint karein?",
+        answer:
+          "Wix Domains se EPP/Auth code request karke domain apne GoDaddy/Hostinger/Cloudflare account mein transfer kar sakte ho (ya simple DNS A/CNAME records repoint kar sakte ho).",
+      },
+      {
+        question: "Wix se WordPress shift karein ya Next.js?",
+        answer:
+          "Agar non-tech team roz 3 to 5 blog posts edit karti hai aur plugin maintenance handle kar sakti hai, toh WordPress thik hai. Agar speed, zero plugin security debt, aur low 3-year hosting cost chahiye, toh Next.js better choice hai.",
+      },
+      {
+        question: "Shift karne mein kitna time aur kharcha lagta hai?",
+        answer:
+          "<=8 pages ke liye ₹14,999 (7 to 14 days) aur 9 to 25 pages / blog migration ke liye ₹24,999 (10 to 21 days). 100% domain aur GitHub ownership aapke account mein deliver hoti hai.",
+      },
+    ],
+    sources: [
+      { label: "Wix India Official Pricing Plans", url: "https://www.wix.com/upgrade/website" },
+      { label: "Google Search Central Site Moves Guide", url: "https://developers.google.com/search/docs/crawling-indexing/site-move-with-url-changes" },
+    ],
+    ctaLinks: [
+      { label: "AI Website Rescue Hub (₹6,999)", href: "/start/ai-website-rescue" },
+      { label: "Fix vs Rebuild Calculator", href: "/tools/fix-vs-rebuild-calculator" },
+      { label: "AI Website Cost Calculator", href: "/tools/ai-website-cost-calculator" },
+      { label: "WordPress to Next.js Guide", href: "/blog/wordpress-to-nextjs-migration-delhi-ncr" },
+    ],
+    takeaway:
+      "Wix exit ek clean rebuild + 301 redirect + MX email safety project hota hai, 1-click export nahi. Wix cancel karne se pehle images download, redirects map, aur 14-day GSC watch lock karo.",
+  },
+  {
+    slug: "google-business-profile-business-site-band-ho-gaya-fix",
+    title:
+      "Google Business Profile Ki Free business.site Website Band Ho Gayi? Ab Kya Karein (2027 Guide)",
+    seoTitle: "Google business.site Band Ho Gaya? 2027 GBP Fix Guide",
+    skipBrandSuffix: true,
+    description:
+      "Google shut down .business.site pages on Mar 5, 2024 & ended redirects Jun 10, 2024. Find 5 dead link spots & launch an own-domain ₹9,999 starter in 5-7 days.",
+    ogTitle: "Google business.site Band Ho Gaya? 2027 Fix Guide",
+    ogDescription:
+      "No vendor can restore dead .business.site links. Step-by-step Hinglish GBP update guide, Google Sites vs ₹9,999 .in website, and 2027 Ask Maps FAQ tip.",
+    imageAlt:
+      "Google Business Profile retired business.site website replacement guide for Indian local businesses",
+    about: [
+      "Google business.site shutdown replacement",
+      "GBP website link edit rejected fix",
+      "Own domain starter website India",
+      "Google Ask Maps website FAQs",
+    ],
+    keywords: [
+      "Google business.site band ho gaya",
+      "business.site website not working fix",
+      "GBP website link replacement India",
+      "Google free website shut down kya karein",
+    ],
+    category: "Website Rescue",
+    readTime: "7 min read",
+    publishedDate: "2027-01-02",
+    updatedDate: "2027-01-02",
+    lastVerified: "2 Jan 2027",
+    market: "India / Delhi NCR / Tricity",
+    image: "/images/services/local-seo-google-maps-card.jpg",
+    showCoverImage: false,
+    author: "Neeraj Kumar, Founder - Vine B Digital",
+    authorType: "Person",
+    schemaType: "Article",
+    inLanguage: "en-IN",
+    rescueRefTag: "BUSINESS-SITE",
+    rescueTierHint: "₹9,999 3-page own-domain Next.js starter (5 to 7 business days)",
+    lead:
+      "Google ne free .business.site websites March 5, 2024 ko permanently band kar di thin aur automatic Maps redirects June 10, 2024 ko khatam kar diye the. Koi bhi vendor purana .business.site wapas chalu nahi kar sakta. Agar aapke GBP link, Instagram bio, ads, ya visiting cards par abhi bhi 404 khul raha hai, toh apna own .in domain launch karke 5 jagah update karna hi permanent fix hai.",
+    sections: [
+      {
+        heading: "1. 5 Places Where Your Dead .business.site Link Still Loses Calls",
+        body:
+          "Local clinics, shops, aur service owners ko kai mahino baad customer batate hain ki link khul nahi raha. Turant yeh 5 jagah audit karo:",
+        bullets: [
+          "1. Google Business Profile (Website Field): Customers seedha 'Website' button dabate hain aur 404 error dekh kar next listing par call kar dete hain.",
+          "2. Google Ads / Local Campaigns: Broken destination URL se ads disapprove ya budget waste hota hai.",
+          "3. Instagram / Facebook / WhatsApp Business Bio: Bio link click karte hi dead page khulta hai.",
+          "4. Printed Visiting Cards, Pamphlets & Counter QR Codes: Purane QR scan par blank error.",
+          "5. Justdial / IndiaMART / Local Directories: Old citation URLs jo trust todti hain.",
+        ],
+      },
+      {
+        heading: "2. What to Build Instead: Free Google Sites vs Own-Domain ₹9,999 Starter",
+        body:
+          "Agle 5 saal kisi free platform shutdown se bachne ke liye dono options compare karo:",
+        table: {
+          headers: ["Replacement Option", "Cost & Ownership", "SEO & Trust", "Shutdown Risk"],
+          rows: [
+            ["Free Google Sites", "₹0 (sites.google.com/view/...)", "Limited custom SEO/schema & weaker brand trust than .in.", "Vendor-owned URL; policy changes possible."],
+            ["Own .in Domain Starter (Vine B)", "₹9,999 once (3 pgs, 7-hr cap) + ~₹1,000/yr .in domain.", "Full HTTPS, WhatsApp/Call bar, Maps embed, GSC indexing, Razorpay-ready.", "Zero platform lock-in; 100% in your account."],
+          ],
+        },
+      },
+      {
+        heading: "3. Adding Your New https:// Website URL in GBP Without Edit Rejection",
+        body:
+          "Naya website banne ke baad Google Business Profile update karte waqt in 4 rules ka dhyaan rakho taaki edit pending ya reject na ho:",
+        bullets: [
+          "Clean HTTPS Apex URL daalo (`https://yourdomain.in`), URL shortener (bit.ly) bilkul mat daalo.",
+          "Website par exact same business name, Patel Nagar / city address, aur phone number visible rakho jo GBP profile par hai.",
+          "Site par real content live hona chahiye ('Under Construction' ya redirect page GBP bots reject kar dete hain).",
+          "Edit submit karne ke baad 24 to 72 hours wait karo; baar-baar save dabane se review loop lag sakta hai.",
+        ],
+      },
+      {
+        heading: "4. 2027 Bonus Shift: Retired GBP Q&A Feeds Ask Maps via Website FAQs",
+        body:
+          "Google ne legacy GBP Q&A API November 3, 2025 ko retire kar diya aur Gemini-powered Ask Maps rollout kiya. Ask Maps ab customer ke sawalon ka jawab aapke GBP fields, reviews, aur linked website ke visible FAQs se banata hai. Isliye apni nayi site par pricing, timings, location visits, aur WhatsApp availability ke saaf FAQs zaroor rakho. Full GBP strategy ke liye [Google Business Profile Service](/start/google-business-profile) ya [Google Maps Case Studies](/case-studies/google-maps-optimization) dekho.",
+      },
+    ],
+    faqs: [
+      {
+        question: "Kya purani .business.site website wapas chal sakti hai?",
+        answer:
+          "Nahi. Google ne March 5, 2024 ko sabhi .business.site sites shut down kar di thin aur June 10, 2024 ko Maps redirects bhi band kar diye the. Agar koi agent 'restore' karne ke paise maange toh savdhaan rahein.",
+      },
+      {
+        question: "Kya website band hone se mera Google Maps listing bhi delete ho gaya?",
+        answer:
+          "Nahi, aapka Google Business Profile aur Maps reviews safe rehte hain. Sirf Profile ka 'Website' button dead .business.site link par jaata hai, jise nayi https:// site se replace kar dena chahiye.",
+      },
+      {
+        question: "GBP mein naya website link reject ya pending kyun dikha raha hai?",
+        answer:
+          "Aksar mismatching business name/phone, HTTP non-secure link, URL shortener, ya 'Coming Soon' placeholder page ki wajah se edit pending/reject hota hai. Live matching HTTPS site add karo.",
+      },
+      {
+        question: "Purane printed visiting card / QR code ka kya karein?",
+        answer:
+          "Agar QR purane .business.site par hardcoded hai toh woh redirect nahi hoga. Naye batches par hamesha apna khud ka .in domain URL print karo taaki future mein hosting badalne par bhi QR hamesha kaam kare.",
+      },
+      {
+        question: "Apne naam ki simple website kitne mein aur kitne din mein banegi?",
+        answer:
+          "Hamara Rescue Starter package ₹9,999 one-time (3 core pages: Home, Services/Products, Contact + policy links, WhatsApp/Call bar, Maps embed, SSL, GSC) 5 to 7 business days mein 100% aapki ownership mein launch hota hai.",
+      },
+    ],
+    sources: [
+      { label: "Google Business Profile Website Shutdown Help", url: "https://support.google.com/business/answer/14368911" },
+    ],
+    ctaLinks: [
+      { label: "AI Website Rescue Hub (₹6,999)", href: "/start/ai-website-rescue" },
+      { label: "Google Business Profile Setup", href: "/start/google-business-profile" },
+      { label: "Ghaziabad HQ Services", href: "/locations/ghaziabad" },
+      { label: "Chandigarh Tricity (Remote)", href: "/locations/chandigarh" },
+    ],
+    takeaway:
+      "Dead .business.site restore nahi ho sakti. Apna .in domain + ₹9,999 3-page Next.js starter 5 to 7 din mein launch karo aur GBP, ads, WhatsApp bio, aur directories sab update kar do.",
+  },
+  {
+    slug: "lovable-v0-ai-website-cost-india-2027",
+    title:
+      "Lovable, v0, Framer & Hostinger AI Website Cost in India (2027): Credits, GST & 3-Year Reality",
+    seoTitle: "Lovable, v0 & AI Website Cost India 2027 (3-Yr INR)",
+    skipBrandSuffix: true,
+    description:
+      "Verified 2027 India INR + 18% GST (@ ₹93/USD) breakdown: Lovable ₹85,305, Durable ₹86,913, v0+Vercel Pro ₹82,013 vs ₹17,999 owned Next.js over 3 years.",
+    ogTitle: "Lovable, v0 & AI Website Cost in India (2027 Reality)",
+    ogDescription:
+      "Credits, GST, Vercel Hobby commercial 503 pause, Hostinger 3.2x renewal cliff, and honest HTTP Archive CrUX Next.js vs WordPress data.",
+    imageAlt:
+      "3-year INR cost comparison of Lovable, v0 Vercel Pro, Durable, Framer, Hostinger AI vs owned Next.js in India 2027",
+    about: [
+      "Lovable pricing in India INR GST",
+      "v0 Vercel Hobby commercial ban",
+      "Hostinger renewal price 3.2x cliff",
+      "Next.js vs WordPress Core Web Vitals",
+    ],
+    keywords: [
+      "Lovable price in India INR",
+      "Lovable credits cost India 2027",
+      "v0 Vercel Pro cost India",
+      "AI website builder 3 year cost India",
+    ],
+    category: "Website Rescue",
+    readTime: "8 min read",
+    publishedDate: "2027-01-02",
+    updatedDate: "2027-01-02",
+    lastVerified: "2 Jan 2027",
+    market: "India / Delhi NCR / Tricity",
+    image: "/images/services/ecommerce-showcase.jpg",
+    showCoverImage: false,
+    author: "Neeraj Kumar, Founder - Vine B Digital",
+    authorType: "Person",
+    schemaType: "Article",
+    inLanguage: "en-IN",
+    rescueRefTag: "AI-COST",
+    rescueTierHint: "₹6,999 Finishing Sprint / ₹14,999 Full Owned Next.js Website (₹17,999 3-Yr)",
+    lead:
+      "₹465/month ya free AI builders paper par saste lagte hain, par FX (₹93/USD late-Dec 2026), 18% GST, credit burn top-ups, aur Vercel Hobby commercial ban jodte hi 3-year bill ₹82,000 se ₹87,000 cross kar jata hai. Owned ₹14,999 Next.js site + ₹1,000/yr .in domain (₹0 static edge hosting) 3 saal mein ~₹17,999 padti hai (~79% savings vs Lovable Pro).",
+    sections: [
+      {
+        heading: "1. Verified 3-Year Rupee TCO Comparison (Late Dec 2026 / Jan 2027)",
+        body:
+          "Interactive sliders aur custom top-ups ke saath apna exact figure [AI Website Cost Calculator](/tools/ai-website-cost-calculator) par check karo. Summary table (FX ₹93/USD + 18% GST):",
+        table: {
+          headers: ["Platform", "Est. Monthly (w/ GST)", "3-Yr Total (INR)", "Lock-In / Key Caveat"],
+          rows: [
+            ["Owned Next.js (Vine B, 5-8 pgs)", "₹14,999 once", "₹17,999", "Zero lock-in; ₹0 static edge hosting (optional VPS +₹3,600/yr)."],
+            ["Lovable Pro (100 cr/mo)", "₹2,731/mo", "₹85,305", "Excludes $15/50cr debug top-ups; pre-May 13 2026 = CSR empty HTML."],
+            ["v0 + Vercel Pro (Commercial)", "₹2,195/mo (hosting)", "₹82,013", "Hobby bans commercial use (503 DEPLOYMENT_PAUSED risk)."],
+            ["Durable Launch", "₹2,414/mo", "₹86,913", "Extreme lock-in; zero code export, JS redirects only."],
+            ["Framer Basic", "₹1,097/mo", "₹42,507", "No redirects/staging on Basic; zero standalone code export."],
+            ["Wix Core (India Annual)", "₹590/mo", "₹22,798", "Classic Wix zero export; Studio Two keeps Wix CDN/API deps."],
+            ["Hostinger AI (Premium 48-mo)", "₹176/mo promo", "₹8,458 (Yr 1-3)", "Renews 3.2x higher at ₹449/mo + GST (₹6,358/yr) after promo."],
+          ],
+        },
+        note:
+          "Checked 2 Jan 2027 on official pricing pages at ₹93/USD + 18% GST. Confirm live checkout rates before purchase.",
+      },
+      {
+        heading: "2. The v0 + Vercel Hobby Commercial Ban Trap",
+        body:
+          "Bahut se founders v0 ya Lovable code GitHub par daal kar Vercel Hobby free plan par live business website chala dete hain. Vercel Terms of Service (Section 4, updated October 19, 2026) Hobby ko strictly personal, non-commercial projects tak limit karta hai. Commercial site par 503 DEPLOYMENT_PAUSED hone se pehle ya toh Vercel Pro ($20/seat/mo, ~₹26,338/yr w/ GST) lo ya commercial-permitted static host (Cloudflare Pages / Hostinger / VPS) par deploy karo.",
+      },
+      {
+        heading: "3. Honest Next.js vs WordPress Speed & Security Reality (CrUX 2026)",
+        body:
+          "Hum hype nahi bechte: framework ka naam akele mobile speed guarantee nahi karta. Observed 2025 to 2026 industry field data yeh batata hai:",
+        bullets: [
+          "HTTP Archive CrUX (Sep to Oct 2026): Real-user mobile Core Web Vitals pass rate WordPress par 48.3% to 49.0% hai, jabki Next.js par 35.7% to 37.2% (heavy client-side JS bundles mobile INP ko hurt karte hain: Next.js 59.7% to 60.1% vs WordPress 90.0% to 90.3%). Desktop par Next.js aage hai (56.9% to 58.4% vs 53.7% to 54.0%).",
+          "Patchstack 2025 Security Data: WordPress ecosystem mein 11,334 nayi vulnerabilities record hui thin, jinme se 91% plugins mein thin, 9% themes mein, aur sirf 6 core mein.",
+          "Honest Takeaway: Sirf lean, server-rendered Next.js builds (kam client JS!) plugin security debt khatam karte hain bina mobile INP kharab kiye.",
+        ],
+      },
+      {
+        heading: "4. Kab AI Builder Rakhna Sahi Hai vs Kab Own Website Lena",
+        body:
+          "Agar aap sirf weekend idea validate kar rahe ho ya free subdomain demo dikhana hai, toh Lovable $5/20cr entry ya AI Studio free tier bilkul smart hai. Jab real customers, Razorpay live checkout, Google SEO rankings, aur 3-year ownership matter karne lagein, tab [AI Website Rescue Hub](/start/ai-website-rescue) ya [Website Development](/start/website-development) par owned build lo. General NCR agency quotes ke liye [Delhi NCR Website Cost Guide](/blog/website-development-cost-delhi-ncr) dekho.",
+      },
+    ],
+    faqs: [
+      {
+        question: "Lovable Pro ka India mein GST ke saath exact price kitna padta hai?",
+        answer:
+          "Global Pro ($25/mo ya $250/yr, 100 credits) late-Dec 2026 ₹93/USD + 18% GST par ~₹2,731/mo ya ~₹27,435/yr padta hai. Kuch Indian checkouts par lighter $5/mo (20 cr, ~₹546 to ₹570/mo) entry step bhi dikha tha.",
+      },
+      {
+        question: "Kya Lovable cancel karne ke baad website aur backend chalte rehte hain?",
+        answer:
+          "Zero credit balance ya cancellation par built-in AI features aur Cloud backend execution pause ho sakta hai. Custom domain live rakhne ke liye Pro active rakhna ya GitHub export karke alag hosting par move karna padta hai.",
+      },
+      {
+        question: "Kya main apni commercial business site Vercel Hobby free plan par host kar sakta hoon?",
+        answer:
+          "Nahi. Vercel Hobby strictly non-commercial personal use ke liye hai (ToS Section 4, Oct 19, 2026). Commercial websites ko Vercel Pro ya Cloudflare Pages / Hostinger / VPS par move karo.",
+      },
+      {
+        question: "3 saal mein AI builder sasta padta hai ya custom website?",
+        answer:
+          "Heavy subscription AI builders (Lovable ₹85,305, Durable ₹86,913, Vercel Pro ₹82,013) ke muqable ₹14,999 one-time owned Next.js + ₹1,000/yr .in domain (~₹17,999) ~79% sasta padta hai.",
+      },
+      {
+        question: "Kya Indian debit card/UPI Lovable aur Vercel par chalta hai?",
+        answer:
+          "International SaaS platforms (Lovable, v0, Vercel, Framer, Durable) mostly international-enabled credit/debit cards maangte hain; recurring auto-debit par RBI e-mandate declines common hote hain.",
+      },
+    ],
+    sources: [
+      { label: "Vercel Terms of Service", url: "https://vercel.com/legal/terms" },
+      { label: "Lovable Official Pricing", url: "https://lovable.dev/pricing" },
+      { label: "HTTP Archive Web Almanac / CrUX", url: "https://httparchive.org" },
+      { label: "Patchstack WordPress Security Report", url: "https://patchstack.com/whitepaper/state-of-wordpress-security-in-2026/" },
+    ],
+    ctaLinks: [
+      { label: "3-Year AI Cost Calculator", href: "/tools/ai-website-cost-calculator" },
+      { label: "Fix vs Rebuild Calculator", href: "/tools/fix-vs-rebuild-calculator" },
+      { label: "AI Website Rescue Hub (₹6,999)", href: "/start/ai-website-rescue" },
+      { label: "Delhi NCR Website Cost Guide", href: "/blog/website-development-cost-delhi-ncr" },
+    ],
+    takeaway:
+      "AI builders idea validation ke liye best hain, par 36-month business ownership mein USD + 18% GST + top-up credits bahut mehnge padte hain. Apna number calculator mein run karke smart switch lo.",
+  },
+  {
+    slug: "website-se-enquiry-nahi-aa-rahi-fix-hindi",
+    title:
+      "Website Bani Hai Par Enquiry Nahi Aa Rahi? 8 Asli Lead-Leak Bugs Aur Fix (Hinglish 2027)",
+    seoTitle: "Website Se Enquiry Nahi Aa Rahi? 8 Lead Fixes (2027)",
+    skipBrandSuffix: true,
+    description:
+      "Website se calls ya WhatsApp leads nahi aa rahi? Fix broken PHP mail(), mobile 4G speed, hidden CTA (+ free zero-JS WhatsApp snippet), copy & trust (2027).",
+    ogTitle: "Website Se Enquiry Nahi Aa Rahi? 8 Lead-Leak Fixes (2027)",
+    ogDescription:
+      "Practical Hinglish audit for Indian SMBs: form spam checks, 84.25% mobile UX, copy-paste zero-JS WhatsApp button snippet, and ₹6,999 vs ₹14,999 rescue matrix.",
+    imageAlt:
+      "Website lead generation troubleshooting checklist fixing broken forms, mobile speed, and WhatsApp CTA visibility",
+    about: [
+      "Website lead generation troubleshooting",
+      "Broken contact form PHP mail fix",
+      "Zero-JS WhatsApp button HTML snippet",
+      "Mobile conversion optimization India",
+    ],
+    keywords: [
+      "website se enquiry nahi aa rahi",
+      "website se leads nahi aa rahi fix",
+      "contact form email nahi aa raha",
+      "website me whatsapp button html code",
+    ],
+    category: "Website Rescue",
+    readTime: "8 min read",
+    publishedDate: "2027-01-02",
+    updatedDate: "2027-01-02",
+    lastVerified: "2 Jan 2027",
+    market: "India / Delhi NCR / Tricity",
+    image: "/images/services/whatsapp-crm-kanban.jpg",
+    showCoverImage: false,
+    author: "Neeraj Kumar, Founder - Vine B Digital",
+    authorType: "Person",
+    schemaType: "Article",
+    inLanguage: "en-IN",
+    rescueRefTag: "NO-ENQUIRY",
+    rescueTierHint: "₹6,999 conversion & form fix sprint / ₹14,999 Next.js rebuild",
+    lead:
+      "Agar website bani hui hai par WhatsApp calls aur form enquiries zero hain, toh pehle 2 minute mein split samjho: traffic hi nahi aa raha (SEO/Maps/Ads issue), ya visitors aa rahe hain par form fail hone, slow 4G mobile load, ya hidden WhatsApp button ki wajah se bounce kar rahe hain (conversion leak). Neeche 8 silent killers aur ek free zero-JS WhatsApp button snippet hai.",
+    sections: [
+      {
+        heading: "1. Traffic Nahi Hai vs Traffic Hai Par Leads Nahi (Quick Diagnostic)",
+        body:
+          "Google Search Console aur GA4 kholo: agar last 30 days mein `<100` impressions aur `<20` visitors hain toh pehle Google visibility ([Website Google Par Show Nahi Ho Rahi Guide](/blog/website-google-par-show-nahi-ho-rahi-kya-karein)) fix karo. Agar visitors aa rahe hain par enquiries zero hain, toh yeh 6 conversion bugs check karo.",
+      },
+      {
+        heading: "2. Silent Killer #1: Broken PHP mail() & Forms Landing in Spam",
+        body:
+          "Abhi apne phone se apni hi website ka contact form test submit karo. Agar 2 minute mein inbox (aur Spam folder dono) check karne par email nahi aata, toh server PHP `mail()` silently fail ho raha hai ya SPF/DKIM record missing hai. Proper SMTP/Resend API ya WhatsApp/Telegram instant alert wire karo.",
+      },
+      {
+        heading: "3. Silent Killer #2: Mobile 4G Load Speed & Jumping Buttons",
+        body:
+          "StatCounter (October 2026) ke mutabik India mein **84.25% web traffic mobile** se aata hai. Agar 3MB uncompressed banner images ya heavy slider JS ki wajah se phone par site 4+ seconds leti hai, toh visitor click karke back dabata hai.",
+      },
+      {
+        heading: "4. Silent Killer #3: Hidden WhatsApp CTA + Free Zero-JS Snippet",
+        body:
+          "Indian SMB buyers long 7-field forms nahi bharte; unhe 1-tap WhatsApp ya Call chahiye. Heavy third-party chat widgets ke bina yeh lightweight zero-JS HTML snippet apni site par laga sakte ho (number aur message replace karo):",
+        paragraphs: [
+          "HTML Snippet (zero external JS, 0 KB bloat): `<a href=\"https://wa.me/91XXXXXXXXXX?text=Hi%2C%20I%20want%20details\" target=\"_blank\" rel=\"noopener noreferrer\" style=\"position:fixed;right:16px;bottom:20px;background:#059669;color:#fff;padding:12px 18px;border-radius:999px;font-weight:600;text-decoration:none;z-index:50\">WhatsApp Us</a>`",
+          "Tip: Phone screen par bottom-bar ke saath overlap na ho isliye mobile `bottom:80px` ya clean inline hero CTA button best convert karta hai.",
+        ],
+      },
+      {
+        heading: "5. Generic AI Copy, Missing INR Context & Local Trust Leaks",
+        body:
+          "Visitors 5 second mein 3 sawal judge karte hain: yeh company asli hai kya? Price range kya hai? Aur mere city mein serve karti hai kya?",
+        bullets: [
+          "Silent Killer #4 (Generic AI Copy): 'We deliver innovative digital solutions' hata kar exact service + city + outcome likho.",
+          "Silent Killer #5 (No Price Anchor): Kam se kam starting range (e.g., ₹X se) dikhane se serious buyers trust karte hain aur time-wasters filter hote hain.",
+          "Silent Killer #6 (Missing Local Trust): Real address, MSME/GST registration, authentic photos, aur working live client links dikhao.",
+          "Silent Killer #7 (Dead Follow-Up): Lead aane ke 15 minute ke andar call/WhatsApp na jaaye toh competitor deal le jata hai. Simple lead sheet / CRM ([Custom CRM](/start/crm-development)) use karo.",
+          "Silent Killer #8 (Broken Mobile Form Keyboard): Phone input par `type=\"tel\"`, zero overlapping cookie popups, aur clear submit confirmation message rakho.",
+        ],
+      },
+      {
+        heading: "6. Fix Sprint (₹6,999) vs Clean Rebuild (₹14,999)",
+        body:
+          "Apni situation neeche match karo ya [Fix vs Rebuild Calculator](/tools/fix-vs-rebuild-calculator) run karo:",
+        table: {
+          headers: ["Observed Issue", "Best Route", "Timeline & Cap"],
+          rows: [
+            ["Site clean hai, bas form mail fail + WhatsApp CTA + GSC wiring chahiye", "Tier 1: ₹6,999 Finishing Sprint", "3 to 5 days (5-hr cap)"],
+            ["Slow/bloated mobile site, generic AI text, broken UX & zero leads", "Tier 3: ₹14,999 Next.js Rebuild", "7 to 14 days (12-hr cap)"],
+          ],
+        },
+        paragraphs: [
+          "Conversion leak ka rupee impact dekhne ke liye [ROI & Lead-Leakage Calculator](/tools/roi-calculator) ya poora rescue scope dekhne ke liye [AI Website Rescue Hub](/start/ai-website-rescue) dekho.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: "Contact form submit hota hai par email nahi aata, kaise check karein?",
+        answer:
+          "Khud test submission karke Inbox aur Spam dono check karo. Missing hone par SMTP logs, SPF/DKIM DNS records, aur API route error status check karo; safest setup transactional API email (Resend/Brevo) + instant WhatsApp/Telegram alert hota hai.",
+      },
+      {
+        question: "Website par WhatsApp button kahan lagana best hota hai?",
+        answer:
+          "Hero section ke right below ek primary button aur mobile par bottom-thumb zone mein clean non-overlapping CTA. Pre-filled message rakho taaki customer ko typing na karni pade.",
+      },
+      {
+        question: "Kya bina ads chalaye website se enquiry aa sakti hai?",
+        answer:
+          "Haan, Local SEO + Google Business Profile + high-intent guides se organic calls aati hain, par realistic timeframe 60 to 90+ days compounding hota hai. Fast leads ke liye YouTube/Reels/Maps ya targeted ads saath chalao.",
+      },
+      {
+        question: "Purani slow website ko thik karwayein ya naya banwayein?",
+        answer:
+          "Agar codebase clean hai toh ₹6,999 Finishing Sprint kaafi hota hai. Agar purani site heavy plugins ya AI spaghetti DOM par hai, toh ₹14,999 lean Next.js rebuild zyada fast aur cheap padta hai.",
+      },
+      {
+        question: "Redesign mein Google ranking toh nahi giregi?",
+        answer:
+          "Proper URL map, exact 301/308 redirects, aur title/H1/canonical continuity preserve karke redesign karne par ranking equity safe rehti hai.",
+      },
+    ],
+    sources: [
+      { label: "StatCounter India Mobile vs Desktop Share", url: "https://gs.statcounter.com/platform-market-share/desktop-mobile-tablet/india" },
+      { label: "web.dev Core Web Vitals Thresholds", url: "https://web.dev/articles/vitals" },
+    ],
+    ctaLinks: [
+      { label: "Fix vs Rebuild Calculator", href: "/tools/fix-vs-rebuild-calculator" },
+      { label: "ROI & Lead-Leakage Calculator", href: "/tools/roi-calculator" },
+      { label: "AI Website Rescue Hub (₹6,999)", href: "/start/ai-website-rescue" },
+      { label: "Website Not Showing on Google Fix", href: "/blog/website-google-par-show-nahi-ho-rahi-kya-karein" },
+    ],
+    takeaway:
+      "Pehle apna contact form khud submit karke test karo, phir 4G mobile par speed aur WhatsApp button check karo. Chhote conversion bugs 5-hr ₹6,999 sprint mein band ho jate hain.",
+  },
+  {
+    slug: "website-google-par-show-nahi-ho-rahi-kya-karein",
+    title:
+      "Website Google Par Show Nahi Ho Rahi Kya Karein? 7 Asli Wajah, AI SPA Bug & Fix (2027)",
+    seoTitle: "Website Google Par Show Nahi Ho Rahi? 2027 Fix Guide",
+    skipBrandSuffix: true,
+    description:
+      "Website Google par show ya index nahi ho rahi? 2-min site: test, noindex/robots blockers, Lovable empty-HTML SPA bug & Crawled Not Indexed Hinglish fix.",
+    ogTitle: "Website Google Par Show Nahi Ho Rahi? 7 Fixes (2027)",
+    ogDescription:
+      "Roman Hinglish business-owner guide covering site: checks, empty React HTML shells on AI websites, Crawled - currently not indexed fixes, and GBP Maps.",
+    imageAlt:
+      "Troubleshooting guide for business websites not showing or indexing on Google India including AI SPA HTML bug",
+    about: [
+      "Website not showing on Google fix",
+      "Crawled currently not indexed Hinglish fix",
+      "Lovable empty HTML Googlebot crawl bug",
+      "Google Search Console sitemap verification",
+    ],
+    keywords: [
+      "website Google par show nahi ho rahi kya karein",
+      "crawled currently not indexed fix hinglish",
+      "Lovable website Google par rank nahi kar rahi",
+      "nayi website Google par kaise laye",
+    ],
+    category: "Website Rescue",
+    readTime: "8 min read",
+    publishedDate: "2027-01-02",
+    updatedDate: "2027-01-02",
+    lastVerified: "2 Jan 2027",
+    market: "India / Delhi NCR / Tricity",
+    image: "/images/services/google-maps-local-rank.jpg",
+    showCoverImage: false,
+    author: "Neeraj Kumar, Founder - Vine B Digital",
+    authorType: "Person",
+    schemaType: "Article",
+    inLanguage: "en-IN",
+    rescueRefTag: "NOT-ON-GOOGLE",
+    rescueTierHint: "₹6,999 technical indexing fix / ₹9,999/mo SEO & GBP retainer",
+    lead:
+      "Note: Yeh guide business websites Google Search mein index na hone ke baare mein hai (Chrome 'site can't be reached' error nahi). Turant Google par `site:yourdomain.in` search karo: agar 0 results hain toh noindex/robots/GSC blocker ya AI-built empty HTML bug hai; agar brand name par dikh rahi hai par service keyword par nahi, toh SEO authority aur local content issue hai.",
+    sections: [
+      {
+        heading: "1. 2-Minute site:yourdomain.in Diagnostic Test",
+        body:
+          "Google Search mein exact `site:yourdomain.in` type karo (bina space ya https ke):",
+        table: {
+          headers: ["Test Result", "Exact Diagnosis", "Immediate Fix Path"],
+          rows: [
+            ["0 Results", "Site bilkul index nahi hui (noindex, robots block, missing sitemap, ya empty HTML).", "Steps 2 & 3 neeche check karo."],
+            ["Only Homepage Indexed", "Orphan inner pages, thin AI copy, ya 'Crawled - currently not indexed'.", "Step 4 & strong internal linking add karo."],
+            ["Brand Name Dikh Rahi, Service Par Nahi", "Indexing thik hai; ranking competition/authority gap hai.", "Step 5 (Local SEO, GBP, service pages) follow karo."],
+          ],
+        },
+      },
+      {
+        heading: "2. 4 Classic Technical Blockers",
+        body:
+          "Launch ke baad yeh 4 galtiyan sabse zyada indexing rok deti hain:",
+        bullets: [
+          "1. Staging `noindex` Leftover: `<meta name=\"robots\" content=\"noindex\">` ya WordPress 'Discourage search engines' checkbox ON reh jana.",
+          "2. `robots.txt` Blocking Crawlers: `yourdomain.in/robots.txt` khol kar check karo kahin `Disallow: /` toh nahi likha.",
+          "3. Unverified GSC & Missing Sitemap: Google Search Console mein domain verify karke `sitemap.xml` submit karo.",
+          "4. Duplicate HTTP / WWW / Apex Canonicals: Ensure ek hi HTTPS version (`https://yourdomain.in`) canonical ho aur baaki 301/308 redirect hon.",
+        ],
+      },
+      {
+        heading: "3. 2026 to 2027 AI Website Bug: Empty HTML on Pre-May Lovable / React SPAs",
+        body:
+          "Apni website par Right-Click -> `View Page Source` dabao. Agar poora content gayab hai aur sirf `<div id=\"root\"></div>` aur `<script>` tag dikh raha hai, toh aapka AI builder client-side React (CSR) bhej raha hai.",
+        paragraphs: [
+          "Pre-May 13, 2026 Lovable builds Vite CSR par bani thin (May 13, 2026 ke baad naye projects TanStack Start SSR par shift hue). Empty HTML shells crawl karne mein Googlebot extra render queue lagata hai aur kai baar index skip kar deta hai. Solution: SSR upgrade ya lean Next.js App Router rebuild ([AI Website Rescue Hub](/start/ai-website-rescue)).",
+        ],
+      },
+      {
+        heading: "4. 'Crawled - Currently Not Indexed' Fix (Hinglish)",
+        body:
+          "Search Console mein bar-bar 'Request Indexing' dabane se yeh error thik nahi hota. Google ne page padh liya hai, par abhi index karne layak unique value nahi mili:",
+        bullets: [
+          "Duplicate / Generic AI Paragraphs replace karo specific business details, real INR context, FAQs, aur original checklists se.",
+          "Har page ko kam se kam 2 to 3 relevant internal pages se link karo (orphan pages skip ho jate hain).",
+          "Near-duplicate city-swap clones mat banao (2026 spam updates inhe demote karte hain).",
+        ],
+      },
+      {
+        heading: "5. Website Indexing vs Google Maps Visibility & Honest Timelines",
+        body:
+          "Nayi website ka Google par index hona aksar kuch dino se 2 to 3 weeks leta hai, jabki competitive keywords par Page 1 rank karna months (60 to 90+ days compounding) leta hai. Koi genuine agency #1 ranking guarantee nahi deti. Local calls ke liye apni site ke saath [Google Business Profile](/start/google-business-profile) aur [Technical SEO Retainer](/start/seo) align karo.",
+      },
+    ],
+    faqs: [
+      {
+        question: "Nayi website Google par aane mein kitne din lagte hain?",
+        answer:
+          "Clean HTML, valid sitemap.xml, aur GSC Request Indexing ke baad aksar kuch dino se 2 weeks mein brand URL index ho jata hai. Service keywords par rank karne mein 60 to 120+ days lagte hain.",
+      },
+      {
+        question: "Search Console mein 'Crawled - currently not indexed' kaise thik karein?",
+        answer:
+          "Spam Request Indexing band karo. Thin/duplicate AI content rewrite karo, clear H1/meta/canonical do, internal links add karo, aur page par real original value add karke resubmit karo.",
+      },
+      {
+        question: "Lovable ya AI se bani website Google par kyun nahi dikh rahi?",
+        answer:
+          "Aksar pre-May 2026 CSR builds blank `<div id='root'>` HTML bhejti hain, ya subdomain/noindex leftover rehta hai. View Page Source check karke SSR/Next.js migrate karo.",
+      },
+      {
+        question: "Kya paise dekar organic Google listing jaldi aati hai?",
+        answer:
+          "Nahi. Google Ads (Sponsored) se turant top slot mil sakta hai, par organic indexation aur SEO rankings kharidi nahi ja sakti.",
+      },
+      {
+        question: "Business name par dikh rahi hai par service keyword par nahi, kya karein?",
+        answer:
+          "Iska matlab indexing healthy hai par topical authority aur location/service depth kam hai. Har core service ke liye dedicated useful page + GBP alignment + earned citations build karo.",
+      },
+    ],
+    sources: [
+      { label: "Google Search Console Page Indexing Report", url: "https://support.google.com/webmasters/answer/7440203" },
+      { label: "Google JavaScript SEO Basics", url: "https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics" },
+    ],
+    ctaLinks: [
+      { label: "AI Website Rescue Hub (₹6,999)", href: "/start/ai-website-rescue" },
+      { label: "Fix vs Rebuild Calculator", href: "/tools/fix-vs-rebuild-calculator" },
+      { label: "Technical SEO & GEO Retainer", href: "/start/seo" },
+      { label: "Website Se Enquiry Nahi Aa Rahi", href: "/blog/website-se-enquiry-nahi-aa-rahi-fix-hindi" },
+    ],
+    takeaway:
+      "`site:yourdomain.in` + `View Page Source` + `robots.txt` yeh 3 checks 2 minute mein bata dete hain ki problem crawl blocker hai, AI empty HTML bug hai, ya authority gap.",
+  },
+  {
+    slug: "google-ai-studio-antigravity-custom-domain-without-billing",
+    title:
+      "Google AI Studio & Antigravity Website Live Kaise Kare? Custom Domain, Billing Trap & March 2027 Fix",
+    seoTitle: "Google AI Studio & Antigravity Custom Domain (2027 Fix)",
+    skipBrandSuffix: true,
+    description:
+      "Connect custom domains from Google AI Studio or Antigravity without surprise $6+/day Cloud Run bills, plus urgent Firebase Studio March 22, 2027 export guide.",
+    ogTitle:
+      "Google AI Studio & Antigravity Custom Domain Without Billing Trap (2027)",
+    ogDescription:
+      "Hinglish + developer guide covering .ai.studio and .cloud.run limits, GitHub export to Cloudflare Pages/Hostinger, Vercel Hobby commercial ban, and Firebase Studio March 22, 2027 shutdown.",
+    imageAlt:
+      "Google AI Studio and Antigravity custom domain setup, Cloud Run billing avoidance, and Firebase Studio March 2027 migration guide",
+    about: [
+      "Google AI Studio custom domain without billing",
+      "Google Antigravity Apps deployment",
+      "Firebase Studio March 22 2027 shutdown migration",
+      "Cloud Run billing cost avoidance",
+    ],
+    keywords: [
+      "Google AI Studio custom domain without billing",
+      "Antigravity website live kaise kare",
+      "Firebase Studio shutdown March 2027 migrate",
+      "Cloud Run $6 day billing surprise fix",
+      "export Google AI Studio to Cloudflare Pages",
+    ],
+    category: "Website Rescue",
+    readTime: "9 min read",
+    publishedDate: "2027-01-02",
+    updatedDate: "2027-01-02",
+    lastVerified: "2 Jan 2027",
+    market: "India / Delhi NCR / Tricity",
+    image: "/images/services/web-experience.jpg",
+    showCoverImage: false,
+    featured: true,
+    author: "Neeraj Kumar, Founder - Vine B Digital",
+    authorType: "Person",
+    schemaType: "TechArticle",
+    inLanguage: "en-IN",
+    rescueRefTag: "AI-STUDIO-DEPLOY",
+    rescueTierHint: "₹6,999 GitHub export + custom domain + SSL sprint (5-hr cap)",
+    lead:
+      "Google AI Studio (.ai.studio) aur Antigravity Apps (.cloud.run) free subdomain hosting dete hain, par custom domain (.in / .com) directly attach karne ke liye dono platforms paid Google Cloud Billing maangte hain. Zero-billing commercial launch ke liye apna project ZIP ya GitHub par export karke Cloudflare Pages ya Hostinger par deploy karo, aur agar aap Firebase Studio use kar rahe ho toh March 22, 2027 permanent shutdown aur data wipe se pehle abhi export karo.",
+    leadExtra:
+      "Clarification: Static UI aur frontend assets ₹0 Cloudflare Pages par chal sakte hain, par live Gemini API calls ya server databases ke liye secure server-side API keys aur usage billing hamesha separate rehti hain.",
+    sections: [
+      {
+        heading: "1. Quick Answer Table: Free Subdomain vs Paid GCP vs Zero-Billing Exit",
+        body:
+          "Apni AI app live karne se pehle teeno deployment options ka exact rupee aur billing impact compare karo (late-Dec 2026 / Jan 2027 official docs, FX ₹93/USD):",
+        table: {
+          headers: ["Deployment Option", "Custom Domain (.in / .com)", "Billing / Card Requirement", "Best Use Case"],
+          rows: [
+            ["Google AI Studio (.ai.studio)", "Not allowed on Starter Tier; paid Cloud Billing required.", "No prior billing needed for Starter apps (up to 10 in official docs; 2 in older checks).", "Internal prototypes & quick demo sharing."],
+            ["Google Antigravity (.cloud.run)", "Custom domain requires paid Cloud Billing.", "Personal Google AI Pro ($19.99/mo, ~₹2,194 w/ GST) or Ultra + zero prior Cloud Billing history.", "Solo builders testing live web previews."],
+            ["Paid Cloud Run + Cloud Domains", "Works, though AI Studio Nov 2026 Publish buys new domains only.", "Pay-as-you-go GCP Billing + Cloud Domains (~$12+/yr) + Cloud DNS ($0.20+/mo).", "Apps already requiring GCP backend/IAM."],
+            ["Export GitHub -> Cloudflare Pages / Hostinger", "Full custom .in/.com + Free SSL + HTTP->HTTPS.", "₹0 static edge hosting on Cloudflare Pages (commercial permitted!).", "Production Indian SMB & D2C websites."],
+          ],
+        },
+      },
+      {
+        heading: "2. Google AI Studio Custom Domain Rules & Billing Traps",
+        body:
+          "November 2026 mein Cloud Domains rollout ke baad r/GoogleAIStudio aur r/googlecloud par sabse zyada confusion in teen rules se aa rahi hai:",
+        bullets: [
+          "External Domain Direct Connect Gap: AI Studio ke Publish flow mein naye domains Cloud Domains / Squarespace ke through purchase karne ka option diya gaya hai. Pehle se GoDaddy/Hostinger par kharida .in domain attach karne ke liye manual Cloud Run domain mapping ya code export zaroori padta hai.",
+          "Community-Reported $6+/Day Cloud Run Bills: Kuch developers ne accidental min-instances ya always-on CPU settings ki wajah se chhoti traffic par bhi $6+/day billing spike report ki hai. Always check min-instances=0 aur billing budget alerts.",
+          "Direct-URL 404 Bugs: Multi-page SPA exports (React Router / Vite) ko jab seedha Cloud Run ya static host par daalte hain, toh /about ya /contact refresh karne par 404 aa jata hai jab tak rewrite fallback rules set na hon.",
+        ],
+      },
+      {
+        heading: "3. Google Antigravity Apps Eligibility Traps",
+        body:
+          "December 26, 2026 ko Google Antigravity Apps announce hone ke baad kai builders free .cloud.run deploys try karte waqt block ho rahe hain. In 3 checks ko verify karo:",
+        bullets: [
+          "Personal AI Pro / Ultra Required: Personal Free ($0/mo) weekly IDE quota deta hai, par Antigravity Apps hosting ke liye paid Google AI Pro ($19.99/mo, ~₹2,194/mo w/ GST) ya Ultra ($100 to $200/mo) zaroori hai.",
+          "Zero Prior Cloud Billing History: 10 no-cost .cloud.run deployments sirf un personal accounts par qualify karte hain jinhone kabhi paid Cloud Billing attach nahi ki ho.",
+          "Agent Output Audit Zaroori: Antigravity code clean banata hai, par canonical tags, visible-only JSON-LD schema, API rate limits, aur secret env-var hygiene (zero client-exposed API keys!) deploy se pehle manual audit maangte hain.",
+        ],
+      },
+      {
+        heading: "4. Urgent Alert: Firebase Studio Shuts Down March 22, 2027",
+        body:
+          "Google ne officially announce kiya hai ki Firebase Studio March 22, 2027 ko permanently shut down ho jayega aur saara unmigrated workspace data delete ho jayega. Agar aapka koi client project, SaaS prototype, ya website wahan hai toh abhi yeh 4 steps complete karo:",
+        bullets: [
+          "Step A: Firebase Studio workspace khol kar complete project GitHub repository mein push karo ya full ZIP download karke 2 jagah backup rakho.",
+          "Step B: Environment variables (.env.local keys) securely separate note karo (GitHub public repo mein kabhi mat commit karo).",
+          "Step C: Database / Firestore collections aur Firebase Auth users ka snapshot/export verify karo (woh Firebase Console project mein safe rehte hain jab tak project delete na ho).",
+          "Step D: Local IDE (Antigravity / VS Code) mein `npm install && npm run build` test karke Cloudflare Pages, Hostinger, ya dedicated VPS par move karo.",
+        ],
+        note:
+          "Migration deadline urgent hai: March 22, 2027 ke baad workspace restore nahi hoga. Agar export ya custom-domain launch mein stuck ho toh hamara [AI Website Rescue Hub](/start/ai-website-rescue) dekho.",
+      },
+      {
+        heading: "5. Zero-GCP-Billing Workaround: Export to Cloudflare Pages or Hostinger",
+        body:
+          "Agar aapki site ek marketing website, clinic/agency site, ya catalog storefront hai (no heavy server GPU needed), toh paid Google Cloud Billing lene ki zaroorat nahi hai:",
+        paragraphs: [
+          "1. AI Studio / Antigravity se project ZIP download karo ya GitHub repo sync karo. 2. Agar app sirf Vite/React SPA hai aur Google SEO chahiye, toh SEO-critical routes ko server-rendered Next.js ya pre-rendered HTML mein convert karo taaki Googlebot ko blank <div id='root'> na mile. 3. Domain GoDaddy/Hostinger par apne naam rakho, DNS Cloudflare par move karo (₹0 SSL + HTTP->HTTPS), aur build Cloudflare Pages (commercial permitted!) par connect karo.",
+          "4. **Vercel Hobby Warning:** Commercial business websites ko Vercel Hobby free plan par host mat karo. Vercel Terms of Service (Section 4, updated Oct 19, 2026) Hobby ko strictly non-commercial rakhta hai aur commercial sites par 503 DEPLOYMENT_PAUSED risk hota hai. Apna 3-year rupee comparison [AI Website Cost Calculator](/tools/ai-website-cost-calculator) par check karo.",
+        ],
+      },
+      {
+        heading: "6. Fixing Direct-URL 404s & Firebase Auth Authorized Domains",
+        body:
+          "Custom domain lagane ke baad 2 bugs sabse zyada aate hain:",
+        bullets: [
+          "SPA Refresh 404 Fix: Cloudflare Pages / Netlify par `_redirects` file mein `/* /index.html 200` add karo (ya Next.js App Router static/SSR output use karo, jo SEO ke liye far better hai).",
+          "Firebase Auth Error (auth/unauthorized-domain): Login fail ho raha ho toh Firebase Console -> Authentication -> Settings -> Authorized Domains mein apna naya `yourdomain.in` aur `www.yourdomain.in` dono add karo.",
+          "API Key Security: Gemini API keys kabhi browser bundle (`NEXT_PUBLIC_...` ya `VITE_...`) mein expose mat karo; server route/worker ke peeche move karo with rate limiting.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: "Kya Google AI Studio mein bina credit card custom domain lag sakta hai?",
+        answer:
+          "Directly nahi. Official docs ke mutabik Starter Tier sirf .ai.studio subdomains par free hosting deta hai; custom domain attach karne ke liye paid Google Cloud Billing enable karni padti hai. Credit card avoid karne ke liye code export karke Cloudflare Pages ya Hostinger par deploy karo.",
+      },
+      {
+        question: "Antigravity mein free .cloud.run deploy kyun fail ho raha hai?",
+        answer:
+          "Do common reasons: (1) Account par paid Google AI Pro ($19.99/mo) ya Ultra plan active nahi hai, ya (2) Google account par pehle se koi Cloud Billing history linked hai. Zero-billing hosting chahiye toh local folder se GitHub -> Cloudflare Pages deploy karo.",
+      },
+      {
+        question: "Mera Cloud Run bill $6/day kyun aa raha hai?",
+        answer:
+          "Aksar always-on CPU allocation, `min-instances >= 1`, ya runaway bot requests ki wajah se idle containers bill generate karte hain. Cloud Run settings mein `min-instances=0` set karo, budget alert lagao, ya static sites ko Cloudflare Pages par migrate karo.",
+      },
+      {
+        question: "Firebase Studio March 22, 2027 ke baad band hone se pehle project kaise bachayein?",
+        answer:
+          "Abhi apna workspace GitHub par push karo aur local ZIP download karo, `.env` secrets safe note karo, local `npm run build` verify karo, aur Cloudflare Pages/Hostinger/VPS par deploy kar do. March 22, 2027 ke baad unmigrated workspace data permanently delete ho jayega.",
+      },
+      {
+        question: "Kya GitHub export karke Vercel Hobby par business website chala sakte hain?",
+        answer:
+          "Nahi, commercial use ke liye Vercel Hobby allowed nahi hai (Terms of Service Section 4, Oct 19, 2026) aur site 503 DEPLOYMENT_PAUSED ho sakti hai. Commercial projects ke liye Vercel Pro ($20/seat/mo, ~₹26,338/yr w/ GST) lo ya Cloudflare Pages / Hostinger / VPS use karo.",
+      },
+    ],
+    sources: [
+      { label: "Google Firebase Studio Migration Docs", url: "https://firebase.google.com/docs/studio/migrating-project" },
+      { label: "Google AI Studio Documentation", url: "https://aistudio.google.com/docs" },
+      { label: "Vercel Terms of Service (Commercial Use Policy)", url: "https://vercel.com/legal/terms" },
+      { label: "Cloudflare Pages Documentation", url: "https://developers.cloudflare.com/pages/" },
+    ],
+    ctaLinks: [
+      { label: "AI Website Rescue Hub (₹6,999)", href: "/start/ai-website-rescue" },
+      { label: "3-Year AI Cost Calculator", href: "/tools/ai-website-cost-calculator" },
+      { label: "Domain Lockout Guide", href: "/blog/domain-developer-ke-naam-par-hai-wapas-kaise-lein" },
+      { label: "Razorpay Rejection Fix Guide", href: "/blog/razorpay-website-verification-rejected-fix-india" },
+      { label: "Website Development (₹14,999)", href: "/start/website-development" },
+    ],
+    takeaway:
+      "AI Studio aur Antigravity prototyping ke liye great hain, par commercial custom-domain sites ke liye ₹0 Cloudflare Pages / Hostinger export zyada safe aur sasta hai. Aur agar Firebase Studio par koi app hai toh March 22, 2027 se pehle GitHub export zaroor complete kar lo.",
+  },
+  {
+    slug: "razorpay-website-verification-rejected-fix-india",
+    title:
+      "Razorpay Website Verification Rejected Ya Live Keys Locked Hain? 2027 Fix Checklist (India)",
+    seoTitle: "Razorpay Website Verification Rejected? 2027 Fix Guide",
+    skipBrandSuffix: true,
+    description:
+      "Razorpay live API keys locked or website verification rejected? Fix 6 mandatory live pages, Video KYC physical PAN rule, sole proprietor docs & fees (2027).",
+    ogTitle:
+      "Razorpay Website Verification Rejected? 2027 Fix Checklist (India)",
+    ogDescription:
+      "Step-by-step Hinglish rescue checklist for Indian merchants blocked on Razorpay live keys: 6 mandatory pages, KYC matching, prohibited categories, and 2.36% fee math.",
+    imageAlt:
+      "Razorpay website verification rejected fix checklist showing 6 mandatory policy pages and Video KYC steps for India",
+    about: [
+      "Razorpay website verification rejected fix",
+      "Razorpay live API keys activation India",
+      "Mandatory payment gateway policy pages",
+      "DPDP privacy policy grievance officer",
+    ],
+    keywords: [
+      "Razorpay website verification rejected",
+      "Razorpay live keys locked fix India",
+      "Razorpay mandatory website pages 2027",
+      "bina GST Razorpay approval",
+      "Razorpay Video KYC failed physical PAN",
+    ],
+    category: "Website Rescue",
+    readTime: "8 min read",
+    publishedDate: "2027-01-02",
+    updatedDate: "2027-01-02",
+    lastVerified: "2 Jan 2027",
+    market: "India / Delhi NCR / Tricity",
+    image: "/images/services/ecommerce-showcase.jpg",
+    showCoverImage: false,
+    featured: true,
+    author: "Neeraj Kumar, Founder - Vine B Digital",
+    authorType: "Person",
+    schemaType: "Article",
+    inLanguage: "en-IN",
+    rescueRefTag: "RAZORPAY-FIX",
+    rescueTierHint: "₹6,999 Razorpay 6-page compliance + checkout sprint (5-hr cap)",
+    lead:
+      "Razorpay ne onboarding ke waqt website policies maangna band kar diya hai, isliye signup fast pass ho jata hai, par live API keys activate karne se pehle automated website review 6 live pages, KYC address match, aur real INR pricing check karta hai. Agar account 'Needs Clarification' ya 'Rejected' dikha raha hai, toh neeche ka 6-page aur Video KYC checklist fix karke resubmit karo.",
+    leadExtra:
+      "Disclaimer: Kisi bhi agency ya developer ke paas Razorpay approval guarantee nahi hoti. Final KYC, banking, aur category approval decisions sirf Razorpay ke paas hote hain.",
+    sections: [
+      {
+        heading: "1. Onboarding vs Live-Key Policy Split (Why Signup Passed But Keys Stayed Locked)",
+        body:
+          "Bahut se Indian founders confuse ho jate hain ki 'mera Razorpay signup toh ho gaya, ab live checkout par error kyun aa raha hai?' Asal mein do alag gates hote hain: Initial KYC Gate (jisme basic identity/bank verify hota hai aur Payment Links mil sakte hain) aur Live Website / API Key Gate (jahan Razorpay bots aur reviewers aapke live domain par policies, legal name match, aur working checkout scan karte hain).",
+        table: {
+          headers: ["Dashboard Status", "Exact Meaning", "Correct Next Action"],
+          rows: [
+            ["Under Review", "Automated crawl + manual reviewer queue chal raha hai.", "Website live, SSL green, aur saare 6 links footer mein crawlable rakho. Baar-baar duplicate ticket mat daalo."],
+            ["Needs Clarification", "Koi specific page missing, legal name mismatch, ya product description unclear hai.", "Exact dashboard remark padho, website fix karke clean screenshot/URL ke saath ek hi reply bhejo."],
+            ["Rejected / Suspended", "Prohibited business category, fake/broken domain, ya repeated KYC mismatch.", "Naya account blindly mat banao (duplicate PAN flag ho jata hai). Appeal desk se exact reason confirm karo."],
+          ],
+        },
+      },
+      {
+        heading: "2. The 6 Mandatory Live Pages Automated Checks Scan",
+        body:
+          "Live API keys pass hone ke liye aapke domain par yeh 6 public pages live, non-404, HTTPS green, aur footer se 1 click mein accessible hone zaroori hain (AI-built blank SPA pages ya 'Coming Soon' text fail ho jata hai):",
+        table: {
+          headers: ["Mandatory Page", "Exact Details Reviewer Looks For", "Common Rejection Trap"],
+          rows: [
+            ["About Us", "Real business story, legal entity name, aur exact kya sell/serve karte ho.", "Generic lorem-ipsum ya AI placeholder text."],
+            ["Contact Us", "Legal name, full operating address (matching KYC docs!), active phone/WhatsApp & business email.", "Address KYC se match na karna ya sirf contact form rakhna."],
+            ["Pricing / Services", "Clear INR prices visible bina login kiye (sample invoice / test login agar SaaS/portal hai).", "'Price on request' only ya USD-only display."],
+            ["Terms & Conditions", "Company legal name, Indian jurisdiction, acceptable use, aur service terms.", "Copied template jisme kisi dusri company ka naam chhoot gaya ho."],
+            ["Privacy Policy", "Data collection, cookies, payment processor note, aur DPDP Grievance Officer name/email.", "Missing Grievance Officer ya dead email ID."],
+            ["Refund & Cancellation", "Exact cancellation window, refund eligibility, aur processing timeline (e.g., 5 to 7 working days).", "Sirf 'No refund' ya timeline gayab hona."],
+          ],
+        },
+        note:
+          "Tip: Aap hamare live policy structure ko reference ke roop mein dekh sakte ho: [Privacy Policy](/privacy-policy), [Terms](/terms-and-conditions), [Refund & Cancellation](/refund-and-cancellation), aur [Service Delivery Policy](/service-delivery-policy).",
+      },
+      {
+        heading: "3. Sole Proprietor vs Unregistered Individual KYC & Video KYC Traps",
+        body:
+          "Website pages sahi hone ke baad bhi Video KYC aur business-type mismatch aksar account rok dete hain:",
+        bullets: [
+          "Bina GST (Unregistered / Sole Proprietor): Aap GST ke bina apply kar sakte ho, par business existence proof ke liye aksar 2 valid documents chahiye hote hain (jaise Udyam MSME Registration, Shop & Establishment certificate, current bank statement, ya municipal licence).",
+          "Video KYC Physical PAN Rule: Original physical PAN card haath mein rakho. e-PAN PDF, phone screen photo, ya printed laminated photocopy Video KYC mein reject ho jati hai.",
+          "Name & Category Match: Razorpay form mein bhara legal name, bank account holder name, website Contact Us address, aur business description exact match hona chahiye.",
+          "AI Website Check: Agar site Lovable/v0/Google AI Studio se bani hai aur domain par blank <div id='root'> HTML dikh rahi hai (View Page Source check karo), toh reviewers aur bots pages read nahi kar paate. Hamara [AI Website Rescue Hub](/start/ai-website-rescue) yeh gap 5-hr sprint mein fix karta hai.",
+        ],
+      },
+      {
+        heading: "4. Prohibited Categories & Fee Reality (2027)",
+        body:
+          "Kuch categories Indian payment gateways par strict restricted/prohibited hoti hain: counterfeit/replica goods, unverified herbal/miracle cures, adult content, crypto/betting, weapons, ya certain second-hand electronics reselling. In cases mein koi website tweak approval nahi dila sakta.",
+        bullets: [
+          "Standard Domestic Pricing: Typically 2% platform fee + 18% GST on fee = ~2.36% effective deduction on eligible domestic payments (confirm live rates inside your Razorpay dashboard, as UPI/card promos and enterprise tiers vary).",
+          "SSL & Not Secure Alert: Expired SSL ya mixed content browser warning se live review aur checkout dono fail ho sakte hain.",
+          "AI Cost Check: Subscription builders se SaaS overpay kar rahe ho toh [AI Website Cost Calculator](/tools/ai-website-cost-calculator) par 3-year rupee math check karo.",
+        ],
+      },
+      {
+        heading: "10-Point Pre-Submission Readiness Checklist",
+        body:
+          "Resubmit button dabane se pehle yeh 10 checks tick karo:",
+        bullets: [
+          "1. Custom domain HTTPS padlock green hai (zero 'Not Secure' warning).",
+          "2. Homepage aur 6 policy pages footer se directly accessible hain (zero 404).",
+          "3. Contact Us par legal name, address, phone, email aapke KYC documents se match karte hain.",
+          "4. Sabhi products/services par visible INR pricing listed hai.",
+          "5. Privacy Policy mein DPDP Grievance Officer email aur response window mentioned hai.",
+          "6. Refund & Cancellation page par exact 5 to 7 working days timeline likhi hai.",
+          "7. View Page Source mein real readable HTML text aa raha hai (empty JS shell nahi).",
+          "8. Agar login/SaaS app hai toh test reviewer credentials ticket mein attached hain.",
+          "9. Original physical PAN card aur well-lit camera Video KYC ke liye ready hai.",
+          "10. Kisi bhi screenshot par PAN number, CVV, ya bank OTP share mat karo.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: "Kya bina GST ke Razorpay approve hota hai?",
+        answer:
+          "Haan, sole proprietors aur chhote unregistered businesses bina GST ke apply kar sakte hain, basharte valid identity, bank account, aur supporting business proof (jaise Udyam MSME / Shop Act) aur clean compliant website ready ho. Final eligibility Razorpay underwriting par depend karti hai.",
+      },
+      {
+        question: "Razorpay ne reject kar diya, kya naya account banayein?",
+        answer:
+          "Nahi. Same PAN/bank details se turant naya account banane se duplicate risk flags lag sakte hain. Pehle dashboard rejection note padho, website/KYC issues fix karo, aur official support ticket par ek clear written appeal bhejo.",
+      },
+      {
+        question: "Website par kaunse 6 pages mandatory hain?",
+        answer:
+          "About Us, Contact Us (KYC matching address, phone, email), Visible INR Pricing/Services, Terms & Conditions, Privacy Policy (DPDP Grievance Officer details ke saath), aur Refund & Cancellation Policy (exact timelines ke saath). Physical goods bechne par Shipping/Delivery Policy bhi add rakho.",
+      },
+      {
+        question: "Kya approval tak Payment Links use kar sakte hain?",
+        answer:
+          "Kuch onboarding stages mein limited Payment Links allowed rehte hain jabki live API keys locked hoti hain. Exact permissible usage aur settlement holds apne Razorpay dashboard ke Activation section mein confirm karo.",
+      },
+      {
+        question: "Video KYC kyun fail hota hai?",
+        answer:
+          "Sabse common reasons: original physical PAN ki jagah e-PAN/phone screen dikhana, low lighting/blurry text, KYC address se mismatch, ya Aadhaar/PAN name spelling difference. Video KYC join karne se pehle physical PAN aur clear internet connection ready rakho.",
+      },
+    ],
+    sources: [
+      { label: "Razorpay Support & Activation Documentation", url: "https://razorpay.com/docs/payments/dashboard/account-settings/account-activation/" },
+      { label: "Razorpay Standard Pricing Page", url: "https://razorpay.com/pricing/" },
+      { label: "MeitY DPDP Act Resources", url: "https://www.meity.gov.in/data-protection-framework" },
+    ],
+    ctaLinks: [
+      { label: "AI Website Rescue Hub (₹6,999)", href: "/start/ai-website-rescue" },
+      { label: "3-Year AI Cost Calculator", href: "/tools/ai-website-cost-calculator" },
+      { label: "Domain Lockout Guide", href: "/blog/domain-developer-ke-naam-par-hai-wapas-kaise-lein" },
+      { label: "Shopify & E-Commerce Setup", href: "/start/shopify-ecommerce" },
+      { label: "Ghaziabad HQ Services", href: "/locations/ghaziabad" },
+    ],
+    takeaway:
+      "Razorpay rejection aksar coding bug nahi, balki 6 live policy pages, KYC address mismatch, empty AI HTML, ya Video KYC physical PAN error hota hai. In 10 checks ko ek baar clean karke resubmit karo; clean site par hamara ₹6,999 sprint yeh setup 3 to 5 business days mein wire kar deta hai.",
+  },
+  {
+    slug: "domain-developer-ke-naam-par-hai-wapas-kaise-lein",
+    title:
+      "Domain Developer Ke Naam Par Hai Aur Password Nahi De Raha? 5-Step Recovery Guide (India 2027)",
+    seoTitle: "Domain Developer Ke Naam Par Hai? Wapas Kaise Lein 2027",
+    skipBrandSuffix: true,
+    description:
+      "Domain developer ke naam par fasa hai aur password nahi mil raha? WHOIS check, EPP auth code, legal notice, NIXI INDRP cost & rebuild math (India 2027).",
+    ogTitle:
+      "Domain Developer Ke Naam Par Hai? 5-Step Recovery Guide (India 2027)",
+    ogDescription:
+      "Practical Roman Hinglish emergency guide for Indian business owners locked out of .in or .com domains: WHOIS audit, written notice, INDRP fees, and clean rebuild option.",
+    imageAlt:
+      "Domain lockout recovery guide for Indian businesses: WHOIS check, EPP transfer code, and INDRP escalation",
+    about: [
+      "Domain name recovery India",
+      "WHOIS registrant verification",
+      "NIXI INDRP dispute process",
+      "Website ownership transfer",
+    ],
+    keywords: [
+      "domain developer ke naam par hai",
+      "domain password nahi de raha developer",
+      "developer domain wapas kaise lein",
+      "INDRP domain dispute India cost",
+      "website developer lockout recovery Hinglish",
+      "EPP auth code domain transfer India",
+    ],
+    category: "Website Rescue",
+    readTime: "9 min read",
+    publishedDate: "2027-01-02",
+    updatedDate: "2027-01-02",
+    lastVerified: "2 Jan 2027",
+    market: "India / Delhi NCR / Tricity",
+    image: "/images/services/website-development-card.jpg",
+    showCoverImage: false,
+    featured: true,
+    author: "Neeraj Kumar, Founder - Vine B Digital",
+    authorType: "Person",
+    schemaType: "Article",
+    inLanguage: "en-IN",
+    interactiveWidget: "ownership-self-check",
+    rescueRefTag: "DOMAIN-LOCKOUT",
+    rescueTierHint: "₹6,999 DNS/transfer takeover sprint or ₹9,999 / ₹14,999 clean ownership rebuild",
+    lead:
+      "Agar aapka .in ya .com domain developer ke naam par hai aur woh password ya OTP nahi de raha, toh jhagda karne se pehle 5 minute mein public WHOIS record aur domain expiry date check karo. Registrant email aapka hai toh aap directly registrar se access recover kar sakte ho; agar developer ka naam aur email hai toh written notice aur registrar dispute se pehle fight cost (₹90,000 to ₹3,70,000 INDRP) ko clean ₹9,999 to ₹14,999 rebuild se compare karo.",
+    leadExtra:
+      "Disclaimer: Yeh guide sirf informational triage ke liye hai, legal advice nahi. Legal notice, copyright claim, ya NIXI INDRP / ICANN UDRP filing se pehle licensed advocate se zaroor consult karein.",
+    sections: [
+      {
+        heading: "Step 1: 4 Website Assets Alag-Alag Check Karo",
+        body:
+          "Zyadatar Indian business owners 'website login' ko ek hi cheez samajh lete hain, jabki website 4 alag assets par chalti hai. Emergency mein pehle yeh verify karo ki aapke paas in 4 mein se kya hai aur kya fasa hua hai:",
+        table: {
+          headers: ["Asset", "Agar Developer Ke Paas Hai Toh Kya Risk Hai", "Minimum Access Jo Aapko Chahiye"],
+          rows: [
+            ["Domain (.in / .com)", "Sabse bada risk: DNS badal sakta hai, site band ya expire kara sakta hai.", "GoDaddy / Hostinger / BigRock account + Registrant Email + EPP Auth Code"],
+            ["Hosting / Server / Vercel", "Website offline ja sakti hai par domain control hone par dusre host par shift ho sakti hai.", "Hosting panel login, cPanel/Cloudflare access, ya Git deploy login"],
+            ["Source Code / Database", "Purani site ki design aur blog/products dobara banana pad sakta hai.", "GitHub Owner access, full ZIP export, aur SQL/CMS backup"],
+            ["Google / Razorpay / Email", "Search Console history, Business Profile, aur payment settlements ruk sakte hain.", "Primary Owner role on GSC, GA4, GBP, Google Workspace / Zoho Mail"],
+          ],
+        },
+        note:
+          "Note: Agar aapka domain aapke apne registrar account mein hai, toh developer se conflict hone par bhi naya hosting/website 24 to 48 ghante mein connect ho jata hai.",
+      },
+      {
+        heading: "Step 2: Public WHOIS Lookup Se 3 Scenarios Samjho",
+        body:
+          "Kisi bhi public WHOIS tool (jaise lookup.icann.org ya registry.in WHOIS) par apna domain daalo aur teen cheezein note karo: Registrar naam, Expiry Date, aur Registrant Email. Isse aapka exact recovery route turant clear ho jata hai:",
+        table: {
+          headers: ["WHOIS Scenario", "Exact Control Situation", "Fastest Practical Next Step"],
+          rows: [
+            ["Scenario A: Aapka naam + aapka email", "Legal aur technical control aapke haath mein hai.", "Registrar par 'Forgot Password' + email OTP reset karo. 2FA turant ON karo. Developer ka delegate access hata do."],
+            ["Scenario B: Aapka naam + developer ka email", "Malik aap ho par OTP/EPP code developer ke inbox mein ja raha hai.", "Written handover notice bhejo. Mana kare toh registrar ko GST/Udyam/PAN proof ke saath email update / dispute ticket daalo."],
+            ["Scenario C: Developer ka naam + uska email", "Technical aur WHOIS record dono developer ke paas hain.", "Written request -> legal notice -> INDRP/UDRP cost vs fresh domain + clean Next.js rebuild compare karo (neeche Step 5 table dekho)."],
+          ],
+        },
+      },
+      {
+        heading: "Step 3: Calm Written Email & WhatsApp Notice (Copy-Paste)",
+        body:
+          "Phone par gussa ya dhamki dene se developer WhatsApp block kar deta hai aur evidence kharab ho jata hai. Hamesha email + WhatsApp dono par shaant written record banao jisme invoices aur payment screenshots attached hon:",
+        bullets: [
+          "English Email Draft: Subject: Formal Request for Domain Transfer (EPP Code) & Website Handover - [yourdomain.in]. Dear [Name], Thank you for your work on [yourdomain.in]. As all agreed payments (Invoice/UTR attached) have been cleared, please share the following within 5 working days: (1) Domain registrar transfer lock unlock & EPP/Authorization Code to transfer [yourdomain.in] into our company account, (2) Full source code / WordPress backup ZIP, and (3) Admin transfer of Google Search Console / Analytics / GBP. Please confirm the exact pending invoice amount in writing if any balance remains. Regards, [Your Name, Company, Phone].",
+          "Roman Hinglish WhatsApp Draft: Namaste [Name] ji, [yourdomain.in] ke liye hamari payment (attached receipt) clear ho chuki hai. Hum apna domain aur website backup apne company account mein manage karna chahte hain. Kripya agle 5 working days mein domain ka EPP/Auth code (transfer unlock karke) aur source code backup email [your-email] par bhej dijiye. Agar koi genuine pending renewal/balance hai toh uska proper written bill share kar dein. Shukriya.",
+          "Golden Evidence Rule: Har payment UTR, WhatsApp chat export, old invoice, aur developer ka domain screenshot alag Google Drive folder mein save rakho.",
+        ],
+      },
+      {
+        heading: "Step 4: India Escalation Routes (Registrar, Legal Notice, INDRP & UDRP)",
+        body:
+          "Agar 5 to 7 working days mein written response na mile ya developer unreasonable paisa maange, toh India mein yeh realistic escalation steps hain:",
+        table: {
+          headers: ["Escalation Route", "Kab Kaam Aata Hai", "Realistic Time & Cost (India 2027)"],
+          rows: [
+            ["Registrar Identity Dispute", "Domain par aapke registered brand/GST/company ka naam hai par email developer ka hai.", "2 to 4 weeks; ₹0 registrar fee (har registrar apna documentary policy follow karta hai)."],
+            ["Advocate Legal Notice", "Payment proof clear hai aur developer peaceful transfer se darta ya ignore karta hai.", "7 to 15 days notice window; lawyer fees lagbhag ₹3,000 to ₹15,000 (vary by city/counsel)."],
+            ["NIXI INDRP (.in Domains)", "Registered trademark/business brand ka .in domain bad-faith mein roka hua hai.", "Official INDRP fee ₹35,400 (filing + arbitrator); total legal + filing cost lagbhag ₹90,000 to ₹3,70,000; timeline 6 to 9 months."],
+            ["ICANN UDRP (.com Domains)", ".com domain par trademark owner ke against bad-faith control hai.", "Official panel fee USD $1,500+ (~₹1,39,500+); total legal cost aur bhi zyada; timeline 2 to 4+ months."],
+          ],
+        },
+        note:
+          "Important IP Note: Indian Copyright Act, 1957 ke under default work-for-hire assumption hamesha client ke favour mein nahi hota agar written agreement mein IP assignment clause missing ho. Advocate se contract check karwana zaroori hai. Yeh jaankari legal advice nahi hai.",
+      },
+      {
+        heading: "Step 5: Kab Fight Chhodkar Clean Rebuild Karna Sasta Hai?",
+        body:
+          "Har locked domain ke liye ₹1 lakh+ arbitration fight logical nahi hoti. Neeche ka simple rupee comparison check karo:",
+        table: {
+          headers: ["Situation", "Fight / INDRP Path", "Fresh Domain + Clean Rebuild Path"],
+          rows: [
+            ["Nayi/chhoti site (<100 Google clicks/mo), no trademark", "₹90,000 to ₹3,70,000 + 6 to 9 months stress.", "Fresh .in domain (~₹899/yr) + Wayback text recovery + clean 3-page Next.js site (₹9,999) ya 5 to 8 page Business Site (₹14,999) in 5 to 14 days."],
+            ["Established brand (5,000+ monthly visits, printed packaging)", "Worth evaluating Registrar Dispute + Advocate Notice / INDRP to protect brand equity.", "Parallel temporary site mat banao bina trademark/SEO advice ke; pehle expiry lock aur renewal status save karo."],
+            ["Expiry < 30 days away, dev unreachable", "Risky: drop-catching bots expire hote hi domain utha lete hain.", "Urgent registrar escalation + brand variation backup domain abhi register karo."],
+          ],
+        },
+        paragraphs: [
+          "Agar aap Wayback Machine (web.archive.org) khol kar apna purana URL daalo, toh aksar purane pages ka text aur layout snapshots mil jate hain. Hamara [AI Website Rescue Hub](/start/ai-website-rescue) ₹6,999 DNS/transfer takeover sprint se lekar ₹9,999 starter aur ₹14,999 full Next.js rebuild tak clear scope aur 100% client ownership ke saath deliver karta hai. General website costing dekhni ho toh [Ghaziabad Website Cost Guide](/blog/website-banwane-me-kitna-kharcha-aata-hai-ghaziabad) ya [Website Development](/start/website-development) inspect karo.",
+        ],
+      },
+      {
+        heading: "Vine B Digital Kaise Help Karta Hai (Zero Lock-In Guarantee)",
+        body:
+          "Har build chahe Patel Nagar 2nd, Ghaziabad HQ (/locations/ghaziabad) se ho, remote Chandigarh Tricity delivery (/locations/chandigarh) with planned in-person visits ho, ya pan-India project ho, hum 3 rules strictly follow karte hain:",
+        bullets: [
+          "Domain hamesha aapke apne email aur GST/Udyam/PAN ke naam par register hota hai (hum sirf temporary delegate access lete hain).",
+          "GitHub repository, Cloudflare/hosting account, Search Console, aur Razorpay ke primary owner hamesha aap rehte ho.",
+          "Transparent INR billing: ₹6,999 Takeover/Finishing Sprint (5-hr cap), ₹9,999 3-page Rescue Starter (7-hr cap), ya ₹14,999 Full Business Next.js Website (12-hr cap).",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: "Bina developer ke password ke domain transfer ho sakta hai?",
+        answer:
+          "Agar public WHOIS mein Registrant Email aapka apna hai, toh aap directly registrar par password reset + OTP + 2FA se control wapas lekar transfer kar sakte ho. Agar WHOIS naam aur email dono developer ke hain, toh EPP/Auth code ke bina standard transfer nahi hota; us case mein written request, registrar dispute (proof ke saath), ya legal escalation (INDRP/UDRP) zaroori padta hai.",
+      },
+      {
+        question: ".in domain dispute (INDRP) mein kitna kharcha aur time lagta hai?",
+        answer:
+          "NIXI INDRP ki official filing/arbitration fee lagbhag ₹35,400 hoti hai, aur advocate drafting/representation milakar total realistic cost ₹90,000 se ₹3,70,000 tak pahunch jati hai. Resolution timeline aksar 6 to 9 months hoti hai. Isliye filing se pehle advocate advice aur clean rebuild cost compare karna samajhdari hai.",
+      },
+      {
+        question: "Domain expire hone wala hai aur developer phone nahi utha raha, kya karein?",
+        answer:
+          "Turant WHOIS mein exact expiry date aur registrar naam check karo. Agar 30 din se kam bache hain toh apne payment proof + company docs ke saath registrar support ko urgent email ticket bhejo, written WhatsApp/email record rakho, aur safety ke liye ek close backup domain (.in/.com) apne khud ke account mein register kar lo.",
+      },
+      {
+        question: "Kya purani website ka data Internet Archive (Wayback Machine) se nikal sakta hai?",
+        answer:
+          "Haan, agar purani website publicly crawl hui thi toh web.archive.org par aapke purane pages ka text, menu structure, aur kuch images snapshots ke roop mein mil jate hain. Unse aap clean rebuild mein apna original business content tezi se recover kar sakte ho.",
+      },
+      {
+        question: "Nayi website banwate waqt developer lock-in kaise rokein?",
+        answer:
+          "Payment se pehle written agreement mein 4 cheezein mandatory rakho: (1) Domain aapke apne GoDaddy/Hostinger account mein rahega, (2) Hosting/Cloudflare login aapke email par hoga, (3) Full source code GitHub repository aapke organization/email mein rahegi, aur (4) Renewal invoices actual registrar price par hongi (typical ₹899 .in, ₹1,499 .com, ₹0 DV SSL).",
+      },
+    ],
+    sources: [
+      { label: "NIXI .IN Dispute Resolution Policy (INDRP)", url: "https://registry.in/in-domain-dispute-resolution-policy" },
+      { label: "ICANN Lookup (Official WHOIS)", url: "https://lookup.icann.org" },
+      { label: "ICANN UDRP Overview", url: "https://www.icann.org/resources/pages/help/dndr/udrp-en" },
+      { label: "Internet Archive Wayback Machine", url: "https://web.archive.org" },
+    ],
+    ctaLinks: [
+      { label: "AI Website Rescue Hub (₹6,999)", href: "/start/ai-website-rescue" },
+      { label: "Website Development (₹14,999)", href: "/start/website-development" },
+      { label: "Ghaziabad HQ Services", href: "/locations/ghaziabad" },
+      { label: "Chandigarh Tricity (Remote)", href: "/locations/chandigarh" },
+      { label: "Ghaziabad Cost Guide", href: "/blog/website-banwane-me-kitna-kharcha-aata-hai-ghaziabad" },
+    ],
+    takeaway:
+      "Jhagde se pehle WHOIS email aur expiry date verify karo. Agar control recover ho sakta hai toh written EPP request se 5 din mein move karo; agar ₹90k+ INDRP fight logical nahi hai toh fresh domain + 100% client-owned Next.js website 5 to 14 din mein launch karna sasta aur safe hai.",
+  },
   {
     slug: "dpdp-compliant-client-portals-nextjs-rbac-security-delhi-ncr",
     title:

@@ -6,7 +6,14 @@ import { toast } from 'sonner';
 import TurnstileWidget from '@/components/TurnstileWidget';
 
 interface CalculatorLeadBridgeProps {
-  source: 'flipkart-calculator' | 'roi-calculator' | 'meesho-calculator' | 'amazon-calculator';
+  source:
+    | 'flipkart-calculator'
+    | 'roi-calculator'
+    | 'meesho-calculator'
+    | 'amazon-calculator'
+    | 'ai-website-cost-calculator'
+    | 'fix-vs-rebuild-calculator'
+    | 'website-renewal-checker';
   serviceTag: string;
   summaryText: string;
   heading: string;
