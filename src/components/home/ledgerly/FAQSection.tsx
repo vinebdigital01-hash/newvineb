@@ -33,7 +33,7 @@ export default function FAQSection() {
   }, { scope: container });
 
   const toggleQuestion = (index: number) => {
-    setOpenIndex(openIndex === index ? null : index);
+    setOpenIndex((prev) => (prev === index ? null : index));
   };
 
   return (

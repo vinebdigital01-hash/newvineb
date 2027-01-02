@@ -53,6 +53,7 @@ export default async function GoogleMapsCaseStudyDetailPage({
     '@type': 'Article',
     headline: `${study.clientName} Google Maps Optimization Case Study`,
     description: study.summary,
+    image: `${SITE_CONFIG.domain}/images/services/google-maps-local-rank.jpg`,
     datePublished: study.lastUpdated,
     dateModified: study.lastUpdated,
     author: {

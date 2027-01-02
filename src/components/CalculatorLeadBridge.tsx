@@ -110,28 +110,28 @@ export function CalculatorLeadBridge({
           <p className="text-[11px] font-mono text-[#7DD3FC] bg-white/[0.03] border border-white/8 rounded-lg px-2.5 py-1.5">
             {summaryText.slice(0, 220)}
           </p>
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+          <div className="flex flex-wrap gap-2.5">
             <input
               type="text"
               required
               placeholder="Your Name *"
               value={name}
               onChange={(e) => setName(e.target.value)}
-              className="h-10 rounded-lg bg-[#06080F] border border-white/15 px-3 text-xs text-white focus:border-[#22D3EE] focus:outline-none"
+              className="h-10 min-w-[175px] flex-1 rounded-lg bg-[#06080F] border border-white/15 px-3 text-xs text-white focus:border-[#22D3EE] focus:outline-none"
             />
             <input
               type="tel"
               placeholder="WhatsApp / Phone *"
               value={phone}
               onChange={(e) => setPhone(e.target.value)}
-              className="h-10 rounded-lg bg-[#06080F] border border-white/15 px-3 text-xs text-white focus:border-[#22D3EE] focus:outline-none"
+              className="h-10 min-w-[175px] flex-1 rounded-lg bg-[#06080F] border border-white/15 px-3 text-xs text-white focus:border-[#22D3EE] focus:outline-none"
             />
             <input
               type="email"
               placeholder="Email (optional)"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              className="h-10 rounded-lg bg-[#06080F] border border-white/15 px-3 text-xs text-white focus:border-[#22D3EE] focus:outline-none"
+              className="h-10 min-w-[175px] flex-1 rounded-lg bg-[#06080F] border border-white/15 px-3 text-xs text-white focus:border-[#22D3EE] focus:outline-none"
             />
           </div>
           <TurnstileWidget onToken={(tok: string) => setTurnstileToken(tok)} theme="dark" />

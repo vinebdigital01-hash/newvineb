@@ -126,6 +126,7 @@ export default function RealEstateGhaziabadCaseStudyPage() {
     '@context': 'https://schema.org',
     '@type': 'Article',
     headline: 'Real Estate Website Case Study in Ghaziabad: Maa Kali Property Solution (Crossings Republik & NH-24)',
+    image: `${SITE_CONFIG.domain}/images/hero/hero-2.webp`,
     datePublished: LAST_UPDATED,
     dateModified: LAST_UPDATED,
     author: {

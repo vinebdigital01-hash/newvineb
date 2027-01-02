@@ -131,6 +131,10 @@ export default function GurugramLocationPage() {
         isPartOf: { '@id': `${SITE_CONFIG.domain}/#website` },
         breadcrumb: { '@id': `${pageUrl}#breadcrumb` },
         about: { '@id': `${pageUrl}#service` },
+        speakable: {
+          '@type': 'SpeakableSpecification',
+          cssSelector: ['h1', 'header .rounded-2xl'],
+        },
       },
       {
         '@type': 'BreadcrumbList',

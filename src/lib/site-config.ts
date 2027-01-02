@@ -58,6 +58,12 @@ export const SITE_CONFIG = {
     'Chandigarh',
     'Mohali',
     'Panchkula',
+    'Kharar',
+    'Zirakpur',
+    'Patiala',
+    'Meerut',
+    'Dehradun',
+    'Ludhiana',
   ],
   measurementId: 'G-S0KSWJM8X1',
 } as const;

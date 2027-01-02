@@ -17,9 +17,8 @@ export async function POST(req: NextRequest) {
   if (!hasFirebaseAdminConfig()) {
     return NextResponse.json({ error: 'SERVICE_UNAVAILABLE' }, { status: 503 });
   }
-  let owner;
   try {
-    owner = await requireRole(['owner']);
+    await requireRole(['owner']);
   } catch {
     return NextResponse.json({ error: 'Forbidden' }, { status: 403 });
   }

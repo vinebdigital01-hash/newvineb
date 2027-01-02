@@ -84,10 +84,17 @@ function formatRouteLabel(route: string): string {
 }
 
 const COMBINED_TOKEN_RE =
-  /(\[[^\]]+\]\((?:https?:\/\/[^\s)]+|\/[a-z0-9\-/]*)\)|\/(?:projects|start|blog|tools|case-studies|locations|solutions|partners|templates|our-services|contact-us)(?:\/[a-z0-9-]+)*)/g;
+  /(\[[^\]]+\]\((?:https?:\/\/[^\s)]+|\/[a-z0-9\-/]*)\)|\/(?:projects|start|blog|tools|case-studies|locations|solutions|partners|templates|our-services|contact-us)(?:\/[a-z0-9-]+)*(?!\/\*))/g;
 const MARKDOWN_LINK_RE = /^\[([^\]]+)\]\((https?:\/\/[^\s)]+|\/[a-z0-9\-/]*)\)$/;
 const INTERNAL_ROUTE_EXACT_RE =
   /^\/(?:projects|start|blog|tools|case-studies|locations|solutions|partners|templates|our-services|contact-us)(?:\/[a-z0-9-]+)*$/;
+const NON_PAGE_PREFIXES = new Set([
+  '/locations',
+  '/case-studies',
+  '/solutions',
+  '/partners',
+  '/templates',
+]);
 
 export function stripMarkdownLinks(text: string): string {
   return text.replace(/\[([^\]]+)\]\((?:https?:\/\/[^\s)]+|\/[a-z0-9\-/]*)\)/g, '$1');
@@ -129,7 +136,7 @@ export function RichBlogText({ text }: { text: string }) {
           );
         }
 
-        if (INTERNAL_ROUTE_EXACT_RE.test(part)) {
+        if (INTERNAL_ROUTE_EXACT_RE.test(part) && !NON_PAGE_PREFIXES.has(part)) {
           return (
             <Link
               key={idx}

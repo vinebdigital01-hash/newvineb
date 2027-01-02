@@ -83,7 +83,7 @@ export default function FixVsRebuildCalculatorPage() {
   };
 
   return (
-    <main className="bg-[#06080F] text-white min-h-screen pt-28 sm:pt-36 pb-24">
+    <div className="bg-[#06080F] text-white min-h-screen pt-28 sm:pt-36 pb-24">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -129,6 +129,6 @@ export default function FixVsRebuildCalculatorPage() {
           />
         </section>
       </div>
-    </main>
+    </div>
   );
 }
